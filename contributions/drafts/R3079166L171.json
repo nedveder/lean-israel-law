@@ -1,0 +1,133 @@
+{
+  "source": "R3079166L171:9e6cc2a473c85accfdf026cc548528da0d58b6764431617bceeb3c2fc0a1989c",
+  "quote": "ביום ח' בתשרי התשמ\"ח (1 באוקטובר 1987) - סכום של 551 שקלים חדשים; הוראה זו אינה באה לגרוע מהוראות",
+  "effect": "Under this temporary provision (section 21(א)(2)), on 8 Tishrei 5748 (1 October 1987) the monthly minimum wage is 551 new shekels, notwithstanding the section 1 definition, and the provision does not detract from section 4. The rule supports a claimed monthly figure of 551 on that day when no section 4 increase or other update is in force on it. It supports the same figure on a later day only if the continuing reading described in limits is adopted (figureContinuesAfterFirstDay) and no increase or update is in force.",
+  "limits": "Historical temporary provision (הוראת שעה, per the section heading) from 1987. It does not state today's minimum wage. Later periods fall under whichever version of the section 1 definition and amendments applied at the time. The pinned text is the current consolidated wording and does not recover the 1987 wording, so 'notwithstanding the section 1 definition' refers to the definition then in force. The subject and the override come from the lead-in of subsection (א), which the quote does not include: 'על אף האמור בהגדרת \"שכר מינימום\" שבסעיף 1 יהיה שכר המינימום'. The monthly sense comes from the section 1 definition 'שכר מינימום, לחודש'. Models only subsection (א)(2), the 551 shekel step. Not modeled: the 525 shekel figure at commencement in (א)(1), which section 20 places on 2 Nisan 5747 (1 April 1987), and subsection (ב), which makes section 10 apply to the change under (א)(2), so that average wage changes caused by that step are kept out of calculations of wages linked to the average wage; (ב) says nothing about how long 551 lasts. daysSince1April1987 counts days from 1 April 1987 (day 0), so 1 October 1987 is day 183; the Hebrew date 8 Tishrei 5748 is taken from the text's own parenthetical, not converted independently. Unresolved reading: the text says 'on the day' and gives no end date. figureContinuesAfterFirstDay is a supplied judgment that is left open: false means only the named day (day 183) is covered, true means the 551 figure continues after that day until an increase or update takes over. Pointing toward continuation: the clause 'הוראה זו אינה באה לגרוע מהוראות סעיף 4' suggests 551 is a base on which section 4 increases build. Pointing against, or neutral: the heading 'הוראת שעה'; on days other than those named in (א)(1) and (א)(2) the section 1 definition, in its then-current wording, may itself have governed; and subsection (ב) is neutral on duration. increaseOrUpdateInForce is a supplied judgment that an increase under section 4, an update under the section 1 definition or section 6(1), or a later amendment is in force on the day tested, whenever it began, including one that began on 1 October 1987 itself. Section 4's saving clause has no time limit and the passage does not say whether 551 is absolute or a base when an increase is in force, so true here means this rule alone does not establish 551. The model has no date ceiling: that flag carries the burden and must be true for any day on which a later figure applies. The pinned text itself states a different figure from April 2023 (section 1 definition note), refers to an update as of each 1 April (section 6(1)), and under section 6(3) records a published notice of an increased minimum wage in תשמ\"ח (י\"פ תשמ\"ח, 250, 2034), whose date and amount are not in the pinned text; this draft does not rely on that notice. Section 5 provides that an update under this law may not reduce the minimum wage. The figure is a monthly amount for a full-time adult employee under section 2(א) in whole new shekels. Part-time pay, daily and hourly figures, absence reductions, minors, protected workshops, which wage components count under section 3, and whether any employee was paid enough are outside this draft. A failed test leaves other grounds open.",
+  "facts": {
+    "daysSince1April1987": "Nat",
+    "claimedMinimumWageShekels": "Nat",
+    "increaseOrUpdateInForce": "Bool",
+    "figureContinuesAfterFirstDay": "Bool"
+  },
+  "when": "claimedMinimumWageShekels == 551 and not increaseOrUpdateInForce and (daysSince1April1987 == 183 or (daysSince1April1987 > 183 and figureContinuesAfterFirstDay))",
+  "requires": "daysSince1April1987 >= 183",
+  "examples": [
+    {
+      "input": {
+        "daysSince1April1987": 183,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSince1April1987": 183,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSince1April1987": 184,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "daysSince1April1987": 184,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 182,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 183,
+        "claimedMinimumWageShekels": 550,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 183,
+        "claimedMinimumWageShekels": 552,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 183,
+        "claimedMinimumWageShekels": 525,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 0,
+        "claimedMinimumWageShekels": 525,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 0,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": false,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 183,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": true,
+        "figureContinuesAfterFirstDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 184,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": true,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "daysSince1April1987": 13000,
+        "claimedMinimumWageShekels": 551,
+        "increaseOrUpdateInForce": true,
+        "figureContinuesAfterFirstDay": true
+      },
+      "supports": false
+    }
+  ]
+}
