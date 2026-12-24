@@ -1,0 +1,432 @@
+{
+  "source": "R3098661L5825:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בתיאטרון, בבית קולנוע או בבית עינוג אחר, יותקנו מקומות ישיבה מיוחדים לנכים על פי תנאים אלה:\n: (1) שטחו של המקום המיוחד האמור לנכה יהיה לפחות 1.45 מטר על 0.90 מטר;\n: (2) לכל 150 עד 1000 מקומות ישיבה יוקצב מקום אחד לנכה כאמור בפסקה (1), ומעל 1000 מקומות ישיבה - לכל 250 מקומות מקום אחד כאמור, ובלבד שבכל בנין ציבורי כאמור יותקנו לפחות שלושה מקומות ישיבה מיוחדים לנכים;\n: (3) המקומות המיוחדים האמורים יוקצבו על יד המעברים באופן שתאופשר לנכים ראות טובה ושהנכים גם לא יסתירו לאלה היושבים מאחוריהם;\n: (4) המקומות המיוחדים האמורים יוסדרו לרוב על ידי אפשרות קיפול או סילוק מספר מתאים של כסאות קבועים באולם.",
+  "effect": "Tests whether the special places for disabled people in a one-hall theatre, cinema or other entertainment house meet item 8.23: size, number for the seats in the hall and at least three, position by the aisles with a good view without blocking those behind, and arrangement mostly by folding or removing fixed chairs.",
+  "limits": "Paragraph (2) is open. It is tested at its most demanding reading: up to 1000 seats one place for each full or part group of 150, and above 1000 seven places plus one for each full or part group of 250 over 1000. Readings that drop part groups or apply the 250 rate to all seats ask for fewer, so a smaller number is left undecided, not treated as a breach. totalSeats takes the larger count, including the special places and fixed chairs that fold or come out. Buildings with several halls are left undecided: counting per hall or per building is open. Length is the longer side and width the shorter, each the smallest among the counted places, in whole millimetres rounded down. In paragraph (4), 'mostly' is read as more than half of the special places; it may only describe the usual method, and a hall without fixed chairs is not decided. Aisle position, view and blocking are outside judgments. So is whether the venue is a public building under item 8.01, which names cinema, concert and theatre houses in public building B and leaves out parts not meant to be open to the public. partHConditionsApply means the Part H conditions govern the hall (8.02). For an existing building the local committee may impose all or some conditions (8.03), so it is true there only if item 8.23 itself was imposed on the hall. Part H is read as regulations under the public-building chapter of the Planning and Building Law, whose section 158ב1 applies that chapter and its regulations to a building whose permit for building or use was given before the regulations under section 158ו1 (Part H'1) took effect. permitBeforePartH1 records that for the building and the hall (a later addition falls under item 8.41); the commencement date of Part H'1 is not stated in this text. The section also keeps the chapter for schools and kindergartens permitted later, a case not modelled for these venues. siteExemptedFromCondition means the local committee exempted this visitor site from item 8.23 or any of its conditions under item 9.02 of the fifth schedule; alternative technical means under 9.02(3) are not modelled. byAislesGoodViewNoneBlocked covers all of paragraph (3): every counted place is by the aisles, gives a good view and does not block those behind. Part H'1 item 8.210 asks different numbers for new places of assembly with fixed seats and is not modelled. No commencement date for the amendment to this item is stated. The second schedule heading cites regulation 17, shown as repealed.",
+  "facts": {
+    "publicBuilding": "Bool",
+    "theatreCinemaOrEntertainmentHouse": "Bool",
+    "partHConditionsApply": "Bool",
+    "permitBeforePartH1": "Bool",
+    "siteExemptedFromCondition": "Bool",
+    "oneSeatingHall": "Bool",
+    "totalSeats": "Nat",
+    "specialPlaces": "Nat",
+    "leastPlaceLengthMm": "Nat",
+    "leastPlaceWidthMm": "Nat",
+    "byAislesGoodViewNoneBlocked": "Bool",
+    "placesByFoldingOrRemovingChairs": "Nat"
+  },
+  "when": "publicBuilding and theatreCinemaOrEntertainmentHouse and partHConditionsApply and permitBeforePartH1 and not siteExemptedFromCondition and oneSeatingHall and specialPlaces >= 3 and ((totalSeats <= 1000 and specialPlaces * 150 >= totalSeats) or (totalSeats > 1000 and specialPlaces * 250 >= totalSeats + 750)) and leastPlaceLengthMm >= 1450 and leastPlaceWidthMm >= 900 and byAislesGoodViewNoneBlocked and placesByFoldingOrRemovingChairs <= specialPlaces and placesByFoldingOrRemovingChairs * 2 > specialPlaces",
+  "requires": "specialPlaces >= 3 and leastPlaceLengthMm >= 1450 and leastPlaceWidthMm >= 900",
+  "examples": [
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 100,
+        "specialPlaces": 2,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 450,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 451,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 1000,
+        "specialPlaces": 7,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 1000,
+        "specialPlaces": 6,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 1001,
+        "specialPlaces": 8,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 1001,
+        "specialPlaces": 7,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 1250,
+        "specialPlaces": 8,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 1251,
+        "specialPlaces": 8,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1449,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 899,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": false,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 600,
+        "specialPlaces": 4,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 600,
+        "specialPlaces": 4,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": false,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": false,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": false,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": false,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": false,
+        "siteExemptedFromCondition": false,
+        "oneSeatingHall": true,
+        "totalSeats": 3000,
+        "specialPlaces": 15,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "theatreCinemaOrEntertainmentHouse": true,
+        "partHConditionsApply": true,
+        "permitBeforePartH1": true,
+        "siteExemptedFromCondition": true,
+        "oneSeatingHall": true,
+        "totalSeats": 400,
+        "specialPlaces": 3,
+        "leastPlaceLengthMm": 1450,
+        "leastPlaceWidthMm": 900,
+        "byAislesGoodViewNoneBlocked": true,
+        "placesByFoldingOrRemovingChairs": 2
+      },
+      "supports": false
+    }
+  ]
+}

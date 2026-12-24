@@ -1,0 +1,296 @@
+{
+  "source": "R3098661L3997:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מגלריה טכנית, אפשר שתהיה דרך מוצא אחת בלבד, בתנאי שתהיה דרך מילוט נוספת לרצפה או לגג; דרך מילוט זו יכולה להיות באמצעות סולם, מדרגות לולייניות או מדרגות שלח מתחלף.",
+  "effect": "Tests whether item 3.9.17.4 lets a technical gallery have just one means of egress. It does when there is also an additional escape route to the floor or the roof by a ladder, spiral stairs or alternating tread stairs that meet the item governing that means.",
+  "limits": "All route inputs describe the same gallery, and the additional-route inputs describe one route that is separate from the single means of egress. Technical gallery means the item 3.9.1.1 term: a level or sloping surface for installing or maintaining technical equipment. additionalRouteMeansMeetsItsOwnItem means that every listed means used on that route satisfies its own item for this gallery. A ladder needs items 3.2.2.23 to 3.2.2.25: a place listed in 3.2.2.23, such as a raised or lowered space serving equipment with an occupancy of no more than 3, and the angle and access conditions. Spiral or alternating tread stairs need item 3.2.2.21: among its conditions, a part in technical use not meant for more than 5 people, and its dimensions. Item 3.9.17.4 names the means without saying whether these items apply, so the rule claims nothing where they are not met. The text says the route can be by one of the three means; whether other means count is left open, and the rule claims nothing for them. Item 3.9.6.5 bans alternating tread stairs in assembly places, while this item names them; this draft follows the specific permission and leaves that tension to a reviewer. The 3.9.3.2 input marks a part that item sends to Chapter B (under 50 people and serving the main use); whether it can reach a gallery is open. The excluded-place input is item 3.9.2.1(ב). The assembly-place input follows regulation 1: a building or yard designated by the permit, wholly or partly, for 50 or more people for a Part C purpose. Gallery width (items 3.9.16.4(ד) and 3.9.38.10) and other exit rules are not tested. The staged source states no commencement or transition rule for the current text of Part C, so that is an input. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided. A failed test leaves other grounds open.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "inAssemblyPlacePerPermit": "Bool",
+    "placeExcludedFromAssemblyChapter": "Bool",
+    "sentToChapterBByItem3932": "Bool",
+    "isTechnicalGallery": "Bool",
+    "egressRouteCount": "Nat",
+    "additionalRouteReachesFloor": "Bool",
+    "additionalRouteReachesRoof": "Bool",
+    "additionalRouteByLadder": "Bool",
+    "additionalRouteBySpiralStairs": "Bool",
+    "additionalRouteByAlternatingTreadStairs": "Bool",
+    "additionalRouteMeansMeetsItsOwnItem": "Bool"
+  },
+  "when": "currentPartCApplies and inAssemblyPlacePerPermit and not placeExcludedFromAssemblyChapter and not sentToChapterBByItem3932 and isTechnicalGallery and egressRouteCount == 1 and (additionalRouteReachesFloor or additionalRouteReachesRoof) and (additionalRouteByLadder or additionalRouteBySpiralStairs or additionalRouteByAlternatingTreadStairs) and additionalRouteMeansMeetsItsOwnItem",
+  "requires": "egressRouteCount == 1 and (additionalRouteReachesFloor or additionalRouteReachesRoof)",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": false,
+        "additionalRouteReachesRoof": true,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": false,
+        "additionalRouteBySpiralStairs": true,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": false,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": true,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": false,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": false,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 0,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 2,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": false,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": false,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": true,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": true,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": true,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": false,
+        "additionalRouteBySpiralStairs": true,
+        "additionalRouteByAlternatingTreadStairs": false,
+        "additionalRouteMeansMeetsItsOwnItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "inAssemblyPlacePerPermit": true,
+        "placeExcludedFromAssemblyChapter": false,
+        "sentToChapterBByItem3932": false,
+        "isTechnicalGallery": true,
+        "egressRouteCount": 1,
+        "additionalRouteReachesFloor": true,
+        "additionalRouteReachesRoof": false,
+        "additionalRouteByLadder": false,
+        "additionalRouteBySpiralStairs": false,
+        "additionalRouteByAlternatingTreadStairs": true,
+        "additionalRouteMeansMeetsItsOwnItem": false
+      },
+      "supports": false
+    }
+  ]
+}

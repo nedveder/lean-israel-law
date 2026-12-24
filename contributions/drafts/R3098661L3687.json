@@ -1,0 +1,313 @@
+{
+  "source": "R3098661L3687:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": ": (ב) דרישות [[$ חלק זה לתוספת|פרק זה]] לא יחולו על -\n:: (1) מקומות בשטח פתוח, שקיבלו רישיון עסק לפי [[חוק רישוי עסקים, התשכ\"ח-1968]], בהם מתקיימים אירועי התקהלות זמניים, או שאינם זמניים, כגון, כיכר עירונית, רחוב, מדרכה, פארק, גן ציבורי, גן לאומי, שמורת טבע וחוף הים;\n:: (2) חלקי בניין אלה:\n::: (א) אולם או אזור המתנה בבניין המשמש למגורים, חינוך, משרדים, בית מלון, מסחר, משרדים ותעשיה;\n::: (ב) אולם המתנה בבנק או בסניף דואר;\n::: (ג) מעבר ציבורי משותף בקניון;\n::: (ד) מערכות נתיב מסילות קבוע להסעת המונים.",
+  "effect": "A requirement of chapter 9 (assembly) of the fire-safety part does not apply to a place in a category of item 3.9.2.1(b): a licensed open-air place where assembly events are held, a waiting hall or area in a building of a listed use, a waiting hall in a bank or post office branch, a shared public passage in a shopping mall, or a fixed-track mass transit system.",
+  "limits": "Tests only subsection (b). All facts describe the same place and one requirement. Chapter numbers 1 to 10 stand for chapters א to י, so 9 is chapter ט. Only chapter 9 is removed; this rule says nothing on chapters א to ז or other law. The licence is one received under the Licensing of Businesses Law, 1968 and in force; a lapsed or pending licence is left open and should be answered false. Events may be temporary or not. The square, street, park and beach in the text are examples, not a closed list. Chapter ט' itself sets requirements for some waiting halls and rooms: smoke control in the waiting hall of a cinema, theatre or concert hall (item 3.9.33.1(ב)(3)), a waiting room in theatres, concert halls, cinemas and lecture or assembly halls with fixed seats (item 3.9.40.1(א)-(ב)), and separate ventilation for the waiting room of a place of assembly meant for more than 300 spectators (item 3.9.31.8(א)). How these fit with the general exclusion of waiting halls in subitem (2)(a) is not decided, so the rule claims nothing for such a hall or room; the two waitingRoom inputs mark them. Subitem (2)(a) is read as a waiting hall or waiting area; reading it to take in every hall in such a building is left open. Listed uses are residence, education, offices, hotel and commerce, and offices with industry; whether an industry-only building counts is open and should be answered false. How the mass-transit exclusion relates to the platforms and waiting halls listed in item 3.9.2.2(25) is open. The small-room route of item 3.9.3.2 is not tested. The heading cites amendment תשס\"ח-5 with no commencement or transition date in the staged source, so whether this text governs is an input. The second schedule cites regulation 17, shown as repealed. A false result does not show that chapter 9 applies.",
+  "facts": {
+    "currentTextGoverns": "Bool",
+    "requirementChapter": "Nat",
+    "openAirPlace": "Bool",
+    "holdsBusinessLicenceUnder1968Law": "Bool",
+    "assemblyEventsHeldThere": "Bool",
+    "isWaitingHallOrWaitingArea": "Bool",
+    "inBuildingOfListedUse": "Bool",
+    "isWaitingHallOfBankOrPostBranch": "Bool",
+    "isSharedPublicPassageInMall": "Bool",
+    "isFixedTrackMassTransitSystem": "Bool",
+    "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": "Bool",
+    "waitingRoomInPlaceForOver300Spectators": "Bool"
+  },
+  "when": "currentTextGoverns and requirementChapter == 9 and not waitingRoomOfCinemaTheatreConcertOrFixedSeatHall and not waitingRoomInPlaceForOver300Spectators and ((openAirPlace and holdsBusinessLicenceUnder1968Law and assemblyEventsHeldThere) or (isWaitingHallOrWaitingArea and inBuildingOfListedUse) or isWaitingHallOfBankOrPostBranch or isSharedPublicPassageInMall or isFixedTrackMassTransitSystem)",
+  "requires": "requirementChapter == 9 and not waitingRoomOfCinemaTheatreConcertOrFixedSeatHall and not waitingRoomInPlaceForOver300Spectators",
+  "examples": [
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": true,
+        "holdsBusinessLicenceUnder1968Law": true,
+        "assemblyEventsHeldThere": true,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": true,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": true,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": true,
+        "holdsBusinessLicenceUnder1968Law": true,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": true,
+        "assemblyEventsHeldThere": true,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": true,
+        "inBuildingOfListedUse": true,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": true,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": true,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": true,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": true,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": true,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 2,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": true,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 8,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": true,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 10,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": true,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": false,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": false,
+        "inBuildingOfListedUse": false,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": true,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": true,
+        "inBuildingOfListedUse": true,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": true,
+        "waitingRoomInPlaceForOver300Spectators": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requirementChapter": 9,
+        "openAirPlace": false,
+        "holdsBusinessLicenceUnder1968Law": false,
+        "assemblyEventsHeldThere": false,
+        "isWaitingHallOrWaitingArea": true,
+        "inBuildingOfListedUse": true,
+        "isWaitingHallOfBankOrPostBranch": false,
+        "isSharedPublicPassageInMall": false,
+        "isFixedTrackMassTransitSystem": false,
+        "waitingRoomOfCinemaTheatreConcertOrFixedSeatHall": false,
+        "waitingRoomInPlaceForOver300Spectators": true
+      },
+      "supports": false
+    }
+  ]
+}

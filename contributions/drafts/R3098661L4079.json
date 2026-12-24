@@ -1,0 +1,217 @@
+{
+  "source": "R3098661L4079:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "אפשר שמאחז יד יבלוט עד 9 סנטימטרים לתוך תחום הרוחב הנדרש של המעבר המדורג",
+  "effect": "Tests whether a side handrail's protrusion into the required width of a stepped aisle, serving assembly seat rows not at tables, is within the 9 cm that item 3.9.20.5 permits.",
+  "limits": "Tests only the protrusion allowance, not the required width in item 3.9.20.3 or whether the aisle meets it. The protrusion is a whole number of millimetres, assumed to be measured horizontally as item 3.9.20.4 measures aisle width; round a fraction up. permitDesignatesAssemblyFor50OrMore is the regulation 1 category: the permit designates the building or its yard, wholly or partly, for assembly of 50 or more persons for a purpose listed in Part C; a smaller designation or actual use alone does not count. excludedByScopeClause means a place listed in 3.9.2.1(ב), such as a licensed open-air event place, a listed waiting hall, a shared mall passage or a mass transit guideway system. A room or part under 50 people that serves the main use follows Chapter B (3.9.3.2). A handrail along the middle of the aisle is not decided; paragraphs (3) and (7) of 3.9.20.3 give separate distances. The text does not say whether handrails on both sides may each use the 9 cm, so the rule claims nothing when a second handrail protrudes into the same width. Sloped and level aisles are not named. Aisles between tables that are sent to Sign 20 by 3.9.22.5 or 3.9.23.4 are not decided. Handrail height and the other Sign 21 rules are not checked. The staged source states no commencement or transition rule for the current text of Part C, so that is an input. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided. The diagrams are not read. A failed test leaves other grounds open.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "permitDesignatesAssemblyFor50OrMore": "Bool",
+    "excludedByScopeClause": "Bool",
+    "roomOccupancy": "Nat",
+    "roomServesMainUse": "Bool",
+    "aisleIsStepped": "Bool",
+    "servesSeatRowsNotAtTables": "Bool",
+    "handrailAtAisleSide": "Bool",
+    "secondHandrailProtrudes": "Bool",
+    "protrusionMm": "Nat"
+  },
+  "when": "currentPartCApplies and permitDesignatesAssemblyFor50OrMore and not excludedByScopeClause and not (roomOccupancy < 50 and roomServesMainUse) and aisleIsStepped and servesSeatRowsNotAtTables and handrailAtAisleSide and not secondHandrailProtrudes and protrusionMm <= 90",
+  "requires": "protrusionMm <= 90",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": true,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": false,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": true,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 49,
+        "roomServesMainUse": true,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 50,
+        "roomServesMainUse": true,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 30,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": false,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": false,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": false,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": true,
+        "protrusionMm": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "permitDesignatesAssemblyFor50OrMore": true,
+        "excludedByScopeClause": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "aisleIsStepped": true,
+        "servesSeatRowsNotAtTables": true,
+        "handrailAtAisleSide": true,
+        "secondHandrailProtrudes": false,
+        "protrusionMm": 90
+      },
+      "supports": false
+    }
+  ]
+}
