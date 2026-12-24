@@ -1,0 +1,277 @@
+{
+  "source": "R3098661L7793:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "יתקיים ניגוד חזותי בין אלה: תעלת הגלישה או הסבכה המכסה אותה לבין החיפוי שסביב בריכת השחיה לפי [[* $ לתוספת|פרט 21.1.2.12(ד)(1)]], או בין רצועת חיפוי לפי [[* $ לתוספת|פרט 21.1.2.12(ד)(1)]] שרוחבה 20 ס\"מ לפחות שצמודה לתעלת הגלישה, לבין יתרת החיפוי שסביב בריכת השחיה.",
+  "effect": "Tests whether a swimming pool meets paragraph (6) of item 21.1.6.4: visual contrast either between the overflow gutter, or the grate covering it, and the paving around the pool under item 21.1.2.12(d)(1), or between a strip of that paving at least 20 cm wide next to the gutter and the rest of the paving around the pool.",
+  "limits": "Covers only paragraph (6). Access into the water of the main pool, the guidance paths in paragraph (3), cleanability in paragraph (5) and the disability-arrangement parts ח' and ח'1, to which the item adds, are not tested. A true result is not accessibility compliance or a permit. What counts as visual contrast is an outside judgment; the source gives no measure. Each input describes the same pool, and a contrast or strip is taken to hold along the whole gutter. For the first alternative, contrast only with paving outside the item 21.1.2.12(d)(1) paving is not counted; a broader reading, which compares the gutter or grate with any paving around the pool, is left open. Whether a given surface or band is paving under item 21.1.2.12(d)(1) is an outside judgment: that item describes a strip 48 to 60 cm wide, yet this paragraph asks for at least 20 cm, and the text does not say whether a narrower band of it qualifies. Width is in whole centimetres, rounded down. The rule claims nothing for a private pool: item 21.1.4.6 removes Part 21 from private pools and does not apply this item back to them. A public-use jacuzzi stays covered, since item 21.1.4.3(a) does not exclude this item, and item 21.1.6.5 lists no exemption from it. Under item 21.1.4.2, contradicting FINA rules prevail for a pool meant to meet them unless the local committee or health authority applied Part 21; the contradiction and that decision are outside judgments. The source states no commencement date or transition rule for Part 21, and the schedule heading cites regulation 17, which the source shows as repealed. A false result does not by itself show a breach.",
+  "facts": {
+    "planOfSwimmingPoolSite": "Bool",
+    "privatePool": "Bool",
+    "intendedToMeetFinaRules": "Bool",
+    "finaRulesContradictContrastDuty": "Bool",
+    "part21AppliedDespiteFinaContradiction": "Bool",
+    "gutterOrGrateContrastsWithItem2112d1Paving": "Bool",
+    "stripIsPavingUnderItem2112d1": "Bool",
+    "stripAdjacentToGutter": "Bool",
+    "stripWidthCm": "Nat",
+    "stripContrastsWithRestOfSurroundPaving": "Bool"
+  },
+  "when": "planOfSwimmingPoolSite and not privatePool and not (intendedToMeetFinaRules and finaRulesContradictContrastDuty and not part21AppliedDespiteFinaContradiction) and (gutterOrGrateContrastsWithItem2112d1Paving or (stripIsPavingUnderItem2112d1 and stripAdjacentToGutter and stripWidthCm >= 20 and stripContrastsWithRestOfSurroundPaving))",
+  "requires": "not privatePool and (gutterOrGrateContrastsWithItem2112d1Paving or (stripWidthCm >= 20 and stripContrastsWithRestOfSurroundPaving))",
+  "examples": [
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 20,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 19,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 60,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 20,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 20,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 20,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 20,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": false,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": true,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": true,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 20,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": true,
+        "finaRulesContradictContrastDuty": true,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": true,
+        "finaRulesContradictContrastDuty": true,
+        "part21AppliedDespiteFinaContradiction": true,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": true,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": true,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": true,
+        "stripIsPavingUnderItem2112d1": false,
+        "stripAdjacentToGutter": false,
+        "stripWidthCm": 0,
+        "stripContrastsWithRestOfSurroundPaving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planOfSwimmingPoolSite": true,
+        "privatePool": false,
+        "intendedToMeetFinaRules": false,
+        "finaRulesContradictContrastDuty": false,
+        "part21AppliedDespiteFinaContradiction": false,
+        "gutterOrGrateContrastsWithItem2112d1Paving": false,
+        "stripIsPavingUnderItem2112d1": true,
+        "stripAdjacentToGutter": true,
+        "stripWidthCm": 10,
+        "stripContrastsWithRestOfSurroundPaving": true
+      },
+      "supports": false
+    }
+  ]
+}
