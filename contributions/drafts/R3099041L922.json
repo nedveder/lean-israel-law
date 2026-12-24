@@ -1,0 +1,262 @@
+{
+  "source": "R3099041L922:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "יושב ראש מוסד תכנון יגיש לשר הפנים ויפרסם באתר האינטרנט של מוסד התכנון, בתוך שישה חודשים מתום כל שנה, דוח שנתי על פעולות מוסד התכנון לפי חוק זה, ובכלל זה על היקף פעילותו ועמידתו במועדים שנקבעו לפעילותו לפי חוק זה, והכול בהתאם להוראות שקבע שר הפנים.",
+  "effect": "Tests whether the chair of a planning institution met s.48ו(a) for one year's report: a report with the required content was both submitted to the Interior Minister and published on the institution's website, in line with the Minister's instructions, after the year ended and by the last day of the six-month period. The two defence-facilities bodies of Chapter F are left out.",
+  "limits": "All facts refer to one institution, one report and one reported year, read as a calendar year. Days are whole days counted from 31 December of the reported year (day 0); a submission or publication on day 0 or earlier is not counted. submissionDay and publicationDay mean nothing when the matching Bool is false. The six months run in the year after the reported one and end on 30 June of that year: day 181, or day 182 when the year following the reported year is a leap year (day 182 for the 2023 report, day 181 for the 2024 report). effectiveLastDay is the last day for that report after applying rest days and any lawful extension; it is not computed here, and a value under 181 never supports the conclusion. The rule does not check that it is at least 182 when the following year is a leap year, or that a later value is justified. planningInstitution follows s.1: an authority with power over plans or permits, not a control institute or a licensed permit person. reportHasRequiredContent means a report on the institution's activity under this law, including its scope and meeting of set times. The closing words of s.48ו(a) subject the whole duty to the Interior Minister's instructions, so contentSubmissionAndPublicationFollowMinisterInstructions is true only if the content, the submission and the website publication of this report all accord with them, or none applies. What the instructions say is not checked. s.48ו(c) changes the duty for the defence-facilities committee (submitted, not published) and its appeals committee (a joint report, with some information withheld); this rule claims nothing for either. The additional report of a local committee chair under s.48ו(b) is separate and not tested. Commencement of the amendments that added or changed this section, and the first reported year, are not checked. A false result does not establish a breach.",
+  "facts": {
+    "planningInstitution": "Bool",
+    "defenceFacilitiesCommittee": "Bool",
+    "defenceFacilitiesAppealsCommittee": "Bool",
+    "reportHasRequiredContent": "Bool",
+    "contentSubmissionAndPublicationFollowMinisterInstructions": "Bool",
+    "chairSubmittedToInteriorMinister": "Bool",
+    "submissionDay": "Nat",
+    "chairPublishedOnInstitutionWebsite": "Bool",
+    "publicationDay": "Nat",
+    "effectiveLastDay": "Nat"
+  },
+  "when": "planningInstitution and not defenceFacilitiesCommittee and not defenceFacilitiesAppealsCommittee and reportHasRequiredContent and contentSubmissionAndPublicationFollowMinisterInstructions and effectiveLastDay >= 181 and chairSubmittedToInteriorMinister and submissionDay > 0 and submissionDay <= effectiveLastDay and chairPublishedOnInstitutionWebsite and publicationDay > 0 and publicationDay <= effectiveLastDay",
+  "requires": "contentSubmissionAndPublicationFollowMinisterInstructions and chairSubmittedToInteriorMinister and chairPublishedOnInstitutionWebsite and submissionDay <= effectiveLastDay and publicationDay <= effectiveLastDay",
+  "examples": [
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 181,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 181,
+        "effectiveLastDay": 181
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 1,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 1,
+        "effectiveLastDay": 181
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 182,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 182,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 182,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 182,
+        "effectiveLastDay": 182
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 0,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 0,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": false,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": false,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": false,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": true,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": true,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": false,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": true,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 180
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planningInstitution": true,
+        "defenceFacilitiesCommittee": false,
+        "defenceFacilitiesAppealsCommittee": false,
+        "reportHasRequiredContent": true,
+        "contentSubmissionAndPublicationFollowMinisterInstructions": false,
+        "chairSubmittedToInteriorMinister": true,
+        "submissionDay": 100,
+        "chairPublishedOnInstitutionWebsite": true,
+        "publicationDay": 100,
+        "effectiveLastDay": 181
+      },
+      "supports": false
+    }
+  ]
+}
