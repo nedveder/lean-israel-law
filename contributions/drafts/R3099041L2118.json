@@ -1,0 +1,87 @@
+{
+  "source": "R3099041L2118:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "כל עוד לא נרשם תשריט, רשאית הועדה המקומית לבטלו, להתלותו או לשנותו, ובלבד שנתנה לבעל הקרקע או למי שעלול להיפגע, הזדמנות להשמיע את טענותיו",
+  "effect": "Tests whether §142 lets the local committee cancel, suspend or change a land-division diagram: the diagram is not yet registered, and before acting the committee gave the landowner and anyone who may be harmed an opportunity to be heard.",
+  "limits": "True means the committee may act under §142; it is not obliged to, and the merits of the decision and other legal requirements are not tested. False means only that this rule does not establish the power. The text says the opportunity is given to the landowner or to one who may be harmed; this draft takes the cautious reading that both the owner and every person who may be harmed must be offered it. Whether hearing only one of them is enough is left open. everyPossiblyHarmedPersonOfferedHearing is true when there is no such person besides the owner. Who may be harmed, whether the opportunity was adequate, and whether it was used are outside judgments; only the offer matters. isLandDivisionDiagram means a תשריט as §137 introduces it for this chapter, not the drawing that forms part of a plan. §144 applies the chapter to unification of parcels with the necessary changes; unification diagrams are not modelled. diagramRegistered refers to the state of this diagram when the committee acts. The appeal to the appeals committee within thirty days of receiving the decision, in the second part of the section, is not modelled. No date guard or transition rule is modelled, although the current wording dates from an amendment (תשנ״ה–4).",
+  "facts": {
+    "isLandDivisionDiagram": "Bool",
+    "actingBodyIsLocalCommittee": "Bool",
+    "diagramRegistered": "Bool",
+    "ownerOfferedHearing": "Bool",
+    "everyPossiblyHarmedPersonOfferedHearing": "Bool"
+  },
+  "when": "isLandDivisionDiagram and actingBodyIsLocalCommittee and not diagramRegistered and ownerOfferedHearing and everyPossiblyHarmedPersonOfferedHearing",
+  "requires": "not diagramRegistered",
+  "examples": [
+    {
+      "input": {
+        "isLandDivisionDiagram": true,
+        "actingBodyIsLocalCommittee": true,
+        "diagramRegistered": false,
+        "ownerOfferedHearing": true,
+        "everyPossiblyHarmedPersonOfferedHearing": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLandDivisionDiagram": true,
+        "actingBodyIsLocalCommittee": true,
+        "diagramRegistered": true,
+        "ownerOfferedHearing": true,
+        "everyPossiblyHarmedPersonOfferedHearing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandDivisionDiagram": true,
+        "actingBodyIsLocalCommittee": true,
+        "diagramRegistered": false,
+        "ownerOfferedHearing": false,
+        "everyPossiblyHarmedPersonOfferedHearing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandDivisionDiagram": true,
+        "actingBodyIsLocalCommittee": true,
+        "diagramRegistered": false,
+        "ownerOfferedHearing": true,
+        "everyPossiblyHarmedPersonOfferedHearing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandDivisionDiagram": true,
+        "actingBodyIsLocalCommittee": true,
+        "diagramRegistered": false,
+        "ownerOfferedHearing": false,
+        "everyPossiblyHarmedPersonOfferedHearing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandDivisionDiagram": true,
+        "actingBodyIsLocalCommittee": false,
+        "diagramRegistered": false,
+        "ownerOfferedHearing": true,
+        "everyPossiblyHarmedPersonOfferedHearing": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLandDivisionDiagram": false,
+        "actingBodyIsLocalCommittee": true,
+        "diagramRegistered": false,
+        "ownerOfferedHearing": true,
+        "everyPossiblyHarmedPersonOfferedHearing": true
+      },
+      "supports": false
+    }
+  ]
+}
