@@ -1,0 +1,137 @@
+{
+  "source": "R3099041L5178:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "מועד שנקבע [[בתוספת זו]], רשאי שר הפנים, על פי בקשה, להאריכו, אלא אם כן קיימת הוראה אחרת באותו עניין בחוק זה או לפיו.",
+  "effect": "Tests whether item 20 of the Third Addendum supports an extension by the Interior Minister, on request, of a date set in that Addendum. It does not where another provision in the law or under it deals with the same matter.",
+  "limits": "Claims nothing about a date that has already passed: the text does not say whether it can then be extended, so the rule covers only a decision made no later than the last day in force before this extension. lastDayBeforeExtension is that effective last day, worked out outside the rule (rest days, earlier extensions), on the same calendar as ministerDecisionDay. Whether something is a date set in the Third Addendum is an input; whether a determining date such as the one in item 3A, or the end date of a temporary provision, counts is not decided. Whether another provision in the law or in regulations or other instruments under it deals with the same matter is also an input. The extension powers in item 14 (appeals committee chair, chair of the appraisers council) are examples; whether a deeming rule such as item 6(e) counts is left open. The two exclusion inputs reflect item 21 of the Addendum (an agreement replaces the levy for certain Israel lands) and section 255יב of the law (chapter ח׳1, betterment levy, does not apply to the Dead Sea concessionaire in the concession area), tied to the levy or matter the date concerns. Who may file the request, reasons, the length of the extension, delegation or transfer of the Minister's power, and earlier wording or transition of this item are not modelled. A false result does not exclude a power under another provision.",
+  "facts": {
+    "actorIsInteriorMinister": "Bool",
+    "dateIsSetInThirdAddendum": "Bool",
+    "requestMadeToExtendThatDate": "Bool",
+    "otherProvisionInLawOrUnderItOnSameMatter": "Bool",
+    "dateConcernsLandWhereItem21AgreementReplacesLevy": "Bool",
+    "dateConcernsConcessionaireInConcessionArea": "Bool",
+    "ministerDecisionDay": "Nat",
+    "lastDayBeforeExtension": "Nat"
+  },
+  "when": "actorIsInteriorMinister and dateIsSetInThirdAddendum and requestMadeToExtendThatDate and not otherProvisionInLawOrUnderItOnSameMatter and not dateConcernsLandWhereItem21AgreementReplacesLevy and not dateConcernsConcessionaireInConcessionArea and ministerDecisionDay <= lastDayBeforeExtension",
+  "requires": "requestMadeToExtendThatDate and not otherProvisionInLawOrUnderItOnSameMatter",
+  "examples": [
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 60,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 90,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 91,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": true,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 60,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": false,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 60,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": false,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 60,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": false,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 60,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": true,
+        "dateConcernsConcessionaireInConcessionArea": false,
+        "ministerDecisionDay": 60,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "dateIsSetInThirdAddendum": true,
+        "requestMadeToExtendThatDate": true,
+        "otherProvisionInLawOrUnderItOnSameMatter": false,
+        "dateConcernsLandWhereItem21AgreementReplacesLevy": false,
+        "dateConcernsConcessionaireInConcessionArea": true,
+        "ministerDecisionDay": 60,
+        "lastDayBeforeExtension": 90
+      },
+      "supports": false
+    }
+  ]
+}
