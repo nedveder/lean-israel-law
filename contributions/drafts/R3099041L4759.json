@@ -1,0 +1,87 @@
+{
+  "source": "R3099041L4759:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "שר הפנים ימנה אחד מנציגיו בועדה להיות יושב ראש בה",
+  "effect": "Tests whether an appointment of a chair of the agricultural land and open spaces committee is the one Schedule 1 section 3 provides for: the Interior Minister appoints one of the Minister's own representatives serving on that committee.",
+  "limits": "All facts concern one appointment, one appointee and the day of that appointment. 'Own representative' is read as one of the two representatives of the Interior Minister under section 2(א)(1). A member whom the Minister appoints under another paragraph to represent another body is not counted. Whether the seat is in force is an external judgment under the five-year term and the hold-over of at most six months in section 2(ב), and under cessation for absence in section 44א of the Law. The bar in section 44ג on members with a frequent conflict of interest is applied on the reading that this committee is a planning institution as defined in section 1. Delegation or transfer of the Minister's power to another office holder is not decided. The commencement of the amendments to this section and to section 44ג is not checked. Does not decide the validity of the appointment on other grounds, the chair's term or powers, or whether the Minister has failed to make an appointment. The exclusions of the Schedule for defence facilities (section 164) and national infrastructure plans (section 76ב) concern facilities and plans and are not modelled. A false result leaves other grounds open.",
+  "facts": {
+    "appointedByInteriorMinister": "Bool",
+    "appointedAsChairOfThisCommittee": "Bool",
+    "appointeeIsInteriorMinisterRepresentativeOnCommittee": "Bool",
+    "appointeeSeatInForceOnAppointmentDay": "Bool",
+    "appointeeBarredForFrequentConflict": "Bool"
+  },
+  "when": "appointedByInteriorMinister and appointedAsChairOfThisCommittee and appointeeIsInteriorMinisterRepresentativeOnCommittee and appointeeSeatInForceOnAppointmentDay and not appointeeBarredForFrequentConflict",
+  "requires": "appointeeIsInteriorMinisterRepresentativeOnCommittee and appointeeSeatInForceOnAppointmentDay",
+  "examples": [
+    {
+      "input": {
+        "appointedByInteriorMinister": true,
+        "appointedAsChairOfThisCommittee": true,
+        "appointeeIsInteriorMinisterRepresentativeOnCommittee": true,
+        "appointeeSeatInForceOnAppointmentDay": true,
+        "appointeeBarredForFrequentConflict": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedByInteriorMinister": false,
+        "appointedAsChairOfThisCommittee": true,
+        "appointeeIsInteriorMinisterRepresentativeOnCommittee": true,
+        "appointeeSeatInForceOnAppointmentDay": true,
+        "appointeeBarredForFrequentConflict": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByInteriorMinister": true,
+        "appointedAsChairOfThisCommittee": false,
+        "appointeeIsInteriorMinisterRepresentativeOnCommittee": true,
+        "appointeeSeatInForceOnAppointmentDay": true,
+        "appointeeBarredForFrequentConflict": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByInteriorMinister": true,
+        "appointedAsChairOfThisCommittee": true,
+        "appointeeIsInteriorMinisterRepresentativeOnCommittee": false,
+        "appointeeSeatInForceOnAppointmentDay": true,
+        "appointeeBarredForFrequentConflict": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByInteriorMinister": true,
+        "appointedAsChairOfThisCommittee": true,
+        "appointeeIsInteriorMinisterRepresentativeOnCommittee": true,
+        "appointeeSeatInForceOnAppointmentDay": false,
+        "appointeeBarredForFrequentConflict": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByInteriorMinister": true,
+        "appointedAsChairOfThisCommittee": true,
+        "appointeeIsInteriorMinisterRepresentativeOnCommittee": true,
+        "appointeeSeatInForceOnAppointmentDay": true,
+        "appointeeBarredForFrequentConflict": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedByInteriorMinister": false,
+        "appointedAsChairOfThisCommittee": false,
+        "appointeeIsInteriorMinisterRepresentativeOnCommittee": false,
+        "appointeeSeatInForceOnAppointmentDay": false,
+        "appointeeBarredForFrequentConflict": false
+      },
+      "supports": false
+    }
+  ]
+}
