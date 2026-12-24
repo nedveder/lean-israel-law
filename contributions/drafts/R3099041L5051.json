@@ -1,0 +1,273 @@
+{
+  "source": "R3099041L5051:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "חיוב בהיטל השבחה יהיה בשיעור הקבוע בשומת ההשבחה שנערכה לפי הוראות [[פרט 4|סעיף 4]] או בשיעור הקבוע בלוח שומה כאמור [[$ תוספת|בסעיף 5]], או בהתאם לשומה מוסכמת כאמור [[$ תוספת|בסעיף 14(ב1)]] או בהתאם להחלטת השמאי המכריע, ועדת הערר או בית המשפט, לפי העניין.",
+  "effect": "Tests whether a demanded betterment levy equals the figure of the section 4 assessment or section 5 roll, or of a later decision of the deciding appraiser, appeals committee or court, as section 13A directs. It never supports a figure from an agreed assessment under section 14(b1), and where the liable person agreed to a reduction it supports nothing unless the chief government appraiser refused it in time.",
+  "limits": "Third Schedule §13A read with §14(b1)(4). The agreed-assessment limb of §13A is not tested: an agreed assessment depends on further steps in §14(b1)(1)-(2) (a dispute on the amount only, a request with an appraiser's assessment within the §14(a) periods, the committee appraiser's decision within its time limits, consent within 21 days) and on the chief government appraiser's approval, so when the liable person consented and no timely refusal is shown the rule claims nothing, for any figure, even if a step was late or missing. consentedToRecheckReduction means the liable person told the committee's appraiser that they agree to a reduced assessment, whenever they did so. chiefAppraiserRefused means the chief government appraiser gave notice under §14(b1)(4) that they do not approve the agreed assessment. Refusal days count from the day the chief government appraiser received the agreed assessment; the last refusal day is at least 21 and later if extended under §20. Figures are the levy for the whole liability before §9 indexation, §15–16 linkage and arrears, §7(b) partial realisation, co-owner shares under §11 and §17 refunds; the percentage in §3 and §3A is taken to be built into the figure. Which of the §4 assessment or §5 roll applies, and which later decision now governs (instance, stay, remand), is taken as given; a later decision means one that sets the amount. Not covered: under section 158נא(ז)(3), and likewise section 158סב(ז)(3), if the local committee delivers no assessment within six months, the licensing agent's or applicant's own assessment is deemed approved. That charge is none of the §13A sources; do not enter it as assessedNis. The exemption input covers any full or partial exemption or exclusion, such as §19, the §21 Israel lands agreement or section 255יב for the Dead Sea concessionaire. Commencement and transition of the 2025 wording were not checked. A false result leaves other grounds open and does not show that a demand is wrong.",
+  "facts": {
+    "exemptOrExcluded": "Bool",
+    "demandedNis": "Nat",
+    "assessedNis": "Nat",
+    "laterDecision": "Bool",
+    "decisionNis": "Nat",
+    "consentedToRecheckReduction": "Bool",
+    "chiefAppraiserRefused": "Bool",
+    "refusalDay": "Nat",
+    "lastRefusalDay": "Nat"
+  },
+  "when": "not exemptOrExcluded and (not consentedToRecheckReduction or (chiefAppraiserRefused and lastRefusalDay >= 21 and refusalDay <= lastRefusalDay)) and ((laterDecision and demandedNis == decisionNis) or (not laterDecision and demandedNis == assessedNis))",
+  "requires": "demandedNis == assessedNis or demandedNis == decisionNis",
+  "examples": [
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60001,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 59999,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": true,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 45000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 45000,
+        "assessedNis": 60000,
+        "laterDecision": true,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": true,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": false,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 50000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 45000,
+        "assessedNis": 60000,
+        "laterDecision": true,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 0,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": false,
+        "refusalDay": 5,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": true,
+        "refusalDay": 21,
+        "lastRefusalDay": 21
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 50000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": true,
+        "refusalDay": 21,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": true,
+        "refusalDay": 22,
+        "lastRefusalDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": true,
+        "refusalDay": 25,
+        "lastRefusalDay": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 60000,
+        "assessedNis": 60000,
+        "laterDecision": false,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": true,
+        "refusalDay": 5,
+        "lastRefusalDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptOrExcluded": false,
+        "demandedNis": 45000,
+        "assessedNis": 60000,
+        "laterDecision": true,
+        "decisionNis": 45000,
+        "consentedToRecheckReduction": true,
+        "chiefAppraiserRefused": true,
+        "refusalDay": 21,
+        "lastRefusalDay": 21
+      },
+      "supports": true
+    }
+  ]
+}

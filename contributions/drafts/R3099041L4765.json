@@ -1,0 +1,313 @@
+{
+  "source": "R3099041L4765:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "המועצה הארצית רשאית, לאחר שהתייעצה עם הוועדה, להכריז ברשומות כי קרקע פלונית תהא קרקע חקלאית לענין חוק זה",
+  "effect": "Tests whether a First Schedule section 5 declaration makes the land in a matter agricultural land on the day of that matter: the National Council consulted the Schedule's committee, then decided, then declared that land in Reshumot, and the declaration is in effect and still covers the land that day. Matters concerning a defence installation or a national infrastructure plan are not supported.",
+  "limits": "Covers only the section 5 route. The section gives a power, so nothing here says that any land must be declared. The committee is the one set up by section 1 of the Schedule. Only a declaration by the National Council itself is covered: a subcommittee acting under a delegation (section 6(a)(3) and 6(b) of the Law) is not modelled. The consultation must be on an earlier day than the Council's decision to declare. A consultation on the day of that decision, or after it but before publication, is not decided by the text, so the rule claims nothing there. The content and adequacy of the consultation are external judgments. Days are whole numbers on one calendar scale. The effective day is the day the declaration takes effect by its own terms or by general law; the section does not set it. A declaration that claims effect before its publication is not covered. declarationStillCoversThisLandOnMatterDay is false if by the matter day the declaration was revoked or set aside, or amended so that it no longer covers this land. Defence installations are excluded by the first clause of section 164 of the Law. Its second clause has the defence installations committee invite the chair of the agricultural land committee before deciding matters that concern agricultural land, so agricultural status still matters there; the rule claims nothing for such matters. National infrastructure plans are excluded by section 76C(11) (76ג). Whether these exclusions also remove the status for provisions outside the Schedule is not decided. The section carries an amendment tag (תשע״ד–2); its commencement, its transition rules and declarations made under earlier wording are not checked. Whether a use of the land complies with the Schedule, and the effect on earlier approved plans (section 10), are not decided. A failed test leaves other grounds open.",
+  "facts": {
+    "declaredByNationalCouncil": "Bool",
+    "publishedInReshumot": "Bool",
+    "consultedScheduleCommitteeOnThisLand": "Bool",
+    "consultationDay": "Nat",
+    "councilDecisionDay": "Nat",
+    "reshumotPublicationDay": "Nat",
+    "declarationEffectiveDay": "Nat",
+    "matterDay": "Nat",
+    "declarationStillCoversThisLandOnMatterDay": "Bool",
+    "matterLandIsTheDeclaredLand": "Bool",
+    "matterConcernsDefenceInstallation": "Bool",
+    "matterConcernsNationalInfrastructurePlan": "Bool"
+  },
+  "when": "declaredByNationalCouncil and publishedInReshumot and consultedScheduleCommitteeOnThisLand and consultationDay < councilDecisionDay and councilDecisionDay <= reshumotPublicationDay and reshumotPublicationDay <= declarationEffectiveDay and declarationEffectiveDay <= matterDay and declarationStillCoversThisLandOnMatterDay and matterLandIsTheDeclaredLand and not matterConcernsDefenceInstallation and not matterConcernsNationalInfrastructurePlan",
+  "requires": "consultedScheduleCommitteeOnThisLand and consultationDay < councilDecisionDay and councilDecisionDay <= matterDay and declarationStillCoversThisLandOnMatterDay",
+  "examples": [
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 129,
+        "councilDecisionDay": 130,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 130,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 90,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 120,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 131,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 131,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": false,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": false,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": false,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 129,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 160,
+        "matterDay": 159,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 160,
+        "matterDay": 160,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 110,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": false,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": true,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "declaredByNationalCouncil": true,
+        "publishedInReshumot": true,
+        "consultedScheduleCommitteeOnThisLand": true,
+        "consultationDay": 100,
+        "councilDecisionDay": 120,
+        "reshumotPublicationDay": 130,
+        "declarationEffectiveDay": 130,
+        "matterDay": 200,
+        "declarationStillCoversThisLandOnMatterDay": true,
+        "matterLandIsTheDeclaredLand": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": true
+      },
+      "supports": false
+    }
+  ]
+}

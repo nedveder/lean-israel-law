@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L5425:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "תהא עמידות-אש לענין סעיף 202.5.3 לתקן הישראלי ת\"י 932 - עמידות-אש של דלת אש",
+  "effect": "In the heating room of a hot-water boiler, tests whether the element governed by section 202.5.3 of standard ת\"י 932 reaches the fire resistance of a fire door, which item 7.81.00(b) sets for that section.",
+  "limits": "Only this one fire-resistance point. Item 7.81.00(a) requires the whole heating room to follow ת\"י 932; the standard is not in this repository, so which element section 202.5.3 governs and all its other requirements are not modelled. The fire-door level is read as a minimum, so a higher resistance counts. fireDoorMinutes is the period a fire door here must resist, as stated by the application editor. Part G deleted its own \"fire door\" definition; the 30-minute floor is borrowed from item 3.1.1.1, which is worded for Part C, as a cautious choice. Door standard ת\"י 1212 and how either period is tested (reg. 1 points to ת\"י 931 part 1.1) are not checked. Steam boilers, item 7.80.00 and the Part C fire rules are separate. The schedule heading cites reg. 17, shown as repealed, and amendment dates are not given. A false result is not by itself a finding of breach.",
+  "facts": {
+    "hotWaterBoilerHeatingRoom": "Bool",
+    "elementUnderSection20253": "Bool",
+    "elementMinutes": "Nat",
+    "fireDoorMinutes": "Nat"
+  },
+  "when": "hotWaterBoilerHeatingRoom and elementUnderSection20253 and fireDoorMinutes >= 30 and elementMinutes >= fireDoorMinutes",
+  "requires": "elementMinutes >= 30",
+  "examples": [
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 30,
+        "fireDoorMinutes": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 29,
+        "fireDoorMinutes": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 60,
+        "fireDoorMinutes": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 60,
+        "fireDoorMinutes": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 90,
+        "fireDoorMinutes": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 30,
+        "fireDoorMinutes": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 29,
+        "fireDoorMinutes": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": true,
+        "elementMinutes": 120,
+        "fireDoorMinutes": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": false,
+        "elementUnderSection20253": true,
+        "elementMinutes": 90,
+        "fireDoorMinutes": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hotWaterBoilerHeatingRoom": true,
+        "elementUnderSection20253": false,
+        "elementMinutes": 90,
+        "fireDoorMinutes": 30
+      },
+      "supports": false
+    }
+  ]
+}

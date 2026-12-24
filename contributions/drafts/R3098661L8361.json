@@ -1,0 +1,151 @@
+{
+  "source": "R3098661L8361:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "לפני כל מקום באתר שבו קיימת עליה ברמת הקושי או הסיכון, יוצב שלט ברור המתריע על כך.",
+  "effect": "For one place in an archaeological site or historic structure where the level of difficulty or of risk rises, the warning sign required by fifth schedule item 10.03(b) is provided when a clear sign warning of that rise stands before the place.",
+  "limits": "Only the warning-sign clause of 10.03(b) is tested, for one place and one sign. Path marking in (b) and items (a) and (c) to (g) are not tested, so support does not show that the site meets 10.03. Archaeological site and historic structure follow item 1.00. Whether difficulty or risk rises, whether the sign is clear and warns of it, and what counts as before the place, including the direction of approach and the distance, are outside judgments. Where both difficulty and risk rise, whether warning of only one is enough is not resolved; the warning input must reflect that judgment. A place with no rise is outside this rule. The schedule heading cites regulation 17A, which the pinned text shows as repealed. Regulation 57(c) of the licensing regulations (revision 3024042) conditions a permit for works at a site on following the fifth schedule and allows a permit that departs from it on two opinions, but not for building a new building there. Such a departure does not make the sign provided, and its effect on the duty is not modelled. Commencement and application to earlier permits or existing sites are not resolved. A failed test does not establish a breach.",
+  "facts": {
+    "placeInArchaeologicalSite": "Bool",
+    "placeInHistoricStructure": "Bool",
+    "difficultyLevelRisesAtPlace": "Bool",
+    "riskLevelRisesAtPlace": "Bool",
+    "signStandsBeforeThatPlace": "Bool",
+    "thatSignIsClear": "Bool",
+    "thatSignWarnsOfTheRiseThere": "Bool"
+  },
+  "when": "(placeInArchaeologicalSite or placeInHistoricStructure) and (difficultyLevelRisesAtPlace or riskLevelRisesAtPlace) and signStandsBeforeThatPlace and thatSignIsClear and thatSignWarnsOfTheRiseThere",
+  "requires": "signStandsBeforeThatPlace and thatSignIsClear and thatSignWarnsOfTheRiseThere",
+  "examples": [
+    {
+      "input": {
+        "placeInArchaeologicalSite": true,
+        "placeInHistoricStructure": false,
+        "difficultyLevelRisesAtPlace": true,
+        "riskLevelRisesAtPlace": false,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": true,
+        "placeInHistoricStructure": false,
+        "difficultyLevelRisesAtPlace": false,
+        "riskLevelRisesAtPlace": true,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": false,
+        "placeInHistoricStructure": true,
+        "difficultyLevelRisesAtPlace": true,
+        "riskLevelRisesAtPlace": false,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": false,
+        "placeInHistoricStructure": true,
+        "difficultyLevelRisesAtPlace": false,
+        "riskLevelRisesAtPlace": true,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": true,
+        "placeInHistoricStructure": false,
+        "difficultyLevelRisesAtPlace": true,
+        "riskLevelRisesAtPlace": true,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": false,
+        "placeInHistoricStructure": false,
+        "difficultyLevelRisesAtPlace": true,
+        "riskLevelRisesAtPlace": false,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": true,
+        "placeInHistoricStructure": false,
+        "difficultyLevelRisesAtPlace": false,
+        "riskLevelRisesAtPlace": false,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": true,
+        "placeInHistoricStructure": false,
+        "difficultyLevelRisesAtPlace": true,
+        "riskLevelRisesAtPlace": false,
+        "signStandsBeforeThatPlace": false,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": false,
+        "placeInHistoricStructure": true,
+        "difficultyLevelRisesAtPlace": false,
+        "riskLevelRisesAtPlace": true,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": false,
+        "thatSignWarnsOfTheRiseThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": true,
+        "placeInHistoricStructure": false,
+        "difficultyLevelRisesAtPlace": false,
+        "riskLevelRisesAtPlace": true,
+        "signStandsBeforeThatPlace": true,
+        "thatSignIsClear": true,
+        "thatSignWarnsOfTheRiseThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "placeInArchaeologicalSite": false,
+        "placeInHistoricStructure": true,
+        "difficultyLevelRisesAtPlace": true,
+        "riskLevelRisesAtPlace": true,
+        "signStandsBeforeThatPlace": false,
+        "thatSignIsClear": false,
+        "thatSignWarnsOfTheRiseThere": false
+      },
+      "supports": false
+    }
+  ]
+}

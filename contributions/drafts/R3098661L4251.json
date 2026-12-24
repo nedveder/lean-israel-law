@@ -1,0 +1,277 @@
+{
+  "source": "R3098661L4251:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(1) במיתקן ספורט תותקן כניסת חירום;\n:: (2) מגבול הנכס, מצד אחד לפחות, תותקן דרך מעבר לרכב ביטחון המובילה לכניסת החירום במיתקן הספורט;\n:: (3) למיתקן ספורט המיועד ליותר מ-3,000 צופים יהיו שתי כניסות חירום;",
+  "effect": "Tests whether a sports facility in a place of assembly has the number of emergency entrances that item 3.9.30.1(ב)(1) and (3) call for: at least one, and at least two where the facility is intended for more than 3,000 spectators.",
+  "limits": "All facts describe one sports facility. Tests the number of entrances only; reading \"two\" in paragraph (3) as at least two is an assumption. Not tested: the access road and staging area rules of subsection (א), the security-vehicle passage of paragraphs (2), (4), (5) and (7), and the 4.20 metre entrance size of paragraph (6). Sports facility means a sports hall or sports field as defined in item 3.9.1.1. Whether a place fits, what counts as an emergency entrance and how intended spectators are counted are outside judgments. A place of assembly follows the regulation 1 definition: the permit designates a building or its yard, wholly or partly, for assembly of 50 or more persons for a purpose listed in Part C; which purposes count is an input. permitAssemblyPersons is the number of persons the permit designates the building or yard holding the facility for; it is separate from the intended spectators and from the occupancy of the room or part tested. inAssemblyPremises means that the building, part of a building or yard within the property holding the facility is used for assembly (item 3.9.2.1(א)). excludedByItem3921b means a place or building part listed in item 3.9.2.1(ב); how far it reaches a licensed open-air sports field or a hall in a school is not decided. The occupancy and main-use inputs describe the room or part being tested and serve only item 3.9.3.2. The heading cites amendment תשס\"ח-5 and the source states no commencement or transition date for this item, so whether this text governs is an input. The second schedule cites regulation 17, shown as repealed, and what now gives the schedule effect is not decided. A false result is not by itself a finding of breach.",
+  "facts": {
+    "currentTextGoverns": "Bool",
+    "permitDesignatesBuildingOrYardForListedAssemblyPurpose": "Bool",
+    "permitAssemblyPersons": "Nat",
+    "inAssemblyPremises": "Bool",
+    "excludedByItem3921b": "Bool",
+    "roomOrPartOccupancy": "Nat",
+    "roomOrPartServesMainUse": "Bool",
+    "isSportsFacility": "Bool",
+    "intendedSpectators": "Nat",
+    "emergencyEntrances": "Nat"
+  },
+  "when": "currentTextGoverns and permitDesignatesBuildingOrYardForListedAssemblyPurpose and permitAssemblyPersons >= 50 and inAssemblyPremises and not excludedByItem3921b and not (roomOrPartOccupancy < 50 and roomOrPartServesMainUse) and isSportsFacility and emergencyEntrances >= 1 and (intendedSpectators <= 3000 or emergencyEntrances >= 2)",
+  "requires": "emergencyEntrances >= 1 and (intendedSpectators <= 3000 or emergencyEntrances >= 2)",
+  "examples": [
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 800,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 800,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 800,
+        "emergencyEntrances": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 3000,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 3000,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 3000,
+        "emergencyEntrances": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 3001,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 3001,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 3001,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 3001,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 3001,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 3001,
+        "emergencyEntrances": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 8000,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 8000,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 8000,
+        "emergencyEntrances": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 800,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 800,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 800,
+        "emergencyEntrances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 8000,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 8000,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 8000,
+        "emergencyEntrances": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 800,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 800,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": false,
+        "intendedSpectators": 800,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 800,
+        "inAssemblyPremises": false,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 800,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 800,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 800,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": true,
+        "roomOrPartOccupancy": 800,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 800,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 200,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 49,
+        "roomOrPartServesMainUse": true,
+        "isSportsFacility": true,
+        "intendedSpectators": 30,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 50,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 50,
+        "roomOrPartServesMainUse": true,
+        "isSportsFacility": true,
+        "intendedSpectators": 30,
+        "emergencyEntrances": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 200,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 49,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 30,
+        "emergencyEntrances": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": false,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 800,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 800,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 800,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": false,
+        "permitAssemblyPersons": 800,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 800,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 800,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 49,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 49,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 30,
+        "emergencyEntrances": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "permitDesignatesBuildingOrYardForListedAssemblyPurpose": true,
+        "permitAssemblyPersons": 50,
+        "inAssemblyPremises": true,
+        "excludedByItem3921b": false,
+        "roomOrPartOccupancy": 50,
+        "roomOrPartServesMainUse": false,
+        "isSportsFacility": true,
+        "intendedSpectators": 30,
+        "emergencyEntrances": 1
+      },
+      "supports": true
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "source": "R3098661L5580:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "על אף האמור בסעיפים קטנים (א) ו-(ב), לא יותנה מתן היתר לשינוי מקום אירוח קיים בקיום הוראות [[* $ לתוספת|סעיף 8.02(ג) עד (ו)]], כולן או מקצתן, אלא על פי האמור באותן הוראות.",
+  "effect": "Tests whether item 8.03(c) bars conditioning a permit to alter an existing lodging place on any of items 8.02(c) to (f), where the permit adds no lodging units.",
+  "limits": "Only subsection (c) is modelled; the powers in (a) and (b) to condition alteration permits on other Part H conditions are not. Subsection (c) allows these conditions only as 8.02 itself provides, and 8.02(f) says they do not apply to adding other parts, changes or repairs; the bar is therefore claimed only where no lodging unit is added. A permit that creates any new unit, even if others are removed, is left to 8.02(e) with its threshold, exemption and discretion, and is not decided here. A false result does not mean the condition may be imposed. Duties under Part H'1, the equal rights law for people with disabilities or other law are not affected. Whether the place is an existing lodging place (a purpose in paragraph (4) of public building B) and whether the condition falls within 8.02(c) to (f) are inputs. Assumes this text governs the permit: the source states no commencement date for the amendments. The second schedule cites regulation 17, shown as repealed.",
+  "facts": {
+    "permitAltersExistingLodgingPlace": "Bool",
+    "conditionRequiresItem802cToF": "Bool",
+    "lodgingUnitsAddedByPermit": "Nat"
+  },
+  "when": "permitAltersExistingLodgingPlace and conditionRequiresItem802cToF and lodgingUnitsAddedByPermit == 0",
+  "requires": "conditionRequiresItem802cToF and lodgingUnitsAddedByPermit == 0",
+  "examples": [
+    {
+      "input": {
+        "permitAltersExistingLodgingPlace": true,
+        "conditionRequiresItem802cToF": true,
+        "lodgingUnitsAddedByPermit": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitAltersExistingLodgingPlace": true,
+        "conditionRequiresItem802cToF": true,
+        "lodgingUnitsAddedByPermit": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitAltersExistingLodgingPlace": true,
+        "conditionRequiresItem802cToF": true,
+        "lodgingUnitsAddedByPermit": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitAltersExistingLodgingPlace": false,
+        "conditionRequiresItem802cToF": true,
+        "lodgingUnitsAddedByPermit": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitAltersExistingLodgingPlace": true,
+        "conditionRequiresItem802cToF": false,
+        "lodgingUnitsAddedByPermit": 0
+      },
+      "supports": false
+    }
+  ]
+}

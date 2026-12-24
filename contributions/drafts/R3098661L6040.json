@@ -1,0 +1,183 @@
+{
+  "source": "R3098661L6040:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "היו במקום כמה משטחי משחק מאותו הסוג, תוביל דרך נגישה אל משטח משחק אחד מכל סוג, ולא פחות מ-50% ממספר המשטחים מאותו סוג ממדרכה או משביל או מכניסה נגישה אל מיתקן הספורט",
+  "effect": "In a new public sports facility with two or more playing surfaces of one type, tests whether enough of them are reached by an accessible route to meet item 8.63(3). The minimum is half of that type, with a half surface rounded down.",
+  "limits": "Tests only paragraph (3), for one type of playing surface at one sports facility, meaning a sports hall or a sports field (regulation 1). Both counts refer to that type and that facility; \"same type\" is not defined. reachedSurfacesOfType counts surfaces to which an accessible route leads from a sidewalk, a path or an accessible entrance to the facility. Item 8.45 is applied to the 50 percent, so half of an odd number is rounded down (5 surfaces need 2). The opening clause excludes raised structures used for refereeing; countedItemsAreRaisedRefereeStructures is true when the items counted are such structures. exemptFromRouteDuty means an exemption actually applies to the facility or route, for example under item 8.231, 8.232 or 8.233 or an individual exemption under item 8.239, after the bar in item 8.230; the caller decides this. newPublicBuilding means Chapter A of Part 8A1 of the Second Schedule applies; existing buildings, additions under item 8.41, the commencement date and how the chapter applies to an open-air field are not decided. Paragraphs (1), (2) and (4), items 8.57, 8.58 and 8.234 and the technical requirements of an accessible route are not tested. A false result means this rule alone does not establish that the minimum is met.",
+  "facts": {
+    "newPublicBuilding": "Bool",
+    "sportsFacility": "Bool",
+    "countedItemsAreRaisedRefereeStructures": "Bool",
+    "exemptFromRouteDuty": "Bool",
+    "surfacesOfType": "Nat",
+    "reachedSurfacesOfType": "Nat"
+  },
+  "when": "newPublicBuilding and sportsFacility and not countedItemsAreRaisedRefereeStructures and not exemptFromRouteDuty and surfacesOfType >= 2 and reachedSurfacesOfType <= surfacesOfType and reachedSurfacesOfType * 2 + 1 >= surfacesOfType",
+  "requires": "reachedSurfacesOfType >= 1",
+  "examples": [
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 2,
+        "reachedSurfacesOfType": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 2,
+        "reachedSurfacesOfType": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 3,
+        "reachedSurfacesOfType": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 5,
+        "reachedSurfacesOfType": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 5,
+        "reachedSurfacesOfType": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 6,
+        "reachedSurfacesOfType": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 1,
+        "reachedSurfacesOfType": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": false,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": false,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": true,
+        "exemptFromRouteDuty": false,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newPublicBuilding": true,
+        "sportsFacility": true,
+        "countedItemsAreRaisedRefereeStructures": false,
+        "exemptFromRouteDuty": true,
+        "surfacesOfType": 4,
+        "reachedSurfacesOfType": 2
+      },
+      "supports": false
+    }
+  ]
+}
