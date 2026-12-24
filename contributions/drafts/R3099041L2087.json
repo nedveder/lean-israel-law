@@ -1,0 +1,330 @@
+{
+  "source": "R3099041L2087:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הועדה המחוזית רשאית, לאחר שנתנה לועדה המקומית הזדמנות להשמיע דעתה, או על פי בקשת הועדה המקומית, לבטל, להתלות או לשנות כל תכנית שבסמכות הועדה המקומית.",
+  "effect": "Tests whether section 134 gives the district committee the power to cancel, suspend or change a plan in a local committee's authority: it must act on that local committee's request, or after giving that committee a chance to state its view.",
+  "limits": "True means only that the conditions written in section 134 are met. It does not mean the decision is valid or that the district committee has to act. Whether the deposit, objection and approval procedure for plans applies here, and whether the plan submitter must also be heard as section 133 requires of the institution that approves a plan, are left open. A plan in local committee authority means a local outline plan or detailed plan as described in section 62A, judged under all of that section, including the plans it keeps out of local authority. The plan is treated as district authority, so not covered here, where section 12(d) (district planning space) or section 28B(e) (authority moved to the district committee) applies. A plan that applies wholly or partly to a special planning area is not covered (planInSpecialPlanningAreaUnderS32): there all district committee powers belong to the special committee alone (section 36(a)), and a plan already in force stands unless the special committee changes or cancels it (section 71). districtCommitteeUseBarredOrLimitedByS39Order is true where an order under section 39 about a joint committee bars or limits the district committee's use of this power for this plan; how far such an order reaches is an external judgment. Section 175(j) says the part of chapter 3 on cancelling, changing and suspending plans (siman 9, which holds section 134) does not apply to a plan changed by a security change order; whether that reaches only the changed provisions is left open, and the rule claims nothing for such a plan. The chance to be heard counts only if given on an earlier day than the action; ordering within one day is left open. The chance to be heard and the request must concern the same plan, the same action and the local committee in whose authority the plan is. Whether the chance given was adequate is an external judgment. Actions by a district subcommittee, a special committee, a joint committee or another body holding district committee powers are not modeled. Day numbers are on one shared count. Reads the pinned wording; commencement and transition provisions of the amendments are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "actorIsDistrictCommittee": "Bool",
+    "actionIsCancelSuspendOrChange": "Bool",
+    "planIsInLocalCommitteeAuthorityUnderS62a": "Bool",
+    "planInDistrictPlanningSpaceUnderS12d": "Bool",
+    "planAuthorityMovedToDistrictUnderS28b": "Bool",
+    "planInSpecialPlanningAreaUnderS32": "Bool",
+    "districtCommitteeUseBarredOrLimitedByS39Order": "Bool",
+    "planChangedByS175ChangeOrder": "Bool",
+    "actionOnThatLocalCommitteeRequest": "Bool",
+    "localCommitteeGivenChanceToBeHeard": "Bool",
+    "chanceToBeHeardDay": "Nat",
+    "actionDay": "Nat"
+  },
+  "when": "actorIsDistrictCommittee and actionIsCancelSuspendOrChange and planIsInLocalCommitteeAuthorityUnderS62a and not planInDistrictPlanningSpaceUnderS12d and not planAuthorityMovedToDistrictUnderS28b and not planInSpecialPlanningAreaUnderS32 and not districtCommitteeUseBarredOrLimitedByS39Order and not planChangedByS175ChangeOrder and (actionOnThatLocalCommitteeRequest or (localCommitteeGivenChanceToBeHeard and chanceToBeHeardDay < actionDay))",
+  "requires": "actionOnThatLocalCommitteeRequest or (localCommitteeGivenChanceToBeHeard and chanceToBeHeardDay < actionDay)",
+  "examples": [
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 19,
+        "actionDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 20,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 30,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": false,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": true,
+        "localCommitteeGivenChanceToBeHeard": false,
+        "chanceToBeHeardDay": 0,
+        "actionDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": true,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 30,
+        "actionDay": 20
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": false,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": false,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": false,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": true,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": true,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": true,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": true,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": true,
+        "actionOnThatLocalCommitteeRequest": true,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": true,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": true,
+        "districtCommitteeUseBarredOrLimitedByS39Order": false,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": true,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": true,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": false,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsDistrictCommittee": true,
+        "actionIsCancelSuspendOrChange": true,
+        "planIsInLocalCommitteeAuthorityUnderS62a": true,
+        "planInDistrictPlanningSpaceUnderS12d": false,
+        "planAuthorityMovedToDistrictUnderS28b": false,
+        "planInSpecialPlanningAreaUnderS32": false,
+        "districtCommitteeUseBarredOrLimitedByS39Order": true,
+        "planChangedByS175ChangeOrder": false,
+        "actionOnThatLocalCommitteeRequest": true,
+        "localCommitteeGivenChanceToBeHeard": true,
+        "chanceToBeHeardDay": 10,
+        "actionDay": 20
+      },
+      "supports": false
+    }
+  ]
+}

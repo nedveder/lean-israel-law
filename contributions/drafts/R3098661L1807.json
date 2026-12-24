@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L1807:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "תותר הבלטת מסעדים המותקנים לאורך צדי המעבר והפרוזדור עד 9 סנטימטרים מפני ציפוי הקיר כמתואר בתרשים 3.2.12.10; הבלטה זו לא גורעת מרוחבו של המעבר והפרוזדור.",
+  "effect": "A handrail installed along the side of an egress passage or corridor, projecting at most 9 cm from the face of the wall covering, is permitted and its projection is not deducted from the width of the passage or corridor.",
+  "limits": "Covers only sub-item (b) of item 3.2.12.10. The projection is that of one handrail from the wall covering of the same passage or corridor, in whole millimetres rounded up; each side is tested separately. Drawing 3.2.12.10 is not in the source text. Says nothing about how a projection over 9 cm affects the width. Does not compute the width (sub-item (a) measures it at 1.20 m above the floor) or check the minimum required width, and does not test handrail height or other handrail requirements. Open doors (sub-items (c) and (d)), stair width (item 3.2.2.3) and accessibility requirements elsewhere are not covered. The second schedule's heading cites regulation 17, which is shown as repealed, and the text gives no commencement date for this item.",
+  "facts": {
+    "inEgressPassageOrCorridor": "Bool",
+    "elementIsHandrail": "Bool",
+    "installedAlongSide": "Bool",
+    "projectionMm": "Nat"
+  },
+  "when": "inEgressPassageOrCorridor and elementIsHandrail and installedAlongSide and projectionMm <= 90",
+  "requires": "projectionMm <= 90",
+  "examples": [
+    {
+      "input": {
+        "inEgressPassageOrCorridor": true,
+        "elementIsHandrail": true,
+        "installedAlongSide": true,
+        "projectionMm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inEgressPassageOrCorridor": true,
+        "elementIsHandrail": true,
+        "installedAlongSide": true,
+        "projectionMm": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inEgressPassageOrCorridor": true,
+        "elementIsHandrail": true,
+        "installedAlongSide": true,
+        "projectionMm": 91
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressPassageOrCorridor": true,
+        "elementIsHandrail": true,
+        "installedAlongSide": true,
+        "projectionMm": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressPassageOrCorridor": true,
+        "elementIsHandrail": false,
+        "installedAlongSide": true,
+        "projectionMm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressPassageOrCorridor": true,
+        "elementIsHandrail": true,
+        "installedAlongSide": false,
+        "projectionMm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inEgressPassageOrCorridor": false,
+        "elementIsHandrail": true,
+        "installedAlongSide": true,
+        "projectionMm": 90
+      },
+      "supports": false
+    }
+  ]
+}
