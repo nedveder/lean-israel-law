@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L658:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בחדר שירות שאין בו אור טבעי תותקן תאורה מלאכותית בעוצמה של 100 לוקס הנמדדת על-פני מישור המורם 75 ס\"מ מעל פני הרצפה",
+  "effect": "A service room with no natural light falls short of item 2.80 when its artificial lighting, averaged over a plane 75 cm above the floor, is below 100 lux.",
+  "limits": "Tests a shortfall only. The text says an intensity of 100 lux without \"at least\", so whether a higher level is required, allowed or barred is left open, and a false result does not show compliance. It does not say whether the level is needed at every point of the plane or on average; an average below 100 falls short on either reading. Lux is entered in whole units rounded down, counts artificial light only and is 0 when none is installed. serviceRoom follows regulation 1 (bathroom, toilet, pantry or closet room), as the Part B definition was deleted; closet rooms are not excluded here, unlike item 2.40. A room with some natural light is outside this item, and nothing is claimed about it. is5412GovernsMobileHomeLighting means a temporary mobile residential building for which Israeli Standard 5412 part 1 has its own provision on this lighting, which item 19.02 puts first. Item 2.02 preserves the crafts and industries regulations, which are not modelled. The second schedule heading cites regulation 17, shown as repealed in the staged text; whether and from when the schedule governs a given application is not decided.",
+  "facts": {
+    "serviceRoom": "Bool",
+    "hasNaturalLight": "Bool",
+    "is5412GovernsMobileHomeLighting": "Bool",
+    "averageArtificialLuxAt75Cm": "Nat"
+  },
+  "when": "serviceRoom and not hasNaturalLight and not is5412GovernsMobileHomeLighting and averageArtificialLuxAt75Cm < 100",
+  "requires": "averageArtificialLuxAt75Cm < 100",
+  "examples": [
+    {
+      "input": {
+        "serviceRoom": true,
+        "hasNaturalLight": false,
+        "is5412GovernsMobileHomeLighting": false,
+        "averageArtificialLuxAt75Cm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "hasNaturalLight": false,
+        "is5412GovernsMobileHomeLighting": false,
+        "averageArtificialLuxAt75Cm": 99
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "hasNaturalLight": false,
+        "is5412GovernsMobileHomeLighting": false,
+        "averageArtificialLuxAt75Cm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "hasNaturalLight": false,
+        "is5412GovernsMobileHomeLighting": false,
+        "averageArtificialLuxAt75Cm": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "hasNaturalLight": true,
+        "is5412GovernsMobileHomeLighting": false,
+        "averageArtificialLuxAt75Cm": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": false,
+        "hasNaturalLight": false,
+        "is5412GovernsMobileHomeLighting": false,
+        "averageArtificialLuxAt75Cm": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceRoom": true,
+        "hasNaturalLight": false,
+        "is5412GovernsMobileHomeLighting": true,
+        "averageArtificialLuxAt75Cm": 40
+      },
+      "supports": false
+    }
+  ]
+}
