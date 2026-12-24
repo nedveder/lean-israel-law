@@ -1,0 +1,139 @@
+{
+  "source": "R3099041L5343:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא תועבר בעלות ביחידת דיור כאמור בסעיף קטן (ב), אלא אם כן הועברה, באותו מועד ולאותו אדם, הבעלות בכל יחידות הדיור במתחם מקרקעין רצוף שישמשו לדיור בהישג יד בתחום אותה תכנית",
+  "effect": "Tests whether section 3(c) and (d) of the Sixth Schedule bar a transfer of ownership of an affordable-housing unit, or an undertaking to transfer it. Under a plan that contains detailed provisions, it is barred when the same person does not get, at the same time, all the affordable-housing units of that plan in the contiguous land compound that contains the unit.",
+  "limits": "Covers only section 3(c) and (d). Section 3(a) is repealed, and the standing duty in section 3(b) that one person own all the units is not tested. In this Schedule 'plan' (תכנית) means a plan that includes detailed provisions (§1). The count is of the units in the contiguous land compound containing this unit that serve or are to serve as affordable housing, of either kind, within that same plan. Units outside that compound or that plan, including elsewhere in a wider plan without detailed provisions, are not counted. All facts concern one act, this unit, one plan and one compound. What is a contiguous compound is an external judgment. Assumes the Sixth Schedule applies to these units; how it came to apply is not checked. The rule claims nothing for a unit that no longer serves affordable housing and does not decide when that happens. The second count is of those units that pass, or are undertaken to pass, to the same person at the same time, including this unit. Reads the transfer and undertaking as acts of the owner. Transfer by inheritance or by operation of law, transfer of a long-term lease (חכירה לדורות) and transfer of shares in an owning corporation are not decided, so do not report them as a transfer of ownership. Does not decide the validity of the act, the financial sanction in section 14, trust remedies, registration approvals under sections 6 and 7, or commencement and transition of amendments. A false result does not mean the transfer is permitted.",
+  "facts": {
+    "planContainsDetailedProvisions": "Bool",
+    "unitServesOrWillServeAffordableHousingInPlan": "Bool",
+    "ownerTransfersOwnershipOfUnit": "Bool",
+    "ownerUndertakesToTransferOwnershipOfUnit": "Bool",
+    "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": "Nat",
+    "thoseUnitsGoingToSamePersonAtSameTime": "Nat"
+  },
+  "when": "planContainsDetailedProvisions and unitServesOrWillServeAffordableHousingInPlan and (ownerTransfersOwnershipOfUnit or ownerUndertakesToTransferOwnershipOfUnit) and thoseUnitsGoingToSamePersonAtSameTime >= 1 and thoseUnitsGoingToSamePersonAtSameTime < affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan",
+  "requires": "thoseUnitsGoingToSamePersonAtSameTime < affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan",
+  "examples": [
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 9
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 2,
+        "thoseUnitsGoingToSamePersonAtSameTime": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 1,
+        "thoseUnitsGoingToSamePersonAtSameTime": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": false,
+        "ownerUndertakesToTransferOwnershipOfUnit": true,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": false,
+        "ownerUndertakesToTransferOwnershipOfUnit": true,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": false,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": false,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": false,
+        "unitServesOrWillServeAffordableHousingInPlan": true,
+        "ownerTransfersOwnershipOfUnit": true,
+        "ownerUndertakesToTransferOwnershipOfUnit": false,
+        "affordableUnitsInThisUnitsContiguousCompoundUnderSamePlan": 10,
+        "thoseUnitsGoingToSamePersonAtSameTime": 1
+      },
+      "supports": false
+    }
+  ]
+}
