@@ -1,0 +1,235 @@
+{
+  "source": "R3098661L5875:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "טלפון ציבורי, שהותקן בבנין ציבורי או בשטח החוץ שלו, יתאים לתנאים המפורטים בפרטי משנה (ב) ו-(ג); הותקנו כמה טלפונים ציבוריים, אחד מהם לפחות יתאים לתנאים המפורטים בפרטי משנה (ב) ו-(ג), ואולם אם הם מופעלים באמצעים שונים, אחד לפחות מכל סוג יתאים לתנאים המפורטים בפרט משנה (ב) ואחד לפחות יתאים לתנאים המפורטים בפרט משנה (ג).",
+  "effect": "For a public building that is subject to the Part H conditions, tests whether the public telephones in it and its outdoor area meet the distribution requirement of item 8.26(a). With one operating means, at least one telephone must meet both (b) (wheelchair) and (c) (hearing); with different means, every type needs a telephone meeting (b) and a telephone meeting (c).",
+  "limits": "Tests distribution only. Whether a telephone meets (b) or (c) is judged against SI 1918 part 4 and is an input. The item does not require installing a telephone, so with none the rule claims nothing. publicBuilding means a public building A or B as defined in item 8.01, which leaves out parts not meant to be open to the public. partHConditionsApply means the Part H conditions, including item 8.26, bind this building through a permit (item 8.02(a)-(b) for a new building; for an existing one only what the local committee imposes under item 8.03(a)-(b)) and have not been lifted for it, for example by a local-committee exemption under fifth schedule item 9.02. Counts cover only telephones in the parts and outdoor areas to which the Part H conditions apply under items 8.02-8.03 (for type B at least one floor, its access routes and the outdoor areas; for an existing building, what the local committee imposes). Building and outdoor telephones are counted together; a separate count for each place is an open reading. With one means, one and the same telephone must meet (b) and (c). With different means, 'of each type' is read as governing both (b) and (c), which may be in separate telephones; reading it as requiring only one (c) telephone overall, or as also keeping the duty of one telephone meeting both, is open. What makes operating means different is an outside judgment. operatingTypes is 1 when all telephones operate by the same means. Item 8.220 in Part H'1 has its own telephone rule for new public buildings; the text does not say whether item 8.26 also applies to them. No commencement or transition date for the amendment is stated and the permit date is not checked. The second schedule heading cites regulation 17, which this text shows as repealed. A false result does not by itself establish a breach.",
+  "facts": {
+    "publicBuilding": "Bool",
+    "partHConditionsApply": "Bool",
+    "publicPhones": "Nat",
+    "operatingTypes": "Nat",
+    "phonesMeetingBoth": "Nat",
+    "typesWithWheelchairPhone": "Nat",
+    "typesWithHearingPhone": "Nat"
+  },
+  "when": "publicBuilding and partHConditionsApply and ((operatingTypes == 1 and phonesMeetingBoth >= 1 and phonesMeetingBoth <= publicPhones) or (operatingTypes >= 2 and operatingTypes <= publicPhones and typesWithWheelchairPhone == operatingTypes and typesWithHearingPhone == operatingTypes))",
+  "requires": "publicBuilding and partHConditionsApply and (phonesMeetingBoth >= 1 or (typesWithWheelchairPhone >= 2 and typesWithHearingPhone >= 2))",
+  "examples": [
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 1,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 1,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 1,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 3,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 1,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 2,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 2,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 2,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 4,
+        "operatingTypes": 2,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 2,
+        "typesWithHearingPhone": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 2,
+        "operatingTypes": 2,
+        "phonesMeetingBoth": 2,
+        "typesWithWheelchairPhone": 2,
+        "typesWithHearingPhone": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 4,
+        "operatingTypes": 2,
+        "phonesMeetingBoth": 1,
+        "typesWithWheelchairPhone": 2,
+        "typesWithHearingPhone": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 4,
+        "operatingTypes": 2,
+        "phonesMeetingBoth": 1,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 6,
+        "operatingTypes": 3,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 3,
+        "typesWithHearingPhone": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 6,
+        "operatingTypes": 3,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 2,
+        "typesWithHearingPhone": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 1,
+        "operatingTypes": 2,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 2,
+        "typesWithHearingPhone": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 2,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 3,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 2,
+        "operatingTypes": 0,
+        "phonesMeetingBoth": 1,
+        "typesWithWheelchairPhone": 0,
+        "typesWithHearingPhone": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "publicPhones": 0,
+        "operatingTypes": 0,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 0,
+        "typesWithHearingPhone": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": false,
+        "partHConditionsApply": true,
+        "publicPhones": 1,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 1,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": false,
+        "partHConditionsApply": true,
+        "publicPhones": 4,
+        "operatingTypes": 2,
+        "phonesMeetingBoth": 0,
+        "typesWithWheelchairPhone": 2,
+        "typesWithHearingPhone": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": false,
+        "publicPhones": 1,
+        "operatingTypes": 1,
+        "phonesMeetingBoth": 1,
+        "typesWithWheelchairPhone": 1,
+        "typesWithHearingPhone": 1
+      },
+      "supports": false
+    }
+  ]
+}
