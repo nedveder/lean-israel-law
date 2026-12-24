@@ -1,0 +1,273 @@
+{
+  "source": "R3099041L3760:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא הכריע היועץ המשפטי לממשלה במחלוקת כאמור בסעיף קטן (ב), יכריע בדבר ראש הממשלה",
+  "effect": "Tests whether the Prime Minister setting a first procedure falls within the fallback of §215(ג): no agreement between the Finance Minister and the responsible minister, no Attorney General decision, and a setting made after the §215(ב) period ended and within 30 days of it.",
+  "limits": "Covers only a first procedure that the Finance Minister and the responsible minister set by agreement (the work procedure of §212 or the secret-facility procedure of §213(ג)); the §214(ג) procedure of a facility head is outside. All facts concern one procedure for one security body. Days are counted from the publication of Amendment 116 (day 0), whose date the cited text does not give. The effective last days of the §215(ב) period (eight months and then three more) and of the 30 days are supplied; calendar month counting, rest days and extensions are not computed. The floor of 333 is the shortest eleven calendar months less one day. An Attorney General decision given after the §215(ב) period but no later than the day of the Prime Minister setting is an open reading, so the rule claims nothing then; the same holds for a late agreement between the ministers. A timely decision that the ministers then failed to carry out is not handled by §215(ג). A later setting is not said to be void, and the case where the Prime Minister is also the responsible minister is not addressed by the text. The stages of §215(א) and (ב), consultation and Knesset committee notice under §212(ב) or §213(ג)(2) are not tested.",
+  "facts": {
+    "firstProcedureNeedingBothMinisters": "Bool",
+    "setByPrimeMinister": "Bool",
+    "ministersAgreed": "Bool",
+    "agreementDay": "Nat",
+    "attorneyGeneralDecided": "Bool",
+    "attorneyGeneralDecisionDay": "Nat",
+    "settingDay": "Nat",
+    "subsectionBLastDay": "Nat",
+    "primeMinisterLastDay": "Nat"
+  },
+  "when": "firstProcedureNeedingBothMinisters and setByPrimeMinister and (not ministersAgreed or agreementDay > settingDay) and (not attorneyGeneralDecided or attorneyGeneralDecisionDay > settingDay) and subsectionBLastDay >= 333 and primeMinisterLastDay >= subsectionBLastDay + 30 and settingDay > subsectionBLastDay and settingDay <= primeMinisterLastDay",
+  "requires": "settingDay > subsectionBLastDay",
+  "examples": [
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 335,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 334,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 364,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 365,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 366,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 366
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": true,
+        "agreementDay": 200,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": true,
+        "agreementDay": 350,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": true,
+        "agreementDay": 351,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": true,
+        "attorneyGeneralDecisionDay": 300,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": true,
+        "attorneyGeneralDecisionDay": 340,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": true,
+        "attorneyGeneralDecisionDay": 350,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": true,
+        "attorneyGeneralDecisionDay": 351,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": false,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": false,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 340,
+        "subsectionBLastDay": 333,
+        "primeMinisterLastDay": 363
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 340,
+        "subsectionBLastDay": 332,
+        "primeMinisterLastDay": 362
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "firstProcedureNeedingBothMinisters": true,
+        "setByPrimeMinister": true,
+        "ministersAgreed": false,
+        "agreementDay": 0,
+        "attorneyGeneralDecided": false,
+        "attorneyGeneralDecisionDay": 0,
+        "settingDay": 350,
+        "subsectionBLastDay": 334,
+        "primeMinisterLastDay": 363
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "source": "R3098661L7690:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בריכת פעוטות תופרד מכל בריכת שחיה סמוכה לה במכשול יציב שגובהו 0.6 מטר לפחות, שפעוטות אינם יכולים לטפס עליו וימנע את מעברם לבריכות הסמוכות; אם אין בריכת שחיה סמוכה - תגודר בריכת הפעוטות בגדר שגובהה 1.1 מטר, והכל אם לא התירה הוועדה המקומית אמצעי אחר.",
+  "effect": "Tests whether a toddlers' pool meets the three conditions of item 21.1.4.1: depth at most 45 cm, water kept apart from every other pool, and either the required barrier (with an adjacent pool), the 1.1 m fence (without one) or another means the local committee permitted.",
+  "limits": "Covers only these three conditions; the rest of Part 21 also applies to a toddlers' pool and is not tested. The rule claims nothing for a private pool (item 21.1.4.6) or for a public jacuzzi (item 21.1.4.3(a) excludes this item). All facts describe one pool designed for toddlers; whether it is such a pool and which pools are adjacent are outside judgments. Depth is taken at the deepest point in whole centimetres, and barrier height at its lowest point. A fence height of 0 means no fence surrounds the pool. The text gives the fence height as 1.1 m without 'at least' or 'at most', so only exactly 110 cm is supported; a taller fence is left open. The committee's 'other means' is read as replacing only the barrier or fence in paragraph (3), not the depth or water conditions. 'Permitted' and 'in place' together form one outside fact about this pool. No commencement or transition rule for existing pools is modelled, and the source does not say what gives the second schedule effect today (the regulation 17 it cites is shown as repealed).",
+  "facts": {
+    "toddlerPool": "Bool",
+    "privatePool": "Bool",
+    "publicJacuzzi": "Bool",
+    "deepestPointCm": "Nat",
+    "waterSeparateFromEveryOtherPool": "Bool",
+    "committeePermittedOtherMeansInPlace": "Bool",
+    "hasAdjacentPool": "Bool",
+    "stableBarrierFromEveryAdjacentPool": "Bool",
+    "lowestBarrierHeightCm": "Nat",
+    "toddlersCannotClimbBarrier": "Bool",
+    "barrierPreventsPassageToAdjacentPools": "Bool",
+    "fenceHeightCm": "Nat"
+  },
+  "when": "toddlerPool and not privatePool and not publicJacuzzi and deepestPointCm <= 45 and waterSeparateFromEveryOtherPool and (committeePermittedOtherMeansInPlace or (hasAdjacentPool and stableBarrierFromEveryAdjacentPool and lowestBarrierHeightCm >= 60 and toddlersCannotClimbBarrier and barrierPreventsPassageToAdjacentPools) or (not hasAdjacentPool and fenceHeightCm == 110))",
+  "requires": "deepestPointCm <= 45 and waterSeparateFromEveryOtherPool",
+  "examples": [
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 46,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 59,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 110,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": false,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 110
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": false,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": false,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 109
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": false,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 111
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": false,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": false,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": true,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": true,
+        "hasAdjacentPool": false,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 46,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": true,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": false,
+        "committeePermittedOtherMeansInPlace": true,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": false,
+        "lowestBarrierHeightCm": 0,
+        "toddlersCannotClimbBarrier": false,
+        "barrierPreventsPassageToAdjacentPools": false,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": true,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": true,
+        "privatePool": false,
+        "publicJacuzzi": true,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "toddlerPool": false,
+        "privatePool": false,
+        "publicJacuzzi": false,
+        "deepestPointCm": 45,
+        "waterSeparateFromEveryOtherPool": true,
+        "committeePermittedOtherMeansInPlace": false,
+        "hasAdjacentPool": true,
+        "stableBarrierFromEveryAdjacentPool": true,
+        "lowestBarrierHeightCm": 60,
+        "toddlersCannotClimbBarrier": true,
+        "barrierPreventsPassageToAdjacentPools": true,
+        "fenceHeightCm": 0
+      },
+      "supports": false
+    }
+  ]
+}

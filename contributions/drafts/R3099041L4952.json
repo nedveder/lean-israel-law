@@ -1,0 +1,330 @@
+{
+  "source": "R3099041L4952:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "על אף האמור [[$ תוספת זאת|בסעיף 3]], החל מהמועד הקובע, שיעור ההיטל שיחול במקרקעין למגורים בשל אישורה של תכנית פינוי ובינוי (בסעיף זה - היטל בתכנית פינוי ובינוי) הוא רבע ההשבחה.",
+  "effect": "Tests whether the levy on residential land due to approval of a pinui-binui plan is a quarter of the betterment under Third Schedule §3א, for a plan submitted by 30 April 2027 and approved on or after 1 May 2022. A local authority zone decision under subsection (ב)(1) that reaches the plan and sets half or no levy withholds that conclusion.",
+  "limits": "All inputs describe one plan, one piece of land and the levy for that approval. The two plan inputs are the two limbs of the definition in subsection (ה): a pinui-binui plan in a pinui-binui complex, or a plan in an urban renewal complex under section 62א(א2). comprehensiveOrNonPermittingOverallPlan applies the §1(א) exclusion: a comprehensive plan, or an overall urban-renewal plan as to a lot where no permit can issue without a further plan. Whether a comprehensive plan that does allow a permit is also excluded is open, so it is treated as excluded. planSubmittedYmd is the day the plan counts as submitted under section 83א1. Plans submitted after 30 April 2027 are left out because subsection (ב)(2) allows new decisions; whether the first five years end on 30 April or 1 May 2027 is not decided. 'From the determining date' is read narrowly as needing approval on or after 1 May 2022; earlier approvals are left undecided and the amendment's transition provisions are not checked. zoneDecisionUnderB1 means the local authority decided under (ב)(1) for the zone holding this land; its rate is 50, 25 or 0 for no levy, and the date and rate inputs are ignored without a decision. A decision reaches plans submitted from the day it was made. Its validity (timing, notice, publication, zone size, stated considerations) is not checked, so a disputed decision of half or none still withholds support. whollyRelievedUnderSection19 means section 19 leaves no levy payable; replacedBySection21Agreement means the §21 payments agreement applies instead. deadSeaConcessionaireInConcessionArea means the person who would pay holds the Dead Sea concession and the land is in the concession area (section 255יב). Who pays otherwise, the amount, and apportionment across successive plans (§4(5) and (5א)) are not modelled. Dates are YYYYMMDD and assumed valid. A false result does not fix any other rate.",
+  "facts": {
+    "residentialLand": "Bool",
+    "pinuiBinuiPlanInPinuiBinuiComplex": "Bool",
+    "planInUrbanRenewalComplex": "Bool",
+    "comprehensiveOrNonPermittingOverallPlan": "Bool",
+    "planSubmittedYmd": "Nat",
+    "planApprovalYmd": "Nat",
+    "zoneDecisionUnderB1": "Bool",
+    "zoneDecisionYmd": "Nat",
+    "zoneDecisionRatePercent": "Nat",
+    "whollyRelievedUnderSection19": "Bool",
+    "replacedBySection21Agreement": "Bool",
+    "deadSeaConcessionaireInConcessionArea": "Bool"
+  },
+  "when": "residentialLand and (pinuiBinuiPlanInPinuiBinuiComplex or planInUrbanRenewalComplex) and not comprehensiveOrNonPermittingOverallPlan and planApprovalYmd >= 20220501 and planSubmittedYmd <= 20270430 and (not zoneDecisionUnderB1 or zoneDecisionYmd > planSubmittedYmd or zoneDecisionRatePercent == 25) and not whollyRelievedUnderSection19 and not replacedBySection21Agreement and not deadSeaConcessionaireInConcessionArea",
+  "requires": "planApprovalYmd >= 20220501 and (not zoneDecisionUnderB1 or zoneDecisionYmd > planSubmittedYmd or zoneDecisionRatePercent == 25)",
+  "examples": [
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": false,
+        "planInUrbanRenewalComplex": true,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": false,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": false,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20210601,
+        "planApprovalYmd": 20220501,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20210601,
+        "planApprovalYmd": 20220430,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20270430,
+        "planApprovalYmd": 20290115,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20270501,
+        "planApprovalYmd": 20290115,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": true,
+        "zoneDecisionYmd": 20220401,
+        "zoneDecisionRatePercent": 50,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": true,
+        "zoneDecisionYmd": 20220401,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": true,
+        "zoneDecisionYmd": 20220401,
+        "zoneDecisionRatePercent": 25,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20220331,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": true,
+        "zoneDecisionYmd": 20220401,
+        "zoneDecisionRatePercent": 50,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20220401,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": true,
+        "zoneDecisionYmd": 20220401,
+        "zoneDecisionRatePercent": 50,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 50,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": true,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": true,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": true,
+        "deadSeaConcessionaireInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialLand": true,
+        "pinuiBinuiPlanInPinuiBinuiComplex": true,
+        "planInUrbanRenewalComplex": false,
+        "comprehensiveOrNonPermittingOverallPlan": false,
+        "planSubmittedYmd": 20230301,
+        "planApprovalYmd": 20250610,
+        "zoneDecisionUnderB1": false,
+        "zoneDecisionYmd": 0,
+        "zoneDecisionRatePercent": 0,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": true
+      },
+      "supports": false
+    }
+  ]
+}

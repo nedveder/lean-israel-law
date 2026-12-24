@@ -1,0 +1,189 @@
+{
+  "source": "R3099041L4686:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רואים כתקנות, כתכנית מיתאר מקומית או כתכנית מפורטת שהותקנו או שאושרו לפי חוק זה, הכל לפי הענין, חוקי עזר, תקנות, תכניות מיתאר ותכניות בנין ערים מפורטות, שהיו בתוקף ערב תחילתו של חוק זה מכוח הפקודה, ואין נפקא מינה אם המדובר בתקנות בנות פועל תחיקתי או באחרות.",
+  "effect": "Tests whether a by-law, regulation, outline plan or detailed town planning scheme that was in force by virtue of the Ordinance on the eve of commencement is treated, from commencement, as regulations, a local outline plan or a detailed plan made or approved under this Law, as the case may be.",
+  "limits": "Which of the three the instrument becomes is not decided. The classification of the instrument, and whether it was in force on the eve by virtue of the Ordinance, are supplied; the level taken by a regional outline scheme is left open. Regulations count whether or not they have legislative effect, so that is not an input. Section 274 separately treats outline and detailed plans with provisions that the Ordinance did not allow but this Law would have (deemed made on commencement day, in force for three years unless cancelled or changed): the rule claims nothing for a whole plan marked as having a provision the Ordinance did not allow, though section 274 may be read more narrowly. Tests only the deemed status, not whether the instrument is still in force on the date asked; it may since have been changed or cancelled. Other instruments, such as orders, are not covered. The commencement date is supplied (section 279); dates are valid YYYYMMDD calendar dates and are not checked; example dates are illustrative. A failed test leaves other grounds open.",
+  "facts": {
+    "isByLaw": "Bool",
+    "isRegulation": "Bool",
+    "isOutlinePlan": "Bool",
+    "isDetailedScheme": "Bool",
+    "instrumentInForceOnEve": "Bool",
+    "thatForceWasByVirtueOfOrdinance": "Bool",
+    "hasProvisionOrdinanceDidNotAllow": "Bool",
+    "commencementDate": "Nat",
+    "asOfDate": "Nat"
+  },
+  "when": "(isByLaw or isRegulation or isOutlinePlan or isDetailedScheme) and instrumentInForceOnEve and thatForceWasByVirtueOfOrdinance and not ((isOutlinePlan or isDetailedScheme) and hasProvisionOrdinanceDidNotAllow) and asOfDate >= commencementDate",
+  "requires": "instrumentInForceOnEve and thatForceWasByVirtueOfOrdinance",
+  "examples": [
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": true,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": true,
+        "isDetailedScheme": false,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isByLaw": true,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": false,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": true,
+        "isOutlinePlan": false,
+        "isDetailedScheme": false,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": false,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": true,
+        "instrumentInForceOnEve": false,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": true,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": false,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": true,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": true,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": true,
+        "isDetailedScheme": false,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": true,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isByLaw": true,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": false,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": true,
+        "commencementDate": 19660212,
+        "asOfDate": 19700101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": true,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19660212
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isByLaw": false,
+        "isRegulation": false,
+        "isOutlinePlan": false,
+        "isDetailedScheme": true,
+        "instrumentInForceOnEve": true,
+        "thatForceWasByVirtueOfOrdinance": true,
+        "hasProvisionOrdinanceDidNotAllow": false,
+        "commencementDate": 19660212,
+        "asOfDate": 19660211
+      },
+      "supports": false
+    }
+  ]
+}

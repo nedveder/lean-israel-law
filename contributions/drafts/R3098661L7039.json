@@ -1,0 +1,55 @@
+{
+  "source": "R3098661L7039:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "נקבע בזה לענין [[סעיף 63 לפקודת הנזיקין]], כי החיובים שהוטלו על מתכנן שלד הבנין לפי [[$ לתוספת|חלק זה]] הוטלו גם להגנתם של אלה העלולים להיפגע על ידי אי-קיומם.",
+  "effect": "For section 63 of the Torts Ordinance, a duty that Part 15 of the second schedule imposes on the building skeleton designer counts as imposed also for the protection of a person who may be harmed if that duty is not fulfilled.",
+  "limits": "Settles only this protective-purpose point under item 15.03(a). It does not decide breach, damage, causation, the kind of damage, any other element or exception of section 63, or liability; section 63 itself is not in this corpus. All three inputs concern the same duty and the same person. The skeleton designer is the person defined in regulation 1; who holds that role, which duties Part 15 places on that role and who may be harmed are external judgments. If the engineer exempted the applicant under item 15.00(c)-(d) from appointing a skeleton designer, whether any such duty exists is not decided here. Item 15.03(b) says this adds to, and does not derogate from, liability under item 16.05; item 16.05 is repealed but continues for permit applications filed before 1.2.2020, and it is not modelled. No commencement date for item 15.03 appears in the text. The schedule heading cites regulation 17, which is repealed in this revision. A false result does not rule out a protective purpose or liability on another ground.",
+  "facts": {
+    "dutyImposedOnSkeletonDesigner": "Bool",
+    "dutyImposedByPart15": "Bool",
+    "personMayBeHarmedByNonFulfilment": "Bool"
+  },
+  "when": "dutyImposedOnSkeletonDesigner and dutyImposedByPart15 and personMayBeHarmedByNonFulfilment",
+  "requires": "dutyImposedOnSkeletonDesigner and dutyImposedByPart15",
+  "examples": [
+    {
+      "input": {
+        "dutyImposedOnSkeletonDesigner": true,
+        "dutyImposedByPart15": true,
+        "personMayBeHarmedByNonFulfilment": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyImposedOnSkeletonDesigner": true,
+        "dutyImposedByPart15": true,
+        "personMayBeHarmedByNonFulfilment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyImposedOnSkeletonDesigner": true,
+        "dutyImposedByPart15": false,
+        "personMayBeHarmedByNonFulfilment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyImposedOnSkeletonDesigner": false,
+        "dutyImposedByPart15": true,
+        "personMayBeHarmedByNonFulfilment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyImposedOnSkeletonDesigner": false,
+        "dutyImposedByPart15": false,
+        "personMayBeHarmedByNonFulfilment": false
+      },
+      "supports": false
+    }
+  ]
+}

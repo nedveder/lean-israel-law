@@ -1,0 +1,106 @@
+{
+  "source": "R3099041L5444:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "בעלים של יחידת דיור להשכרה במחיר מופחת העורך הגרלה לפי [[$ תוספת זו|סעיף 2(ג)]], בניגוד לתקנות לפי [[פרט 2|אותו סעיף]], דינו – מאסר שנה.",
+  "effect": "Tests whether a person who owned a reduced-price rental unit and himself held the section 2(c) lottery for it, contrary to the lottery regulations in force at the time, meets the conduct that section 15a of the Sixth Schedule punishes with one year's imprisonment.",
+  "limits": "All facts concern one owner, one unit and one lottery. The unit is one for reduced-price rental to which the Sixth Schedule applies. Owner includes a long-term lessee (section 1 of the Law) and is tested at the time of the lottery. Section 2(c)(6) puts the lottery in the owner's hands when the local council has told the Minister it will not hold lotteries. The notice input means the council of the local authority whose area includes the plan (section 2(c)(1)) gave that notice before this lottery and had not withdrawn it; the text does not say whether it may be withdrawn. A lottery that an owner holds without such a notice, including when it was given only afterwards or by another authority's council, is left open and not decided here. Whether the lottery departed from the regulations made under section 2(c) is an external judgment, and the regulations are not in this source. Unlike the financial sanction in section 14(a1)(3), the text of section 15a is not limited to provisions listed in the Seventh Schedule. Support is not a finding of guilt: criminal intent or awareness, general Penal Law rules and defences, limitation, sentencing, acts done through another person and the liability of a corporation or its officers are not modelled. One year is read as the maximum sentence. Section 15a was added by amendment. Whether it was in force at the lottery is an input; its commencement date and any transition provision are not checked here. A false result does not mean the lottery was lawful or that no other sanction applies.",
+  "facts": {
+    "ownedThatReducedPriceRentalUnitAtLottery": "Bool",
+    "councilForThatPlanAreaHadGivenNoticeBeforeLottery": "Bool",
+    "ownerHeldSection2cLotteryForThatUnit": "Bool",
+    "lotteryContraryToSection2cRegulation": "Bool",
+    "thatRegulationInForceAtLottery": "Bool",
+    "section15aInForceAtLottery": "Bool"
+  },
+  "when": "ownedThatReducedPriceRentalUnitAtLottery and councilForThatPlanAreaHadGivenNoticeBeforeLottery and ownerHeldSection2cLotteryForThatUnit and lotteryContraryToSection2cRegulation and thatRegulationInForceAtLottery and section15aInForceAtLottery",
+  "requires": "councilForThatPlanAreaHadGivenNoticeBeforeLottery and lotteryContraryToSection2cRegulation and thatRegulationInForceAtLottery and section15aInForceAtLottery",
+  "examples": [
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": true,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": true,
+        "ownerHeldSection2cLotteryForThatUnit": true,
+        "lotteryContraryToSection2cRegulation": true,
+        "thatRegulationInForceAtLottery": true,
+        "section15aInForceAtLottery": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": false,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": true,
+        "ownerHeldSection2cLotteryForThatUnit": true,
+        "lotteryContraryToSection2cRegulation": true,
+        "thatRegulationInForceAtLottery": true,
+        "section15aInForceAtLottery": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": true,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": false,
+        "ownerHeldSection2cLotteryForThatUnit": true,
+        "lotteryContraryToSection2cRegulation": true,
+        "thatRegulationInForceAtLottery": true,
+        "section15aInForceAtLottery": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": true,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": true,
+        "ownerHeldSection2cLotteryForThatUnit": false,
+        "lotteryContraryToSection2cRegulation": true,
+        "thatRegulationInForceAtLottery": true,
+        "section15aInForceAtLottery": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": true,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": true,
+        "ownerHeldSection2cLotteryForThatUnit": true,
+        "lotteryContraryToSection2cRegulation": false,
+        "thatRegulationInForceAtLottery": true,
+        "section15aInForceAtLottery": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": true,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": true,
+        "ownerHeldSection2cLotteryForThatUnit": true,
+        "lotteryContraryToSection2cRegulation": true,
+        "thatRegulationInForceAtLottery": false,
+        "section15aInForceAtLottery": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": true,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": true,
+        "ownerHeldSection2cLotteryForThatUnit": true,
+        "lotteryContraryToSection2cRegulation": true,
+        "thatRegulationInForceAtLottery": true,
+        "section15aInForceAtLottery": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownedThatReducedPriceRentalUnitAtLottery": false,
+        "councilForThatPlanAreaHadGivenNoticeBeforeLottery": false,
+        "ownerHeldSection2cLotteryForThatUnit": false,
+        "lotteryContraryToSection2cRegulation": false,
+        "thatRegulationInForceAtLottery": false,
+        "section15aInForceAtLottery": false
+      },
+      "supports": false
+    }
+  ]
+}

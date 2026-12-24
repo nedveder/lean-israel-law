@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L7309:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "חל על היתרים להקמת בריכה למי שתיה, לשינוי מבנה ולשינוי תנאי השימוש בה",
+  "effect": "Tests whether Part 18 of the second schedule (drinking-water pools) applies to a permit, because the permit is to erect such a pool, to alter its structure or to change its conditions of use.",
+  "limits": "Uses the definition in regulation 1: a drinking-water pool within the meaning of the Public Health (Drinking Water Pool Systems) Regulations 1983, which are not in the corpus, with a volume of 100 cubic metres or more. Item 18.00(a) gives terms the meaning in Part E1 of the Public Health Ordinance only where no other intention is expressed or implied; the express regulation 1 definition is read as governing, and nothing is claimed for a smaller pool. Volume is in whole cubic metres, rounded down. A structural change is read as a change to the pool's own structure; whether the words also reach another structure is left open. The three permit inputs concern the same pool, and whether work is erection, alteration or a change of conditions of use is an outside judgment. Permits for other matters, such as demolition alone, are not claimed. The result says only that the Part applies, not that a permit is required or that items 18.02 to 18.08 are met. The heading notes an amendment of 5749, but the text gives no commencement or transition date, so the date of the permit is not tested. The second schedule cites regulation 17, shown as repealed, and its present legal basis is not addressed.",
+  "facts": {
+    "poolWithinDrinkingWaterPoolRegulations": "Bool",
+    "poolVolumeCubicMetres": "Nat",
+    "permitToErectThePool": "Bool",
+    "permitToAlterItsStructure": "Bool",
+    "permitToChangeItsConditionsOfUse": "Bool"
+  },
+  "when": "poolWithinDrinkingWaterPoolRegulations and poolVolumeCubicMetres >= 100 and (permitToErectThePool or permitToAlterItsStructure or permitToChangeItsConditionsOfUse)",
+  "requires": "poolVolumeCubicMetres >= 100",
+  "examples": [
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": true,
+        "poolVolumeCubicMetres": 500,
+        "permitToErectThePool": true,
+        "permitToAlterItsStructure": false,
+        "permitToChangeItsConditionsOfUse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": true,
+        "poolVolumeCubicMetres": 100,
+        "permitToErectThePool": false,
+        "permitToAlterItsStructure": true,
+        "permitToChangeItsConditionsOfUse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": true,
+        "poolVolumeCubicMetres": 250,
+        "permitToErectThePool": false,
+        "permitToAlterItsStructure": false,
+        "permitToChangeItsConditionsOfUse": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": true,
+        "poolVolumeCubicMetres": 101,
+        "permitToErectThePool": true,
+        "permitToAlterItsStructure": false,
+        "permitToChangeItsConditionsOfUse": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": true,
+        "poolVolumeCubicMetres": 99,
+        "permitToErectThePool": true,
+        "permitToAlterItsStructure": false,
+        "permitToChangeItsConditionsOfUse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": true,
+        "poolVolumeCubicMetres": 99,
+        "permitToErectThePool": false,
+        "permitToAlterItsStructure": false,
+        "permitToChangeItsConditionsOfUse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": false,
+        "poolVolumeCubicMetres": 500,
+        "permitToErectThePool": true,
+        "permitToAlterItsStructure": false,
+        "permitToChangeItsConditionsOfUse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "poolWithinDrinkingWaterPoolRegulations": true,
+        "poolVolumeCubicMetres": 500,
+        "permitToErectThePool": false,
+        "permitToAlterItsStructure": false,
+        "permitToChangeItsConditionsOfUse": false
+      },
+      "supports": false
+    }
+  ]
+}

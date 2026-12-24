@@ -1,0 +1,313 @@
+{
+  "source": "R3099041L4091:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא יעכב בית המשפט הדן בבקשה לביטול הצו או בית משפט שלערעור את ביצוע הצו אלא אם כן ראה כי הדבר מוצדק בנסיבות העניין ונוכח כי העבודה האסורה או השימוש האסור שלגביהם חל הצו אינם מסכנים את שלום הציבור או את בטיחותו",
+  "effect": "Tests whether section 254ח allows the court hearing a motion to cancel an order, or the appeal court, to stay execution of that order until no later than its decision. It needs a stay request decided after the enforcing authority's response or a hearing with both parties, both court findings in subsection (א) and no bar under subsections (ד) or (ה).",
+  "limits": "All inputs concern one order, one pending motion or appeal, one stay request and one stay. authorityResponseReceivedOrHearingHeld means that when it decided the request the court had the enforcing authority's response, or had held a hearing with both parties. A true result is a power, not a duty to stay. Whether the stay is justified, whether the work or use endangers public peace or safety, and whether work continued after service are findings of the court, supplied as inputs. The listed demolition orders are those under sections 217, 221, 235, 237, 239 and 254ב. For 254ב subsection (ד) speaks of deferring the execution date; the rule treats a stay as such a deferral. orderWithinSubsectionEBar is true for an administrative stop-work order, for any judicial prevention order, including one given within a sentence under section 254ב(ב), and for a section 236 stop order about prohibited work. The words about prohibited work in subsection (ה) are applied only to the section 236 stop order; whether they also narrow the other orders listed there is open, and the rule claims nothing for those orders. A section 236 stop order about prohibited use only is not barred by (ה). Days are counted on one calendar, and decisionDay is the day the motion or appeal is in fact decided. The commencement and transition provisions of Amendment 116 are not in the pinned source; the first input means that the current Chapter 10 governs. The temporary stay on one side only under subsection (ב)(2), which needs the applicant's declaration that the authority was told of the request and lasts at most seven days or until a hearing, is not claimed: a stay given before either the authority's response or a hearing returns false. Whether the court may decide without a response that the authority never filed is open, and also returns false unless a hearing was held. Not modelled: the duty under (ב)(1) to decide as soon as possible, conditions under (ג), the 30-day duty to decide under (ה), and the separate request under section 254ט. A false result does not exclude a stay on another ground.",
+  "facts": {
+    "currentChapterTenGovernsProceeding": "Bool",
+    "cancellationMotionUnder228Or238Or240OrAppealOnIt": "Bool",
+    "appealOnJudicialOrderDecision": "Bool",
+    "orderWithinSubsectionEBar": "Bool",
+    "demolitionOrderOfListedKind": "Bool",
+    "courtFoundWorkContinuedAfterService": "Bool",
+    "stayRequestForThatOrderFiled": "Bool",
+    "authorityResponseReceivedOrHearingHeld": "Bool",
+    "courtFoundStayJustified": "Bool",
+    "courtSatisfiedNoPublicDanger": "Bool",
+    "stayLastDay": "Nat",
+    "decisionDay": "Nat"
+  },
+  "when": "currentChapterTenGovernsProceeding and (cancellationMotionUnder228Or238Or240OrAppealOnIt or appealOnJudicialOrderDecision) and stayRequestForThatOrderFiled and authorityResponseReceivedOrHearingHeld and courtFoundStayJustified and courtSatisfiedNoPublicDanger and stayLastDay <= decisionDay and not orderWithinSubsectionEBar and not (demolitionOrderOfListedKind and courtFoundWorkContinuedAfterService)",
+  "requires": "courtSatisfiedNoPublicDanger and not (demolitionOrderOfListedKind and courtFoundWorkContinuedAfterService)",
+  "examples": [
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 101,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 40,
+        "decisionDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": false,
+        "appealOnJudicialOrderDecision": true,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": false,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": false,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": false,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": false,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": true,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": false,
+        "appealOnJudicialOrderDecision": true,
+        "orderWithinSubsectionEBar": true,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": true,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": true,
+        "courtFoundWorkContinuedAfterService": true,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": false,
+        "appealOnJudicialOrderDecision": true,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": true,
+        "courtFoundWorkContinuedAfterService": true,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": true,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": false,
+        "authorityResponseReceivedOrHearingHeld": true,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": false,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 100,
+        "decisionDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentChapterTenGovernsProceeding": true,
+        "cancellationMotionUnder228Or238Or240OrAppealOnIt": true,
+        "appealOnJudicialOrderDecision": false,
+        "orderWithinSubsectionEBar": false,
+        "demolitionOrderOfListedKind": false,
+        "courtFoundWorkContinuedAfterService": false,
+        "stayRequestForThatOrderFiled": true,
+        "authorityResponseReceivedOrHearingHeld": false,
+        "courtFoundStayJustified": true,
+        "courtSatisfiedNoPublicDanger": true,
+        "stayLastDay": 7,
+        "decisionDay": 100
+      },
+      "supports": false
+    }
+  ]
+}

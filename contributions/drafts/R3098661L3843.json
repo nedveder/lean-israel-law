@@ -1,0 +1,127 @@
+{
+  "source": "R3098661L3843:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במוצא אופקי יתקיימו הדרישות [[$ חלק זה לתוספת|שבסימן ה' לפרק ב']].",
+  "effect": "Tests whether item 3.9.9.1 makes the requirements of siman ה' of chapter ב' of Part C apply to a given horizontal exit that serves as a safe exit for an assembly building or assembly part of a building.",
+  "limits": "A cross-reference only: it does not test whether the exit meets anything in item 3.2.5.2, such as the fire-wing separation, refuge area, exit number, location and width shares, or door fire resistance. The safe-exit condition comes from item 3.2.5.1; whether item 3.2.5.2 also reaches a horizontal exit that is not a safe exit is left open, and the rule claims nothing there. A horizontal exit is as defined in item 3.1.1.1. A false result does not remove a requirement that applies by another route, such as chapter ב' itself, which item 3.1.1.2(א) applies to all buildings. Assembly follows regulation 1 (a building or yard that the permit designates, wholly or partly, for 50 people or more for a listed purpose) and item 3.9.2.1(א); which building or part the exit serves, including for an exit between two adjacent buildings, is an outside judgment. placeExcludedByItem3921b covers the licensed open-air places and building parts of item 3.9.2.1(ב). servedPartOccupancy and servedPartUseServesPrincipalUse describe the room or part that the exit serves, for item 3.9.3.2; how that item reaches an exit that also serves other parts is open. For visitor sites, item 5.03 of the fifth schedule leaves fire-wing division to the local committee; how it combines with this item is not resolved. currentTextGoverns is an outside input: the staged text gives no commencement or transition date for this chapter, and the regulation that the second schedule's heading cites is shown as repealed.",
+  "facts": {
+    "currentTextGoverns": "Bool",
+    "exitServesAssemblyBuildingOrPart": "Bool",
+    "placeExcludedByItem3921b": "Bool",
+    "servedPartOccupancy": "Nat",
+    "servedPartUseServesPrincipalUse": "Bool",
+    "isHorizontalExit": "Bool",
+    "horizontalExitServesAsSafeExit": "Bool"
+  },
+  "when": "currentTextGoverns and exitServesAssemblyBuildingOrPart and not placeExcludedByItem3921b and not (servedPartOccupancy < 50 and servedPartUseServesPrincipalUse) and isHorizontalExit and horizontalExitServesAsSafeExit",
+  "requires": "exitServesAssemblyBuildingOrPart and isHorizontalExit and horizontalExitServesAsSafeExit and not placeExcludedByItem3921b and not (servedPartOccupancy < 50 and servedPartUseServesPrincipalUse)",
+  "examples": [
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartUseServesPrincipalUse": false,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": false,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartUseServesPrincipalUse": false,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": false,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartUseServesPrincipalUse": false,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": true,
+        "servedPartOccupancy": 300,
+        "servedPartUseServesPrincipalUse": false,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 49,
+        "servedPartUseServesPrincipalUse": true,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 50,
+        "servedPartUseServesPrincipalUse": true,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 49,
+        "servedPartUseServesPrincipalUse": false,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartUseServesPrincipalUse": false,
+        "isHorizontalExit": false,
+        "horizontalExitServesAsSafeExit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "exitServesAssemblyBuildingOrPart": true,
+        "placeExcludedByItem3921b": false,
+        "servedPartOccupancy": 300,
+        "servedPartUseServesPrincipalUse": false,
+        "isHorizontalExit": true,
+        "horizontalExitServesAsSafeExit": false
+      },
+      "supports": false
+    }
+  ]
+}

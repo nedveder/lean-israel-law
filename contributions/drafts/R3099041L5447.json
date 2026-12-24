@@ -1,0 +1,70 @@
+{
+  "source": "R3099041L5447:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הופרו הוראות לפי [[תוספת זו]], יראו את מי שחייב בקיום אותן הוראות, כנאמן, ואת הפרת ההוראות האמורות כהפרה של חובת נאמנות כמשמעותה [[בחוק הנאמנות, התשל״ט–1979]], ויחולו הוראות [[סעיף 39 לחוק האמור]].",
+  "effect": "Tests whether section 15b of the Sixth Schedule treats a person as a trustee, and a breach of a provision under the Schedule that the person was bound to comply with as a breach of a trust duty under the Trust Law 1979, with section 39 of that Law applying.",
+  "limits": "All facts concern one provision, one breach and one person. The person need not be an owner, and who is bound by a given provision is read from that provision. The text speaks of provisions having been breached and does not require that the bound person committed the act personally. Whether a given rule counts as a provision under this Schedule, for example a regulation or a lease term deemed to follow from the Schedule, is an external classification supplied as an input. The content of section 39 of the Trust Law is not in this source and is not modelled, nor are remedies, beneficiaries, who may sue, defences or limitation. The in-force input answers only whether section 15b had taken effect when the breach occurred; its commencement date and any transition for earlier plans or leases are not checked here. Section 15b adds to other law, so a false result does not show that no remedy or trust duty exists.",
+  "facts": {
+    "provisionWasBreached": "Bool",
+    "breachedProvisionIsUnderSixthSchedule": "Bool",
+    "personBoundToComplyWithThatProvision": "Bool",
+    "section15bInForceAtBreach": "Bool"
+  },
+  "when": "provisionWasBreached and breachedProvisionIsUnderSixthSchedule and personBoundToComplyWithThatProvision and section15bInForceAtBreach",
+  "requires": "personBoundToComplyWithThatProvision and breachedProvisionIsUnderSixthSchedule",
+  "examples": [
+    {
+      "input": {
+        "provisionWasBreached": true,
+        "breachedProvisionIsUnderSixthSchedule": true,
+        "personBoundToComplyWithThatProvision": true,
+        "section15bInForceAtBreach": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionWasBreached": false,
+        "breachedProvisionIsUnderSixthSchedule": true,
+        "personBoundToComplyWithThatProvision": true,
+        "section15bInForceAtBreach": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionWasBreached": true,
+        "breachedProvisionIsUnderSixthSchedule": false,
+        "personBoundToComplyWithThatProvision": true,
+        "section15bInForceAtBreach": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionWasBreached": true,
+        "breachedProvisionIsUnderSixthSchedule": true,
+        "personBoundToComplyWithThatProvision": false,
+        "section15bInForceAtBreach": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionWasBreached": true,
+        "breachedProvisionIsUnderSixthSchedule": true,
+        "personBoundToComplyWithThatProvision": true,
+        "section15bInForceAtBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionWasBreached": false,
+        "breachedProvisionIsUnderSixthSchedule": false,
+        "personBoundToComplyWithThatProvision": false,
+        "section15bInForceAtBreach": false
+      },
+      "supports": false
+    }
+  ]
+}

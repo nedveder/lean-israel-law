@@ -1,0 +1,296 @@
+{
+  "source": "R3099041L3902:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רשאי בית המשפט המוסמך, לבקשת תובע, לצוות על הגורמים המנויים [[בסעיף 243(ג) או (ו)]], לפי העניין, להימנע מפעולה במקרקעין הקשורה לעבודה האסורה או לשימוש האסור, ובכלל זה לאסור על שימוש במקרקעין או להורות על סגירת בניין או מקום ([[בסימן זה]] – צו שיפוטי למניעת פעולות); ואולם צו שיפוטי למניעת פעולות לעניין איסור שימוש במקרקעין או לעניין סגירת בניין או מקום יינתן לתקופה שלא תעלה על 90 ימים, ורשאי בית המשפט המוסמך לחזור ולצוות כאמור מזמן לזמן.",
+  "effect": "Tests whether the competent court may, at a prosecutor's request, order the relevant persons to refrain from action on land under §234, on prima facie evidence of preparatory acts for prohibited work or use. An order banning use of land or closing a building or place must be for a period of no more than 90 days.",
+  "limits": "All facts concern one request, one proposed order and the same land. amendment116Applies: chapter 10 as replaced by Amendment 116 is in force and governs the case; its commencement and transition text is not in the source. prosecutorRequest: a prosecutor (§203) asks, for a body not stopped from handling the matter under §254יג or §254יד. courtHearsThatCase: the court is the one hearing the criminal proceeding for a chapter 10 offence in which the request was filed. courtIsSection228bCourt: the court §228(ב) gives for the body on whose behalf the prosecutor filed. primaFacie inputs: the court is satisfied the applicant holds prima facie evidence of preparatory acts for that work or that use. The opening condition that such acts were done is tested only through that finding. restraintFitsWork: the order is addressed to persons listed in §243(ג) and restrains action on the land connected with that work. restraintFitsUse: the same for persons listed in §243(ו) and that use, leaving out a person who rents the land for their own residence; whether such a tenant can be addressed is open and not claimed. How the §243 categories, which speak of the time of an offence, apply at the preparation stage is open. stateHearingDutyMet: the order is not against the State, or the Attorney General or a representative had a chance to be heard (§259(ג)). orderPeriodDays is the period the order states, 0 if none; each renewal is tested as a new order. The court keeps discretion. Orders given in a sentence under §254ב, service, cancellation, stays and enforcement under §235 are not modelled. A false result means only that this rule does not show the power.",
+  "facts": {
+    "amendment116Applies": "Bool",
+    "prosecutorRequest": "Bool",
+    "filedInChapterCriminalCase": "Bool",
+    "courtHearsThatCase": "Bool",
+    "courtIsSection228bCourt": "Bool",
+    "primaFacieWorkPreparation": "Bool",
+    "restraintFitsWork": "Bool",
+    "primaFacieUsePreparation": "Bool",
+    "restraintFitsUse": "Bool",
+    "bansUseOrClosesPlace": "Bool",
+    "orderPeriodDays": "Nat",
+    "stateHearingDutyMet": "Bool"
+  },
+  "when": "amendment116Applies and prosecutorRequest and ((filedInChapterCriminalCase and courtHearsThatCase) or (not filedInChapterCriminalCase and courtIsSection228bCourt)) and ((primaFacieWorkPreparation and restraintFitsWork) or (primaFacieUsePreparation and restraintFitsUse)) and (not bansUseOrClosesPlace or (orderPeriodDays > 0 and orderPeriodDays <= 90)) and stateHearingDutyMet",
+  "requires": "not bansUseOrClosesPlace or orderPeriodDays <= 90",
+  "examples": [
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": true,
+        "courtHearsThatCase": true,
+        "courtIsSection228bCourt": false,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": false,
+        "restraintFitsWork": false,
+        "primaFacieUsePreparation": true,
+        "restraintFitsUse": true,
+        "bansUseOrClosesPlace": true,
+        "orderPeriodDays": 90,
+        "stateHearingDutyMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": false,
+        "restraintFitsWork": false,
+        "primaFacieUsePreparation": true,
+        "restraintFitsUse": true,
+        "bansUseOrClosesPlace": true,
+        "orderPeriodDays": 1,
+        "stateHearingDutyMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 200,
+        "stateHearingDutyMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": false,
+        "restraintFitsWork": false,
+        "primaFacieUsePreparation": true,
+        "restraintFitsUse": true,
+        "bansUseOrClosesPlace": true,
+        "orderPeriodDays": 91,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": false,
+        "restraintFitsWork": false,
+        "primaFacieUsePreparation": true,
+        "restraintFitsUse": true,
+        "bansUseOrClosesPlace": true,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": true,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": true,
+        "courtIsSection228bCourt": false,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": false,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": false,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": false,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": true,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": false,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": true,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": false,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": false,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "prosecutorRequest": true,
+        "filedInChapterCriminalCase": false,
+        "courtHearsThatCase": false,
+        "courtIsSection228bCourt": true,
+        "primaFacieWorkPreparation": true,
+        "restraintFitsWork": true,
+        "primaFacieUsePreparation": false,
+        "restraintFitsUse": false,
+        "bansUseOrClosesPlace": false,
+        "orderPeriodDays": 0,
+        "stateHearingDutyMet": false
+      },
+      "supports": false
+    }
+  ]
+}

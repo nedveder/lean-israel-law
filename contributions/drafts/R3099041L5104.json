@@ -1,0 +1,79 @@
+{
+  "source": "R3099041L5104:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "על תשלום ההיטל יחול [[=חוק ההצמדה|חוק הרשויות המקומיות (ריבית והפרשי הצמדה על תשלומי חובה), התש״ם–1980]] (להלן – חוק ההצמדה), ויראו לענין זה ועדה מקומית כאילו היתה רשות מקומית כמשמעותה [[בחוק ההצמדה]] ואת ההיטל כאילו היה כלול [[בתוספת לחוק האמור]]",
+  "effect": "The Local Authorities (Interest and Linkage on Compulsory Payments) Law 1980 applies to a payment of a Third Schedule betterment levy, with a local committee treated as a local authority and the levy treated as listed in that law's schedule.",
+  "limits": "Tests only whether §15 of the Third Schedule brings the payment under the 1980 law. It computes no interest, linkage or arrears, does not decide the due date, and does not model §9 indexation, the reductions in §16 or refunds under §17. Whether a levy is owed at all, including exemptions under §19, is assumed in 'paymentOfBettermentLevy'. 'section21AgreementReplacesLevy' means all the Israel-land conditions of §21 hold, so the older payment agreement applies instead of a levy. The Dead Sea exclusion (§255יב: chapter 8.1 does not apply to the concession holder in the concession area) depends on external definitions of holder and area. Both facts refer to the same liable person and land. A failed test does not show that no interest or linkage is due under another rule.",
+  "facts": {
+    "paymentOfBettermentLevy": "Bool",
+    "section21AgreementReplacesLevy": "Bool",
+    "liableIsDeadSeaConcessionHolder": "Bool",
+    "landInConcessionArea": "Bool"
+  },
+  "when": "paymentOfBettermentLevy and not section21AgreementReplacesLevy and not (liableIsDeadSeaConcessionHolder and landInConcessionArea)",
+  "requires": "not section21AgreementReplacesLevy and not (liableIsDeadSeaConcessionHolder and landInConcessionArea)",
+  "examples": [
+    {
+      "input": {
+        "paymentOfBettermentLevy": true,
+        "section21AgreementReplacesLevy": false,
+        "liableIsDeadSeaConcessionHolder": false,
+        "landInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOfBettermentLevy": false,
+        "section21AgreementReplacesLevy": false,
+        "liableIsDeadSeaConcessionHolder": false,
+        "landInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOfBettermentLevy": true,
+        "section21AgreementReplacesLevy": true,
+        "liableIsDeadSeaConcessionHolder": false,
+        "landInConcessionArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOfBettermentLevy": true,
+        "section21AgreementReplacesLevy": false,
+        "liableIsDeadSeaConcessionHolder": true,
+        "landInConcessionArea": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "paymentOfBettermentLevy": true,
+        "section21AgreementReplacesLevy": false,
+        "liableIsDeadSeaConcessionHolder": true,
+        "landInConcessionArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOfBettermentLevy": true,
+        "section21AgreementReplacesLevy": false,
+        "liableIsDeadSeaConcessionHolder": false,
+        "landInConcessionArea": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "paymentOfBettermentLevy": false,
+        "section21AgreementReplacesLevy": true,
+        "liableIsDeadSeaConcessionHolder": true,
+        "landInConcessionArea": true
+      },
+      "supports": false
+    }
+  ]
+}

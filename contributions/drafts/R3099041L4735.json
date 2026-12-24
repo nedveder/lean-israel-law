@@ -1,0 +1,95 @@
+{
+  "source": "R3099041L4735:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "תוקם ליד המועצה הארצית ועדה לשמירה על קרקע חקלאית ושטחים פתוחים ([[בתוספת זו]] – הועדה).",
+  "effect": "Where a provision of the First Schedule says only \"the Committee\" (הועדה), it means the committee for the protection of agricultural land and open spaces established alongside the National Council. This tests whether a given body is the one meant.",
+  "limits": "Only identifies the body. s.1 names no appointing authority or deadline, and the rule does not test composition (s.2), the chair (s.3), quorum or procedure (s.4), or whether any decision or power of the Committee is valid. wordIsCommitteeWithNoOtherQualifier is false where the provision names a different body, such as the district committee (s.7(c)), the appeals committee (s.12) or the subcommittee (s.9(b)). The First Schedule does not apply to defence facilities as defined for Chapter 6 (s.164) or to a national infrastructure plan (s.76ג(11), carried to change plans under s.76ג1 by s.76ג1(ו)), so the rule claims nothing for those matters. Whether the exclusion also reaches change plans handled under s.76ג2 is left open; set matterConcernsNationalInfrastructurePlan to true where it cannot be ruled out. That does not mean the Committee ceases to exist; s.164 itself still has its chair invited on agricultural land matters. Uses of the word outside the First Schedule are not covered. Assumes the pinned version, in which the section carries the replacement made by Amendment 4 of 5755. Earlier wording, commencement and transition are not checked. A false result only means this rule alone does not identify the body.",
+  "facts": {
+    "wordAppearsInFirstScheduleProvision": "Bool",
+    "wordIsCommitteeWithNoOtherQualifier": "Bool",
+    "matterConcernsDefenceFacility": "Bool",
+    "matterConcernsNationalInfrastructurePlan": "Bool",
+    "bodyIsFarmlandAndOpenSpacesProtectionCommittee": "Bool",
+    "bodyEstablishedAlongsideNationalCouncil": "Bool"
+  },
+  "when": "wordAppearsInFirstScheduleProvision and wordIsCommitteeWithNoOtherQualifier and not matterConcernsDefenceFacility and not matterConcernsNationalInfrastructurePlan and bodyIsFarmlandAndOpenSpacesProtectionCommittee and bodyEstablishedAlongsideNationalCouncil",
+  "requires": "bodyIsFarmlandAndOpenSpacesProtectionCommittee and bodyEstablishedAlongsideNationalCouncil",
+  "examples": [
+    {
+      "input": {
+        "wordAppearsInFirstScheduleProvision": true,
+        "wordIsCommitteeWithNoOtherQualifier": true,
+        "matterConcernsDefenceFacility": false,
+        "matterConcernsNationalInfrastructurePlan": false,
+        "bodyIsFarmlandAndOpenSpacesProtectionCommittee": true,
+        "bodyEstablishedAlongsideNationalCouncil": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordAppearsInFirstScheduleProvision": false,
+        "wordIsCommitteeWithNoOtherQualifier": true,
+        "matterConcernsDefenceFacility": false,
+        "matterConcernsNationalInfrastructurePlan": false,
+        "bodyIsFarmlandAndOpenSpacesProtectionCommittee": true,
+        "bodyEstablishedAlongsideNationalCouncil": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordAppearsInFirstScheduleProvision": true,
+        "wordIsCommitteeWithNoOtherQualifier": false,
+        "matterConcernsDefenceFacility": false,
+        "matterConcernsNationalInfrastructurePlan": false,
+        "bodyIsFarmlandAndOpenSpacesProtectionCommittee": true,
+        "bodyEstablishedAlongsideNationalCouncil": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordAppearsInFirstScheduleProvision": true,
+        "wordIsCommitteeWithNoOtherQualifier": true,
+        "matterConcernsDefenceFacility": true,
+        "matterConcernsNationalInfrastructurePlan": false,
+        "bodyIsFarmlandAndOpenSpacesProtectionCommittee": true,
+        "bodyEstablishedAlongsideNationalCouncil": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordAppearsInFirstScheduleProvision": true,
+        "wordIsCommitteeWithNoOtherQualifier": true,
+        "matterConcernsDefenceFacility": false,
+        "matterConcernsNationalInfrastructurePlan": true,
+        "bodyIsFarmlandAndOpenSpacesProtectionCommittee": true,
+        "bodyEstablishedAlongsideNationalCouncil": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordAppearsInFirstScheduleProvision": true,
+        "wordIsCommitteeWithNoOtherQualifier": true,
+        "matterConcernsDefenceFacility": false,
+        "matterConcernsNationalInfrastructurePlan": false,
+        "bodyIsFarmlandAndOpenSpacesProtectionCommittee": false,
+        "bodyEstablishedAlongsideNationalCouncil": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordAppearsInFirstScheduleProvision": true,
+        "wordIsCommitteeWithNoOtherQualifier": true,
+        "matterConcernsDefenceFacility": false,
+        "matterConcernsNationalInfrastructurePlan": false,
+        "bodyIsFarmlandAndOpenSpacesProtectionCommittee": true,
+        "bodyEstablishedAlongsideNationalCouncil": false
+      },
+      "supports": false
+    }
+  ]
+}

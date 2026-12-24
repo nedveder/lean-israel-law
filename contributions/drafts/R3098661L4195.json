@@ -1,0 +1,175 @@
+{
+  "source": "R3098661L4195:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "אין צורך לשלט את דרך המוצא הנמצאת בצדי הפתח ליציע (Vomitory) מכיוון המושבים הסמוכים לפתח ביציע, בתנאי ששלטי היציאה למעבר הביניים הראשי (Concourse) ייצפו מן הפתח ביציע",
+  "effect": "Tests whether item 3.9.27.1(ב) removes the need, in a place of assembly, to sign the exit route at the sides of a spectator-stand opening (vomitory) from the direction of the seats next to that opening. It does so only if the exit signs to the main concourse can be seen from that opening.",
+  "limits": "Tests only subsection (ב), for one opening and the exit route at its sides, seen from the seats next to it; a true result excuses that signing only, and a false result means only that this exemption does not excuse it. It says nothing about signs seen from other directions, other marking of the route, emergency lighting (item 3.9.26.1) or the 'no exit' signs of item 3.9.27.2. Which side of the opening is meant, which seats are next to it and whether the concourse signs are clearly enough seen are outside judgments. Subsection (א) is not tested. It cites chapter ב' siman י\"ז, which in this revision is emergency lighting, while the signs siman is י\"ח; which was meant is left for review. A place of assembly follows the regulation 1 definition: the permit designates a building or its yard, wholly or partly, for assembly of 50 or more persons for a purpose listed in Part C; which purposes count is an input. The places in item 3.9.2.1(ב) (licensed open-air places and listed building parts, one input), and a room or part under 50 persons that serves the building's main use (item 3.9.3.2), are left out. placeOccupancy is the occupancy of the room or part being tested, not the permit figure. The staged source states no commencement or transition rule for the current text of Part C, or how it reaches places permitted earlier, so that is an input. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided. A false result leaves other grounds open.",
+  "facts": {
+    "partCApplies": "Bool",
+    "permitListedAssemblyUse": "Bool",
+    "permitPersons": "Nat",
+    "excludedBy3_9_2_1b": "Bool",
+    "placeOccupancy": "Nat",
+    "servesMainUse": "Bool",
+    "routeAtSidesOfStandOpening": "Bool",
+    "signFacesSeatsByThatOpening": "Bool",
+    "concourseSignsSeenFromOpening": "Bool"
+  },
+  "when": "partCApplies and permitListedAssemblyUse and permitPersons >= 50 and not excludedBy3_9_2_1b and not (servesMainUse and placeOccupancy < 50) and routeAtSidesOfStandOpening and signFacesSeatsByThatOpening and concourseSignsSeenFromOpening",
+  "requires": "concourseSignsSeenFromOpening",
+  "examples": [
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 400,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 400,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 400,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": false,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 400,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": false,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": false,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 400,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": false,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 400,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 49,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 49,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 50,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 50,
+        "servesMainUse": true,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": true,
+        "placeOccupancy": 400,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 49,
+        "servesMainUse": true,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "excludedBy3_9_2_1b": false,
+        "placeOccupancy": 49,
+        "servesMainUse": false,
+        "routeAtSidesOfStandOpening": true,
+        "signFacesSeatsByThatOpening": true,
+        "concourseSignsSeenFromOpening": true
+      },
+      "supports": true
+    }
+  ]
+}

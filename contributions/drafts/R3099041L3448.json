@@ -1,0 +1,117 @@
+{
+  "source": "R3099041L3448:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ועדה מקומית תגבה היטל השבחה בשיעור, בתנאים ובדרכים שנקבעו [[בתוספת השלישית]] ועל פיה.",
+  "effect": "Tests whether a given sum is what §196א tells a local planning committee to collect as betterment levy from a person for land. It must be a positive sum equal to the levy then due under the Third Addendum.",
+  "limits": "Covers only the duty to collect; the Third Addendum's assessment, rates, exemptions, payment dates, security and appeals are not modelled. levyDueAgorot is an outside determination of the levy now due from this same person for this same betterment on this land, in agorot, after every rate rule, exemption, reduction, part realisation, linkage and appeal decision, including rules elsewhere in the Law that depart from the Addendum (such as the rate in §147א(יא) or the preservation-plan relief in section 8(ב) of the Fourth Addendum). Arrears charges are left out of both sums. actingAsLocalCommitteeForLand means the collector is the local committee for this land; reading it to include a body holding those powers, such as a special committee under §36, is an assumption. A local authority collecting in the committee's name under section 18 of the Third Addendum is not covered. payerIsConcessionaireInConcessionArea is the §255יב exclusion of chapter 8.1 for the Dead Sea concessionaire in the concession area. section21AgreementReplacesLevy means section 21 of the Third Addendum applies the earlier payment agreement to this Israel land instead of a levy. Commencement and transition provisions of the 1981 and later amendments are not checked. Advances paid voluntarily, deferred parts and refunds are not decided. A false result does not show that nothing is owed.",
+  "facts": {
+    "actingAsLocalCommitteeForLand": "Bool",
+    "payerIsConcessionaireInConcessionArea": "Bool",
+    "section21AgreementReplacesLevy": "Bool",
+    "levyDueAgorot": "Nat",
+    "sumToCollectAgorot": "Nat"
+  },
+  "when": "actingAsLocalCommitteeForLand and not payerIsConcessionaireInConcessionArea and not section21AgreementReplacesLevy and sumToCollectAgorot > 0 and sumToCollectAgorot == levyDueAgorot",
+  "requires": "sumToCollectAgorot <= levyDueAgorot",
+  "examples": [
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 5000000,
+        "sumToCollectAgorot": 5000000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 1,
+        "sumToCollectAgorot": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 5000000,
+        "sumToCollectAgorot": 5000001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 5000000,
+        "sumToCollectAgorot": 4999999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 0,
+        "sumToCollectAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 0,
+        "sumToCollectAgorot": 5000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 5000000,
+        "sumToCollectAgorot": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": false,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 5000000,
+        "sumToCollectAgorot": 5000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": true,
+        "section21AgreementReplacesLevy": false,
+        "levyDueAgorot": 5000000,
+        "sumToCollectAgorot": 5000000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actingAsLocalCommitteeForLand": true,
+        "payerIsConcessionaireInConcessionArea": false,
+        "section21AgreementReplacesLevy": true,
+        "levyDueAgorot": 5000000,
+        "sumToCollectAgorot": 5000000
+      },
+      "supports": false
+    }
+  ]
+}
