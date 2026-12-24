@@ -1,0 +1,95 @@
+{
+  "source": "R3098661L5522:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "חנות כל בו, לרבות סופר-מרקט, ששטחה עולה על 350 מ\"ר",
+  "effect": "Tests whether a building or part of a building used as a department store, a supermarket included, is a \"public building A\" for Part H because the area of it that is intended to be open to the public exceeds 350 square metres.",
+  "limits": "Classification under paragraph (8) of the \"public building A\" definition only; it decides no Part H duty (items 8.02 and 8.03). The definition leaves out a building, or part of one, not intended to be open to the public. storeAreaDm2 is the whole area of the store and areaNotIntendedForPublicDm2 is the part of that same area not intended to be open to the public (all of it for a store not meant for the public at all), both in square decimetres (100 dm2 = 1 m2); only the remainder is counted against 350 m2. The text does not say how area is measured or whether closed areas such as storage count toward the 350 m2, so a store passing only with them is not claimed. Whether a use is a department store or supermarket, and which parts are intended for the public, are judged outside. Part H'1 has its own \"new public place\" test (item 8.31); whether Part H still governs such a place is not decided. The definition in s.158ב of the Law is separate. The schedule heading cites reg. 17, shown as repealed, and amendment dates are not given. A false result leaves the other paragraphs of types A and B open.",
+  "facts": {
+    "departmentStoreOrSupermarket": "Bool",
+    "storeAreaDm2": "Nat",
+    "areaNotIntendedForPublicDm2": "Nat"
+  },
+  "when": "departmentStoreOrSupermarket and storeAreaDm2 >= areaNotIntendedForPublicDm2 + 35001",
+  "requires": "departmentStoreOrSupermarket and storeAreaDm2 > 35000",
+  "examples": [
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 35001,
+        "areaNotIntendedForPublicDm2": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 35000,
+        "areaNotIntendedForPublicDm2": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 34999,
+        "areaNotIntendedForPublicDm2": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 35050,
+        "areaNotIntendedForPublicDm2": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 45001,
+        "areaNotIntendedForPublicDm2": 10000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 45000,
+        "areaNotIntendedForPublicDm2": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 40000,
+        "areaNotIntendedForPublicDm2": 10000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": true,
+        "storeAreaDm2": 120000,
+        "areaNotIntendedForPublicDm2": 120000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": false,
+        "storeAreaDm2": 120000,
+        "areaNotIntendedForPublicDm2": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "departmentStoreOrSupermarket": false,
+        "storeAreaDm2": 0,
+        "areaNotIntendedForPublicDm2": 0
+      },
+      "supports": false
+    }
+  ]
+}
