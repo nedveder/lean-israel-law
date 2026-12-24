@@ -1,0 +1,139 @@
+{
+  "source": "R3098661L7404:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "בבנין מגורים שבו 6 יחידות דיור או יותר תותקן מערכת לאספקת גז מרכזית.",
+  "effect": "Tests whether item 20.03(ב) calls for a central gas supply system in a residential building with 6 or more dwelling units whose erection is the subject of a permit application or permit. The rule does not support this where an item 20.05 ground removes the duty or a temporary mobile home standard governs instead.",
+  "limits": "Tests only item 20.03(ב); the general duty in (א), the portable container point in (ג), installation standards, piping and inspection are not covered. These are permit regulations and item 20.05 speaks of the permit applicant or holder, so erectionPermitSoughtWhileItemInForce is true only where the erection of this same building is the subject of a permit application, or of a permit applied for, while item 20.03 was in force; its commencement date is not in the text and is an outside judgment. Buildings with no such application or permit, including older existing buildings, and additions to or alterations of existing buildings, are open and the rule claims nothing for them. 'Residential building' is the regulation 1 term, which includes a part of a building containing dwellings. The text does not say how to count units in mixed-use or multi-entrance buildings, so the count for this one building is taken as given. Gas means LPG for cooking and heating (item 20.00); natural gas is not addressed. An engineer's safety-risk finding under 20.05(א) is treated as removing the duty, since the engineer must then exempt. Under 20.05(ב) only an exemption actually granted by the licensing authority for this building counts; its special recorded reasons are not reviewed. The mobile home input reads item 19.02: it is true only for a temporary mobile residential building where Israeli Standard 5412 part 1 itself has provisions on this matter. The content of that standard is not checked. The schedule heading cites regulation 17, shown as repealed, and no commencement or transition rule is stated here. A failed test does not mean no gas system is required. Provisional until a person reviews it.",
+  "facts": {
+    "residentialBuilding": "Bool",
+    "erectionPermitSoughtWhileItemInForce": "Bool",
+    "dwellingUnits": "Nat",
+    "engineerFoundGasSafetyRisk": "Bool",
+    "authorityExemptedForNoGasUse": "Bool",
+    "mobileHomeStandardGovernsGas": "Bool"
+  },
+  "when": "residentialBuilding and erectionPermitSoughtWhileItemInForce and dwellingUnits >= 6 and not engineerFoundGasSafetyRisk and not authorityExemptedForNoGasUse and not mobileHomeStandardGovernsGas",
+  "requires": "residentialBuilding and erectionPermitSoughtWhileItemInForce and dwellingUnits >= 6",
+  "examples": [
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 6,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 5,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 7,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 40,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 1,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": false,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 12,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 6,
+        "engineerFoundGasSafetyRisk": true,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 24,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": true,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 8,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": true,
+        "dwellingUnits": 30,
+        "engineerFoundGasSafetyRisk": true,
+        "authorityExemptedForNoGasUse": true,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentialBuilding": true,
+        "erectionPermitSoughtWhileItemInForce": false,
+        "dwellingUnits": 40,
+        "engineerFoundGasSafetyRisk": false,
+        "authorityExemptedForNoGasUse": false,
+        "mobileHomeStandardGovernsGas": false
+      },
+      "supports": false
+    }
+  ]
+}

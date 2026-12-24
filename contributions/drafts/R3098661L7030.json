@@ -1,0 +1,175 @@
+{
+  "source": "R3098661L7030:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "להגיש לוועדה המקומית, עם גמר הקמת השלד, חישובים סטטיים חדשים אם במהלך הקמת השלד חלו בו שינויים מהותיים, או חישובים סטטיים מתוקנים אם חלו בו במהלך ההקמה שינויים שאינם מהותיים והמחייבים תיקון החישובים המקוריים",
+  "effect": "Tests whether, under item 15.02(4), the skeleton designer of a building must submit to the local committee, on completion of the skeleton, new static calculations because substantial changes occurred in it during erection, or corrected ones because non-substantial changes requiring correction of the originals occurred.",
+  "limits": "Covers only clause (4); the other duties in item 15.02 and tort liability under item 15.03 are not modelled. The skeleton designer is as defined in reg 1: authorised to submit static calculations and signed the permit application and its appendices as responsible for this skeleton design and its top supervision. All facts concern that same building and skeleton. Whether a change is substantial, and whether a non-substantial one requires correcting the calculations, are professional judgments taken as inputs. The text gives no day count after completion, so no deadline, breach or actual filing is tested. Treating an exemption under item 15.00(c) as taking the case outside the rule is an assumption: that item releases the applicant from filing calculations and appointing a skeleton designer, but does not address one appointed anyway. For a temporary residential mobile building (item 19.00), item 19.02 puts Israeli Standard 5412 part 1 first and applies this schedule only where that standard has no provision on the matter; whether it has one is an outside judgment, and where it does the rule claims nothing. Item 19.02 speaks of erection, so how far it reaches this filing at completion is open. The text states no commencement or transition rule for the amendments, and the current legal basis of the second schedule is not decided here. A false result leaves other duties open. Provisional until a person reviews it.",
+  "facts": {
+    "isSkeletonDesignerOfBuilding": "Bool",
+    "exemptedFromStaticCalculations": "Bool",
+    "temporaryResidentialMobileBuilding": "Bool",
+    "si5412Part1ProvidesOnThisMatter": "Bool",
+    "skeletonErectionCompleted": "Bool",
+    "substantialChangeDuringErection": "Bool",
+    "nonSubstantialChangeNeedingCorrection": "Bool"
+  },
+  "when": "isSkeletonDesignerOfBuilding and not exemptedFromStaticCalculations and not (temporaryResidentialMobileBuilding and si5412Part1ProvidesOnThisMatter) and skeletonErectionCompleted and (substantialChangeDuringErection or nonSubstantialChangeNeedingCorrection)",
+  "requires": "not (temporaryResidentialMobileBuilding and si5412Part1ProvidesOnThisMatter) and skeletonErectionCompleted and (substantialChangeDuringErection or nonSubstantialChangeNeedingCorrection)",
+  "examples": [
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": false,
+        "nonSubstantialChangeNeedingCorrection": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": false,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": false,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": false,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": false,
+        "nonSubstantialChangeNeedingCorrection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": true,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": true,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": false,
+        "nonSubstantialChangeNeedingCorrection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": false,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": false,
+        "substantialChangeDuringErection": false,
+        "nonSubstantialChangeNeedingCorrection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": true,
+        "si5412Part1ProvidesOnThisMatter": true,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": true,
+        "si5412Part1ProvidesOnThisMatter": false,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSkeletonDesignerOfBuilding": true,
+        "exemptedFromStaticCalculations": false,
+        "temporaryResidentialMobileBuilding": false,
+        "si5412Part1ProvidesOnThisMatter": true,
+        "skeletonErectionCompleted": true,
+        "substantialChangeDuringErection": true,
+        "nonSubstantialChangeNeedingCorrection": false
+      },
+      "supports": true
+    }
+  ]
+}
