@@ -1,0 +1,203 @@
+{
+  "source": "R3098661L8193:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במעקים חדשים שהתקנתם נדרשת כאמור [[* $ לתוספת|בפרט 3.03]], יתקיימו דרישות התקנים הישראליים ת\"י 1142 מעקים ומסעדים (להלן - ת\"י 1142) ות\"י 2142 בטיחות בשטחים פתוחים - פתרונות להפרשי גבהים: פתרונות באזורים מבונים - לפי העניין; ואולם לפי בקשת הגורם האחראי, רשאית הוועדה המקומית לאשר התקנת מעקים משוחזרים או מעקים המהווים המשך ישיר למעקים הקיימים, גם אם אינם עונים על דרישות התקנים האמורים.",
+  "effect": "Tests whether item 3.04(a) holds a new railing at an archaeological site or historic structure, whose installation item 3.03 requires, to Israeli standards SI 1142 and SI 2142, as applicable. The duty is not claimed for a reconstructed or directly continuing railing that the Local Committee approved at the responsible party's request, or where a works permit lets the railing depart from the item.",
+  "limits": "Models only item 3.04(a) of Part C of the Fifth Schedule, for one railing; all inputs concern that railing, its site and the permit for its installation. It does not decide whether a railing meets a standard, which standard applies in a given case, or which edition of a standard is meant. Whether item 3.03 requires the railing (including any approved alternative measures under 3.03(b)) is taken as given. The committee may approve but need not; an approval without the responsible party's request, or for another kind of railing, is read as not lifting the duty. Regulation 57(c) of the Building Licensing Regulations (revision 3024042, outside this source) lets the licensing authority permit works at a site, other than erecting a new building there, that depart from the Fifth Schedule, on two opinions. permitAllowsDepartureUnderRegulation57c means a valid permit for these works lets this railing depart from item 3.04(a); the permit's conditions are not tested. Item 3.04(b) on existing railings and item 5.04(6) are not modelled. A false result is not permission to depart from the standards: other provisions, such as railing rules in the Second Schedule, are not examined. The schedule heading cites regulation 17A, which appears as repealed in this revision, so whether the schedule applies is a given input. Confining the rule to archaeological sites and historic structures rests on the definitions in item 1.00. No commencement or transition date for the schedule is stated.",
+  "facts": {
+    "fifthScheduleApplies": "Bool",
+    "isArchaeologicalSiteOrHistoricStructure": "Bool",
+    "isNewRailing": "Bool",
+    "installationRequiredByItem303": "Bool",
+    "isReconstructedRailing": "Bool",
+    "isDirectContinuationOfExistingRailings": "Bool",
+    "responsiblePartyRequestedApproval": "Bool",
+    "localCommitteeApprovedRailing": "Bool",
+    "permitAllowsDepartureUnderRegulation57c": "Bool"
+  },
+  "when": "fifthScheduleApplies and isArchaeologicalSiteOrHistoricStructure and isNewRailing and installationRequiredByItem303 and not ((isReconstructedRailing or isDirectContinuationOfExistingRailings) and responsiblePartyRequestedApproval and localCommitteeApprovedRailing) and not permitAllowsDepartureUnderRegulation57c",
+  "requires": "isNewRailing and installationRequiredByItem303",
+  "examples": [
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": true,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": true,
+        "localCommitteeApprovedRailing": true,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": true,
+        "responsiblePartyRequestedApproval": true,
+        "localCommitteeApprovedRailing": true,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": true,
+        "isDirectContinuationOfExistingRailings": true,
+        "responsiblePartyRequestedApproval": true,
+        "localCommitteeApprovedRailing": true,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": true,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": true,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": true,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": true,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": true,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": true,
+        "localCommitteeApprovedRailing": true,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": false,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": false,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": false,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": false,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isNewRailing": true,
+        "installationRequiredByItem303": true,
+        "isReconstructedRailing": false,
+        "isDirectContinuationOfExistingRailings": false,
+        "responsiblePartyRequestedApproval": false,
+        "localCommitteeApprovedRailing": false,
+        "permitAllowsDepartureUnderRegulation57c": false
+      },
+      "supports": false
+    }
+  ]
+}
