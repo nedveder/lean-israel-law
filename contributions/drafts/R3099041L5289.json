@@ -1,0 +1,150 @@
+{
+  "source": "R3099041L5289:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "במשך שלוש השנים האחרונות לפחות או במשך ארבע שנים לפחות מתוך עשר השנים האחרונות, הוא בתחומה של הרשות המקומית שבתחומה חלה תכנית הכוללת דיור בהישג יד להשכרה במחיר מופחת או בתחום היישוב שהתכנית חלה בו, לפי העניין, ובלבד שהומצא לכך אישור ממרשם האוכלוסין",
+  "effect": "Tests whether a person is a local resident (בן המקום), as section 1 of the Sixth Schedule defines it, for one plan that contains detailed provisions and includes reduced-price rental housing. The person must be 18 or older, have a registered address in the relevant area for the last three years or for four of the last ten, and have furnished a population registry confirmation of it.",
+  "limits": "Covers only this definition. All facts concern the same person, plan and area. In this Schedule 'plan' (תכנית) means a plan that includes detailed provisions (§1), so a plan without them does not count here even if it includes reduced-price rental housing. Which area applies, the local authority where the plan applies or the settlement where it applies (לפי העניין), is not decided. The months are complete months of address recorded in the Population Registry in whichever of the two applies, counted back from the date on which the status is tested. The text does not fix that date. The unbroken run is the run that ends on that date, counted up to 120 months, and it is part of the total for the last 120 months. Reads the four years as a total that need not be unbroken and need not include the present. Age is completed years on the same date. Being a local resident gives no priority by itself. Section 2(d) also needs a council decision, eligibility (זכאי) and the lottery, none of which is checked. Commencement and transition of amendments are not checked. A false result means only that this rule does not show the status.",
+  "facts": {
+    "planContainsDetailedProvisions": "Bool",
+    "planIncludesReducedPriceRentalHousing": "Bool",
+    "ageYears": "Nat",
+    "unbrokenRecentMonthsRegisteredInArea": "Nat",
+    "monthsRegisteredInAreaOfLast120": "Nat",
+    "populationRegistryConfirmationFurnished": "Bool"
+  },
+  "when": "planContainsDetailedProvisions and planIncludesReducedPriceRentalHousing and ageYears >= 18 and monthsRegisteredInAreaOfLast120 <= 120 and unbrokenRecentMonthsRegisteredInArea <= monthsRegisteredInAreaOfLast120 and (unbrokenRecentMonthsRegisteredInArea >= 36 or monthsRegisteredInAreaOfLast120 >= 48) and populationRegistryConfirmationFurnished",
+  "requires": "ageYears >= 18 and monthsRegisteredInAreaOfLast120 >= 36 and populationRegistryConfirmationFurnished",
+  "examples": [
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 36,
+        "monthsRegisteredInAreaOfLast120": 36,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 35,
+        "monthsRegisteredInAreaOfLast120": 35,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 35,
+        "monthsRegisteredInAreaOfLast120": 47,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 0,
+        "monthsRegisteredInAreaOfLast120": 48,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 0,
+        "monthsRegisteredInAreaOfLast120": 47,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 18,
+        "unbrokenRecentMonthsRegisteredInArea": 120,
+        "monthsRegisteredInAreaOfLast120": 120,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 17,
+        "unbrokenRecentMonthsRegisteredInArea": 120,
+        "monthsRegisteredInAreaOfLast120": 120,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 120,
+        "monthsRegisteredInAreaOfLast120": 120,
+        "populationRegistryConfirmationFurnished": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": false,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 120,
+        "monthsRegisteredInAreaOfLast120": 120,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 36,
+        "monthsRegisteredInAreaOfLast120": 35,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": true,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 0,
+        "monthsRegisteredInAreaOfLast120": 121,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planContainsDetailedProvisions": false,
+        "planIncludesReducedPriceRentalHousing": true,
+        "ageYears": 30,
+        "unbrokenRecentMonthsRegisteredInArea": 36,
+        "monthsRegisteredInAreaOfLast120": 36,
+        "populationRegistryConfirmationFurnished": true
+      },
+      "supports": false
+    }
+  ]
+}
