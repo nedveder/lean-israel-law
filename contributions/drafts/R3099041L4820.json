@@ -1,0 +1,161 @@
+{
+  "source": "R3099041L4820:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "הוראות [[תוספת זו]] אינן גורעות מהגבלות על הבניה או על השימוש בקרקע שבחוק זה ושבכל דין אחר",
+  "effect": "Tests whether a First Schedule committee approval or consent leaves in place a restriction on building or land use, outside the Schedule, that covers the same act on the same land. The restriction may be in the Planning and Building Law or in any other law.",
+  "limits": "Covers only the first clause of section 15, and only reliance on a committee approval or consent. The restrictions of the Schedule itself (such as sections 7(a) and 8), and section 156(a) of the Law which applies the Schedule, are the ones a committee approval or consent is meant to answer, so the rule claims nothing about them; set restrictionArisesFromThisScheduleOrSection156A for these. The clause speaks of all provisions of the Schedule; other routes, including the appeal decisions under sections 12 and 14 and the deemed approval under section 11a (11א), are not modelled. The second clause, that the committee's approval creates no duty to give an approval under the law, is not modelled. Whether a restriction exists, whether on its own terms it covers the act and the land, and whether some other provision displaces it are external judgments. A source counts as another law only if it is law (דין): a private contract or a non-binding policy is not. The rule does not decide that an act is lawful when no such restriction is shown. The Schedule is excluded for defence installations (section 164 of the Law) and for national infrastructure plans (section 76C(11), 76ג), so the rule claims nothing there, although the restriction may still apply on its own. Commencement and amendment history are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "committeeGaveScheduleApprovalOrConsent": "Bool",
+    "restrictionCoversSameActAndLand": "Bool",
+    "restrictionIsOnBuilding": "Bool",
+    "restrictionIsOnLandUse": "Bool",
+    "restrictionIsInPlanningAndBuildingLaw": "Bool",
+    "restrictionIsInOtherLaw": "Bool",
+    "restrictionArisesFromThisScheduleOrSection156A": "Bool",
+    "matterConcernsDefenceInstallation": "Bool",
+    "matterConcernsNationalInfrastructurePlan": "Bool"
+  },
+  "when": "committeeGaveScheduleApprovalOrConsent and restrictionCoversSameActAndLand and (restrictionIsOnBuilding or restrictionIsOnLandUse) and (restrictionIsInPlanningAndBuildingLaw or restrictionIsInOtherLaw) and not restrictionArisesFromThisScheduleOrSection156A and not matterConcernsDefenceInstallation and not matterConcernsNationalInfrastructurePlan",
+  "requires": "restrictionCoversSameActAndLand and (restrictionIsOnBuilding or restrictionIsOnLandUse) and (restrictionIsInPlanningAndBuildingLaw or restrictionIsInOtherLaw) and not restrictionArisesFromThisScheduleOrSection156A",
+  "examples": [
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": true,
+        "restrictionIsOnLandUse": false,
+        "restrictionIsInPlanningAndBuildingLaw": true,
+        "restrictionIsInOtherLaw": false,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": false,
+        "restrictionIsOnLandUse": true,
+        "restrictionIsInPlanningAndBuildingLaw": false,
+        "restrictionIsInOtherLaw": true,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": true,
+        "restrictionIsOnLandUse": false,
+        "restrictionIsInPlanningAndBuildingLaw": true,
+        "restrictionIsInOtherLaw": false,
+        "restrictionArisesFromThisScheduleOrSection156A": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": false,
+        "restrictionIsOnLandUse": true,
+        "restrictionIsInPlanningAndBuildingLaw": true,
+        "restrictionIsInOtherLaw": false,
+        "restrictionArisesFromThisScheduleOrSection156A": true,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": false,
+        "restrictionIsOnLandUse": false,
+        "restrictionIsInPlanningAndBuildingLaw": false,
+        "restrictionIsInOtherLaw": true,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": true,
+        "restrictionIsOnLandUse": false,
+        "restrictionIsInPlanningAndBuildingLaw": false,
+        "restrictionIsInOtherLaw": false,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": false,
+        "restrictionIsOnBuilding": true,
+        "restrictionIsOnLandUse": true,
+        "restrictionIsInPlanningAndBuildingLaw": true,
+        "restrictionIsInOtherLaw": false,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": false,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": true,
+        "restrictionIsOnLandUse": false,
+        "restrictionIsInPlanningAndBuildingLaw": true,
+        "restrictionIsInOtherLaw": false,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": true,
+        "restrictionIsOnLandUse": false,
+        "restrictionIsInPlanningAndBuildingLaw": true,
+        "restrictionIsInOtherLaw": false,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": true,
+        "matterConcernsNationalInfrastructurePlan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "committeeGaveScheduleApprovalOrConsent": true,
+        "restrictionCoversSameActAndLand": true,
+        "restrictionIsOnBuilding": false,
+        "restrictionIsOnLandUse": true,
+        "restrictionIsInPlanningAndBuildingLaw": false,
+        "restrictionIsInOtherLaw": true,
+        "restrictionArisesFromThisScheduleOrSection156A": false,
+        "matterConcernsDefenceInstallation": false,
+        "matterConcernsNationalInfrastructurePlan": true
+      },
+      "supports": false
+    }
+  ]
+}
