@@ -1,0 +1,202 @@
+{
+  "source": "R3099035L658:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (ב) לא ייפתחו הליכי חדלות פירעון לפי [[חלק זה]] לגבי יחיד, אלא אם כן מתקיים לגביו אחד מאלה:\n:: (1) מרכז חייו במועד הגשת הבקשה לצו לפתיחת הליכים או במועד מוקדם יותר, החל בששת החודשים שקדמו למועד האמור, הוא בישראל;\n:: (2) במועד הגשת הבקשה לצו לפתיחת הליכים יש לו נכסים בישראל או שהוא מנהל עסקים בישראל.",
+  "effect": "Tests whether §101(b) bars opening Part C insolvency proceedings for an individual. The bar applies when the individual's centre of life was not in Israel on the application filing day or at any time in the six months before it, and on the filing day the individual had no assets in Israel and did not conduct business there.",
+  "limits": "Days are numbered with 1 January 2019 as day 1. For the last centre-of-life day use 0 if there is none from that date on. The day six calendar months before filing is supplied from the calendar (for filing day 2000, 22 June 2024, it is day 1817, 22 December 2023) and counts as inside the period; the rule only rejects a value less than 181 days before filing. Reads paragraph (1) as met by any day in that period, not the whole of it. Where the centre of life was, and what counts as assets or business, are judgments taken as given. Covers applications filed from 15 September 2019 (§373). applicationFilingDay is the day the application for an opening order was actually filed. temporaryStayConversionCase means a temporary stay order was given for this individual and this application was filed before that order lapsed or was cancelled, or while its cancellation was suspended (§319כח(א)). There §319כח(ב)(1) deems the temporary-stay filing date to be the filing date for the proceedings; whether that reaches the §101(b) threshold, applied before the opening order, is an open reading, so the rule claims nothing. Estate applications for a deceased individual (§177) are left open. A false result does not mean proceedings may be opened: other conditions, including the limit after recognition of a foreign main proceeding (§311), still apply.",
+  "facts": {
+    "debtorIsIndividual": "Bool",
+    "estateApplicationForDeceased": "Bool",
+    "temporaryStayConversionCase": "Bool",
+    "applicationFilingDay": "Nat",
+    "sixMonthsBeforeFilingDay": "Nat",
+    "lastDayCentreOfLifeInIsraelUpToFiling": "Nat",
+    "hasAssetsInIsraelOnFilingDay": "Bool",
+    "conductsBusinessInIsraelOnFilingDay": "Bool"
+  },
+  "when": "debtorIsIndividual and not estateApplicationForDeceased and not temporaryStayConversionCase and applicationFilingDay >= 258 and sixMonthsBeforeFilingDay + 181 <= applicationFilingDay and lastDayCentreOfLifeInIsraelUpToFiling < sixMonthsBeforeFilingDay and not hasAssetsInIsraelOnFilingDay and not conductsBusinessInIsraelOnFilingDay",
+  "requires": "lastDayCentreOfLifeInIsraelUpToFiling < applicationFilingDay and not hasAssetsInIsraelOnFilingDay and not conductsBusinessInIsraelOnFilingDay",
+  "examples": [
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 1816,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 1817,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 1900,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 2000,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": true,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": false,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": true,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": true,
+        "applicationFilingDay": 2000,
+        "sixMonthsBeforeFilingDay": 1817,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 913,
+        "sixMonthsBeforeFilingDay": 732,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 913,
+        "sixMonthsBeforeFilingDay": 733,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 258,
+        "sixMonthsBeforeFilingDay": 74,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "debtorIsIndividual": true,
+        "estateApplicationForDeceased": false,
+        "temporaryStayConversionCase": false,
+        "applicationFilingDay": 257,
+        "sixMonthsBeforeFilingDay": 73,
+        "lastDayCentreOfLifeInIsraelUpToFiling": 0,
+        "hasAssetsInIsraelOnFilingDay": false,
+        "conductsBusinessInIsraelOnFilingDay": false
+      },
+      "supports": false
+    }
+  ]
+}
