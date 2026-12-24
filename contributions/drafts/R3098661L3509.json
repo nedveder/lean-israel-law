@@ -1,0 +1,106 @@
+{
+  "source": "R3098661L3509:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במערכות גילוי אש וכיבוי אש יתקיימו דרישות [[$ חלק זה לתוספת|פרק ד']].",
+  "effect": "Tests whether item 3.8.25.1 applies the requirements of Part C chapter ד' to a fire detection or fire extinguishing system in a residential building.",
+  "limits": "Tests only that chapter ד' is applied, not whether the system meets it or whether a system must be installed (items 3.4.11.1 and 3.4.11.9 deal with that). A residential building is a building, or part of one, with dwellings (regulation 1). Item 3.8.2.3 does not list this sign, so single-family and two-family houses are not left out. The item names only detection and extinguishing systems: alarm, public address and smoke control systems may be reached by other provisions. Whether a stand-alone smoke detector, a hydrant, a hose reel or a portable extinguisher counts as such a system is an outside judgment. Claims nothing for sprinklers installed for a roof addition under items 3.8.30.4(2), 3.8.30.5(2) or 3.8.30.6(7) or (8), because item 3.8.30.6(9) and (10) set their own terms; how much of chapter ד' still reaches them is open. Stricter provisions for mixed uses are not tested. The staged source states no commencement or transition rule for the current text of Part C, so that is an input. A false result does not show that chapter ד' does not apply. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided. portableHomeStandardGoverns is true only for a temporary portable residential structure (Part 19) where SI 5412 part 1 has its own provision on this matter; item 19.02 then puts that standard first and this rule does not support the effect. The standard's content is not checked.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "residentialBuilding": "Bool",
+    "fireDetectionSystem": "Bool",
+    "fireExtinguishingSystem": "Bool",
+    "roofAdditionSprinklers": "Bool",
+    "portableHomeStandardGoverns": "Bool"
+  },
+  "when": "currentPartCApplies and residentialBuilding and (fireDetectionSystem or fireExtinguishingSystem) and not roofAdditionSprinklers and not portableHomeStandardGoverns",
+  "requires": "residentialBuilding and (fireDetectionSystem or fireExtinguishingSystem)",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "fireDetectionSystem": true,
+        "fireExtinguishingSystem": false,
+        "roofAdditionSprinklers": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "fireDetectionSystem": false,
+        "fireExtinguishingSystem": true,
+        "roofAdditionSprinklers": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "fireDetectionSystem": true,
+        "fireExtinguishingSystem": true,
+        "roofAdditionSprinklers": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "fireDetectionSystem": false,
+        "fireExtinguishingSystem": false,
+        "roofAdditionSprinklers": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": false,
+        "fireDetectionSystem": true,
+        "fireExtinguishingSystem": false,
+        "roofAdditionSprinklers": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "residentialBuilding": true,
+        "fireDetectionSystem": true,
+        "fireExtinguishingSystem": false,
+        "roofAdditionSprinklers": false,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "fireDetectionSystem": false,
+        "fireExtinguishingSystem": true,
+        "roofAdditionSprinklers": true,
+        "portableHomeStandardGoverns": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "fireDetectionSystem": true,
+        "fireExtinguishingSystem": false,
+        "roofAdditionSprinklers": false,
+        "portableHomeStandardGoverns": true
+      },
+      "supports": false
+    }
+  ]
+}
