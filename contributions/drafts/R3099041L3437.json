@@ -1,0 +1,313 @@
+{
+  "source": "R3099041L3437:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "שונה ייעודם על־פי הוראות חוק זה, מותר באישור ובהתייעצות כאמור למכרם, להשכירם או לעשות בהם העברה אחרת, ובלבד שניתנה למי שרכשו ממנו את המקרקעין או לחליפו הודעה שהוא רשאי, תוך שלושים יום, לקנותם במחיר שלא יעלה על הסכום שבו נרכשו ממנו, בצירוף שוויה של כל השבחה בהם הנובעת מהתכנית; הודיע מקבל ההודעה תוך המועד האמור שהוא מוכן לקנות את המקרקעין, יועברו אליו כאמור.",
+  "effect": "For land acquired in carrying out a plan by agreement, or so expropriated for compensation, and whose designation was then changed under this law, tests whether §195(2) permits an approved sale, lease or other transfer to someone else. It requires that the person the land was acquired from, or that person's successor, was offered it at no more than the capped price and did not announce readiness to buy within the period.",
+  "limits": "All facts concern the same land, the same offer and the same proposed transfer. The heading speaks of land acquired for consideration, so an acquisition by agreement for no consideration is not what the first fact means. False establishes nothing: transfers back to the seller or successor, the duty to pass the land to a recipient who announced in time, and leasing under §195(1) while the designation is unchanged are not modeled. Days are counted after the day the notice was given; readinessAnnouncementDay is read only when readinessAnnounced is true. purchasePeriodLastDay is the effective last day, at least 30, supplied after any rest-day or other lawful extension; how and when a notice counts as given is not decided. The rule waits for that day to pass, so a transfer after an earlier express refusal or waiver is left open, as is a recipient who announced in time but did not complete the purchase. transferToOtherApprovedAfterConsultation means the Minister of the Interior, or whoever now lawfully holds that power, approved this transfer to a person other than the seller or successor after consulting the District Committee; the order of approval and notice is not tested. The acquisition sum and the value of betterment arising from the plan are external judgments in one currency unit; which plan counts, the valuation date and any linkage or interest are open. Land taken partly without compensation, or settled by an exchange of land under §191, is not resolved by this rule. A preservation site expropriated under §15 of the Fourth Addendum has its own sale and lease rules, and the rule claims nothing there. Other laws on disposing of public land, case law on former owners, and commencement or transition of the amendments are not checked. All examples are fictional.",
+  "facts": {
+    "acquiredForPlanByAgreementOrPaidExpropriation": "Bool",
+    "preservationSiteTakenUnderFourthAddendum": "Bool",
+    "designationChangedUnderThisLaw": "Bool",
+    "transferToOtherApprovedAfterConsultation": "Bool",
+    "purchaseNoticeGivenToSellerOrSuccessor": "Bool",
+    "noticePrice": "Nat",
+    "acquisitionSum": "Nat",
+    "planBettermentValue": "Nat",
+    "purchasePeriodLastDay": "Nat",
+    "readinessAnnounced": "Bool",
+    "readinessAnnouncementDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "acquiredForPlanByAgreementOrPaidExpropriation and not preservationSiteTakenUnderFourthAddendum and designationChangedUnderThisLaw and transferToOtherApprovedAfterConsultation and purchaseNoticeGivenToSellerOrSuccessor and noticePrice <= acquisitionSum + planBettermentValue and purchasePeriodLastDay >= 30 and observationDay > purchasePeriodLastDay and not (readinessAnnounced and readinessAnnouncementDay <= purchasePeriodLastDay)",
+  "requires": "purchaseNoticeGivenToSellerOrSuccessor and observationDay > 30 and noticePrice <= acquisitionSum + planBettermentValue",
+  "examples": [
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": true,
+        "readinessAnnouncementDay": 30,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": true,
+        "readinessAnnouncementDay": 31,
+        "observationDay": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 10,
+        "observationDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 121,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 101,
+        "acquisitionSum": 100,
+        "planBettermentValue": 0,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 90,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 32,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 32,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 33
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 32,
+        "readinessAnnounced": true,
+        "readinessAnnouncementDay": 32,
+        "observationDay": 33
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 29,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": false,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": true,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": false,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": false,
+        "purchaseNoticeGivenToSellerOrSuccessor": true,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "acquiredForPlanByAgreementOrPaidExpropriation": true,
+        "preservationSiteTakenUnderFourthAddendum": false,
+        "designationChangedUnderThisLaw": true,
+        "transferToOtherApprovedAfterConsultation": true,
+        "purchaseNoticeGivenToSellerOrSuccessor": false,
+        "noticePrice": 120,
+        "acquisitionSum": 100,
+        "planBettermentValue": 20,
+        "purchasePeriodLastDay": 30,
+        "readinessAnnounced": false,
+        "readinessAnnouncementDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    }
+  ]
+}
