@@ -1,0 +1,279 @@
+{
+  "source": "R3099035L282:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) הקפאת הליכים לא תחול על הליכים פליליים ועל הליכים מינהליים, למעט הליכי גבייה.",
+  "effect": "Tests whether §31 keeps the insolvency stay from applying, on a given day, to a criminal or administrative proceeding that is not a collection proceeding. A monetary-sanction proceeding that the court has stayed under §31(c) for that day is excepted.",
+  "limits": "Models §31(a) with the §31(c) exception only. §31(b) is not modelled: an authority still may not condition an administrative action on payment of a stayed past debt. Dates are YYYYMMDD calendar dates. insolvencyStartYmd dates the insolvency proceeding that gave rise to the stay, not the proceeding being tested. Insolvency proceedings begun before 15.9.2019 (computed from §373(a)) are left outside, following §373(b). stayInForceForRespondent means that on dayYmd a stay under this law (corporate, individual, or one importing the corporate stay rules, including a third-party stay under §30) applies to the person against whom this proceeding is brought. authorityRunsProceeding (run by an administrative authority in its lawful public role) and judicialReviewOfDecision (judicial review of an administrative decision) are the two limbs of the §4 definition of administrative proceeding. collectionProceeding is the §4 category, including collection under parallel powers. The words excepting collection proceedings are read to reach criminal ones too; for any collection proceeding the rule claims nothing. The court order under §31(c) is taken as given, with its first and last day; its conditions (exceptional circumstances, harm to the insolvency proceedings) are not re-examined. A true result says only that the stay does not reach the proceeding, not that the proceeding is otherwise permitted or that a resulting debt may be collected. A false result leaves other grounds open.",
+  "facts": {
+    "insolvencyStartYmd": "Nat",
+    "stayInForceForRespondent": "Bool",
+    "criminalProceeding": "Bool",
+    "authorityRunsProceeding": "Bool",
+    "judicialReviewOfDecision": "Bool",
+    "collectionProceeding": "Bool",
+    "monetarySanctionProceeding": "Bool",
+    "courtStayOrdered": "Bool",
+    "courtStayFirstYmd": "Nat",
+    "courtStayLastYmd": "Nat",
+    "dayYmd": "Nat"
+  },
+  "when": "insolvencyStartYmd >= 20190915 and stayInForceForRespondent and (criminalProceeding or authorityRunsProceeding or judicialReviewOfDecision) and not collectionProceeding and not (monetarySanctionProceeding and courtStayOrdered and courtStayFirstYmd <= dayYmd and dayYmd <= courtStayLastYmd)",
+  "requires": "stayInForceForRespondent and not collectionProceeding",
+  "examples": [
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": true,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": true,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": true,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240831
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": true,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240229
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": true,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": false,
+        "courtStayOrdered": true,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": false,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": true,
+        "authorityRunsProceeding": false,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": false,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": false,
+        "judicialReviewOfDecision": true,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": false,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": true,
+        "monetarySanctionProceeding": false,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": true,
+        "authorityRunsProceeding": false,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": true,
+        "monetarySanctionProceeding": false,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": false,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": false,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20230110,
+        "stayInForceForRespondent": false,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20190915,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insolvencyStartYmd": 20190914,
+        "stayInForceForRespondent": true,
+        "criminalProceeding": false,
+        "authorityRunsProceeding": true,
+        "judicialReviewOfDecision": false,
+        "collectionProceeding": false,
+        "monetarySanctionProceeding": true,
+        "courtStayOrdered": false,
+        "courtStayFirstYmd": 20240301,
+        "courtStayLastYmd": 20240831,
+        "dayYmd": 20240601
+      },
+      "supports": false
+    }
+  ]
+}
