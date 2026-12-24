@@ -1,0 +1,87 @@
+{
+  "source": "R3098661L6961:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "\"דירה\" - חדר או תא או מערכת חדרים או תאים שנועדו לשמש יחידה למגורים, או למטרה אחרת, למעט מערכת חדרים המיועדים למגורים בקיבוץ",
+  "effect": "Tests whether a room, cell or system of rooms or cells intended to serve as a unit for residence or another purpose is shown to be a dwelling (דירה) in Part 13 (mailboxes) of the Second Schedule. The definition excepts a system of rooms intended for residence in a kibbutz as item 13.00 defines a kibbutz; the rule concludes nothing for any unit intended for residence in such a kibbutz.",
+  "limits": "The text excludes only a system of rooms (מערכת חדרים) intended for residence in a kibbutz. Whether a single room or a cell used that way is also excluded is left open, and the rule claims nothing for any unit intended for residence in a kibbutz. A unit in a kibbutz intended for another purpose is not excluded. inKibbutzAsDefined means the unit is in a kibbutz or kvutza incorporated as a cooperative society under the model bylaws that the Registrar of Cooperative Societies approved for societies of that type; this is an outside judgment. intendedForResidence means the unit is intended for residence, and a unit with mixed residential and other purposes is treated as intended for residence. The other definitions in item 13.00 and the duty to install a mailbox (items 13.01 to 13.03) are not tested. The second schedule heading cites regulation 17, which is marked repealed, and no commencement or transition date for this part is stated, so current application is not decided. A false result only means this definition is not shown to be met. Provisional until a person reviews it.",
+  "facts": {
+    "termReadInPart13": "Bool",
+    "roomCellOrSystemOfRoomsOrCells": "Bool",
+    "intendedToServeAsUnit": "Bool",
+    "intendedForResidence": "Bool",
+    "inKibbutzAsDefined": "Bool"
+  },
+  "when": "termReadInPart13 and roomCellOrSystemOfRoomsOrCells and intendedToServeAsUnit and not (intendedForResidence and inKibbutzAsDefined)",
+  "requires": "not (intendedForResidence and inKibbutzAsDefined)",
+  "examples": [
+    {
+      "input": {
+        "termReadInPart13": true,
+        "roomCellOrSystemOfRoomsOrCells": true,
+        "intendedToServeAsUnit": true,
+        "intendedForResidence": true,
+        "inKibbutzAsDefined": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInPart13": true,
+        "roomCellOrSystemOfRoomsOrCells": true,
+        "intendedToServeAsUnit": true,
+        "intendedForResidence": false,
+        "inKibbutzAsDefined": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInPart13": true,
+        "roomCellOrSystemOfRoomsOrCells": true,
+        "intendedToServeAsUnit": true,
+        "intendedForResidence": false,
+        "inKibbutzAsDefined": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInPart13": true,
+        "roomCellOrSystemOfRoomsOrCells": true,
+        "intendedToServeAsUnit": true,
+        "intendedForResidence": true,
+        "inKibbutzAsDefined": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInPart13": true,
+        "roomCellOrSystemOfRoomsOrCells": true,
+        "intendedToServeAsUnit": false,
+        "intendedForResidence": true,
+        "inKibbutzAsDefined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInPart13": true,
+        "roomCellOrSystemOfRoomsOrCells": false,
+        "intendedToServeAsUnit": true,
+        "intendedForResidence": true,
+        "inKibbutzAsDefined": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInPart13": false,
+        "roomCellOrSystemOfRoomsOrCells": true,
+        "intendedToServeAsUnit": true,
+        "intendedForResidence": true,
+        "inKibbutzAsDefined": false
+      },
+      "supports": false
+    }
+  ]
+}
