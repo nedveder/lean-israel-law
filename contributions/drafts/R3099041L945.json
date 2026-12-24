@@ -1,0 +1,97 @@
+{
+  "source": "R3099041L945:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "המועצה הארצית רשאית להורות על עריכת תכנית המיתאר הארצית חלקים חלקים לפי שטחים שונים של המדינה או לפי הענינים שהם נושא התכנית, ודין כל חלק כאמור כדין תכנית המיתאר הארצית.",
+  "effect": "A part of the National Outline Plan has the same legal regime as the National Outline Plan itself. This is tested for a part prepared under the National Council's instruction to prepare that plan in parts, divided by areas of the State or by the matters that are the subject of the plan.",
+  "limits": "Same legal regime means only that the law of the National Outline Plan governs the part. It does not say that the part has been approved, published or is in force, and it does not decide its content, how parts relate to each other, or whether any step under sections 51 to 54 was taken. The National Council has a discretion whether to give the instruction, and that choice is not tested. Section 6(a)(3) bars delegating any power about a national outline plan to a Council subcommittee, so a subcommittee's instruction is not treated as the Council's. The word 'or' is read inclusively, so a division by both areas and matters counts. A division only on another basis, such as time stages, is not covered. Whether an item is one of the parts prepared under that instruction is an external judgment. Commencement and transition are not checked. False means only that this rule does not establish the status.",
+  "facts": {
+    "instructionGivenByNationalCouncil": "Bool",
+    "instructionIsToPrepareNationalOutlinePlanInParts": "Bool",
+    "partsDividedByAreasOfState": "Bool",
+    "partsDividedByPlanSubjects": "Bool",
+    "itemIsOneOfThePartsPreparedUnderThatInstruction": "Bool"
+  },
+  "when": "instructionGivenByNationalCouncil and instructionIsToPrepareNationalOutlinePlanInParts and (partsDividedByAreasOfState or partsDividedByPlanSubjects) and itemIsOneOfThePartsPreparedUnderThatInstruction",
+  "requires": "instructionGivenByNationalCouncil and (partsDividedByAreasOfState or partsDividedByPlanSubjects)",
+  "examples": [
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": true,
+        "instructionIsToPrepareNationalOutlinePlanInParts": true,
+        "partsDividedByAreasOfState": true,
+        "partsDividedByPlanSubjects": false,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": true,
+        "instructionIsToPrepareNationalOutlinePlanInParts": true,
+        "partsDividedByAreasOfState": false,
+        "partsDividedByPlanSubjects": true,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": true,
+        "instructionIsToPrepareNationalOutlinePlanInParts": true,
+        "partsDividedByAreasOfState": true,
+        "partsDividedByPlanSubjects": true,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": true,
+        "instructionIsToPrepareNationalOutlinePlanInParts": true,
+        "partsDividedByAreasOfState": false,
+        "partsDividedByPlanSubjects": false,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": false,
+        "instructionIsToPrepareNationalOutlinePlanInParts": true,
+        "partsDividedByAreasOfState": true,
+        "partsDividedByPlanSubjects": false,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": true,
+        "instructionIsToPrepareNationalOutlinePlanInParts": false,
+        "partsDividedByAreasOfState": true,
+        "partsDividedByPlanSubjects": false,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": true,
+        "instructionIsToPrepareNationalOutlinePlanInParts": true,
+        "partsDividedByAreasOfState": true,
+        "partsDividedByPlanSubjects": false,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instructionGivenByNationalCouncil": true,
+        "instructionIsToPrepareNationalOutlinePlanInParts": true,
+        "partsDividedByAreasOfState": false,
+        "partsDividedByPlanSubjects": true,
+        "itemIsOneOfThePartsPreparedUnderThatInstruction": false
+      },
+      "supports": false
+    }
+  ]
+}
