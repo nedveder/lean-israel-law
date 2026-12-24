@@ -1,0 +1,42 @@
+{
+  "source": "R3099041L777:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "כל צו לפי [[סימן זה]] יפורסם ברשומות.",
+  "effect": "An order (צו) made under Chapter B, Siman E on joint committees (ss.37–40) must be published in Reshumot, the official gazette. This tests whether a given instrument carries that duty.",
+  "limits": "Tests only when the duty arises. It does not check whether the order was published, when it must be published (s.40 sets no time), or what non-publication does to the order's validity or commencement. The orders the Siman expressly provides for are the order establishing a joint committee (s.37) and the Interior Minister's order assigning or limiting powers (s.39). Section 38 does not say that setting the composition or appointing members is done by order, so set instrumentIsOrder to true for such an act only if it was in fact made as an order. Whether an order amending or cancelling an earlier one was made under this Siman is given as a fact. Orders under other Simanim, including special planning areas (Siman D) and the Siman of Chapter C that carries the same letter, are outside this rule. Assumes the pinned version; validity of the order, commencement and transition are not checked. A false result does not mean that no other law requires publication.",
+  "facts": {
+    "instrumentIsOrder": "Bool",
+    "madeUnderJointCommitteeSiman": "Bool"
+  },
+  "when": "instrumentIsOrder and madeUnderJointCommitteeSiman",
+  "requires": "madeUnderJointCommitteeSiman",
+  "examples": [
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "madeUnderJointCommitteeSiman": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "instrumentIsOrder": true,
+        "madeUnderJointCommitteeSiman": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": false,
+        "madeUnderJointCommitteeSiman": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "instrumentIsOrder": false,
+        "madeUnderJointCommitteeSiman": false
+      },
+      "supports": false
+    }
+  ]
+}
