@@ -1,0 +1,95 @@
+{
+  "source": "R3098661L8326:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "מערכות מיזוג אוויר המותקנות באתר יעמדו בתנאי תקן ישראלי, ת\"י 1001 חלק 1 - בטיחות אש בבניינים: מערכות מיזוג אוויר ואוורור.",
+  "effect": "An air-conditioning system installed at an archaeological site or historic structure that does not meet the conditions of Israeli Standard SI 1001 part 1 does not comply with item 7.02, unless a licensing permit allows it to depart from the item.",
+  "limits": "Models only item 7.02 of the Fifth Schedule. Whether the system meets the standard is an external technical judgment; item 7.02 names no edition, and regulation 1 defines ת\"י as an Israeli Standard in its wording from time to time, which is part of that judgment. A system that is only proposed, and ventilation that is not an air-conditioning system, are not tested here. permittedToDepartFromThisItem covers a licensing authority permit allowing this system to depart from the item under regulation 57(c) of the Planning and Building (Building Licensing) Regulations, which lies outside this source and requires two filed opinions and excludes erecting a new building at the site; the validity of the permit is assumed. The exemption in item 7.01(c) is confined to item 7.01 and is not applied here. The schedule heading cites regulation 17A, which this revision shows as repealed, so current application of the schedule is a given input. No commencement or transition date is stated, including for systems installed earlier. A false result does not mean the system is lawful on other grounds.",
+  "facts": {
+    "fifthScheduleApplies": "Bool",
+    "isArchaeologicalSiteOrHistoricStructure": "Bool",
+    "isAirConditioningSystem": "Bool",
+    "systemInstalledAtThatSite": "Bool",
+    "systemMeetsSI1001Part1": "Bool",
+    "permittedToDepartFromThisItem": "Bool"
+  },
+  "when": "fifthScheduleApplies and isArchaeologicalSiteOrHistoricStructure and isAirConditioningSystem and systemInstalledAtThatSite and not systemMeetsSI1001Part1 and not permittedToDepartFromThisItem",
+  "requires": "not systemMeetsSI1001Part1",
+  "examples": [
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isAirConditioningSystem": true,
+        "systemInstalledAtThatSite": true,
+        "systemMeetsSI1001Part1": false,
+        "permittedToDepartFromThisItem": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isAirConditioningSystem": true,
+        "systemInstalledAtThatSite": true,
+        "systemMeetsSI1001Part1": true,
+        "permittedToDepartFromThisItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isAirConditioningSystem": true,
+        "systemInstalledAtThatSite": true,
+        "systemMeetsSI1001Part1": false,
+        "permittedToDepartFromThisItem": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isAirConditioningSystem": true,
+        "systemInstalledAtThatSite": false,
+        "systemMeetsSI1001Part1": false,
+        "permittedToDepartFromThisItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isAirConditioningSystem": false,
+        "systemInstalledAtThatSite": true,
+        "systemMeetsSI1001Part1": false,
+        "permittedToDepartFromThisItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "isArchaeologicalSiteOrHistoricStructure": false,
+        "isAirConditioningSystem": true,
+        "systemInstalledAtThatSite": true,
+        "systemMeetsSI1001Part1": false,
+        "permittedToDepartFromThisItem": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": false,
+        "isArchaeologicalSiteOrHistoricStructure": true,
+        "isAirConditioningSystem": true,
+        "systemInstalledAtThatSite": true,
+        "systemMeetsSI1001Part1": false,
+        "permittedToDepartFromThisItem": false
+      },
+      "supports": false
+    }
+  ]
+}
