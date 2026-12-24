@@ -1,0 +1,313 @@
+{
+  "source": "R3099035L2429:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) התעורר חשד לביצוע עבירה לפי [[פרק א|פרק א': עונשין]], רשאי חוקר -\n:: (1) לחקור כל אדם הקשור לעבירה כאמור, או שעשויות להיות לו ידיעות הנוגעות לעבירה כאמור; על חקירה לפי פסקה זו יחולו הוראות [[+|סעיפים 2]] [[ו-3 לפקודת הפרוצדורה הפלילית (עדות)]], בשינויים המחויבים;\n:: (2) לתפוס כל חפץ הקשור לעבירה כאמור; על תפיסה לפי פסקה זו יחולו הוראות [[=פקודת מעצר וחיפוש|הפרק הרביעי לפקודת סדר הדין הפלילי (מעצר וחיפוש) [נוסח חדש], התשכ\"ט-1969]] (בסעיף זה - פקודת מעצר וחיפוש), בשינויים המחויבים;\n:: (3) לבקש מבית משפט צו חיפוש לפי [[סעיף 23 לפקודת מעצר וחיפוש]] ולבצעו; על חיפוש לפי פסקה זו יחולו הוראות [[+|סעיפים 24(א)(1)]], [[+|26 עד 28]] [[ו-45 לפקודת מעצר וחיפוש]], בשינויים המחויבים.\n: (ב) על אף האמור בסעיף קטן (א), הסמכויות המנויות באותו סעיף קטן לא יהיו נתונות לחוקר לעניין עבירה של הסתרת נכס לפי [[סעיף 346(א)(1) או (2)]] שנעברה באחת או יותר מאלה:\n:: (1) באמצעות ביצוע עבירה נוספת;\n:: (2) אם הנכס המוסתר הוא רכוש אסור כמשמעותו [[בסעיף 3(א) לחוק איסור הלבנת הון, התש\"ס-2000]] - בדרך של פעולה ברכוש, כהגדרתה [[באותו חוק]], שהוא רכוש אסור.\n: (ג) אין בהוראות סעיף קטן (ב) כדי לגרוע מהוראות [[סעיף 2 לפקודת הפרוצדורה הפלילית (עדות)]].\n: (ד) חוקר לא יעשה שימוש בסמכויות הנתונות לו לפי [[פרק זה]], אלא בעת מילוי תפקידו ובהתקיים כל אלה:\n:: (1) הוא עונד באופן גלוי תג המזהה אותו ואת תפקידו;\n:: (2) יש בידו תעודת חוקר החתומה בידי השר, המעידה על תפקידו ועל סמכויותיו, שאותה יציג על פי דרישה.",
+  "effect": "Tests whether an investigator may seize an object connected to a suspected offence under section 346, given the asset-concealment exclusion in section 348(b), the conditions of use in section 348(d) and the Arrest and Search Ordinance rules that section 348(a)(2) applies to the seizure.",
+  "limits": "Only the seizure power in subsection (a)(2). Questioning (a)(1), including the saving in subsection (c) of section 2 of the Criminal Procedure (Testimony) Ordinance, and search (a)(3) are not modelled. All inputs concern one suspected offence, one object, one investigator and one proceeding. incorporatedSeizureRulesMet means that this seizure of this object meets every condition of chapter four of the Arrest and Search Ordinance as applied with the necessary changes, including any court order required for it. That chapter is not in the pinned source, its conditions are not tested and which changes are necessary is open; when in doubt the input is false. The appointment input means a valid section 347 appointment, including the section 347(b) conditions, that grants this power. proceedingStartYmd is the day the insolvency proceeding concerning the debtor, in which the offence is suspected, began. The law applies to proceedings begun from 15.9.2019 (computed from section 373(a)), and section 373(b) keeps proceedings pending before then under the old law. A suspected act before 15.9.2019 is also left unsupported. Dates are existing calendar dates in the form YYYYMMDD. The text removes the power for concealment committed in the listed ways; this rule also claims nothing when that is only suspected. prohibitedAssetHiddenByActionInProhibitedProperty is the whole of section 348(b)(2): the hidden asset is prohibited property and the concealment was by an action in property that is prohibited property. ministerCertificateHeldAndShownIfDemanded is false when the investigator lacks a certificate signed by the Minister or does not show it on demand, although the text does not say what follows from a refusal. Other limits on the power from other law are not checked.",
+  "facts": {
+    "suspicionOfSection346Offence": "Bool",
+    "proceedingStartYmd": "Nat",
+    "suspectedActYmd": "Nat",
+    "appointedUnder347WithSeizurePower": "Bool",
+    "objectConnectedToThatOffence": "Bool",
+    "incorporatedSeizureRulesMet": "Bool",
+    "concealmentUnder346a1or2": "Bool",
+    "byAdditionalOffence": "Bool",
+    "prohibitedAssetHiddenByActionInProhibitedProperty": "Bool",
+    "actingInRole": "Bool",
+    "openlyWearsIdTag": "Bool",
+    "ministerCertificateHeldAndShownIfDemanded": "Bool"
+  },
+  "when": "suspicionOfSection346Offence and proceedingStartYmd >= 20190915 and suspectedActYmd >= 20190915 and appointedUnder347WithSeizurePower and objectConnectedToThatOffence and incorporatedSeizureRulesMet and not (concealmentUnder346a1or2 and (byAdditionalOffence or prohibitedAssetHiddenByActionInProhibitedProperty)) and actingInRole and openlyWearsIdTag and ministerCertificateHeldAndShownIfDemanded",
+  "requires": "proceedingStartYmd >= 20190915 and incorporatedSeizureRulesMet and actingInRole and openlyWearsIdTag and ministerCertificateHeldAndShownIfDemanded and not (concealmentUnder346a1or2 and byAdditionalOffence)",
+  "examples": [
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20190915,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20190914,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": false,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": false,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": false,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": true,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": true,
+        "byAdditionalOffence": true,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": true,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": true,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": true,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": true,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": false,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": false,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20190914,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20190915,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": true,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suspicionOfSection346Offence": true,
+        "proceedingStartYmd": 20210101,
+        "suspectedActYmd": 20240310,
+        "appointedUnder347WithSeizurePower": true,
+        "objectConnectedToThatOffence": true,
+        "incorporatedSeizureRulesMet": false,
+        "concealmentUnder346a1or2": false,
+        "byAdditionalOffence": false,
+        "prohibitedAssetHiddenByActionInProhibitedProperty": false,
+        "actingInRole": true,
+        "openlyWearsIdTag": true,
+        "ministerCertificateHeldAndShownIfDemanded": true
+      },
+      "supports": false
+    }
+  ]
+}
