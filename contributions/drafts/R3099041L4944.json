@@ -1,0 +1,296 @@
+{
+  "source": "R3099041L4944:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "חלה השבחה במקרקעין, בין מחמת הרחבתן של זכויות הניצול בהם ובין בדרך אחרת, ישלם בעלם היטל השבחה לפי האמור [[בתוספת זו]] (להלן – היטל); היו המקרקעין מוחכרים לדורות, ישלם החוכר את ההיטל; היטל בעקבות אישור תכנית יחול על מקרקעין הנמצאים בתחום התכנית או הגובלים עמו בלבד.",
+  "effect": "Tests whether a given person is the one who must pay the betterment levy for a given betterment of land under Third Schedule §2(א): the long-term lessee where the land is leased for generations, and otherwise the owner. A levy that follows approval of a plan reaches only land inside or bordering the plan area, and listed statutory exclusions block the result.",
+  "limits": "Covers only who bears the levy under §2(א), not the amount, rate, valuation, payment date (§7) or subsections (ב) and (ג). All inputs describe one betterment of one piece of land and the person's position when it arose; the text does not itself fix that date. roseFromApprovalOfSchedulePlan means the value rose because a 'תכנית' as defined in §1(א) was approved: a local outline or detailed plan, not a comprehensive plan, and not an overall urban-renewal plan as to lots where it allows no permit without a further plan. Whether a comprehensive plan that does allow a permit counts is open, so it is not counted. planIsOilApprovalOrDiagramUnderSection255kaA means the plan relied on is the Finance Minister's approval under section 255טו(א) or (ב), or a diagram (תשריט) approved under section 255טז; section 255כא(א) says neither gives rise to a levy, although they are otherwise treated as detailed plans. preservationReversalExemptionNotRuledOut concerns Fourth Schedule item 8(ב): the betterment comes from changing or cancelling a preservation plan, compensation as in item 8(א) was not paid, the property returned to its designation under the earlier plan, and this person held a right in it both when the preservation plan was approved and when it was changed or cancelled. Set it also when compensation was only partly paid, which the text does not settle. roseFromReliefOrNonConformingUse covers a relief or a permitted non-conforming use; the plan conditions are not applied to it. Test separate causes separately. A long-term lease has its Land Law meaning, and for land managed under the Israel Land Authority Law includes an unregistered long-lease transaction (section 259(ד)(1)). whollyRelievedUnderSection19 means section 19 leaves no levy payable on any part of this betterment; partial relief is not modelled. replacedBySection21Agreement means the payments agreement of Third Schedule §21 applies instead of the levy. deadSeaConcessionaireInConcessionArea means this person holds the Dead Sea concession and the land is in the concession area, where section 255יב excludes the levy chapter. commonPropertyAttachableToAnothersApartment means shared-house common property that by its nature can be attached to a particular apartment that is not this person's, so §11(ב) puts the levy on that apartment's owner alone. A partner owes only the proportionate share (§11(א)). Commencement and transition of the Schedule and its amendments are not checked. A false result does not show that no one owes a levy.",
+  "facts": {
+    "roseFromApprovalOfSchedulePlan": "Bool",
+    "roseFromReliefOrNonConformingUse": "Bool",
+    "landInsideOrBorderingPlanArea": "Bool",
+    "planIsOilApprovalOrDiagramUnderSection255kaA": "Bool",
+    "preservationReversalExemptionNotRuledOut": "Bool",
+    "landLeasedForGenerations": "Bool",
+    "personIsLongTermLessee": "Bool",
+    "personIsOwner": "Bool",
+    "whollyRelievedUnderSection19": "Bool",
+    "replacedBySection21Agreement": "Bool",
+    "deadSeaConcessionaireInConcessionArea": "Bool",
+    "commonPropertyAttachableToAnothersApartment": "Bool"
+  },
+  "when": "(roseFromReliefOrNonConformingUse or (roseFromApprovalOfSchedulePlan and landInsideOrBorderingPlanArea and not planIsOilApprovalOrDiagramUnderSection255kaA and not preservationReversalExemptionNotRuledOut)) and ((landLeasedForGenerations and personIsLongTermLessee) or (not landLeasedForGenerations and personIsOwner)) and not whollyRelievedUnderSection19 and not replacedBySection21Agreement and not deadSeaConcessionaireInConcessionArea and not commonPropertyAttachableToAnothersApartment",
+  "requires": "(not landLeasedForGenerations or personIsLongTermLessee) and (roseFromReliefOrNonConformingUse or landInsideOrBorderingPlanArea)",
+  "examples": [
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": true,
+        "personIsLongTermLessee": true,
+        "personIsOwner": false,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": true,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": false,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": true,
+        "personIsOwner": false,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": true,
+        "personIsLongTermLessee": false,
+        "personIsOwner": false,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": false,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": false,
+        "roseFromReliefOrNonConformingUse": true,
+        "landInsideOrBorderingPlanArea": false,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": false,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": true,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": true,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": true,
+        "landLeasedForGenerations": true,
+        "personIsLongTermLessee": true,
+        "personIsOwner": false,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": true,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": true,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": true,
+        "commonPropertyAttachableToAnothersApartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roseFromApprovalOfSchedulePlan": true,
+        "roseFromReliefOrNonConformingUse": false,
+        "landInsideOrBorderingPlanArea": true,
+        "planIsOilApprovalOrDiagramUnderSection255kaA": false,
+        "preservationReversalExemptionNotRuledOut": false,
+        "landLeasedForGenerations": false,
+        "personIsLongTermLessee": false,
+        "personIsOwner": true,
+        "whollyRelievedUnderSection19": false,
+        "replacedBySection21Agreement": false,
+        "deadSeaConcessionaireInConcessionArea": false,
+        "commonPropertyAttachableToAnothersApartment": true
+      },
+      "supports": false
+    }
+  ]
+}
