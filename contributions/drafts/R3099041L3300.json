@@ -1,0 +1,232 @@
+{
+  "source": "R3099041L3300:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "אך לא ייכנס לבנין המשמש למעשה בית מגורים ללא הסכמת תופשו אלא בשעות היום ולאחר שמסר לו הודעה בכתב שלושה ימים מראש",
+  "effect": "Section 174(a) supports an authorised person's entry, to prevent flight obstacles and at a reasonable time, into a building actually used as a dwelling if its occupant consents. Without consent the entry must be in daytime, after written notice was given to that occupant the required number of days ahead.",
+  "limits": "Covers only entry into a building actually used as a dwelling. Entry to other land, including the cranes and lifts named in section 174(f), is not decided here. Also not modelled are acts or arrangements after entry, instructions under 174(c), the offence in 174(b), permit duties under 174(e) and compensation under section 176. Whether the person was authorised by the minister the matter requires, the purpose, a reasonable time, actual residential use, daytime and consent are external judgments about the same entry, building and occupant. Days are numbered consecutively. requiredNoticeDays is the effective gap between the notice day and the earliest entry day. It is at least three and is supplied larger if the applicable counting rules, such as clear days or rest days, require it. Reads the consent exception as lifting both daytime and notice, but not the general reasonable-time condition. Other laws, including aviation law, are not checked. A failed test leaves other grounds open.",
+  "facts": {
+    "authorisedByCompetentMinister": "Bool",
+    "entryToPreventFlightObstacles": "Bool",
+    "atReasonableTime": "Bool",
+    "buildingActuallyUsedAsDwelling": "Bool",
+    "occupantConsented": "Bool",
+    "entryInDaytime": "Bool",
+    "writtenNoticeGivenToOccupant": "Bool",
+    "noticeDay": "Nat",
+    "entryDay": "Nat",
+    "requiredNoticeDays": "Nat"
+  },
+  "when": "authorisedByCompetentMinister and entryToPreventFlightObstacles and atReasonableTime and buildingActuallyUsedAsDwelling and (occupantConsented or (entryInDaytime and writtenNoticeGivenToOccupant and requiredNoticeDays >= 3 and noticeDay + requiredNoticeDays <= entryDay))",
+  "requires": "occupantConsented or (entryInDaytime and writtenNoticeGivenToOccupant and noticeDay + 3 <= entryDay)",
+  "examples": [
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 12,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 20,
+        "requiredNoticeDays": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 9,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": false,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": false,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 14,
+        "requiredNoticeDays": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": false,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 12,
+        "requiredNoticeDays": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": true,
+        "entryInDaytime": false,
+        "writtenNoticeGivenToOccupant": false,
+        "noticeDay": 0,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": false,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": true,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": false,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": true,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": false,
+        "buildingActuallyUsedAsDwelling": true,
+        "occupantConsented": true,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisedByCompetentMinister": true,
+        "entryToPreventFlightObstacles": true,
+        "atReasonableTime": true,
+        "buildingActuallyUsedAsDwelling": false,
+        "occupantConsented": true,
+        "entryInDaytime": true,
+        "writtenNoticeGivenToOccupant": true,
+        "noticeDay": 10,
+        "entryDay": 13,
+        "requiredNoticeDays": 3
+      },
+      "supports": false
+    }
+  ]
+}
