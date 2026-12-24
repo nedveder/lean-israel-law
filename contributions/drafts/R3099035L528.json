@@ -1,0 +1,187 @@
+{
+  "source": "R3099035L528:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (ב) סיפק ספק תשתיות לתאגיד שירותי תשתית, לרבות מכוח חוזה קיים, ערב מתן צו לפתיחת הליכים לגבי התאגיד, או בסמוך לפני המועד האמור גם אם הפסיק לספקם, והיה התאגיד לתאגיד בהפעלה, ימשיך ספק התשתיות לספק את שירותי התשתית לתאגיד.\n: (ג) הספקת שירותי התשתית כאמור בסעיף קטן (ב) תהיה בתמורה, בתנאי התשלום ובתנאי ההספקה שהיו נהוגים בין הצדדים או כפי שיורה בית המשפט, והכול בהתאם להוראות הדין החלות על תנאי התשלום וההספקה של שירותי התשתית, ובלבד שהתמורה לא תכלול תמורה בעד שירותי תשתית שסופקו לתאגיד לפני מתן הצו לפתיחת הליכים.\n: (ד) על אף האמור בסעיף קטן (ב), בית המשפט רשאי להתיר לספק תשתיות שלא לספק לתאגיד בהפעלה את שירותי התשתית אם שוכנע כי המשך הספקתם אינו דרוש לשם שיקומו הכלכלי של התאגיד.\n: (ה) לא שולמה לספק התשתיות תמורה בהתאם להוראות סעיף קטן (ג) בעד שירותי תשתית שסיפק לתאגיד בהפעלה לאחר מתן הצו לפתיחת הליכים או שוכנע בית המשפט כי יש חשש סביר שהתמורה לא תשולם בהתאם להוראות הסעיף הקטן האמור, רשאי בית המשפט לקבוע דרכים להבטחת תשלום התמורה כאמור, ובכלל זה מתן ערובה, ובאין דרכים כאמור - להתיר לספק התשתיות שלא לספק את שירותי התשתית.",
+  "effect": "נבדק אם ספק תשתיות חייב להמשיך לספק לתאגיד בהפעלה חשמל, מים או שירות תשתית אחר שקבע השר, שסיפק לו ערב המועד הקובע של הצו לפתיחת הליכים או בסמוך לפניו, כל עוד התאגיד בהפעלה ובית המשפט לא התיר לספק לחדול.",
+  "limits": "כל העובדות מתייחסות לאותו ספק, שירות, תאגיד והליך. ההליך הוא לפי חוק זה והחל ב-15.9.2019 או אחריו (סעיף 373), ומועד תחילתו ניתן בצורת YYYYMMDD. corporationInOperationUnder57aAtSupplyTime פירושו שבמועד האספקה הנדונה התאגיד הוא תאגיד בהפעלה לפי סעיף 57(א): הצו הורה על הפעלתו, וההפעלה לא הסתיימה - לא בצו להפסקתה ולפירוק (סעיף 94), לא בתום תקופת ההפעלה (סעיף 23(ב)), לא באישור תכנית לשיקום כלכלי ולא בדרך אחרת. \"ערב\" ו\"בסמוך לפני\" הם הכרעות חיצוניות הנמדדות ביחס למועד הקובע: יום מתן הצו לפתיחת הליכים, ואם ניתן קודם לכן סעד זמני של איסור פירעון והקפאת הליכים (סעיף 20(א)(3)(ג)), או צו עיכוב הליכים זמני שסעיף 319כח(ב)(1) חל עליו - יום מתן אותו סעד או צו. מי שהתחיל לספק רק אחרי המועד הקובע אינו נתמך. ספק שהפסיק לספק בסמוך לפני המועד הקובע אינו יוצא בשל כך מהכלל. לא נבדק אם השר קבע בפועל שירותי תשתית נוספים. לפי 77(ג) האספקה היא בתמורה, בתנאים שנהגו או שיורה בית המשפט ובכפוף לדין, והתמורה אינה כוללת אספקה שקדמה לצו; תנאים אלה והוראות דין אחר בדבר ניתוק אינם נבדקים. אי-תשלום או חשש לאי-תשלום אינם מסירים כאן את החובה בלי היתר לפי 77(ה). תאגיד בהפעלה זמנית (סעיפים 24 ו-57(ב)), החלת הוראות ההפעלה בתקופת סעד זמני (סעיף 20(א)(3)(ב)), הפעלה בפירוק (סעיף 97(ב)), עסקו של יחיד (157(ג)) והסדר חוב (319יא(5)) אינם ממודלים. תשובה שלילית אינה פוטרת את הספק מכוח חוזה או דין אחר.",
+  "facts": {
+    "proceedingStartYmd": "Nat",
+    "corporationInOperationUnder57aAtSupplyTime": "Bool",
+    "supplierBusinessIsInfrastructureServices": "Bool",
+    "serviceIsElectricity": "Bool",
+    "serviceIsWater": "Bool",
+    "serviceDesignatedByMinister": "Bool",
+    "suppliedItToCorporationOnEveOfEffectiveOrderDay": "Bool",
+    "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": "Bool",
+    "courtPermittedStopAsNotNeeded77d": "Bool",
+    "courtPermittedStopForPayment77e": "Bool"
+  },
+  "when": "proceedingStartYmd >= 20190915 and corporationInOperationUnder57aAtSupplyTime and supplierBusinessIsInfrastructureServices and (serviceIsElectricity or serviceIsWater or serviceDesignatedByMinister) and (suppliedItToCorporationOnEveOfEffectiveOrderDay or suppliedItToCorporationShortlyBeforeEffectiveOrderDay) and not courtPermittedStopAsNotNeeded77d and not courtPermittedStopForPayment77e",
+  "requires": "corporationInOperationUnder57aAtSupplyTime and (suppliedItToCorporationOnEveOfEffectiveOrderDay or suppliedItToCorporationShortlyBeforeEffectiveOrderDay) and not courtPermittedStopAsNotNeeded77d and not courtPermittedStopForPayment77e",
+  "examples": [
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": false,
+        "serviceIsWater": true,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": false,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": true,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": false,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": true,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": false,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": false,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": false,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": false,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": true,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20250105,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190915,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190914,
+        "corporationInOperationUnder57aAtSupplyTime": true,
+        "supplierBusinessIsInfrastructureServices": true,
+        "serviceIsElectricity": true,
+        "serviceIsWater": false,
+        "serviceDesignatedByMinister": false,
+        "suppliedItToCorporationOnEveOfEffectiveOrderDay": true,
+        "suppliedItToCorporationShortlyBeforeEffectiveOrderDay": false,
+        "courtPermittedStopAsNotNeeded77d": false,
+        "courtPermittedStopForPayment77e": false
+      },
+      "supports": false
+    }
+  ]
+}

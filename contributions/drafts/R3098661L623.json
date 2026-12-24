@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L623:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "אם בריאותם של בני-אדם המשתמשים בבנין או בחלק ממנו עלולה להיפגע מחמת ריבוי עשן, אבק, גזים, אדים, ריחות מרעילים או רעלים אחרים כיוצא באלה או אם שוכנע המהנדס, כי מטעמי תכנון או הנדסה לא ניתן בנסיבות הענין לקיים לגבי הבנין או חלק ממנו את הוראות [[$ פרק זה חלק זה לתוספת|סימנים ג']] [[סימן ד פרק זה חלק זה לתוספת|ו-ד' לחלק זה]], תותקן בו או בחלק ממנו, לפי הענין, מערכת איוור מלאכותית.",
+  "effect": "A building or part of one does not meet item 2.60(a) if it has no artificial ventilation system although its users' health may be harmed by an abundance of smoke, dust, gases, vapours, toxic odours or other similar poisons. It also does not meet it if it has no such system although the engineer is satisfied that, for planning or engineering reasons, simanim C and D of this part cannot be met there.",
+  "limits": "Tests only the installation duty of 2.60(a). Not tested: the standard SI 1001 part 1 for a mechanical system (2.60(b)), air change rates (2.61) and the damper conditions (2.62), so an installed system may still fail those. All inputs concern the same building or part. The first input means that users' health may be harmed by an abundance of the pollutants the item lists or similar poisons, not by any health risk. Whether health may be harmed, and which part needs the system, are external judgments. The engineer is the local committee engineer as defined in regulation 1, and the input records that the engineer is actually satisfied in the words of the item. The text does not settle whether being unable to meet only one of simanim C and D is enough. Whether this part of the second schedule applies is an input: the schedule heading cites regulation 17, which this revision shows as repealed. Item 2.02 keeps the trades and industries regulations in force, which may add duties. Commencement of amendments is not checked. is5412GovernsMobileHomeVentilation means a temporary mobile residential building for which Israeli Standard 5412 part 1 has its own provision on this ventilation matter; item 19.02 puts that standard ahead of this schedule, so the rule then claims nothing. A failed test does not show compliance.",
+  "facts": {
+    "partApplies": "Bool",
+    "is5412GovernsMobileHomeVentilation": "Bool",
+    "healthRiskFromListedPollutants": "Bool",
+    "engineerSatisfiedSimanimCDCannotBeMet": "Bool",
+    "artificialVentilationInstalledThere": "Bool"
+  },
+  "when": "partApplies and not is5412GovernsMobileHomeVentilation and (healthRiskFromListedPollutants or engineerSatisfiedSimanimCDCannotBeMet) and not artificialVentilationInstalledThere",
+  "requires": "not artificialVentilationInstalledThere",
+  "examples": [
+    {
+      "input": {
+        "partApplies": true,
+        "is5412GovernsMobileHomeVentilation": false,
+        "healthRiskFromListedPollutants": true,
+        "engineerSatisfiedSimanimCDCannotBeMet": false,
+        "artificialVentilationInstalledThere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partApplies": true,
+        "is5412GovernsMobileHomeVentilation": false,
+        "healthRiskFromListedPollutants": false,
+        "engineerSatisfiedSimanimCDCannotBeMet": true,
+        "artificialVentilationInstalledThere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partApplies": true,
+        "is5412GovernsMobileHomeVentilation": false,
+        "healthRiskFromListedPollutants": true,
+        "engineerSatisfiedSimanimCDCannotBeMet": true,
+        "artificialVentilationInstalledThere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partApplies": true,
+        "is5412GovernsMobileHomeVentilation": false,
+        "healthRiskFromListedPollutants": true,
+        "engineerSatisfiedSimanimCDCannotBeMet": false,
+        "artificialVentilationInstalledThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partApplies": true,
+        "is5412GovernsMobileHomeVentilation": false,
+        "healthRiskFromListedPollutants": false,
+        "engineerSatisfiedSimanimCDCannotBeMet": true,
+        "artificialVentilationInstalledThere": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partApplies": true,
+        "is5412GovernsMobileHomeVentilation": false,
+        "healthRiskFromListedPollutants": false,
+        "engineerSatisfiedSimanimCDCannotBeMet": false,
+        "artificialVentilationInstalledThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partApplies": false,
+        "is5412GovernsMobileHomeVentilation": false,
+        "healthRiskFromListedPollutants": true,
+        "engineerSatisfiedSimanimCDCannotBeMet": true,
+        "artificialVentilationInstalledThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partApplies": true,
+        "is5412GovernsMobileHomeVentilation": true,
+        "healthRiskFromListedPollutants": true,
+        "engineerSatisfiedSimanimCDCannotBeMet": false,
+        "artificialVentilationInstalledThere": false
+      },
+      "supports": false
+    }
+  ]
+}

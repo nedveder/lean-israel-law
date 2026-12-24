@@ -1,0 +1,87 @@
+{
+  "source": "R3099035L305:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": בית המשפט רשאי למנות את הממונה לנאמן אם מצא כי יש עניין ציבורי בכך.",
+  "effect": "נבדק אם בית המשפט, כשהוא ממנה נאמן בהליך חדלות פירעון של תאגיד, רשאי למנות את הממונה לנאמן משום שמצא כי יש עניין ציבורי בכך.",
+  "limits": "זו רשות ולא חובה, ואם קיים עניין ציבורי מכריע בית המשפט. partBCorporateProceeding פירושו הליך לפי חלק ב' לגבי תאגיד כהגדרתו בסעיף 4 (או גוף שהוראות אלה הוחלו עליו בצו לפי סעיף 354), שתנאי הזיקה שבסעיף 5(ב) מתקיימים בו. courtAtTrusteeAppointmentOccasion פירושו שבאותו הליך בית המשפט ממנה עתה נאמן באחד מאלה: עם מתן הצו לפתיחת הליכים (סעיף 33(א)), נאמן זמני כסעד זמני (סעיף 20(א)(2) או (3)(א)), נאמן זמני לאחר הצו כשלא ניתן למנות את הנאמן (סעיף 34), או אחר במקום נאמן שמשרתו התפנתה (סעיף 55(ג)). הגשת בקשה בלבד, בלי אחד מאלה, אינה נתמכת. ליחיד ממנה הממונה את הנאמן לפי סעיף 125, והכלל אינו חל. סייג ניגוד העניינים שבסעיף 33(ד) נקרא בזהירות כחל גם על מינוי הממונה, ותפקידיו הרגילים של הממונה, ובכלל זה הפיקוח על נאמנים, אינם נחשבים כשלעצמם לניגוד כזה. שתי הקריאות טעונות בדיקה אנושית. תאריך תחילת ההליך ניתן כתאריך קיים בצורת YYYYMMDD, ויום התחילה 15.9.2019 חושב מ-18 חודשים מפרסום החוק לפי סעיף 373(א). זימון הממונה לדיון לפי סעיף 270(ב), מינוי נאמנים נוספים ומינוי לפי סעיף 36 אינם נבדקים. תוצאה שלילית אינה קובעת מי ימונה לנאמן.",
+  "facts": {
+    "partBCorporateProceeding": "Bool",
+    "proceedingStartYmd": "Nat",
+    "courtAtTrusteeAppointmentOccasion": "Bool",
+    "courtFoundPublicInterest": "Bool",
+    "commissionerConflictRisk": "Bool"
+  },
+  "when": "partBCorporateProceeding and proceedingStartYmd >= 20190915 and courtAtTrusteeAppointmentOccasion and courtFoundPublicInterest and not commissionerConflictRisk",
+  "requires": "courtAtTrusteeAppointmentOccasion and courtFoundPublicInterest",
+  "examples": [
+    {
+      "input": {
+        "partBCorporateProceeding": true,
+        "proceedingStartYmd": 20210310,
+        "courtAtTrusteeAppointmentOccasion": true,
+        "courtFoundPublicInterest": true,
+        "commissionerConflictRisk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partBCorporateProceeding": true,
+        "proceedingStartYmd": 20210310,
+        "courtAtTrusteeAppointmentOccasion": false,
+        "courtFoundPublicInterest": true,
+        "commissionerConflictRisk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partBCorporateProceeding": true,
+        "proceedingStartYmd": 20210310,
+        "courtAtTrusteeAppointmentOccasion": true,
+        "courtFoundPublicInterest": false,
+        "commissionerConflictRisk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partBCorporateProceeding": true,
+        "proceedingStartYmd": 20210310,
+        "courtAtTrusteeAppointmentOccasion": true,
+        "courtFoundPublicInterest": true,
+        "commissionerConflictRisk": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partBCorporateProceeding": false,
+        "proceedingStartYmd": 20210310,
+        "courtAtTrusteeAppointmentOccasion": true,
+        "courtFoundPublicInterest": true,
+        "commissionerConflictRisk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partBCorporateProceeding": true,
+        "proceedingStartYmd": 20190915,
+        "courtAtTrusteeAppointmentOccasion": true,
+        "courtFoundPublicInterest": true,
+        "commissionerConflictRisk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partBCorporateProceeding": true,
+        "proceedingStartYmd": 20190914,
+        "courtAtTrusteeAppointmentOccasion": true,
+        "courtFoundPublicInterest": true,
+        "commissionerConflictRisk": false
+      },
+      "supports": false
+    }
+  ]
+}

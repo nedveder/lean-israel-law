@@ -1,0 +1,245 @@
+{
+  "source": "R3099035L226:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "הוגשה בקשה לצו לפתיחת הליכים לגבי תאגיד והיה תלוי ועומד באותה השעה הליך נגד התאגיד בבית משפט או בבית הדין לעבודה, רשאים התאגיד או נושה לבקש את עיכוב ההליך עד להחלטה בבקשה",
+  "effect": "נבדק אם התאגיד או נושה שלו רשאים לבקש לעכב, עד להחלטה בבקשה לצו לפתיחת הליכים, הליך שאינו פלילי או מינהלי שהיה תלוי ועומד נגד התאגיד בבית משפט או בבית הדין לעבודה בעת הגשת אותה בקשה.",
+  "limits": "\"תאגיד\" כהגדרתו בסעיף 4: חברה, למעט חברה לתועלת הציבור, או שותפות (statutoryCorporation); לגבי עמותה או חברה לתועלת הציבור הכלל אינו טוען דבר. openingApplicationFiledUnderThisLaw - הוגשה לגבי אותו תאגיד בקשה לצו לפי חוק זה, בידי כל מי שרשאי להגישה (סעיף 6), ולא רק בידי התאגיד עצמו. תחילת החוק היא 15.9.2019 (חישוב לפי סעיף 373(א)); בקשות והליכים לפי הדין הקודם, ובכלל זה אלה שהיו תלויים ועומדים ביום התחילה, אינם מכוסים (סעיף 373(ב)). נבדקת הזכות להגיש בקשה לעיכוב בלבד; אין הכרעה אם יינתן עיכוב, ושיקולי סעיף 20(ב) אינם נבחנים. בית המשפט שידון בבקשה לפי סעיף קטן (ב) נבחן בנפרד. הזיקה לישראל נבחנת לפי סעיף 5(ב) ביום הגשת הבקשה לצו; סעיף 22 אינו מזכיר אותה, והדרישה לה כאן היא צמצום זהיר. סיווג ההליך כפלילי או מינהלי (ובכלל זה ביקורת שיפוטית לפי הגדרת סעיף 4) וסיווג המבקש כנושה נתונים. הליך שנפתח לאחר הגשת הבקשה, הליך נגד אדם אחר, הליכי גבייה מחוץ לבית משפט, בית דין אחר ובוררות אינם מוכרעים. החלה על יחיד היא לפי סעיף 120 ואינה מכוסה.",
+  "facts": {
+    "openingApplicationFiledUnderThisLaw": "Bool",
+    "statutoryCorporation": "Bool",
+    "israeliConnectionUnderSection5": "Bool",
+    "openingApplicationUndecided": "Bool",
+    "proceedingAgainstThatCorporation": "Bool",
+    "pendingWhenApplicationFiled": "Bool",
+    "proceedingStillPending": "Bool",
+    "beforeCourtOrLabourCourt": "Bool",
+    "criminalProceeding": "Bool",
+    "administrativeProceeding": "Bool",
+    "requesterIsThatCorporation": "Bool",
+    "requesterIsItsCreditor": "Bool"
+  },
+  "when": "openingApplicationFiledUnderThisLaw and statutoryCorporation and israeliConnectionUnderSection5 and openingApplicationUndecided and proceedingAgainstThatCorporation and pendingWhenApplicationFiled and proceedingStillPending and beforeCourtOrLabourCourt and not criminalProceeding and not administrativeProceeding and (requesterIsThatCorporation or requesterIsItsCreditor)",
+  "requires": "not criminalProceeding and not administrativeProceeding",
+  "examples": [
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": false,
+        "requesterIsItsCreditor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": false,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": true,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": true,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": false,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": false,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": false,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": false,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": false,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": false,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": true,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": false,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "openingApplicationFiledUnderThisLaw": true,
+        "statutoryCorporation": false,
+        "israeliConnectionUnderSection5": true,
+        "openingApplicationUndecided": true,
+        "proceedingAgainstThatCorporation": true,
+        "pendingWhenApplicationFiled": true,
+        "proceedingStillPending": true,
+        "beforeCourtOrLabourCourt": true,
+        "criminalProceeding": false,
+        "administrativeProceeding": false,
+        "requesterIsThatCorporation": true,
+        "requesterIsItsCreditor": false
+      },
+      "supports": false
+    }
+  ]
+}
