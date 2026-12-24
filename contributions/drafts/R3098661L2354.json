@@ -1,0 +1,247 @@
+{
+  "source": "R3098661L2354:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "הותקנו בבניין מתזים, יותקנו מתזים במוצא בטוח במקומות כמפורט להלן בלבד:",
+  "effect": "In a building with sprinklers, item 3.4.3.2 requires a sprinkler at a spot in a safe exit that is at the bottom level or the top-level ceiling of a protected stairwell, on a side of a horizontal exit, or in a protected corridor. No duty under this item arises in an external stair system, an open protected corridor or a protected roof.",
+  "limits": "Tests only item 3.4.3.2, for one spot in one building. 'itemApplies' means that this item, as worded in this revision (amendment תשפ\"ד-2), governs the building's permit application; commencement and transition provisions are not checked. Sprinklers are the automatic water system of item 3.4.1.1, installed by duty or voluntarily; another extinguishing system is not counted. The text is read literally, so sprinklers anywhere in the building trigger paragraph (א), and whether a partial installation should do so is for a reviewer. A horizontal exit needs sprinklers on both sides; each side is tested as its own spot. Classifying the spot is an external judgment under the statutory definitions; a protected roof is one that meets chapter B sign 8. Whether 'בלבד' also forbids sprinklers elsewhere in a safe exit is left open: a false result does not mean that a sprinkler is forbidden or that no other provision requires one. Sprinkler number, design, ת\"י 1596 and the flow sensor are not tested.",
+  "facts": {
+    "itemApplies": "Bool",
+    "sprinklersInstalled": "Bool",
+    "inProtectedStairwell": "Bool",
+    "atStairwellBottomLevel": "Bool",
+    "atStairwellTopLevelCeiling": "Bool",
+    "atSideOfHorizontalExit": "Bool",
+    "inProtectedCorridor": "Bool",
+    "inExternalStairSystem": "Bool",
+    "inOpenProtectedCorridor": "Bool",
+    "onProtectedRoof": "Bool"
+  },
+  "when": "itemApplies and sprinklersInstalled and ((inProtectedStairwell and (atStairwellBottomLevel or atStairwellTopLevelCeiling)) or atSideOfHorizontalExit or inProtectedCorridor) and not (inExternalStairSystem or inOpenProtectedCorridor or onProtectedRoof)",
+  "requires": "sprinklersInstalled and not (inExternalStairSystem or inOpenProtectedCorridor or onProtectedRoof)",
+  "examples": [
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": true,
+        "atStairwellBottomLevel": true,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": true,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": true,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": true,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": true,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": true,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": true,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": true,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": true,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": true,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": true,
+        "atStairwellBottomLevel": true,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": true,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": true,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": true,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": true,
+        "inProtectedCorridor": false,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": true,
+        "sprinklersInstalled": false,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": true,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemApplies": false,
+        "sprinklersInstalled": true,
+        "inProtectedStairwell": false,
+        "atStairwellBottomLevel": false,
+        "atStairwellTopLevelCeiling": false,
+        "atSideOfHorizontalExit": false,
+        "inProtectedCorridor": true,
+        "inExternalStairSystem": false,
+        "inOpenProtectedCorridor": false,
+        "onProtectedRoof": false
+      },
+      "supports": false
+    }
+  ]
+}

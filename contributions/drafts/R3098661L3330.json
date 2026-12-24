@@ -1,0 +1,115 @@
+{
+  "source": "R3098661L3330:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": ": במדרגות ובחדרי מדרגות יתקיימו הדרישות המופיעות [[$ חלק זה לתוספת|בסימן ב' לפרק ב']] זולת אם נאמר אחרת [[$ פרק זה חלק זה לתוספת|בסימן זה]].",
+  "effect": "In a residential building that chapter ח' governs, a requirement of chapter ב siman ב of Part C (items 3.2.2.x) applies to a stair or stairwell that is part of a means of egress only where the requirement's own terms reach that stair, and unless this siman or another provision says otherwise for that requirement and stair.",
+  "limits": "Item 3.2.2.1 applies siman ב to stairs and stairwells that are part of a means of egress. Item 3.8.5.1 does not repeat that condition, and whether it also reaches other stairs in a residential building is left open. Escalators, also covered by siman ב, are not named in 3.8.5.1. Contrary rules in this siman include 3.8.5.2 and 3.8.5.5 to 3.8.5.7. Item 3.8.2.1 lets any other item of chapter ח say otherwise (for example the lift-retrofit and added-floor simanim), and chapter י relaxes some requirements for changes of use to a hotel or student dorms. Whether such a rule reaches the tested requirement is an outside judgment. requirementOwnTermsCoverThisStair is an outside input, because the 3.2.2 items have their own scope: for example the 0.80 m width of 3.2.2.2(1) is for stairs inside a dwelling, 3.2.2.5(c) is for a public building without a lift, 3.2.2.12 is for external stairs, and 3.2.2.21 and 3.2.2.24 concern spiral or alternating-tread stairs and escape ladders. Protected stairwells (3.8.6) and external stairs (3.8.7) have their own cross-references and are not tested. Compliance with the requirement itself is not tested. chapterHGovernsBuilding is an outside input for whether chapter ח' of Part C governs the building at all, including that it is a residential building. The staged source gives no commencement or transition date for the תשס\"ח-5 amendment, and for a temporary mobile dwelling item 19.02 applies ת\"י 5412 חלק 1 first and this schedule only where that standard has no provision. A failed test leaves other grounds open.",
+  "facts": {
+    "chapterHGovernsBuilding": "Bool",
+    "stairOrStairwell": "Bool",
+    "partOfExitRoute": "Bool",
+    "requirementInChapterBetSimanBet": "Bool",
+    "requirementOwnTermsCoverThisStair": "Bool",
+    "statedOtherwiseInResidentialStairSiman": "Bool",
+    "anotherProvisionSaysOtherwise": "Bool"
+  },
+  "when": "chapterHGovernsBuilding and stairOrStairwell and partOfExitRoute and requirementInChapterBetSimanBet and requirementOwnTermsCoverThisStair and not statedOtherwiseInResidentialStairSiman and not anotherProvisionSaysOtherwise",
+  "requires": "requirementInChapterBetSimanBet and requirementOwnTermsCoverThisStair and partOfExitRoute and not statedOtherwiseInResidentialStairSiman",
+  "examples": [
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "stairOrStairwell": true,
+        "partOfExitRoute": true,
+        "requirementInChapterBetSimanBet": true,
+        "requirementOwnTermsCoverThisStair": true,
+        "statedOtherwiseInResidentialStairSiman": false,
+        "anotherProvisionSaysOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "stairOrStairwell": true,
+        "partOfExitRoute": true,
+        "requirementInChapterBetSimanBet": true,
+        "requirementOwnTermsCoverThisStair": true,
+        "statedOtherwiseInResidentialStairSiman": true,
+        "anotherProvisionSaysOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "stairOrStairwell": true,
+        "partOfExitRoute": true,
+        "requirementInChapterBetSimanBet": true,
+        "requirementOwnTermsCoverThisStair": true,
+        "statedOtherwiseInResidentialStairSiman": false,
+        "anotherProvisionSaysOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": false,
+        "stairOrStairwell": true,
+        "partOfExitRoute": true,
+        "requirementInChapterBetSimanBet": true,
+        "requirementOwnTermsCoverThisStair": true,
+        "statedOtherwiseInResidentialStairSiman": false,
+        "anotherProvisionSaysOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "stairOrStairwell": false,
+        "partOfExitRoute": true,
+        "requirementInChapterBetSimanBet": true,
+        "requirementOwnTermsCoverThisStair": true,
+        "statedOtherwiseInResidentialStairSiman": false,
+        "anotherProvisionSaysOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "stairOrStairwell": true,
+        "partOfExitRoute": false,
+        "requirementInChapterBetSimanBet": true,
+        "requirementOwnTermsCoverThisStair": true,
+        "statedOtherwiseInResidentialStairSiman": false,
+        "anotherProvisionSaysOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "stairOrStairwell": true,
+        "partOfExitRoute": true,
+        "requirementInChapterBetSimanBet": false,
+        "requirementOwnTermsCoverThisStair": true,
+        "statedOtherwiseInResidentialStairSiman": false,
+        "anotherProvisionSaysOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "stairOrStairwell": true,
+        "partOfExitRoute": true,
+        "requirementInChapterBetSimanBet": true,
+        "requirementOwnTermsCoverThisStair": false,
+        "statedOtherwiseInResidentialStairSiman": false,
+        "anotherProvisionSaysOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}

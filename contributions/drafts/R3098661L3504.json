@@ -1,0 +1,97 @@
+{
+  "source": "R3098661L3504:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "הפרדות ועמידות אש יהיו לפי דרישות [[$ חלק זה לתוספת|פרק ג']].",
+  "effect": "Tests whether a separation or fire-resistance requirement of chapter ג' of Part C applies to a residential building through item 3.8.24.1. It claims nothing for one- and two-family houses or for a stairwell demand on the exempt common stepped passage of item 3.8.6.2(א).",
+  "limits": "Decides only which requirements govern, not whether the building meets them. The chapter input is the number of the Part C chapter the requirement comes from (1 for chapter א', 3 for chapter ג'), 0 if it is not from Part C. Each item of chapter ג' keeps its own conditions and exceptions. Item 3.8.2.3 removes this sign from one- and two-family houses (as defined in item 3.8.1.1), so the rule claims nothing for them. Whether chapter ג' still reaches them through items 3.1.1.2 and 3.8.2.1 is not decided. Item 3.8.6.2(א) says the protected stairwell demands do not apply to the common stepped passage of a stepped residential building on an inclined slope with a direct exit from every dwelling to the outside or to outside stairs; regulation 1 defines a protected stairwell by its fire separation, so nothing is claimed for a stairwell separation or fire-door demand on that passage. Separation duties elsewhere are not tested, for example items 3.8.3.1 and 3.8.3.2 on mixed use, item 3.8.30.6 on additions to existing buildings, and chapter ז' on high buildings. Residential status follows regulation 1, and how far a mixed-use building is covered is not decided. A false result leaves other grounds open. The staged source states no commencement or transition rule for the current text of Part C, so that is an input, and the second schedule cites regulation 17, shown as repealed.",
+  "facts": {
+    "currentPartCApplies": "Bool",
+    "residentialBuilding": "Bool",
+    "oneOrTwoFamilyHouse": "Bool",
+    "partCChapterOfRequirement": "Nat",
+    "stairDemandOnExemptSteppedPassage": "Bool"
+  },
+  "when": "currentPartCApplies and residentialBuilding and not oneOrTwoFamilyHouse and partCChapterOfRequirement == 3 and not stairDemandOnExemptSteppedPassage",
+  "requires": "residentialBuilding and not oneOrTwoFamilyHouse",
+  "examples": [
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "oneOrTwoFamilyHouse": false,
+        "partCChapterOfRequirement": 3,
+        "stairDemandOnExemptSteppedPassage": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "oneOrTwoFamilyHouse": false,
+        "partCChapterOfRequirement": 2,
+        "stairDemandOnExemptSteppedPassage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "oneOrTwoFamilyHouse": false,
+        "partCChapterOfRequirement": 4,
+        "stairDemandOnExemptSteppedPassage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "oneOrTwoFamilyHouse": false,
+        "partCChapterOfRequirement": 0,
+        "stairDemandOnExemptSteppedPassage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "oneOrTwoFamilyHouse": true,
+        "partCChapterOfRequirement": 3,
+        "stairDemandOnExemptSteppedPassage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": false,
+        "oneOrTwoFamilyHouse": false,
+        "partCChapterOfRequirement": 3,
+        "stairDemandOnExemptSteppedPassage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": false,
+        "residentialBuilding": true,
+        "oneOrTwoFamilyHouse": false,
+        "partCChapterOfRequirement": 3,
+        "stairDemandOnExemptSteppedPassage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentPartCApplies": true,
+        "residentialBuilding": true,
+        "oneOrTwoFamilyHouse": false,
+        "partCChapterOfRequirement": 3,
+        "stairDemandOnExemptSteppedPassage": true
+      },
+      "supports": false
+    }
+  ]
+}

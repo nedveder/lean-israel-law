@@ -1,0 +1,79 @@
+{
+  "source": "R3098661L2242:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "\"מרפאה לאשפוז יום\" - בניין שמתקיימים לגביו כל אלה:\n:: (1) מיועד למתן שירות או טיפול רפואי, ללא אשפוז, לארבעה מטופלים לפחות בו בזמן;\n:: (2) בעת חירום, המטופלים אינם מסוגלים להתפנות מן הבניין בכוחות עצמם, בשל אופי השירות או הטיפול הרפואי כאמור;",
+  "effect": "For chapter D, a building is a day-hospitalisation clinic (מרפאה לאשפוז יום) when it is intended to give medical service or treatment without inpatient admission to at least four patients at the same time, and in an emergency the patients cannot leave the building unaided because of the nature of that service or treatment.",
+  "limits": "Covers only this one definition in item 3.4.1.1, which applies to chapter D; other terms in the item and the meaning of the words in other chapters or laws are not tested. All facts describe the same building. The patient number is the number the building is intended to serve at once, not attendance on a given day. Intention and the reason patients cannot evacuate are external judgments. The text does not say how many of the patients must be unable to evacuate; answer the evacuation fact true only if this is clearly so of the patients as a group. How the definition applies to a clinic that occupies only part of a building is not decided. A hospital is a separate kind of מוסד רפואי, and a false result does not say the building is not a medical institution or an institution for people with disabilities. The fire systems that follow from the classification (item 3.4.11.6 and the mixed-use rules of item 3.4.11.1) are not tested. Commencement and transition of amendment תשפ\"ד-2 are not in the staged source, so whether this wording governs the permit application is supplied as an input. Whether the Second Schedule applies to the building is not decided.",
+  "facts": {
+    "currentTextGoverns": "Bool",
+    "intendedForMedicalCareWithoutAdmission": "Bool",
+    "patientsIntendedAtOneTime": "Nat",
+    "patientsCannotSelfEvacuateBecauseOfThatCare": "Bool"
+  },
+  "when": "currentTextGoverns and intendedForMedicalCareWithoutAdmission and patientsIntendedAtOneTime >= 4 and patientsCannotSelfEvacuateBecauseOfThatCare",
+  "requires": "patientsIntendedAtOneTime >= 4",
+  "examples": [
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "intendedForMedicalCareWithoutAdmission": true,
+        "patientsIntendedAtOneTime": 4,
+        "patientsCannotSelfEvacuateBecauseOfThatCare": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "intendedForMedicalCareWithoutAdmission": true,
+        "patientsIntendedAtOneTime": 3,
+        "patientsCannotSelfEvacuateBecauseOfThatCare": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "intendedForMedicalCareWithoutAdmission": true,
+        "patientsIntendedAtOneTime": 12,
+        "patientsCannotSelfEvacuateBecauseOfThatCare": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "intendedForMedicalCareWithoutAdmission": true,
+        "patientsIntendedAtOneTime": 12,
+        "patientsCannotSelfEvacuateBecauseOfThatCare": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "intendedForMedicalCareWithoutAdmission": false,
+        "patientsIntendedAtOneTime": 12,
+        "patientsCannotSelfEvacuateBecauseOfThatCare": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": false,
+        "intendedForMedicalCareWithoutAdmission": true,
+        "patientsIntendedAtOneTime": 12,
+        "patientsCannotSelfEvacuateBecauseOfThatCare": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "intendedForMedicalCareWithoutAdmission": true,
+        "patientsIntendedAtOneTime": 0,
+        "patientsCannotSelfEvacuateBecauseOfThatCare": true
+      },
+      "supports": false
+    }
+  ]
+}
