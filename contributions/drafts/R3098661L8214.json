@@ -1,0 +1,217 @@
+{
+  "source": "R3098661L8214:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "כניסת מבקרים למבנה עתיק או לאתר ארכיאולוגי, תותר רק לאחר אישורה של הוועדה המקומית כי נעשו הבדיקות הנדרשות לקביעת היציבות של הבניין על חלקיו, נעשו כל הפעולות והחיזוקים הנדרשים, כפי שהורה מהנדס התכנון, והבניין הותאם לייעודו.",
+  "effect": "Tests whether item 4.03 bars a visitor entry to an ancient structure or an archaeological site: the Local Committee has not confirmed all three matters (the required stability tests were done, all actions and reinforcements directed by the planning engineer were done, and the building was adapted to its use), or the entry day is before the day of that approval.",
+  "limits": "Models only item 4.03 of Part D of the Fifth Schedule. It states a necessary condition, so a false result does not permit entry: item 4.06, item 6.02, permits and other conditions are not tested. The schedule heading cites regulation 17A, shown as repealed in this revision, so whether the schedule applies is a given input; no commencement or transition date for it is stated. Ancient structure and archaeological site are as item 1.00 defines them (an ancient structure is a historic building originally built of natural materials, with no concrete or steel in its skeleton); nothing is claimed for another historic structure. The text speaks of \"the building\" also for an archaeological site and does not say how that applies to a site with no building; the category is followed as printed. Regulation 57(c) of the Building Licensing Regulations allows a works permit at a site that departs from the schedule, and item 7.01(c) refers to an exemption power. Whether either reaches this entry condition is open, so nothing is claimed where a departure from this item was permitted. The three confirmations are read as one approval with one day, taken from the same day count as the entry. An entry on the approval day itself is left open. The approval day has no meaning while a confirmation is missing. Later withdrawal of an approval or new damage is not modelled.",
+  "facts": {
+    "fifthScheduleApplies": "Bool",
+    "ancientStructure": "Bool",
+    "archaeologicalSite": "Bool",
+    "visitorEntry": "Bool",
+    "departureFromItemPermitted": "Bool",
+    "committeeConfirmedStabilityTests": "Bool",
+    "committeeConfirmedDirectedWorks": "Bool",
+    "committeeConfirmedAdaptedToUse": "Bool",
+    "approvalDay": "Nat",
+    "entryDay": "Nat"
+  },
+  "when": "fifthScheduleApplies and (ancientStructure or archaeologicalSite) and visitorEntry and not departureFromItemPermitted and (not committeeConfirmedStabilityTests or not committeeConfirmedDirectedWorks or not committeeConfirmedAdaptedToUse or entryDay < approvalDay)",
+  "requires": "visitorEntry and not (committeeConfirmedStabilityTests and committeeConfirmedDirectedWorks and committeeConfirmedAdaptedToUse and approvalDay <= entryDay)",
+  "examples": [
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": true,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": false,
+        "committeeConfirmedDirectedWorks": false,
+        "committeeConfirmedAdaptedToUse": false,
+        "approvalDay": 0,
+        "entryDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": false,
+        "committeeConfirmedDirectedWorks": true,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": false,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": true,
+        "committeeConfirmedAdaptedToUse": false,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": true,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 99
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": true,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": true,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": false,
+        "archaeologicalSite": true,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": false,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": false,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": false,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": false,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": false,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": false,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": false,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": false,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fifthScheduleApplies": true,
+        "ancientStructure": true,
+        "archaeologicalSite": false,
+        "visitorEntry": true,
+        "departureFromItemPermitted": true,
+        "committeeConfirmedStabilityTests": true,
+        "committeeConfirmedDirectedWorks": false,
+        "committeeConfirmedAdaptedToUse": true,
+        "approvalDay": 100,
+        "entryDay": 130
+      },
+      "supports": false
+    }
+  ]
+}
