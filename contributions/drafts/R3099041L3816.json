@@ -1,0 +1,364 @@
+{
+  "source": "R3099041L3816:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "רשאי מי שנתן את הצו לצוות על מי שניתן לו הצו, למעט על מי שעובדים בשירותם של הגורמים המנויים [[בסעיף 243(ו)]], על סגירת הבניין או המקום ([[בפרק זה]] – צו לסגירת בניין או מקום), לתקופה שלא תעלה על 60 ימים, ובלבד שלא חלפה שנה מיום מתן הצו המינהלי להפסקת שימוש.",
+  "effect": "Tests whether the person who gave an administrative stop-use order may order its addressee to close the building or place, for at most 60 days, because the same prohibited use went on in breach of that order.",
+  "limits": "Covers only the power to give the order: subsections (a) to (c) with the consultation in section 225, not the 21-day duty in (d) or execution and day deduction in (e). amendment116Applies: chapter 10 as replaced by Amendment 116 is in force and governs the case; its commencement and transition text is not in the source. orderGiverNotBarred: on this matter, §254יג(א) and §254יד(ד)(1) do not stop that person acting (a local chair, engineer or authority is barred if the matter was withheld, or the power was taken and the prior written approval was not given), and against the State only the national enforcement unit acts (§259(ב1)). ownStopUseOrderInForce: the closure-order giver gave this addressee a section 219 stop-use order that stands. 'Whoever gave the order' is read as the same person, so a delegate or successor is not decided. sameUseSamePlace: the use that order forbids was seen, in breach of it after service, at the building or place to be closed. Days count after the day the stop-use order was given. stopLastDay is 0 if an immediate stop was ordered, else the last day to stop, at least 15; yearLastDay is at least 365. Any lawful extension of either is worked out outside this rule. The use must be seen on a later day than stopLastDay, so a same-day breach of an immediate stop is not claimed. reportAndConsultationBeforeOrder: before the order, the inspector's written report required by (b) reached the person authorised to give it, and the consultation section 225 requires was held and recorded in writing. staffOrHomeTenant: the addressee works in the service of a section 243(f) party, or rents the premises to live in. Whether that tenant proviso, worded about criminal charges, also limits orders is open, so nothing is claimed for such a tenant. For a secret security facility, the report must come from the inspector §213 or §214 allows. Not modelled: parks-authority powers (section 233), the other security-system reservations of siman 3, and a later stay or cancellation of the closure order. A false result does not exclude another power.",
+  "facts": {
+    "amendment116Applies": "Bool",
+    "ownStopUseOrderInForce": "Bool",
+    "staffOrHomeTenant": "Bool",
+    "orderGiverNotBarred": "Bool",
+    "sameUseSamePlace": "Bool",
+    "reportAndConsultationBeforeOrder": "Bool",
+    "orderHasRequiredDetails": "Bool",
+    "stopLastDay": "Nat",
+    "useSeenDay": "Nat",
+    "closureOrderDay": "Nat",
+    "yearLastDay": "Nat",
+    "closureDays": "Nat"
+  },
+  "when": "amendment116Applies and ownStopUseOrderInForce and not staffOrHomeTenant and orderGiverNotBarred and sameUseSamePlace and reportAndConsultationBeforeOrder and orderHasRequiredDetails and (stopLastDay == 0 or stopLastDay >= 15) and useSeenDay > stopLastDay and useSeenDay <= closureOrderDay and yearLastDay >= 365 and closureOrderDay <= yearLastDay and closureDays > 0 and closureDays <= 60",
+  "requires": "closureDays <= 60 and closureOrderDay <= yearLastDay",
+  "examples": [
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 15,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 17,
+        "useSeenDay": 17,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 14,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 0,
+        "useSeenDay": 1,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 0,
+        "useSeenDay": 0,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 61
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 16,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 15,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 365,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 366,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 364,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": false,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": true,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": false,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": false,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": false,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": true,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": false,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendment116Applies": false,
+        "ownStopUseOrderInForce": true,
+        "staffOrHomeTenant": false,
+        "orderGiverNotBarred": true,
+        "sameUseSamePlace": true,
+        "reportAndConsultationBeforeOrder": true,
+        "orderHasRequiredDetails": true,
+        "stopLastDay": 15,
+        "useSeenDay": 16,
+        "closureOrderDay": 20,
+        "yearLastDay": 365,
+        "closureDays": 60
+      },
+      "supports": false
+    }
+  ]
+}
