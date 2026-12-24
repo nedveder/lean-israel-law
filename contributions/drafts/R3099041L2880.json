@@ -1,0 +1,315 @@
+{
+  "source": "R3099041L2880:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא הודיע השר הממונה לרשות להסמכת מעבדות על דחיית בקשה בתוך 21 ימים מיום קבלת ההודעה או בתוך התקופה הנוספת כאמור בפסקה (2), תודיע הרשות למבקש על אישור בקשתו וכן תודיע לשר הפנים על אישור הבקשה לפי פסקה זו.",
+  "effect": "The National Laboratory Accreditation Authority is to tell this applicant that the application to be a licensed controller is approved, and to tell the Interior Minister of it. This is tested once the minister in charge's time to reject has ended with no answer sent to the Authority.",
+  "limits": "Covers only paragraph (4) of subsection (d), for the three approving bodies named in §158כא(a)(1), (3) and (4); bodies added under §158כא(b) are not covered. The qualified notice is the one under subsection (c), on this applicant's own application with the required documents. Days are counted from the day the minister received that notice (day 0). firstPeriodLastDay is the effective last day of the 21 days, and lastDayToReject is the effective last day including any additional period, after any rest-day shift; both are supplied. extensionDays is 0 when no additional period was announced, and then the two last days are equal; otherwise the later one is at least the first plus the announced days. The draft assumes an additional period must be announced by the end of the first period, and claims nothing for a later or longer one. extensionNoticeDay is ignored with no additional period, and answerDay with no answer. An answer means consent or rejection, reasoned or not: consent falls under paragraph (1), and the effect of an unreasoned rejection is left open. The 45-day check, the qualification conditions, the committee approval of regulations from 1 January 2027 and later cancellation under subsection (e) are not modelled. A false result leaves other grounds open.",
+  "facts": {
+    "approverIsHealthFireOrCivilDefence": "Bool",
+    "ministerGotQualifiedNotice": "Bool",
+    "firstPeriodLastDay": "Nat",
+    "extensionDays": "Nat",
+    "extensionNoticeDay": "Nat",
+    "lastDayToReject": "Nat",
+    "ministerAnswered": "Bool",
+    "answerDay": "Nat",
+    "asOfDay": "Nat"
+  },
+  "when": "approverIsHealthFireOrCivilDefence and ministerGotQualifiedNotice and firstPeriodLastDay >= 21 and (extensionDays == 0 and lastDayToReject == firstPeriodLastDay or extensionDays > 0 and extensionDays <= 14 and extensionNoticeDay <= firstPeriodLastDay and lastDayToReject >= firstPeriodLastDay + extensionDays) and asOfDay > lastDayToReject and (not ministerAnswered or answerDay > lastDayToReject)",
+  "requires": "asOfDay > 21 + extensionDays and extensionDays <= 14",
+  "examples": [
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 21,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 22
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 21,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 20,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 20,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 22,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 22,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 22,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 22,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 21,
+        "ministerAnswered": true,
+        "answerDay": 21,
+        "asOfDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 21,
+        "ministerAnswered": true,
+        "answerDay": 22,
+        "asOfDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": false,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 21,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": false,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 21,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 0,
+        "extensionNoticeDay": 0,
+        "lastDayToReject": 30,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 35,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 36
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 35,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 35,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 22
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 35,
+        "ministerAnswered": true,
+        "answerDay": 30,
+        "asOfDay": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 15,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 36,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 21,
+        "lastDayToReject": 35,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 36
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 22,
+        "lastDayToReject": 35,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 34,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 36
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 36,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 37
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 1,
+        "extensionNoticeDay": 1,
+        "lastDayToReject": 22,
+        "ministerAnswered": false,
+        "answerDay": 0,
+        "asOfDay": 23
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "approverIsHealthFireOrCivilDefence": true,
+        "ministerGotQualifiedNotice": true,
+        "firstPeriodLastDay": 21,
+        "extensionDays": 14,
+        "extensionNoticeDay": 15,
+        "lastDayToReject": 21,
+        "ministerAnswered": true,
+        "answerDay": 30,
+        "asOfDay": 40
+      },
+      "supports": false
+    }
+  ]
+}
