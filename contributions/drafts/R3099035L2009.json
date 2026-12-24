@@ -1,0 +1,245 @@
+{
+  "source": "R3099035L2009:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ":- \"הסדר חוב\" - הסדר בין חייב שהוא יחיד או תאגיד לבין בעלי העניין בהסדר או סוג שלהם, שעניינו שינוי בתנאי הפירעון של חוב;\n:- \"בעלי עניין\", בהסדר חוב - הנושים, ולעניין חייב שהוא תאגיד - גם חברי התאגיד, או סוג שלהם.",
+  "effect": "הסדר לשינוי תנאי הפירעון של חוב, בין יחיד או תאגיד לבין הנושים או סוג שלהם, הוא הסדר חוב שהוראות חלק י' חלות עליו. אצל תאגיד הכלל קובע זאת רק כשההסדר נעשה באין צו לפתיחת הליכים.",
+  "limits": "כל העובדות מתייחסות לאותו הסדר ולאותו חייב. קיום ההסדר ושינוי תנאי הפירעון נתונים. otherSideIsCreditorsOrClass אמת כשההסדר הוא בין החייב לבין הנושים או סוג שלהם, גם אם לצדם חברי התאגיד. הסדר של תאגיד עם חברים בלבד נותר פתוח: ההגדרה מונה את חברי התאגיד בין בעלי העניין, אך עניינה שינוי בתנאי הפירעון של חוב, ולחבר שאינו נושה אין חוב כזה; הכלל אינו קובע בו דבר. הסדר עם נושה בודד או עם חלק שאינו סוג אינו מוכרע, וסוג אינו נבחן כאן. תאגיד כהגדרתו בסעיף 4: חברה, למעט חברה לתועלת הציבור, או שותפות; הרחבה בצו לפי סעיף 354 אינה נבדקת. openingOrderWhileBeingMade אמת אם צו לפתיחת הליכים היה בתוקף לגבי החייב בשלב כלשהו מההצעה ועד האישור; אין הכרעה מהו המועד שבו ההסדר 'נעשה' (סעיף 319(1)). proceedingStartYmd הוא יום תחילת ההליך להסדר, תאריך קלנדרי קיים בצורת YYYYMMDD; יום התחילה 15.9.2019 מחושב כ-18 חודשים מהפרסום ביום 15.3.2018 (סעיף 373(א)), והכלל אינו קובע דבר על הליך שהחל קודם. oldLawPendingProceeding הוא הסדר בגדר הליך פירוק לפי פקודת החברות, פשרה או הסדר לפי חוק החברות שניתן בהם צו הקפאת הליכים, או פשיטת רגל, שהיה תלוי ועומד ערב יום התחילה (סעיף 373(ב)). אין הכרעה באישור ההסדר או בתוקפו, ותוצאה שלילית אינה פוסלת הסכם בין הצדדים.",
+  "facts": {
+    "proceedingStartYmd": "Nat",
+    "oldLawPendingProceeding": "Bool",
+    "debtorIsIndividual": "Bool",
+    "debtorIsCompany": "Bool",
+    "companyIsForPublicBenefit": "Bool",
+    "debtorIsPartnership": "Bool",
+    "openingOrderWhileBeingMade": "Bool",
+    "otherSideIsCreditorsOrClass": "Bool",
+    "changesDebtRepaymentTerms": "Bool"
+  },
+  "when": "proceedingStartYmd >= 20190915 and not oldLawPendingProceeding and changesDebtRepaymentTerms and otherSideIsCreditorsOrClass and (debtorIsIndividual or (((debtorIsCompany and not companyIsForPublicBenefit) or debtorIsPartnership) and not openingOrderWhileBeingMade))",
+  "requires": "changesDebtRepaymentTerms and otherSideIsCreditorsOrClass and (debtorIsIndividual or not openingOrderWhileBeingMade)",
+  "examples": [
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": true,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": true,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": false,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": true,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": true,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": true,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": true,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": true,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": false,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": true,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": false,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": true,
+        "companyIsForPublicBenefit": true,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": true,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": true,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": true,
+        "openingOrderWhileBeingMade": true,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": true,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": true,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190915,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": true,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20190914,
+        "oldLawPendingProceeding": false,
+        "debtorIsIndividual": false,
+        "debtorIsCompany": true,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingStartYmd": 20240110,
+        "oldLawPendingProceeding": true,
+        "debtorIsIndividual": true,
+        "debtorIsCompany": false,
+        "companyIsForPublicBenefit": false,
+        "debtorIsPartnership": false,
+        "openingOrderWhileBeingMade": false,
+        "otherSideIsCreditorsOrClass": true,
+        "changesDebtRepaymentTerms": true
+      },
+      "supports": false
+    }
+  ]
+}
