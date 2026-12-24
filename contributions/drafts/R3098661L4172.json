@@ -1,0 +1,359 @@
+{
+  "source": "R3098661L4172:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) אורכו של מהלך משותף בחדר או באולם שאינו משמש כמהתמ\"ע לא יעלה על -\n:: (1) בעבור שטח משורת שתפוסתו קטנה מ-50 איש - 23 מטרים (כמתואר בתרשים 3.9.24.2);\n:: (2) בעבור שטח משורת שתפוסתו 50 איש או יותר - 6 מטרים.",
+  "effect": "Tests whether a common path of travel in an assembly room or hall that is not used as a smoke-protected assembly place is within the length cap of item 3.9.24.2(a). The cap is 23 m where the served area holds fewer than 50 people and 6 m where it holds 50 or more.",
+  "limits": "Only subitem (a). Subitem (b), smoke-protected places (siman 37, including the 15 m of 3.9.37.5), is not modelled. A served area is a seating area defined for sizing the aisles that serve it; identifying it and counting its occupancy are outside judgments. Length is one path measured up to the point where two exit ways can be chosen, in whole centimetres rounded up; the measuring method of 3.2.15.5 is assumed. 3.9.19.2(ה) allows up to 9 m of access to an aisle, notwithstanding (a)(2), in a row served at one end only; the rule claims nothing for a path over 6 m where 50 or more are served, even where that relaxation might allow it. The same 9 m is also a ceiling on access from any seat in a one-end row, whatever the served area holds, and the rule does not test it: a true result, for example 49 served and 2000 cm, does not show compliance with it. In a mixed-use building whose uses are not separated, 3.2.15.5(ד)(2) may set a shorter cap; a true result does not test that either. A place of assembly follows the regulation 1 definition: the permit designates a building or its yard, wholly or partly, for assembly of 50 or more persons for a purpose listed in Part C; which purposes count is an input. roomOccupancy is the occupancy of the room or part being tested, not the permit figure. inExemptedPlace means a place listed in 3.9.2.1(ב); a room or part under 50 persons that serves the main use follows chapter B (3.9.3.2). The siman 15 table of chapter B says 'more than 50'; this item's '50 or more' is followed. Accessible-route rules, balcony and gallery rules, and whether a longer path is allowed on another ground are not tested. The diagram was not read. The staged source states no commencement or transition rule for the current text of Part C, so that is an input. The second schedule's heading cites a repealed regulation; what now gives it effect is not decided. A failed test leaves other grounds open.",
+  "facts": {
+    "partCApplies": "Bool",
+    "permitListedAssemblyUse": "Bool",
+    "permitPersons": "Nat",
+    "inExemptedPlace": "Bool",
+    "roomOccupancy": "Nat",
+    "roomServesMainUse": "Bool",
+    "inRoomOrHall": "Bool",
+    "usedAsSmokeProtected": "Bool",
+    "pathServesSeatingArea": "Bool",
+    "servedAreaOccupancy": "Nat",
+    "commonPathCm": "Nat"
+  },
+  "when": "partCApplies and permitListedAssemblyUse and permitPersons >= 50 and not inExemptedPlace and not (roomOccupancy < 50 and roomServesMainUse) and inRoomOrHall and not usedAsSmokeProtected and pathServesSeatingArea and (commonPathCm <= 600 or (servedAreaOccupancy < 50 and commonPathCm <= 2300))",
+  "requires": "commonPathCm <= 2300",
+  "examples": [
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 2300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 2301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 49,
+        "commonPathCm": 2300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 50,
+        "commonPathCm": 2300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 50,
+        "commonPathCm": 600
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 50,
+        "commonPathCm": 601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 200,
+        "commonPathCm": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": true,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": false,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": false,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": false,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": true,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 49,
+        "roomServesMainUse": true,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 50,
+        "roomServesMainUse": true,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 49,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 80,
+        "commonPathCm": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 49,
+        "commonPathCm": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "partCApplies": false,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 2300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": false,
+        "permitPersons": 400,
+        "inExemptedPlace": false,
+        "roomOccupancy": 300,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 2300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 49,
+        "inExemptedPlace": false,
+        "roomOccupancy": 49,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 2300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "partCApplies": true,
+        "permitListedAssemblyUse": true,
+        "permitPersons": 50,
+        "inExemptedPlace": false,
+        "roomOccupancy": 50,
+        "roomServesMainUse": false,
+        "inRoomOrHall": true,
+        "usedAsSmokeProtected": false,
+        "pathServesSeatingArea": true,
+        "servedAreaOccupancy": 30,
+        "commonPathCm": 2300
+      },
+      "supports": true
+    }
+  ]
+}
