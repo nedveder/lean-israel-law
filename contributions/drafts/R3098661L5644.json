@@ -1,0 +1,292 @@
+{
+  "source": "R3098661L5644:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "תימצא דלת אחת לפחות שרוחבה החופשי בפתח לא יקטן מ-80 ס\"מ ותיפתח כלפי חוץ עם כיוון היציאה מהבנין הציבורי.\n: (ב) מפתן לדלת האמורה בפרט משנה (א) לא יתרומם יותר מ-20 מ\"מ מעל מפלס הרצפה, משני הצדדים; עלה הפרש הגובה בין מפלס הרצפה לרום המפתן על 6 מ\"מ, ישופע המפתן בשיפוע 50% לכל היותר.",
+  "effect": "Tests whether one door at an accessible entrance of a public building meets items 8.05(a) and (b): a clear opening of at least 80 cm, opening outward in the exit direction, and a threshold no more than 20 mm above the floor on each side. On a side where the threshold rises more than 6 mm, it must be sloped at no more than 50%.",
+  "limits": "Tests one chosen door only. A false result does not show a breach, because another door at the same entrance may qualify. A true result does not show that every accessible entrance has such a door. 8.05(c), the extra door next to or near a revolving main entrance door, is not tested. The threshold rule of (b) is applied only to a door that also meets (a). Clear width is as defined in item 8.01 (door open at a right angle; sliding doors have their own definitions). Opening outward in the exit direction is an external judgment; how a sliding or revolving door could meet it is not decided. Rise is entered in whole millimetres rounded up and the horizontal run of the slope rounded down. 50% is read as rise over horizontal run, tested on each side that rises more than 6 mm, for an even slope over the whole rise; a vertical lip or uneven slope is not modelled and is entered as run 0. A doorway with no threshold is entered as rise 0. Whether the building is a public building (8.01, which leaves out parts not meant to be open to the public), whether the Part H conditions apply to this entrance (8.02-8.03, including committee discretion for existing buildings) and whether it is an accessible entrance under 8.04 are inputs; the other 8.04 conditions are not tested. Item 8.21 also applies 8.05, as relevant, to special public exit routes; that is not modelled. Door rules in Part C and Part H'1 are not checked, and the text does not say how Part H'1 interacts with this item. Permit date and amendment history are not checked. The second schedule heading cites regulation 17, shown as repealed. siteExemptedFromCondition is true when the local committee exempted this archaeological site or historic building from this door condition under item 9.02 of the fifth schedule (its heading cites regulation 17A, shown as repealed); alternative technical means under 9.02(3) are not modelled.",
+  "facts": {
+    "publicBuilding": "Bool",
+    "partHConditionsApply": "Bool",
+    "siteExemptedFromCondition": "Bool",
+    "atAccessibleEntrance": "Bool",
+    "clearWidthMm": "Nat",
+    "opensOutwardWithExit": "Bool",
+    "riseSideAMm": "Nat",
+    "riseSideBMm": "Nat",
+    "slopeRunSideAMm": "Nat",
+    "slopeRunSideBMm": "Nat"
+  },
+  "when": "publicBuilding and partHConditionsApply and not siteExemptedFromCondition and atAccessibleEntrance and clearWidthMm >= 800 and opensOutwardWithExit and riseSideAMm <= 20 and riseSideBMm <= 20 and (riseSideAMm <= 6 or riseSideAMm * 2 <= slopeRunSideAMm) and (riseSideBMm <= 6 or riseSideBMm * 2 <= slopeRunSideBMm)",
+  "requires": "clearWidthMm >= 800 and riseSideAMm <= 20 and riseSideBMm <= 20",
+  "examples": [
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 800,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 6,
+        "riseSideBMm": 6,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 799,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": false,
+        "riseSideAMm": 5,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 7,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 7,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 7,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 14,
+        "slopeRunSideBMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 7,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 13,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 7,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 7,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 20,
+        "riseSideBMm": 20,
+        "slopeRunSideAMm": 40,
+        "slopeRunSideBMm": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 21,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 100,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 21,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 0,
+        "riseSideBMm": 0,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBuilding": false,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": false,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": false,
+        "atAccessibleEntrance": false,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBuilding": true,
+        "partHConditionsApply": true,
+        "siteExemptedFromCondition": true,
+        "atAccessibleEntrance": true,
+        "clearWidthMm": 900,
+        "opensOutwardWithExit": true,
+        "riseSideAMm": 5,
+        "riseSideBMm": 5,
+        "slopeRunSideAMm": 0,
+        "slopeRunSideBMm": 0
+      },
+      "supports": false
+    }
+  ]
+}
