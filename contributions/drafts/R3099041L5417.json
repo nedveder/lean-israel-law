@@ -1,0 +1,189 @@
+{
+  "source": "R3099041L5417:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "המנהל ייתן את החלטתו בפנייה בתוך 90 ימים ממועד הגשתה, ורשאי הוא, מטעמים שיירשמו, להאריך את התקופה האמורה בתקופה או בתקופות נוספות, שלא יעלו על 90 ימים, במצטבר",
+  "effect": "Tests whether the Director has missed the period in Sixth Schedule §13(א1) for deciding a public inquiry: 90 days from filing, plus extensions for recorded reasons of up to 90 days in total. It is missed when that period has ended and no decision was given by its last day.",
+  "limits": "All facts concern one public inquiry to the Director about the Sixth Schedule. Days are numbered on one calendar. lastDayOfPeriod is the effective last day, worked out outside the rule with any extension and rest-day shift. recordedExtensionDays totals only extensions for which reasons were recorded; an extension without recorded reasons is read as not extending the period. Days beyond the 90-day total are not counted; whether an over-long extension fails altogether is left open, so nothing is claimed before 180 days in that case. Whether an extension must be made before the period ends, and how sound the reasons are, are not decided. Says nothing about the validity of a late decision, any remedy, or §13(א), (ב), (ג) and (ד). Commencement and transition provisions of the amendments are not in the text read here, so whether this wording reaches the inquiry is an input. A failed test does not show that the Director acted in time.",
+  "facts": {
+    "publicInquiryOnSixthSchedule": "Bool",
+    "currentWordingGovernsInquiry": "Bool",
+    "inquiryFiledDay": "Nat",
+    "recordedExtensionDays": "Nat",
+    "lastDayOfPeriod": "Nat",
+    "observationDay": "Nat",
+    "decisionGiven": "Bool",
+    "decisionDay": "Nat"
+  },
+  "when": "publicInquiryOnSixthSchedule and currentWordingGovernsInquiry and (lastDayOfPeriod >= inquiryFiledDay + 90 + recordedExtensionDays or lastDayOfPeriod >= inquiryFiledDay + 180) and observationDay > lastDayOfPeriod and (not decisionGiven or decisionDay > lastDayOfPeriod)",
+  "requires": "observationDay > inquiryFiledDay + 90",
+  "examples": [
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 190,
+        "observationDay": 191,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 190,
+        "observationDay": 190,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 190,
+        "observationDay": 200,
+        "decisionGiven": true,
+        "decisionDay": 190
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 190,
+        "observationDay": 200,
+        "decisionGiven": true,
+        "decisionDay": 191
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 189,
+        "observationDay": 200,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 192,
+        "observationDay": 192,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 30,
+        "lastDayOfPeriod": 220,
+        "observationDay": 221,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 30,
+        "lastDayOfPeriod": 219,
+        "observationDay": 221,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 90,
+        "lastDayOfPeriod": 280,
+        "observationDay": 281,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 120,
+        "lastDayOfPeriod": 280,
+        "observationDay": 281,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 120,
+        "lastDayOfPeriod": 279,
+        "observationDay": 281,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": false,
+        "currentWordingGovernsInquiry": true,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 190,
+        "observationDay": 191,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicInquiryOnSixthSchedule": true,
+        "currentWordingGovernsInquiry": false,
+        "inquiryFiledDay": 100,
+        "recordedExtensionDays": 0,
+        "lastDayOfPeriod": 190,
+        "observationDay": 191,
+        "decisionGiven": false,
+        "decisionDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
