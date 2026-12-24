@@ -1,0 +1,203 @@
+{
+  "source": "R3099041L511:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "עורך דין, בעל ותק של חמש שנים לפחות, המצוי בעניני תכנון ובניה, שימנו שר הפנים ושר המשפטים כאחד, והוא יהיה היושב ראש; לא ימונה עורך דין כאמור אם לדעת השרים קיים ניגוד ענינים בין תפקידו כיושב ראש לבין עיסוקיו האחרים",
+  "effect": "Tests whether a proposed appointment of the chair of a district compensation and betterment levy appeals committee meets the conditions of s.12f(1), the single seven-year term applied by s.12h, and the bar in s.44c on frequent conflicts of interest.",
+  "limits": "Covers only the chair (paragraph (1)). The members under paragraphs (2) and (3) are not tested. Whether the candidate is versed in planning and building, what the ministers think about a conflict with other occupations, and whether a frequent conflict (personal or through a relative) is likely are external judgments given as inputs. Seniority is taken as completed years as a lawyer. The text does not say how it is counted. The single term comes from s.12h, which applies s.12a(b1) with the necessary changes. The rule claims nothing for anyone with an earlier full or partial term on a compensation and betterment levy appeals committee of any district. Whether a term in another district really bars appointment is open. This also covers the one-year bar in s.44a(d)(1) after membership lapsed for absence. Applying s.44c assumes the committee is a planning institution (מוסד תכנון) as defined in s.1. Substitute members (s.48a), the effect of a defective appointment, later transfers of ministerial powers, qualification rules outside this law and the commencement or transition terms of the amending laws are not checked. A false result means only that this rule does not establish that the appointment is allowed.",
+  "facts": {
+    "candidateIsLawyer": "Bool",
+    "completedYearsOfSeniority": "Nat",
+    "candidateVersedInPlanningAndBuilding": "Bool",
+    "appointedByInteriorMinister": "Bool",
+    "appointedByJusticeMinister": "Bool",
+    "ministersFindConflictWithOtherOccupations": "Bool",
+    "likelyInFrequentConflictOfInterest": "Bool",
+    "earlierTermsOnSuchCommittee": "Nat",
+    "appointmentTermYears": "Nat"
+  },
+  "when": "candidateIsLawyer and completedYearsOfSeniority >= 5 and candidateVersedInPlanningAndBuilding and appointedByInteriorMinister and appointedByJusticeMinister and not ministersFindConflictWithOtherOccupations and not likelyInFrequentConflictOfInterest and earlierTermsOnSuchCommittee == 0 and appointmentTermYears == 7",
+  "requires": "completedYearsOfSeniority >= 5 and appointedByInteriorMinister and appointedByJusticeMinister and not ministersFindConflictWithOtherOccupations",
+  "examples": [
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 4,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 20,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "candidateIsLawyer": false,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": false,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": false,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": false,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": true,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": true,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 1,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 2,
+        "appointmentTermYears": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "candidateIsLawyer": true,
+        "completedYearsOfSeniority": 5,
+        "candidateVersedInPlanningAndBuilding": true,
+        "appointedByInteriorMinister": true,
+        "appointedByJusticeMinister": true,
+        "ministersFindConflictWithOtherOccupations": false,
+        "likelyInFrequentConflictOfInterest": false,
+        "earlierTermsOnSuchCommittee": 0,
+        "appointmentTermYears": 8
+      },
+      "supports": false
+    }
+  ]
+}
