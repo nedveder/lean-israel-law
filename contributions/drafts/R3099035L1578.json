@@ -1,0 +1,262 @@
+{
+  "source": "R3099035L1578:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (ג) החוב המובטח יכלול הפרשי הצמדה, ריבית ותוספת פיגורים שנוספו עד לפירעונו, למעט תוספת פיגורים שנוספה ממועד מתן הצו לפתיחת הליכים.",
+  "effect": "Tests whether an amount of linkage differentials, interest or arrears addition counts as part of a secured debt. It must be added no later than repayment (an arrears addition also before the day of the order opening proceedings), and the whole debt including it must not exceed what realising the encumbered asset can pay.",
+  "limits": "Models §243(ג) within the §4 cap, not the principal or the other subsections. It decides composition, not payment. §4 makes a debt secured only up to what realising the asset can pay: debtWithAccrual is this creditor's debt secured on this asset, with the tested amount and the other accruals that §243(ג) does not exclude, and realisableFromAsset is what this creditor can be paid towards that debt from realising this asset, after realisation expenses, prior charges and any §244 ceiling; both are given in the same whole money units. When the debt exceeds that value nothing is claimed, even though part of the tested amount might fall inside the cap (see §§243(ה) and 250(א)). proceedingStartYmd is the day the proceeding began, a real date written YYYYMMDD. §373(א) applies the law to proceedings begun from the commencement day, computed as 15.9.2019 (18 months after publication on 15.3.2018); §373(ב) leaves older pending proceedings under the old law. accrualOnSecuredDebt means the amount was added under law or agreement to a secured debt of the same debtor in this proceeding. arrearsAddition is the §4 category, including any arrears fine or similar payment whatever its name. Days are one shared day count. orderDay is the day of the opening order, or the day deemed to be it under §§20(א), 119(א) or 319כח(ב)(1). The order day is read as falling within 'from the order', so an arrears addition on that day is not supported even if it preceded the order by hours. For a debt not yet repaid, repaymentDay is the day through which the debt is computed. A debt repaid before the order is left outside the rule. amendedWordingApplies means the current wording (amended תשפ\"ד) governs this proceeding; that amendment's commencement and transition text is not in the source. Lien holders treated as secured under §253 carry modifications not checked here. A rehabilitation plan proposal under §82(3) is a separate matter. A false result leaves other grounds open.",
+  "facts": {
+    "amendedWordingApplies": "Bool",
+    "openingOrderGiven": "Bool",
+    "proceedingStartYmd": "Nat",
+    "accrualOnSecuredDebt": "Bool",
+    "debtWithAccrual": "Nat",
+    "realisableFromAsset": "Nat",
+    "arrearsAddition": "Bool",
+    "orderDay": "Nat",
+    "additionDay": "Nat",
+    "repaymentDay": "Nat"
+  },
+  "when": "amendedWordingApplies and openingOrderGiven and proceedingStartYmd >= 20190915 and accrualOnSecuredDebt and debtWithAccrual <= realisableFromAsset and orderDay <= repaymentDay and additionDay <= repaymentDay and (not arrearsAddition or additionDay < orderDay)",
+  "requires": "not arrearsAddition or additionDay < orderDay",
+  "examples": [
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": true,
+        "orderDay": 100,
+        "additionDay": 99,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": true,
+        "orderDay": 100,
+        "additionDay": 100,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": true,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 200,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 201,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 90,
+        "repaymentDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 50,
+        "repaymentDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": false,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": false,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": false,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 600,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1050,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20200101,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1049,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20190915,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendedWordingApplies": true,
+        "openingOrderGiven": true,
+        "proceedingStartYmd": 20190914,
+        "accrualOnSecuredDebt": true,
+        "debtWithAccrual": 1050,
+        "realisableFromAsset": 1200,
+        "arrearsAddition": false,
+        "orderDay": 100,
+        "additionDay": 150,
+        "repaymentDay": 200
+      },
+      "supports": false
+    }
+  ]
+}
