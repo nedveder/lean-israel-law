@@ -1,0 +1,63 @@
+{
+  "source": "R3099041L4677:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "פקודת בנין ערים, 1936 (((להלן – ”הפקודה”))) – בטלה.",
+  "effect": "Tests whether section 270 shows the Town Planning Ordinance, 1936, itself, repealed on a given date that is on or after the day the section's תשמ״א–8 wording took effect.",
+  "limits": "The heading marks a תשמ״א–8 amendment (the eighth 5741 entry in the law's amendment list, Amendment 18), the same mark as on the betterment-levy chapter 8.1 and the Third Addendum. The pinned text does not show the earlier wording, which by inference may have kept the Ordinance's betterment provisions in force. The rule therefore claims nothing for earlier dates, including dates between this Law's commencement and that day; a false result there does not show that the Ordinance, or any part of it, was in force. The day the תשמ״א–8 wording took effect is not in the pinned text and is supplied from outside; it is taken to be no earlier than commencement under section 279, which is therefore not tested separately. Only the Ordinance itself is reached. Plans, regulations, by-laws, orders, planning areas and pending matters under it are dealt with in sections 271 to 277, including the use that section 277 lets continue under the proviso to section 11(c) of the Ordinance; this rule does not say that any of them ended. It does not decide the effect of the repeal on past acts, rights, liabilities or proceedings (see section 278). Dates are valid YYYYMMDD calendar dates and are not checked; example dates are illustrative and do not state the actual effective day.",
+  "facts": {
+    "isTownPlanningOrdinance1936": "Bool",
+    "amendedWordingEffectiveDate": "Nat",
+    "asOfDate": "Nat"
+  },
+  "when": "isTownPlanningOrdinance1936 and asOfDate >= amendedWordingEffectiveDate",
+  "requires": "asOfDate >= amendedWordingEffectiveDate",
+  "examples": [
+    {
+      "input": {
+        "isTownPlanningOrdinance1936": true,
+        "amendedWordingEffectiveDate": 19810801,
+        "asOfDate": 19900101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTownPlanningOrdinance1936": true,
+        "amendedWordingEffectiveDate": 19810801,
+        "asOfDate": 19810801
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTownPlanningOrdinance1936": true,
+        "amendedWordingEffectiveDate": 19810801,
+        "asOfDate": 19810731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTownPlanningOrdinance1936": true,
+        "amendedWordingEffectiveDate": 19810801,
+        "asOfDate": 19700101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTownPlanningOrdinance1936": true,
+        "amendedWordingEffectiveDate": 19810801,
+        "asOfDate": 19660212
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTownPlanningOrdinance1936": false,
+        "amendedWordingEffectiveDate": 19810801,
+        "asOfDate": 19900101
+      },
+      "supports": false
+    }
+  ]
+}
