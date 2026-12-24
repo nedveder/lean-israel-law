@@ -1,0 +1,128 @@
+{
+  "source": "R3099041L2602:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "בכל בנין נגיש תותקן מעלית נגישה לנשיאת בני אדם (בסעיף זה – מעלית) ולא יינתן היתר לבניית בנין נגיש שאין בו תנאי המחייב התקנת מעלית כאמור.",
+  "effect": "Tests whether a permit to build an accessible building, as subsection (f) defines it, may not be issued because it has no condition requiring installation of an accessible passenger lift.",
+  "limits": "Models only the permit bar in subsection (f)(1). A false result does not say the permit may be issued; the high-building duty in (a), the Sabbath mechanism, the generator duty, other options for a non-accessible wing in (f)(2) and a planning institution condition under (d) stay open. A wing is a part of a building with at least six dwelling units sharing an entrance or a stairwell. The height difference is measured from the determining entrance level of the wing to the entrance level of the apartment on its highest floor, here in centimetres. Subsection (f)(4) allows regulations to lower or raise the 10 metre figure: a raised figure makes the rule claim nothing, and wings made accessible only by a lowered figure are not modeled. The validity and coverage of a Minister order under (f)(5) are taken as given, and the order is applied only up to a 13 metre difference. Commencement and transition dates of the amendments are not in this source and are not checked.",
+  "facts": {
+    "permitSoughtToBuildWing": "Bool",
+    "dwellingUnitsSharingEntranceOrStair": "Nat",
+    "heightDifferenceCm": "Nat",
+    "ministerSetHigherHeightThreshold": "Bool",
+    "ministerOrderExemptsBuildingFromLift": "Bool",
+    "permitRequiresAccessibleLift": "Bool"
+  },
+  "when": "permitSoughtToBuildWing and dwellingUnitsSharingEntranceOrStair >= 6 and heightDifferenceCm > 1000 and not ministerSetHigherHeightThreshold and not (ministerOrderExemptsBuildingFromLift and heightDifferenceCm <= 1300) and not permitRequiresAccessibleLift",
+  "requires": "dwellingUnitsSharingEntranceOrStair >= 6 and heightDifferenceCm > 1000 and not permitRequiresAccessibleLift",
+  "examples": [
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1001,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": false,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 5,
+        "heightDifferenceCm": 1001,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": false,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1000,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": false,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1001,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": false,
+        "permitRequiresAccessibleLift": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1001,
+        "ministerSetHigherHeightThreshold": true,
+        "ministerOrderExemptsBuildingFromLift": false,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1200,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": true,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1300,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": true,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1301,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": true,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": false,
+        "dwellingUnitsSharingEntranceOrStair": 6,
+        "heightDifferenceCm": 1001,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": false,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitSoughtToBuildWing": true,
+        "dwellingUnitsSharingEntranceOrStair": 20,
+        "heightDifferenceCm": 2500,
+        "ministerSetHigherHeightThreshold": false,
+        "ministerOrderExemptsBuildingFromLift": false,
+        "permitRequiresAccessibleLift": false
+      },
+      "supports": true
+    }
+  ]
+}

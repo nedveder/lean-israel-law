@@ -1,0 +1,127 @@
+{
+  "source": "R3099041L766:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "שר הפנים, לאחר התייעצות עם המועצה הארצית ומוסדות התכנון הנוגעים בדבר, רשאי, בצו, להקים ועדה משותפת לתכנון ולבניה ליותר ממחוז אחד או ליותר ממרחב תכנון אחד (להלן – ועדה משותפת).",
+  "effect": "Tests whether section 37 gives the Minister of the Interior the power to set up, by order, a joint planning and building committee: after consulting the National Council and the planning institutions concerned, for more than one district or more than one planning area. A true result means the Minister may do so, not that he must.",
+  "limits": "All inputs concern the same proposed order and committee. Which planning institutions are concerned is an external judgment. The rule reads the text as requiring consultation with every one of them before the order is made. The form, content and proof of consultation are not defined or tested. The two counts are the districts and the planning areas the committee is to serve. The text states them as alternatives, and the rule does not decide how they relate or how partial coverage of an area is counted. Section 40 requires publication of the order in Reshumot (the official gazette). Publication, and when the order takes effect, are not tested. The committee's composition (section 38) and powers (section 39) are not tested. The office holder is taken as written; later transfers of powers between ministers are not checked. The section carries a תשע״ה amendment mark; commencement, transition and earlier orders are not checked. A false result only means this rule alone does not establish the power.",
+  "facts": {
+    "actorIsInteriorMinister": "Bool",
+    "actIsByOrder": "Bool",
+    "bodyIsJointPlanningAndBuildingCommittee": "Bool",
+    "nationalCouncilConsultedFirst": "Bool",
+    "everyConcernedPlanningInstitutionConsultedFirst": "Bool",
+    "districtsServed": "Nat",
+    "planningAreasServed": "Nat"
+  },
+  "when": "actorIsInteriorMinister and actIsByOrder and bodyIsJointPlanningAndBuildingCommittee and nationalCouncilConsultedFirst and everyConcernedPlanningInstitutionConsultedFirst and (districtsServed > 1 or planningAreasServed > 1)",
+  "requires": "nationalCouncilConsultedFirst and everyConcernedPlanningInstitutionConsultedFirst and (districtsServed > 1 or planningAreasServed > 1)",
+  "examples": [
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 2,
+        "planningAreasServed": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 1,
+        "planningAreasServed": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 2,
+        "planningAreasServed": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 1,
+        "planningAreasServed": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": false,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 1,
+        "planningAreasServed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": false,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 1,
+        "planningAreasServed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": false,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 1,
+        "planningAreasServed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": false,
+        "everyConcernedPlanningInstitutionConsultedFirst": true,
+        "districtsServed": 1,
+        "planningAreasServed": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsInteriorMinister": true,
+        "actIsByOrder": true,
+        "bodyIsJointPlanningAndBuildingCommittee": true,
+        "nationalCouncilConsultedFirst": true,
+        "everyConcernedPlanningInstitutionConsultedFirst": false,
+        "districtsServed": 1,
+        "planningAreasServed": 2
+      },
+      "supports": false
+    }
+  ]
+}

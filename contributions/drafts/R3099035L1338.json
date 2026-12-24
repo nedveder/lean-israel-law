@@ -1,0 +1,95 @@
+{
+  "source": "R3099035L1338:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": רשם ההוצאה לפועל רשאי שלא למנות נאמן אם מצא כי אין הצדקה לכך בנסיבות העניין ומנימוקים שיירשמו; החליט הרשם כאמור ימלא הוא את כל תפקידי הנאמן לפי חוק זה.",
+  "effect": "נבדק אם רשם ההוצאה לפועל רשאי שלא למנות נאמן בהליך חדלות פירעון של יחיד בעל חובות בסכום נמוך המתנהל אצלו, כשמצא שאין הצדקה למינוי בנסיבות העניין והנימוקים נרשמים.",
+  "limits": "זו רשות ולא חובה. לא נבדק אם הממצא מוצדק או אם הנימוקים מספיקים, ורישום הנימוקים נקרא כתנאי להפעלת הרשות. הסיפא, שלפיה רשם שהחליט כך ממלא את כל תפקידי הנאמן, אינה נבדקת כאן. הכלל אינו טוען דבר לאחר שכבר מונה נאמן; זו קריאה של המילים \"שלא למנות\", והפסקת כהונתו של נאמן מוסדרת בסעיף 140 (ראו סעיף 204(1)). מועד ההחלטה ביחס לצו לפתיחת הליכים אינו נבדק, וגם לא תקנות. conductedBeforeRegistrar שקרי לאחר העברת ניהול ההליך לבית המשפט לפי סעיף 207 או לממונה לפי סעיף 208. proceedingUnderThisLaw שקרי להליך פשיטת רגל שהיה תלוי ועומד ערב יום התחילה, שעליו ממשיך לחול הדין הקודם לפי סעיף 373(ב).",
+  "facts": {
+    "proceedingUnderThisLaw": "Bool",
+    "lowDebtIndividualProceeding": "Bool",
+    "conductedBeforeRegistrar": "Bool",
+    "noTrusteeAppointed": "Bool",
+    "foundNoJustification": "Bool",
+    "reasonsRecorded": "Bool"
+  },
+  "when": "proceedingUnderThisLaw and lowDebtIndividualProceeding and conductedBeforeRegistrar and noTrusteeAppointed and foundNoJustification and reasonsRecorded",
+  "requires": "foundNoJustification and reasonsRecorded",
+  "examples": [
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "lowDebtIndividualProceeding": true,
+        "conductedBeforeRegistrar": true,
+        "noTrusteeAppointed": true,
+        "foundNoJustification": true,
+        "reasonsRecorded": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "lowDebtIndividualProceeding": true,
+        "conductedBeforeRegistrar": true,
+        "noTrusteeAppointed": true,
+        "foundNoJustification": false,
+        "reasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "lowDebtIndividualProceeding": true,
+        "conductedBeforeRegistrar": true,
+        "noTrusteeAppointed": true,
+        "foundNoJustification": true,
+        "reasonsRecorded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "lowDebtIndividualProceeding": true,
+        "conductedBeforeRegistrar": true,
+        "noTrusteeAppointed": false,
+        "foundNoJustification": true,
+        "reasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "lowDebtIndividualProceeding": true,
+        "conductedBeforeRegistrar": false,
+        "noTrusteeAppointed": true,
+        "foundNoJustification": true,
+        "reasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "lowDebtIndividualProceeding": false,
+        "conductedBeforeRegistrar": true,
+        "noTrusteeAppointed": true,
+        "foundNoJustification": true,
+        "reasonsRecorded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": false,
+        "lowDebtIndividualProceeding": true,
+        "conductedBeforeRegistrar": true,
+        "noTrusteeAppointed": true,
+        "foundNoJustification": true,
+        "reasonsRecorded": true
+      },
+      "supports": false
+    }
+  ]
+}

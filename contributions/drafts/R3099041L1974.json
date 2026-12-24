@@ -1,0 +1,215 @@
+{
+  "source": "R3099041L1974:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "לא נדרשה השלמה כאמור, יראו את התסקיר כאילו הושלם",
+  "effect": "Tests whether a road-plan environmental impact assessment is treated as completed because no completion demand was made by the last day of the demand period, and that day has passed.",
+  "limits": "Covers only the deeming sentence of §119ג(ה). False establishes nothing, including that the assessment is incomplete. The demand period is 15 days from receipt, or 30 where the plan area includes an operational compound for railway and train equipment; 'from the said day' is read as from the day of receipt. All days are on one shared count. lastDemandDay is the effective last day, supplied from outside: it must be at least the statutory number of days after receipt, and rest days or other rules that move it are not computed. The official is the environmental advisor, or the district planner where the planner replaced the advisor under §119ג(ז); whether that replacement validly happened is not tested. Any completion demand by that official on or before the last day blocks the conclusion; its content, the copies to the committees and the result of an appeal under §119ג(ג) are not tested. A demand after the last day is read as not being a demand 'as aforesaid'. National infrastructure plans follow §76ג and are outside this rule. No commencement or transition date is modeled: none is stated in the section, and how later amendments listed in its heading apply to earlier assessments was not checked. Says nothing about the quality of the assessment, the advisor's opinion or its deadlines, or approval of the plan. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "roadPlanAssessmentUnder119c": "Bool",
+    "assessmentReceivedByOfficial": "Bool",
+    "planAreaHasRailOperationalCompound": "Bool",
+    "receivedDay": "Nat",
+    "lastDemandDay": "Nat",
+    "completionDemanded": "Bool",
+    "demandDay": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "roadPlanAssessmentUnder119c and assessmentReceivedByOfficial and lastDemandDay >= receivedDay + 15 and (not planAreaHasRailOperationalCompound or lastDemandDay >= receivedDay + 30) and (not completionDemanded or demandDay > lastDemandDay) and checkDay > lastDemandDay",
+  "requires": "not completionDemanded or demandDay > receivedDay + 15",
+  "examples": [
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 115,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 116
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 115,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 115,
+        "completionDemanded": true,
+        "demandDay": 115,
+        "checkDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 115,
+        "completionDemanded": true,
+        "demandDay": 116,
+        "checkDay": 120
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 114,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 117,
+        "completionDemanded": true,
+        "demandDay": 117,
+        "checkDay": 120
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 117,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 118
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": true,
+        "receivedDay": 100,
+        "lastDemandDay": 130,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 131
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": true,
+        "receivedDay": 100,
+        "lastDemandDay": 130,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 130
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": true,
+        "receivedDay": 100,
+        "lastDemandDay": 115,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 116
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": true,
+        "receivedDay": 100,
+        "lastDemandDay": 129,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 140
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": true,
+        "receivedDay": 100,
+        "lastDemandDay": 130,
+        "completionDemanded": true,
+        "demandDay": 120,
+        "checkDay": 131
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": true,
+        "receivedDay": 100,
+        "lastDemandDay": 130,
+        "completionDemanded": true,
+        "demandDay": 131,
+        "checkDay": 140
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": false,
+        "assessmentReceivedByOfficial": true,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 115,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 116
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadPlanAssessmentUnder119c": true,
+        "assessmentReceivedByOfficial": false,
+        "planAreaHasRailOperationalCompound": false,
+        "receivedDay": 100,
+        "lastDemandDay": 115,
+        "completionDemanded": false,
+        "demandDay": 0,
+        "checkDay": 116
+      },
+      "supports": false
+    }
+  ]
+}

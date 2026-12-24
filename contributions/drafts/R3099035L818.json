@@ -1,0 +1,95 @@
+{
+  "source": "R3099035L818:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (ג) הממונה לא ימנה לנאמן מי שעלול להימצא במצב של ניגוד עניינים בין תפקידו כנאמן לבין עניין אישי או תפקיד אחר שלו או של קרובו או של אדם אחר שיש לו עמו קשרים אישיים או כלכליים, ובכלל זה ניגוד עניינים הנובע מהתחייבות שנתן הנאמן לבעל עניין או לבא כוח של בעל עניין בהליכי חדלות הפירעון.",
+  "effect": "נבדק אם הממונה מנוע מלמנות את המועמד הנדון לנאמן בהליכי חדלות הפירעון של היחיד, משום שהוא עלול להימצא במצב של ניגוד עניינים.",
+  "limits": "כל העובדות מתייחסות לאותו מועמד ולאותו הליך של אותו יחיד. די באפשרות לניגוד עניינים בין תפקיד הנאמן לבין העניין או התפקיד; קיומה נקבע חיצונית. \"קרוב\" כהגדרתו בסעיף 4 לגבי יחיד; \"אדם אחר\" הוא מי שיש למועמד עמו קשרים אישיים או כלכליים. ההתחייבות היא כזו שנתן הנאמן לבעל עניין או לבא כוחו בהליכי חדלות הפירעון, ורק אם ניגוד העניינים נובע ממנה. נבדק סעיף קטן (ג) בלבד: תשובה שלילית אינה קובעת כשירות או מתירה מינוי, וסייגים אחרים (רשימת הנאמנים לפי סעיפים 125(ב) ו-126, מנהל הסדר לפי סעיף 319כט(א)) נבחנים בנפרד. מינוי בידי רשם ההוצאה לפועל במסלול חובות בסכום נמוך, נאמן זמני (סעיף 119) ונאמן לתאגיד (סעיף 33) אינם נבדקים. תוצאת מינוי שנעשה בניגוד לאיסור אינה נבדקת. הליך שהחל לפני יום התחילה (סעיף 373) אינו נתמך.",
+  "facts": {
+    "commissionerConsidersCandidateAsTrusteeOfThisIndividual": "Bool",
+    "proceedingBegunFromCommencement": "Bool",
+    "mayConflictWithOwnPersonalInterestOrOtherRole": "Bool",
+    "mayConflictWithRelativesPersonalInterestOrOtherRole": "Bool",
+    "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": "Bool",
+    "mayConflictFromUndertakingToInterestedPartyOrRepresentative": "Bool"
+  },
+  "when": "commissionerConsidersCandidateAsTrusteeOfThisIndividual and proceedingBegunFromCommencement and (mayConflictWithOwnPersonalInterestOrOtherRole or mayConflictWithRelativesPersonalInterestOrOtherRole or mayConflictWithTiedPersonsPersonalInterestOrOtherRole or mayConflictFromUndertakingToInterestedPartyOrRepresentative)",
+  "requires": "mayConflictWithOwnPersonalInterestOrOtherRole or mayConflictWithRelativesPersonalInterestOrOtherRole or mayConflictWithTiedPersonsPersonalInterestOrOtherRole or mayConflictFromUndertakingToInterestedPartyOrRepresentative",
+  "examples": [
+    {
+      "input": {
+        "commissionerConsidersCandidateAsTrusteeOfThisIndividual": true,
+        "proceedingBegunFromCommencement": true,
+        "mayConflictWithOwnPersonalInterestOrOtherRole": true,
+        "mayConflictWithRelativesPersonalInterestOrOtherRole": false,
+        "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": false,
+        "mayConflictFromUndertakingToInterestedPartyOrRepresentative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commissionerConsidersCandidateAsTrusteeOfThisIndividual": true,
+        "proceedingBegunFromCommencement": true,
+        "mayConflictWithOwnPersonalInterestOrOtherRole": false,
+        "mayConflictWithRelativesPersonalInterestOrOtherRole": true,
+        "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": false,
+        "mayConflictFromUndertakingToInterestedPartyOrRepresentative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commissionerConsidersCandidateAsTrusteeOfThisIndividual": true,
+        "proceedingBegunFromCommencement": true,
+        "mayConflictWithOwnPersonalInterestOrOtherRole": false,
+        "mayConflictWithRelativesPersonalInterestOrOtherRole": false,
+        "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": true,
+        "mayConflictFromUndertakingToInterestedPartyOrRepresentative": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commissionerConsidersCandidateAsTrusteeOfThisIndividual": true,
+        "proceedingBegunFromCommencement": true,
+        "mayConflictWithOwnPersonalInterestOrOtherRole": false,
+        "mayConflictWithRelativesPersonalInterestOrOtherRole": false,
+        "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": false,
+        "mayConflictFromUndertakingToInterestedPartyOrRepresentative": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commissionerConsidersCandidateAsTrusteeOfThisIndividual": true,
+        "proceedingBegunFromCommencement": true,
+        "mayConflictWithOwnPersonalInterestOrOtherRole": false,
+        "mayConflictWithRelativesPersonalInterestOrOtherRole": false,
+        "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": false,
+        "mayConflictFromUndertakingToInterestedPartyOrRepresentative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerConsidersCandidateAsTrusteeOfThisIndividual": false,
+        "proceedingBegunFromCommencement": true,
+        "mayConflictWithOwnPersonalInterestOrOtherRole": true,
+        "mayConflictWithRelativesPersonalInterestOrOtherRole": false,
+        "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": false,
+        "mayConflictFromUndertakingToInterestedPartyOrRepresentative": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commissionerConsidersCandidateAsTrusteeOfThisIndividual": true,
+        "proceedingBegunFromCommencement": false,
+        "mayConflictWithOwnPersonalInterestOrOtherRole": true,
+        "mayConflictWithRelativesPersonalInterestOrOtherRole": false,
+        "mayConflictWithTiedPersonsPersonalInterestOrOtherRole": false,
+        "mayConflictFromUndertakingToInterestedPartyOrRepresentative": false
+      },
+      "supports": false
+    }
+  ]
+}

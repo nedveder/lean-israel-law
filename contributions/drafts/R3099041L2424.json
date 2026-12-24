@@ -1,0 +1,150 @@
+{
+  "source": "R3099041L2424:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": ": (ב1) על אף האמור בסעיף קטן (ב), תוספת שטחי שירות של עד 5% משטח המגרש או 5% מהשטח הכולל המותר לבניה במגרש, הנמוך מביניהם, הנדרשים בשל ביצוע התאמות נגישות, לרבות בניית מעלית, אשר אינן מתחייבות לפי הוראות לפי [[פרק ה׳1 לחוק שוויון זכויות לאנשים עם מוגבלות]], או לפי הוראות לפי [[פרק ה׳1א לחוק זה]] – לא תיחשב כסטיה מתכנית.",
+  "effect": "Tests when an addition of service areas needed for accessibility adaptations, which the accessibility provisions named in section 151(b1) do not make mandatory, is not considered a deviation from a plan. The addition may not exceed the lower of 5% of the lot area and 5% of the total permitted building area on the lot.",
+  "limits": "True means only that the addition is not considered a deviation from the plan under subsection (b1). It does not mean a permit is due or that no permit, objection procedure or other condition applies. False means only that subsection (b1) does not give this result: mandatory adaptations, for example, may fall under subsection (c)(1) or (c1). The addition, the lot and the permitted area are the same property. The addition counts all service area added on that lot under (b1), including earlier additions; the text does not say whether the cap is cumulative, so the rule takes the narrower reading. Areas are whole square metres. Subsection (e) makes a change from a plan's provisions on mature trees or tree planting a significant deviation, so an addition involving such a change is left outside the rule. Section 160(5) excludes permit requests for security installations. Whether area is service area, whether it is needed for the adaptations, including a lift, and whether it is mandatory are external judgments. Commencement and transition provisions of the amendments, and the regulations on significant deviation, are not modeled. Facts are given, not checked. All examples are fictional.",
+  "facts": {
+    "securityInstallationPermitRequest": "Bool",
+    "additionIsServiceArea": "Bool",
+    "neededForAccessibilityAdaptations": "Bool",
+    "mandatoryUnderAccessibilityProvisions": "Bool",
+    "changesPlanTreeProvisions": "Bool",
+    "additionSqm": "Nat",
+    "lotAreaSqm": "Nat",
+    "totalPermittedBuildingSqm": "Nat"
+  },
+  "when": "not securityInstallationPermitRequest and additionIsServiceArea and neededForAccessibilityAdaptations and not mandatoryUnderAccessibilityProvisions and not changesPlanTreeProvisions and additionSqm * 20 <= lotAreaSqm and additionSqm * 20 <= totalPermittedBuildingSqm",
+  "requires": "additionSqm * 20 <= lotAreaSqm and additionSqm * 20 <= totalPermittedBuildingSqm",
+  "examples": [
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 40,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 50,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 51,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 50,
+        "lotAreaSqm": 2000,
+        "totalPermittedBuildingSqm": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 51,
+        "lotAreaSqm": 2000,
+        "totalPermittedBuildingSqm": 1000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": true,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 40,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": false,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 40,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": false,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 40,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": false,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": true,
+        "additionSqm": 40,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "securityInstallationPermitRequest": true,
+        "additionIsServiceArea": true,
+        "neededForAccessibilityAdaptations": true,
+        "mandatoryUnderAccessibilityProvisions": false,
+        "changesPlanTreeProvisions": false,
+        "additionSqm": 40,
+        "lotAreaSqm": 1000,
+        "totalPermittedBuildingSqm": 2000
+      },
+      "supports": false
+    }
+  ]
+}

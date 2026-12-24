@@ -1,0 +1,127 @@
+{
+  "source": "R3099041L759:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "כל הוראה בחוק זה או על פיו המחייבת אישור הועדה המחוזית לדבר שנעשה על ידי הועדה המקומית לא תחול במרחב תכנון מיוחד.",
+  "effect": "While the order declaring a special planning area is in force, a requirement in this Law or under it that the district committee approve something done by the local committee does not apply there.",
+  "limits": "Tests only the last clause of §36(א), not the transfer of district and local powers to the special committee or the licensing authority of §36(ב). An act by the local committee is read to include one the special committee does with local-committee powers. The day of the act is compared with the first and last days of the declaration order's validity, supplied as day numbers; whether the order and any extension were valid under §§32-33 is not checked. Approvals required by other laws, approvals by a minister, a committee chair or another body, and acts of a licensing authority are left open. Only the approval requirement is removed, not other conditions for the act. Acts done before the order took effect but still awaiting approval are left open.",
+  "facts": {
+    "matterInSpecialPlanningArea": "Bool",
+    "requirementInThisLawOrUnderIt": "Bool",
+    "approvalRequiredFromDistrictCommittee": "Bool",
+    "approvalIsForLocalCommitteeAct": "Bool",
+    "orderFirstDay": "Nat",
+    "orderLastDay": "Nat",
+    "actDay": "Nat"
+  },
+  "when": "matterInSpecialPlanningArea and requirementInThisLawOrUnderIt and approvalRequiredFromDistrictCommittee and approvalIsForLocalCommitteeAct and actDay >= orderFirstDay and actDay <= orderLastDay",
+  "requires": "actDay >= orderFirstDay and actDay <= orderLastDay",
+  "examples": [
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 1925
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 1926
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": false,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": false,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": false,
+        "approvalIsForLocalCommitteeAct": true,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "matterInSpecialPlanningArea": true,
+        "requirementInThisLawOrUnderIt": true,
+        "approvalRequiredFromDistrictCommittee": true,
+        "approvalIsForLocalCommitteeAct": false,
+        "orderFirstDay": 100,
+        "orderLastDay": 1925,
+        "actDay": 500
+      },
+      "supports": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "source": "R3099041L622:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ולא תתחייב הועדה המקומית בשום התחייבות אלא לפיו או לפי החלטה שאושרה כאמור",
+  "effect": "A local committee whose planning area covers several local authorities may not undertake a commitment that is neither under its approved budget nor under a decision approved in the same way.",
+  "limits": "Tests only the bar on commitments in §24(ד), not the bar on payments, which names only the approved budget. Approval is read as the Interior Minister's approval, already given when the commitment is made. The budget in §24(ד) is read as the committee's own budget under §24(ב), so a committee covering one authority only, whose estimates go into that authority's budget under §24(א), is left open. Special and joint committees are left open. A committee appointed under §28א is not separately examined. Whether a commitment fits the budget or a decision is an outside judgment. Delegation, partial or conditional approvals, rules in other law on a budget not yet approved, and the effect of a barred commitment on the other party are not modelled. A failed test does not show that the commitment is lawful.",
+  "facts": {
+    "isLocalPlanningCommittee": "Bool",
+    "authoritiesInPlanningArea": "Nat",
+    "committeeUndertakesCommitment": "Bool",
+    "underMinisterApprovedBudget": "Bool",
+    "underMinisterApprovedDecision": "Bool"
+  },
+  "when": "isLocalPlanningCommittee and authoritiesInPlanningArea > 1 and committeeUndertakesCommitment and not underMinisterApprovedBudget and not underMinisterApprovedDecision",
+  "requires": "not underMinisterApprovedBudget and not underMinisterApprovedDecision",
+  "examples": [
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 3,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 2,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 1,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 0,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 3,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": true,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 3,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 4,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": true,
+        "underMinisterApprovedDecision": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": false,
+        "authoritiesInPlanningArea": 3,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 3,
+        "committeeUndertakesCommitment": false,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLocalPlanningCommittee": true,
+        "authoritiesInPlanningArea": 7,
+        "committeeUndertakesCommitment": true,
+        "underMinisterApprovedBudget": false,
+        "underMinisterApprovedDecision": false
+      },
+      "supports": true
+    }
+  ]
+}

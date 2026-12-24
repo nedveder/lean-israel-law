@@ -1,0 +1,87 @@
+{
+  "source": "R3099035L1351:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": התקיים אחד מאלה, יורה רשם ההוצאה לפועל על העברת ניהול הליכי חדלות הפירעון לגבי יחיד בעל חובות בסכום נמוך לממונה:\n: (1) רשם ההוצאה לפועל מצא, במהלך הליכי חדלות הפירעון, כי סך חובותיו של היחיד עולה באופן משמעותי על 150,000 שקלים חדשים (((מתואם לשנת 2019; בשנת 2026, 176,923.12 ש\"ח)));\n: (2) הוגשה לבית המשפט בקשה לפי [[סעיף 133(ג)]], לבירור מחלוקת לעניין זכות היחיד בנכס או במסמך שדרש הנאמן להעביר לידיו;\n: (3) הוגשה לבית המשפט בקשה לביטול פעולה להעדפת נושה, פעולה לגריעת נכס מקופת הנשייה או פעולה להברחת נכס, לפי [[חלק ד פרק ב סימן ב|סימן ב': ביטול עסקאות הגורעות מקופת הנשייה, לפרק ב' בחלק ד']].",
+  "effect": "נבדק אם על רשם ההוצאה לפועל להורות על העברת ניהול הליכי חדלות הפירעון של יחיד בעל חובות בסכום נמוך לממונה, בשל אחת משלוש העילות שבסעיף.",
+  "limits": "כל העובדות מתייחסות לאותו יחיד ולאותו הליך. החריגה המשמעותית מהסכום היא ממצא של הרשם במהלך ההליכים ואינה מחושבת כאן; חריגה שאינה משמעותית אינה מספיקה, והסכום הנקוב מתעדכן (סעיף 352; לפי הערת המקור 176,923.12 ש\"ח בשנת 2026). בבקשות שבפסקאות (2) ו-(3) נבדקת רק ההגשה לבית המשפט; אין הכרעה בהשפעת משיכה או מחיקה של בקשה. בקשה לפי סעיף 219(ג), לשלילת זכויות פירעון מיוחדות מנמחה, אינה נספרת כאן. הליך שהחל לפני יום התחילה (סעיף 373) או שניהולו כבר אינו אצל הרשם, למשל לאחר העברה לבית המשפט לפי סעיף 207, אינו נתמך. אופן ההעברה ותוצאותיה אינם נקבעים כאן, ותשובה שלילית אינה שוללת העברה מכוח הוראה אחרת.",
+  "facts": {
+    "proceedingBegunFromCommencement": "Bool",
+    "lowDebtProceedingBeforeRegistrar": "Bool",
+    "registrarFoundDebtsSignificantlyAboveSum": "Bool",
+    "section133cRequestFiledInCourt": "Bool",
+    "avoidanceRequestFiledInCourt": "Bool"
+  },
+  "when": "proceedingBegunFromCommencement and lowDebtProceedingBeforeRegistrar and (registrarFoundDebtsSignificantlyAboveSum or section133cRequestFiledInCourt or avoidanceRequestFiledInCourt)",
+  "requires": "registrarFoundDebtsSignificantlyAboveSum or section133cRequestFiledInCourt or avoidanceRequestFiledInCourt",
+  "examples": [
+    {
+      "input": {
+        "proceedingBegunFromCommencement": true,
+        "lowDebtProceedingBeforeRegistrar": true,
+        "registrarFoundDebtsSignificantlyAboveSum": true,
+        "section133cRequestFiledInCourt": false,
+        "avoidanceRequestFiledInCourt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingBegunFromCommencement": true,
+        "lowDebtProceedingBeforeRegistrar": true,
+        "registrarFoundDebtsSignificantlyAboveSum": false,
+        "section133cRequestFiledInCourt": true,
+        "avoidanceRequestFiledInCourt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingBegunFromCommencement": true,
+        "lowDebtProceedingBeforeRegistrar": true,
+        "registrarFoundDebtsSignificantlyAboveSum": false,
+        "section133cRequestFiledInCourt": false,
+        "avoidanceRequestFiledInCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingBegunFromCommencement": true,
+        "lowDebtProceedingBeforeRegistrar": true,
+        "registrarFoundDebtsSignificantlyAboveSum": true,
+        "section133cRequestFiledInCourt": true,
+        "avoidanceRequestFiledInCourt": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingBegunFromCommencement": true,
+        "lowDebtProceedingBeforeRegistrar": true,
+        "registrarFoundDebtsSignificantlyAboveSum": false,
+        "section133cRequestFiledInCourt": false,
+        "avoidanceRequestFiledInCourt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingBegunFromCommencement": true,
+        "lowDebtProceedingBeforeRegistrar": false,
+        "registrarFoundDebtsSignificantlyAboveSum": true,
+        "section133cRequestFiledInCourt": true,
+        "avoidanceRequestFiledInCourt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingBegunFromCommencement": false,
+        "lowDebtProceedingBeforeRegistrar": true,
+        "registrarFoundDebtsSignificantlyAboveSum": true,
+        "section133cRequestFiledInCourt": true,
+        "avoidanceRequestFiledInCourt": true
+      },
+      "supports": false
+    }
+  ]
+}

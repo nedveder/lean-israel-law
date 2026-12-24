@@ -1,0 +1,187 @@
+{
+  "source": "R3099041L504:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "קבע שר הפנים את סכום שיעור השתתפותה של רשות מקומית לפי סעיף קטן (ב), יהיה סכום זה חוב המגיע ממנה לאוצר המדינה, מיום שהומצאה לה הודעה על כך משר הפנים; מותר לאוצר המדינה לנכות חוב כאמור מתוך הסכומים המגיעים מאוצר המדינה לרשות המקומית על פי דין או הסכם, או בדרך אחרת, על פי דרישת שר הפנים",
+  "effect": "Tests whether the State Treasury may deduct a local authority's participation debt for an additional appeals committee from money the Treasury owes that authority under law or agreement. The deduction must be on the Interior Minister's demand, not before the day the Minister's notice was served, and no larger than the unpaid debt.",
+  "limits": "All inputs concern the same local authority, participation amount and deduction. The committee count is of appeals committees of this siman in the district; compensation and levy committees are not counted, and §12ח applies only §12ה(א) to them, not this debt. Days are numbered on one calendar, and the day of service is read as included. The text may tie the Minister's demand only to collection by another way; the rule requires it for every deduction. Collection by another way is not modelled. The text allows the deduction despite a pledge, charge, attachment or transfer ban on the money, so none is an input. The validity of the rate set under §12ה(ב), including regard to appeal fees, is taken as given. The treatment of the payment to the committee as payment to the authority is not tested. Later transfers of ministerial powers are not checked.",
+  "facts": {
+    "appealsCommitteesInDistrict": "Nat",
+    "shareIsForAdditionalCommittee": "Bool",
+    "interiorMinisterSetAmount": "Bool",
+    "ministerNoticeServed": "Bool",
+    "noticeServiceDay": "Nat",
+    "deductionDay": "Nat",
+    "interiorMinisterDemanded": "Bool",
+    "fromMoneyOwedUnderLawOrAgreement": "Bool",
+    "unpaidDebt": "Nat",
+    "deductedAmount": "Nat"
+  },
+  "when": "appealsCommitteesInDistrict > 1 and shareIsForAdditionalCommittee and interiorMinisterSetAmount and ministerNoticeServed and noticeServiceDay <= deductionDay and interiorMinisterDemanded and fromMoneyOwedUnderLawOrAgreement and deductedAmount > 0 and deductedAmount <= unpaidDebt",
+  "requires": "ministerNoticeServed and noticeServiceDay <= deductionDay and deductedAmount <= unpaidDebt",
+  "examples": [
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 3,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 40,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 9,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 501
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 1,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": false,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": false,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": false,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": false,
+        "fromMoneyOwedUnderLawOrAgreement": true,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealsCommitteesInDistrict": 2,
+        "shareIsForAdditionalCommittee": true,
+        "interiorMinisterSetAmount": true,
+        "ministerNoticeServed": true,
+        "noticeServiceDay": 10,
+        "deductionDay": 10,
+        "interiorMinisterDemanded": true,
+        "fromMoneyOwedUnderLawOrAgreement": false,
+        "unpaidDebt": 500,
+        "deductedAmount": 500
+      },
+      "supports": false
+    }
+  ]
+}

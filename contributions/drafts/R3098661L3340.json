@@ -1,0 +1,115 @@
+{
+  "source": "R3098661L3340:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": ": (א) בתוך דירה בבניין מגורים תותר התקנת מדרגות בעלות שלחים בצורת טרפז (להלן - מדרגות טרפזיות) לשינוי כיוון מהלך מדרגות בלבד.\n: (ב) מדרגות טרפזיות יכולות להיות חלק מדרך מוצא בדירה.\n: (ג) במדרגות טרפזיות יתקיימו דרישות [[* $ לתוספת|פרט 3.2.2.22(ב) ו-(ג)]].",
+  "effect": "נבדק אם מדרגות טרפזיות בתוך דירה בבניין מגורים עומדות בתנאים שבהם התקנתן מותרת: שינוי כיוון מהלך המדרגות בלבד, ועומק שלח לפי פרט 3.2.2.22(ב) ו-(ג).",
+  "limits": "קריאה פתוחה: פרט 3.2.2.22(ב) אינו קובע היכן נמדד המזער של 15 ס\"מ, והטיוטה דורשת אותו בנקודה הרדודה ביותר של כל שלח טרפזי. לפי פרט משנה (ג), האחידות וההשוואה לשלחים האחרים נבדקות במרחק 30 ס\"מ מהקצה הצר, לאורך אפי המדרגות; המדידה עצמה נתונה. האחידות נדרשת כנתון מדויק, ולא הוכרע אם חלות עליה הסטיות המותרות שבפרט 3.2.2.13. המידות במילימטרים שלמים. לא נבדקים אחידות הרום והשלח לאורך כל המהלך והיחס ביניהם (פרט 3.2.2.5), רוחב המדרגות, בית אחיזה (פרט 3.8.5.6) ושאר דרישות החלק, ואף לא דרך המוצא כולה שבה המדרגות משולבות לפי פרט משנה (ב). תוצאה שלילית אינה קובעת איסור; לבניין קיים יש מסלול נפרד בפרט 3.8.29.10. תחולה בזמן לא נבדקת.",
+  "facts": {
+    "insideDwelling": "Bool",
+    "residentialBuilding": "Bool",
+    "trapezoidalOnlyToChangeDirection": "Bool",
+    "narrowestTrapezoidalTreadDepthMm": "Nat",
+    "depthAt30CmUniform": "Bool",
+    "smallestDepthAt30CmMm": "Nat",
+    "largestOtherTreadDepthInFlightMm": "Nat"
+  },
+  "when": "insideDwelling and residentialBuilding and trapezoidalOnlyToChangeDirection and narrowestTrapezoidalTreadDepthMm >= 150 and depthAt30CmUniform and smallestDepthAt30CmMm >= largestOtherTreadDepthInFlightMm",
+  "requires": "trapezoidalOnlyToChangeDirection and narrowestTrapezoidalTreadDepthMm >= 150",
+  "examples": [
+    {
+      "input": {
+        "insideDwelling": true,
+        "residentialBuilding": true,
+        "trapezoidalOnlyToChangeDirection": true,
+        "narrowestTrapezoidalTreadDepthMm": 150,
+        "depthAt30CmUniform": true,
+        "smallestDepthAt30CmMm": 260,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideDwelling": true,
+        "residentialBuilding": true,
+        "trapezoidalOnlyToChangeDirection": true,
+        "narrowestTrapezoidalTreadDepthMm": 149,
+        "depthAt30CmUniform": true,
+        "smallestDepthAt30CmMm": 260,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwelling": true,
+        "residentialBuilding": true,
+        "trapezoidalOnlyToChangeDirection": true,
+        "narrowestTrapezoidalTreadDepthMm": 180,
+        "depthAt30CmUniform": true,
+        "smallestDepthAt30CmMm": 270,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideDwelling": true,
+        "residentialBuilding": true,
+        "trapezoidalOnlyToChangeDirection": true,
+        "narrowestTrapezoidalTreadDepthMm": 180,
+        "depthAt30CmUniform": true,
+        "smallestDepthAt30CmMm": 259,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwelling": true,
+        "residentialBuilding": true,
+        "trapezoidalOnlyToChangeDirection": true,
+        "narrowestTrapezoidalTreadDepthMm": 180,
+        "depthAt30CmUniform": false,
+        "smallestDepthAt30CmMm": 260,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwelling": true,
+        "residentialBuilding": true,
+        "trapezoidalOnlyToChangeDirection": false,
+        "narrowestTrapezoidalTreadDepthMm": 180,
+        "depthAt30CmUniform": true,
+        "smallestDepthAt30CmMm": 260,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwelling": false,
+        "residentialBuilding": true,
+        "trapezoidalOnlyToChangeDirection": true,
+        "narrowestTrapezoidalTreadDepthMm": 180,
+        "depthAt30CmUniform": true,
+        "smallestDepthAt30CmMm": 260,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwelling": true,
+        "residentialBuilding": false,
+        "trapezoidalOnlyToChangeDirection": true,
+        "narrowestTrapezoidalTreadDepthMm": 180,
+        "depthAt30CmUniform": true,
+        "smallestDepthAt30CmMm": 260,
+        "largestOtherTreadDepthInFlightMm": 260
+      },
+      "supports": false
+    }
+  ]
+}

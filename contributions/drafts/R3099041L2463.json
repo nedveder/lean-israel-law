@@ -1,0 +1,202 @@
+{
+  "source": "R3099041L2463:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "אם שוהים באותה דירה עד 6 פעוטות - המעון יהיה פטור מקבלת היתר לשימוש חורג או היתר להפעלת מעון לפי סעיף זה",
+  "effect": "A toddler day care inside an apartment in a residential building, where the applicable plan or the building permit did not allow day care use, is exempt from a nonconforming use permit and from a day care operation permit under section 151B when at most 6 toddlers stay in that apartment.",
+  "limits": "Covers only the two planning permits named in subsection (b)(1). It gives no exemption from a licence or other duty under the Supervision of Day Care Centers for Toddlers Law or any other law, or from a building permit for construction works. The deeming of residential zoning as allowing day care use is not modeled separately. The meaning of toddler comes from the Supervision Law, which is not in this source. Whether the plan or building permit allowed day care use is supplied as one judgment; a case where one allows it and the other does not is left open. The count is of toddlers staying in that one apartment; how to count when attendance varies is open. The rule claims nothing for a count of zero. The section does not state when subsection (b) took effect. As a cautious assumption the rule claims nothing for a day before 1 January 2022, the determining day the section defines. The law says sections 149 to 154 do not apply to a permit application for a security installation; keeping security installations out of this exemption is a cautious reading of that. The minister's power in subsection (יב) to set a different maximum for ground-attached apartments is worded as the number for which a permit may be requested; any regulations and any effect on the limit of 6 are not checked. A false result does not mean a permit is required. The 7 to 36 band in (b)(2) and the transition for existing day cares in (יג) are not modeled.",
+  "facts": {
+    "isToddlerDayCare": "Bool",
+    "operatesInsideApartment": "Bool",
+    "buildingOnLotZonedResidential": "Bool",
+    "residentialApartmentsInBuilding": "Nat",
+    "dayCareUseNotAllowedByPlanOrBuildingPermit": "Bool",
+    "toddlersInThatApartment": "Nat",
+    "inSecurityInstallation": "Bool",
+    "checkedOnYmd": "Nat"
+  },
+  "when": "isToddlerDayCare and operatesInsideApartment and buildingOnLotZonedResidential and residentialApartmentsInBuilding >= 1 and dayCareUseNotAllowedByPlanOrBuildingPermit and toddlersInThatApartment >= 1 and toddlersInThatApartment <= 6 and not inSecurityInstallation and checkedOnYmd >= 20220101",
+  "requires": "toddlersInThatApartment <= 6",
+  "examples": [
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 7,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 36,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 1,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 0,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 1,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 0,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": false,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": false,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": false,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": false,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": true,
+        "checkedOnYmd": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20220101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isToddlerDayCare": true,
+        "operatesInsideApartment": true,
+        "buildingOnLotZonedResidential": true,
+        "residentialApartmentsInBuilding": 4,
+        "dayCareUseNotAllowedByPlanOrBuildingPermit": true,
+        "toddlersInThatApartment": 6,
+        "inSecurityInstallation": false,
+        "checkedOnYmd": 20211231
+      },
+      "supports": false
+    }
+  ]
+}

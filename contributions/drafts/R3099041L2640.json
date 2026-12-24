@@ -1,0 +1,150 @@
+{
+  "source": "R3099041L2640:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "”בנין ציבורי” – בנין הנמנה עם סוג בנינים המשמשים למטרה ציבורית, כפי שיקבע שר הפנים בתקנות באישור ועדת הפנים ואיכות הסביבה של הכנסת;",
+  "effect": "Tests whether Part E1 treats a building as a 'public building' it applies to: the building is counted in a type of public-purpose buildings that the Minister of the Interior set in regulations approved by the Knesset committee. Following section 158ב1, its permit must also predate the regulations under section 158ו1, unless it is an educational institution or kindergarten.",
+  "limits": "True is a classification only; it creates no access duty, instruction under section 158ג, breach or permit refusal under section 158ו. False does not show that a building is outside the definition: section 158ב1 narrows the reach of the Part and is included here so that nothing is claimed beyond it, and other sections such as 158א(א1) and 158א2 borrow the definition for their own purposes without that condition. Which types the Minister listed (the note names the public buildings regulations of 1981) is not in the pinned text and is an input, as is whether the committee approved them. The Part defines a permit as a building permit under chapter E, while section 158ב1 also speaks of a permit for use; chapterVPermitForConstructionOrUseIssued takes either under chapter E, and that reading is not settled. A building with no such permit gets no conclusion, including an educational institution whose coverage without a permit is left open. Educational institution and kindergarten carry the definitions in the equal rights law that section 158ב1 refers to, which were not checked. The day the section 158ו1 regulations took effect is not stated here and is an input; several commencement dates or regulations not yet made are not modelled. A permit issued on that same day is not 'before' it. Days are counted on one scale. Exclusions elsewhere in the law and later transition provisions were not checked. All examples are fictional.",
+  "facts": {
+    "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": "Bool",
+    "thoseRegulationsApprovedByKnessetCommittee": "Bool",
+    "chapterVPermitForConstructionOrUseIssued": "Bool",
+    "permitIssueDay": "Nat",
+    "section158F1RegulationsEffectiveDay": "Nat",
+    "isEducationalInstitutionOrKindergarten": "Bool"
+  },
+  "when": "buildingCountedInPublicPurposeTypeSetInMinisterRegulations and thoseRegulationsApprovedByKnessetCommittee and chapterVPermitForConstructionOrUseIssued and (permitIssueDay < section158F1RegulationsEffectiveDay or isEducationalInstitutionOrKindergarten)",
+  "requires": "buildingCountedInPublicPurposeTypeSetInMinisterRegulations and thoseRegulationsApprovedByKnessetCommittee",
+  "examples": [
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 100,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 199,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 200,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 201,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 300,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 200,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 100,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": false,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 100,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": false,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 300,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": false,
+        "chapterVPermitForConstructionOrUseIssued": true,
+        "permitIssueDay": 100,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": false,
+        "permitIssueDay": 100,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "buildingCountedInPublicPurposeTypeSetInMinisterRegulations": true,
+        "thoseRegulationsApprovedByKnessetCommittee": true,
+        "chapterVPermitForConstructionOrUseIssued": false,
+        "permitIssueDay": 300,
+        "section158F1RegulationsEffectiveDay": 200,
+        "isEducationalInstitutionOrKindergarten": true
+      },
+      "supports": false
+    }
+  ]
+}

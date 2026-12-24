@@ -1,0 +1,217 @@
+{
+  "source": "R3099041L476:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "ישמש עובד הרשות הממשלתית להתחדשות עירונית שימנה מנהל הרשות האמורה כיועץ לוועדת הערר, ובלבד שהרשות לא יזמה או הגישה את התכנית שעליה הוגש הערר או שמכוחה הוגש ההיתר",
+  "effect": "Tests whether section 12ב(ב1) calls for an employee of the Government Authority for Urban Renewal, appointed by its director, to serve as adviser to the appeals committee in the appeal at hand. It covers appeals on a local committee decision about a TAMA 38 permit, or on a special independent local committee decision about an urban renewal plan.",
+  "limits": "All inputs describe one appeal, the decision appealed and its plan. appealUnderParagraph1To3 means the appeal is heard under section 12ב(א)(1), (2) or (3), with the carve-out in (1) for matters of the compensation and betterment levy appeals committee already applied. Paragraphs (2א) and (3א) to (5) are not counted; (2א) concerns a permit from a licensing professional and not a committee decision, and (3א) to (3ג) are read as falling after (3). Only committee decisions are counted, so a decision of a local licensing authority gives no support. 'תכנית לפינוי ובינוי לפי סעיף 62א(א2)' is read as section 62א(א2)(1); other plans in an urban renewal complex under 62א(א2)(2) are not counted. For a plan under paragraph (2) of the definition in section 11א4(א), the rule also requires the 70 new housing units in the opening of that definition. Whether the reference to paragraph (2) carries that threshold is open, and below 70 the rule claims nothing. The two authority inputs concern the plan on which the appeal was filed or under which the permit was applied for. The 1 January 2022 limit comes from an editorial comment in the pinned source (not applied to appeals whose hearing began earlier) and was not checked against the amending law. Dates are YYYYMMDD and assumed valid. Whether an adviser was in fact appointed, what the adviser does, and the effect of hearing an appeal without one are not modelled. Later changes and current force are not checked. A false result means only that this rule does not call for the adviser.",
+  "facts": {
+    "appealUnderParagraph1To3": "Bool",
+    "localCommitteeDecisionOnTama38Permit": "Bool",
+    "decisionOfSpecialIndependentCommittee": "Bool",
+    "decisionOnPinuiBinuiPlanUnder62aA2": "Bool",
+    "decisionOnStrengtheningPlanOfPara2": "Bool",
+    "newHousingUnitsInStrengtheningPlan": "Nat",
+    "authorityInitiatedThatPlan": "Bool",
+    "authoritySubmittedThatPlan": "Bool",
+    "appealHearingStartDate": "Nat"
+  },
+  "when": "appealUnderParagraph1To3 and (localCommitteeDecisionOnTama38Permit or (decisionOfSpecialIndependentCommittee and (decisionOnPinuiBinuiPlanUnder62aA2 or (decisionOnStrengtheningPlanOfPara2 and newHousingUnitsInStrengtheningPlan >= 70)))) and not authorityInitiatedThatPlan and not authoritySubmittedThatPlan and appealHearingStartDate >= 20220101",
+  "requires": "not authorityInitiatedThatPlan and not authoritySubmittedThatPlan and appealHearingStartDate >= 20220101",
+  "examples": [
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": true,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": true,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": true,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": true,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": true,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": true,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20211231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": true,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20220101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": false,
+        "localCommitteeDecisionOnTama38Permit": true,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": true,
+        "decisionOnPinuiBinuiPlanUnder62aA2": true,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": true,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": true,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": true,
+        "newHousingUnitsInStrengtheningPlan": 70,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": true,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": true,
+        "newHousingUnitsInStrengtheningPlan": 69,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": true,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 100,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": true,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": false,
+        "decisionOnPinuiBinuiPlanUnder62aA2": false,
+        "decisionOnStrengtheningPlanOfPara2": true,
+        "newHousingUnitsInStrengtheningPlan": 100,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealUnderParagraph1To3": false,
+        "localCommitteeDecisionOnTama38Permit": false,
+        "decisionOfSpecialIndependentCommittee": true,
+        "decisionOnPinuiBinuiPlanUnder62aA2": true,
+        "decisionOnStrengtheningPlanOfPara2": false,
+        "newHousingUnitsInStrengtheningPlan": 0,
+        "authorityInitiatedThatPlan": false,
+        "authoritySubmittedThatPlan": false,
+        "appealHearingStartDate": 20230315
+      },
+      "supports": false
+    }
+  ]
+}

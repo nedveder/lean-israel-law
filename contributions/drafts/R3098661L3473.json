@@ -1,0 +1,55 @@
+{
+  "source": "R3098661L3473:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "הדרישה [[* $ לתוספת|בפרט 3.8.20.1]] לא חלה על דירת מגורים.",
+  "effect": "The emergency-lighting requirement of item 3.8.20.1 does not apply to a space inside a dwelling unit. The rule tests this for buildings that are not single-family or two-family houses.",
+  "limits": "Removes only the requirement of item 3.8.20.1 (emergency lighting under sign 17 of chapter ב); it says nothing about egress-route lighting, signage or any other requirement. A dwelling unit is read as defined in regulation 1: a room or set of rooms meant to serve as a complete, separate unit for residence only. Whether a balcony, storeroom, basement or home office belongs to the unit is an outside judgment. Single-family and two-family houses are as defined in item 3.8.1.1. Item 3.8.2.3 removes all of signs 20 to 24, this item included, from those houses, so a false result there does not mean that item 3.8.20.1 applies. Outside a dwelling unit the rule does not say whether sign 17 requires lighting in the space. The text gives no commencement date for this item and shows regulation 17, named in the schedule heading, as repealed; whether the schedule applies today or to a given permit is not decided.",
+  "facts": {
+    "insideDwellingUnit": "Bool",
+    "singleFamilyHouse": "Bool",
+    "twoFamilyHouse": "Bool"
+  },
+  "when": "insideDwellingUnit and not singleFamilyHouse and not twoFamilyHouse",
+  "requires": "insideDwellingUnit",
+  "examples": [
+    {
+      "input": {
+        "insideDwellingUnit": true,
+        "singleFamilyHouse": false,
+        "twoFamilyHouse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "insideDwellingUnit": false,
+        "singleFamilyHouse": false,
+        "twoFamilyHouse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwellingUnit": true,
+        "singleFamilyHouse": true,
+        "twoFamilyHouse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwellingUnit": true,
+        "singleFamilyHouse": false,
+        "twoFamilyHouse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "insideDwellingUnit": false,
+        "singleFamilyHouse": true,
+        "twoFamilyHouse": false
+      },
+      "supports": false
+    }
+  ]
+}

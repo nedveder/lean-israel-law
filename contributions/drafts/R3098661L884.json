@@ -1,0 +1,88 @@
+{
+  "source": "R3098661L884:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "השיפוע בניצב לכיוון ההליכה לא יהיה גדול מ-2%.",
+  "effect": "Tests whether the walking plane of an escape route breaches item 3.1.2.8(b) because its slope across the direction of walking is greater than 2%.",
+  "limits": "Covers paragraph (b) only; paragraph (a), which treats a plane steeper than 5% as a ramp, is not modelled. The escape-route scope comes from item 3.1.2.6. Item 3.9.19.4 disapplies paragraph (b) to the walking level between rows of seats. Item 3.2.10.2(b) lists ramps (not intended for use by a person with a disability; access to industrial equipment, technical or storage rooms; vehicle ramps that can serve as part of an escape route) that are excepted from item 3.2.10.2(a), including its own 2% cross-slope limit. Its wording does not reach item 3.1.2.8(b), but whether that limit still binds them is left open, so the rule claims nothing for them. Slope is a measured percentage in hundredths (200 is 2%); the measuring method is not stated here. Assumes the current Part C wording applies to the building; its commencement and older permits are not addressed. Accessibility parts, the visitor-site schedule and approvals are not checked. A negative result does not show that the plane complies.",
+  "facts": {
+    "walkingPlaneInEscapeRoute": "Bool",
+    "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": "Bool",
+    "rampListedInItem3_2_10_2b": "Bool",
+    "crossSlopeHundredthsOfPercent": "Nat"
+  },
+  "when": "walkingPlaneInEscapeRoute and not walkingLevelBetweenSeatRowsUnderItem3_9_19_4 and not rampListedInItem3_2_10_2b and crossSlopeHundredthsOfPercent > 200",
+  "requires": "crossSlopeHundredthsOfPercent > 200 and not walkingLevelBetweenSeatRowsUnderItem3_9_19_4",
+  "examples": [
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": true,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": false,
+        "rampListedInItem3_2_10_2b": false,
+        "crossSlopeHundredthsOfPercent": 201
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": true,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": false,
+        "rampListedInItem3_2_10_2b": false,
+        "crossSlopeHundredthsOfPercent": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": true,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": false,
+        "rampListedInItem3_2_10_2b": false,
+        "crossSlopeHundredthsOfPercent": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": true,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": false,
+        "rampListedInItem3_2_10_2b": false,
+        "crossSlopeHundredthsOfPercent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": true,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": false,
+        "rampListedInItem3_2_10_2b": false,
+        "crossSlopeHundredthsOfPercent": 500
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": true,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": true,
+        "rampListedInItem3_2_10_2b": false,
+        "crossSlopeHundredthsOfPercent": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": true,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": false,
+        "rampListedInItem3_2_10_2b": true,
+        "crossSlopeHundredthsOfPercent": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "walkingPlaneInEscapeRoute": false,
+        "walkingLevelBetweenSeatRowsUnderItem3_9_19_4": false,
+        "rampListedInItem3_2_10_2b": false,
+        "crossSlopeHundredthsOfPercent": 500
+      },
+      "supports": false
+    }
+  ]
+}

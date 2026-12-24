@@ -1,0 +1,189 @@
+{
+  "source": "R3099035L1453:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (ג) הנאמן יפקיד את הכספים שקיבל במהלך הליכי חדלות הפירעון והמיועדים לחלוקה לנושים, במקום, בדרך ובמועדים שיורה הממונה; הממונה רשאי לקבוע הוראות לעניין אופן השקעת הכספים האמורים.\n: (ד) עיכב הנאמן תחת ידו כספים בניגוד להוראות סעיף קטן (ג), ישלם ריבית שקלית כהגדרתה [[בחוק פסיקת ריבית והצמדה]] על הכספים שעיכב.",
+  "effect": "נאמן שעיכב תחת ידו, אחרי היום האחרון להפקדה לפי הוראות הממונה, כספים שקיבל בהליכי חדלות הפירעון ומיועדים לחלוקה לנושים, ישלם ריבית שקלית על הכספים שעיכב.",
+  "limits": "נבדק סעיף קטן (ד) ורק ביחס לאיחור במועד. הפרת הוראות בדבר מקום ההפקדה או דרכה אינה מוכרעת. כל העובדות מתייחסות לאותו נאמן ולאותם כספים: receiptDay הוא יום קבלתם, ו-lastDepositDay הוא היום האחרון בפועל להפקדת אותם כספים לפי הוראות הממונה, לרבות דחייה. כספים שהתקבלו אחרי יום זה אינם נבדקים. leftTrusteeHands מציין שהכספים יצאו משליטת הנאמן, בהפקדה, בחלוקה לנושים או בדרך אחרת. העברה לחשבונו הפרטי אינה יציאה משליטתו. leftTrusteeHandsDay הוא יום היציאה וחסר משמעות כשלא יצאו, ו-observationDay הוא יום הבדיקה. היותם של הכספים מיועדים לחלוקה לנושים נבחן ליום ההפקדה האחרון; כספים שייעודם פקע לפני כן, למשל בשל ביטול הצו לפתיחת הליכים, אינם נכללים. appointedTrustee הוא נאמן שמונה לפי סעיף 33 או 125 לחוק זה בהליכים שנפתחו מיום התחילה ואילך (סעיף 373), ולא בעל תפקיד בהליך לפי הדין הקודם. שיעור הריבית, תקופתה וסכומה אינם מחושבים. הנוסח על ריבית שקלית מקורו בתיקון תשפ\"ד, ומועד תחילתו והוראות המעבר שלו אינם בנוסח הנתון, ולכן תחולתו על העיכוב היא נתון. מקרה שבו רשם ההוצאה לפועל ממלא את תפקידי הנאמן (סעיף 205) ונאמן זמני אינם נבדקים. סעיפים קטנים (א), (ב) ו-(ה) אינם נבדקים.",
+  "facts": {
+    "appointedTrustee": "Bool",
+    "receivedInProceedingsForCreditorDistribution": "Bool",
+    "commissionerSetDepositTime": "Bool",
+    "shekelInterestWordingApplies": "Bool",
+    "receiptDay": "Nat",
+    "leftTrusteeHands": "Bool",
+    "leftTrusteeHandsDay": "Nat",
+    "lastDepositDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "appointedTrustee and receivedInProceedingsForCreditorDistribution and commissionerSetDepositTime and shekelInterestWordingApplies and receiptDay <= lastDepositDay and observationDay > lastDepositDay and (not leftTrusteeHands or leftTrusteeHandsDay > lastDepositDay)",
+  "requires": "observationDay > lastDepositDay",
+  "examples": [
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": true,
+        "leftTrusteeHandsDay": 31,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": true,
+        "leftTrusteeHandsDay": 30,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": true,
+        "leftTrusteeHandsDay": 20,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": false,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": false,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": false,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 10,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": false,
+        "receiptDay": 10,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 30,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appointedTrustee": true,
+        "receivedInProceedingsForCreditorDistribution": true,
+        "commissionerSetDepositTime": true,
+        "shekelInterestWordingApplies": true,
+        "receiptDay": 31,
+        "leftTrusteeHands": false,
+        "leftTrusteeHandsDay": 0,
+        "lastDepositDay": 30,
+        "observationDay": 40
+      },
+      "supports": false
+    }
+  ]
+}

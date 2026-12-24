@@ -1,0 +1,151 @@
+{
+  "source": "R3098661L1021:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "(א) במהלך פתיחת דלת, לא יבלוט אגף הדלת ביותר ממחצית רוחב הפרוזדור או המעבר, למעט בדירת מגורים שעליה לא חלה מגבלה זו, כמתואר בתרשים 3.2.1.10 א'.\n: {{ממורכז|[[קובץ:Drawing 3.2.1.10-a.jpg|384px]]{{ש}}תרשים 3.2.1.10 א'}}\n: (ב) במצב פתיחה מרבי של אגף הדלת לפרוזדור או למעבר, תותר הבלטת האגף עד 18 סנטימטרים.",
+  "effect": "A door leaf opening into a corridor or passage outside dwellings meets 3.2.1.10(a) and (b). While opening it takes no more than half the width, and fully open it protrudes no more than 18 cm.",
+  "limits": "Item 3.8.4.7 removes the whole of 3.2.1.10 for a dwelling, and (a) says the half-width limit does not apply there. Whether that covers a dwelling entrance door swinging into a shared corridor is unsettled, so nothing is claimed for any door of a dwelling. Stairwells, stair flights and landings under (c) are not tested. Inputs concern one leaf and one corridor or passage, in whole centimetres, with protrusions rounded up and the width rounded down. Width is read as the actual width at the door; 3.2.12.10 gives a measuring method, and minimum widths such as 3.2.12.8 are not tested. Whether a fully open protrusion above 18 cm could be allowed by deducting it from the width is left open. The drawings were not read. Door scope follows 3.2.1.1(a), passage in an exit route, and 3.2.1.6(b)(4), doors required by Part C. The second schedule cites regulation 17, which the pinned text shows as repealed; its current force, the commencement of this wording and treatment of earlier applications are not resolved.",
+  "facts": {
+    "doorUsedForPassageInExitRoute": "Bool",
+    "doorRequiredByPartC": "Bool",
+    "doorOfDwellingUnit": "Bool",
+    "leafOpensIntoCorridorOrPassage": "Bool",
+    "corridorOrPassageWidthCm": "Nat",
+    "maxProtrusionWhileOpeningCm": "Nat",
+    "protrusionAtFullOpeningCm": "Nat"
+  },
+  "when": "doorUsedForPassageInExitRoute and doorRequiredByPartC and not doorOfDwellingUnit and leafOpensIntoCorridorOrPassage and maxProtrusionWhileOpeningCm * 2 <= corridorOrPassageWidthCm and protrusionAtFullOpeningCm <= 18",
+  "requires": "maxProtrusionWhileOpeningCm * 2 <= corridorOrPassageWidthCm and protrusionAtFullOpeningCm <= 18",
+  "examples": [
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 120,
+        "maxProtrusionWhileOpeningCm": 60,
+        "protrusionAtFullOpeningCm": 18
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 120,
+        "maxProtrusionWhileOpeningCm": 61,
+        "protrusionAtFullOpeningCm": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 120,
+        "maxProtrusionWhileOpeningCm": 60,
+        "protrusionAtFullOpeningCm": 19
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 111,
+        "maxProtrusionWhileOpeningCm": 55,
+        "protrusionAtFullOpeningCm": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 111,
+        "maxProtrusionWhileOpeningCm": 56,
+        "protrusionAtFullOpeningCm": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 200,
+        "maxProtrusionWhileOpeningCm": 80,
+        "protrusionAtFullOpeningCm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 200,
+        "maxProtrusionWhileOpeningCm": 80,
+        "protrusionAtFullOpeningCm": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": true,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 120,
+        "maxProtrusionWhileOpeningCm": 60,
+        "protrusionAtFullOpeningCm": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": false,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 120,
+        "maxProtrusionWhileOpeningCm": 60,
+        "protrusionAtFullOpeningCm": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": false,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": true,
+        "corridorOrPassageWidthCm": 120,
+        "maxProtrusionWhileOpeningCm": 60,
+        "protrusionAtFullOpeningCm": 18
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "doorUsedForPassageInExitRoute": true,
+        "doorRequiredByPartC": true,
+        "doorOfDwellingUnit": false,
+        "leafOpensIntoCorridorOrPassage": false,
+        "corridorOrPassageWidthCm": 120,
+        "maxProtrusionWhileOpeningCm": 60,
+        "protrusionAtFullOpeningCm": 18
+      },
+      "supports": false
+    }
+  ]
+}

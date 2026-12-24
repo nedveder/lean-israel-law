@@ -1,0 +1,70 @@
+{
+  "source": "R3098661L3371:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "במדרגות חיצוניות יתקיימו הדרישות המפורטות [[$ חלק זה לתוספת|בסימן ד' לפרק ב']] זולת אם נאמר אחרת [[$ פרק זה חלק זה לתוספת|בסימן זה]].",
+  "effect": "Tests whether item 3.8.7.1 makes the requirements of sign ד' of chapter ב' of Part C apply to a given external stair system in a residential building.",
+  "limits": "A cross-reference only: it does not test whether the stairs meet anything in items 3.2.4.1 to 3.2.4.6, and each of those keeps its own conditions (for example safe-exit use, or the 4 metre exception in 3.2.4.1(ז)). \"מדרגות חיצוניות\" is read as the external stair system of sign ד', not the entrance stairs (מדרגות חוץ) of item 3.2.19.1. Limited to stairs serving as part of an exit route, following item 3.2.4.1(א). Item 3.8.7.2 names only items 3.2.4.1(א) to (ד) for ground-attached dwellings. It is read as the different provision of this sign, so the rule claims nothing for stairs serving any such dwelling, even though that item itself applies those clauses. The other reading is left open. Which dwellings are ground-attached, and whether chapter ח' governs the building (residential use under regulation 1, commencement, temporary mobile dwellings under item 19.02), are outside judgments. A false result does not remove any requirement that applies by another route.",
+  "facts": {
+    "chapterHGovernsBuilding": "Bool",
+    "isExternalStairSystem": "Bool",
+    "stairsServeAsPartOfExitRoute": "Bool",
+    "stairsServeGroundAttachedDwelling": "Bool"
+  },
+  "when": "chapterHGovernsBuilding and isExternalStairSystem and stairsServeAsPartOfExitRoute and not stairsServeGroundAttachedDwelling",
+  "requires": "stairsServeAsPartOfExitRoute and not stairsServeGroundAttachedDwelling",
+  "examples": [
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "isExternalStairSystem": true,
+        "stairsServeAsPartOfExitRoute": true,
+        "stairsServeGroundAttachedDwelling": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": false,
+        "isExternalStairSystem": true,
+        "stairsServeAsPartOfExitRoute": true,
+        "stairsServeGroundAttachedDwelling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "isExternalStairSystem": false,
+        "stairsServeAsPartOfExitRoute": true,
+        "stairsServeGroundAttachedDwelling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "isExternalStairSystem": true,
+        "stairsServeAsPartOfExitRoute": false,
+        "stairsServeGroundAttachedDwelling": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "isExternalStairSystem": true,
+        "stairsServeAsPartOfExitRoute": true,
+        "stairsServeGroundAttachedDwelling": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterHGovernsBuilding": true,
+        "isExternalStairSystem": false,
+        "stairsServeAsPartOfExitRoute": true,
+        "stairsServeGroundAttachedDwelling": true
+      },
+      "supports": false
+    }
+  ]
+}

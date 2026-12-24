@@ -1,0 +1,107 @@
+{
+  "source": "R3099035L204:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "בית המשפט רשאי, לאחר שמיעת הצדדים להליך, להאריך את התקופה האמורה לתקופה אחת נוספת שלא תעלה על 30 ימים.",
+  "effect": "בית המשפט רשאי, לאחר שמיעת הצדדים להליך, להאריך סעד זמני שניתן לגבי תאגיד לפי סעיף 20 לתקופה נוספת אחת שאינה עולה על 30 ימים.",
+  "limits": "נבדקת סמכות ההארכה בלבד, לא החובה להאריך ולא תקינות מתן הסעד או אורך התקופה הראשונה. מניחים צו שניתן בהליך לפי חוק זה (סעיף 373). שיקולי סעיף קטן (ב), ובהם איזון הנזקים ותום הלב, אינם נבחנים. הארכה לאחר שפקע הסעד אינה מוכרעת. מניין הימים, לרבות יום אחרון שחל בימי מנוחה, ודינים אחרים הדוחים מועדים אינם נבחנים. סעד זמני אחר לפי תקנות סדר הדין האזרחי (סעיף קטן (ד)), וכן החלת הסעיף על יחיד לפי סעיף 119(ב), אינם מכוסים.",
+  "facts": {
+    "corporateReliefUnderSection20": "Bool",
+    "reliefStillInForce": "Bool",
+    "partiesHeard": "Bool",
+    "earlierExtensions": "Nat",
+    "extensionDays": "Nat"
+  },
+  "when": "corporateReliefUnderSection20 and reliefStillInForce and partiesHeard and earlierExtensions == 0 and extensionDays > 0 and extensionDays <= 30",
+  "requires": "partiesHeard and earlierExtensions == 0 and extensionDays <= 30",
+  "examples": [
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": true,
+        "partiesHeard": true,
+        "earlierExtensions": 0,
+        "extensionDays": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": true,
+        "partiesHeard": true,
+        "earlierExtensions": 0,
+        "extensionDays": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": true,
+        "partiesHeard": true,
+        "earlierExtensions": 0,
+        "extensionDays": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": true,
+        "partiesHeard": true,
+        "earlierExtensions": 0,
+        "extensionDays": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": true,
+        "partiesHeard": true,
+        "earlierExtensions": 1,
+        "extensionDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": true,
+        "partiesHeard": true,
+        "earlierExtensions": 1,
+        "extensionDays": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": true,
+        "partiesHeard": false,
+        "earlierExtensions": 0,
+        "extensionDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": true,
+        "reliefStillInForce": false,
+        "partiesHeard": true,
+        "earlierExtensions": 0,
+        "extensionDays": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "corporateReliefUnderSection20": false,
+        "reliefStillInForce": true,
+        "partiesHeard": true,
+        "earlierExtensions": 0,
+        "extensionDays": 30
+      },
+      "supports": false
+    }
+  ]
+}

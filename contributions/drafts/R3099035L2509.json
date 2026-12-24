@@ -1,0 +1,127 @@
+{
+  "source": "R3099035L2509:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": "[[פקודת פשיטת הרגל [נוסח חדש], התש\"ם-1980]], למעט [[-|סעיף 97 לפקודה]] - בטלה.",
+  "effect": "בודק אם לפי סעיף 358 הוראה מפקודת פשיטת הרגל [נוסח חדש], התש\"ם-1980, שאינה סעיף 97 לפקודה, בטלה לעניין הנבדק בתאריך נתון, מיום 15.9.2019. הכלל אינו קובע זאת כשהעניין הוא הליך מההליכים שבסעיף 373(ב) שהיה תלוי ועומד ערב יום התחילה, או פירוק של עמותה או חברה לתועלת הציבור לפי ההסדרים שבסעיף 376(1).",
+  "limits": "יום התחילה 15.9.2019 מחושב לפי סעיף 373(א) ומועד הפרסום 15.3.2018. proceedingUnder373bPendingOnEve מציין שהעניין הוא אחד מאלה, שהיה תלוי ועומד ערב יום התחילה: הליך פירוק לפי פקודת החברות, הליך פשרה או הסדר שניתן במסגרתו צו הקפאת הליכים לפי חוק החברות, או הליך פשיטת רגל לפי הפקודה. ממשיך לחול עליהם הדין שחל ערב אותו יום; לא נבדק אם ההוראה הנבדקת הייתה חלק ממנו (למשל אם יובאה מדיני החברות), ולכן הכלל אינו טוען דבר לגבי אף אחד מהם. nonprofitOrPublicBenefitCompanyWindingUpUnder376 מציין פירוק של עמותה או של חברה לתועלת הציבור שחלים או עשויים לחול עליו הסדרי הפירוק לפי פקודת החברות מכוח סעיף 376(1), לרבות פירוק חדש; התקופה הוארכה עד 15.9.2027. לא הוכרע אם כללי פשיטת רגל המיובאים באותם הסדרים שורדים את סעיף 358, ולכן הכלל אינו טוען דבר. הכלל אינו קובע לפי התאריך את תום התקופה, הארכות נוספות או המשך פירוק שנפתח בה; אלה נכללים בקלט. התאריך נתון כתאריך לועזי תקין בצורת YYYYMMDD. זיהוי ההוראה כחלק מהפקודה או מסעיף 97 שבה ומצב ההליך נתונים מבחוץ. תוכן סעיף 97, תוקפו ותיקונים מאוחרים לו אינם נבדקים. תקנות שהותקנו לפי הפקודה (סעיף 378), קריאת הפניות בחיקוקים אחרים (סעיף 375) והחלת הוראות מהפקודה מכוח דין אחר, מעבר לחריגים האמורים, מחוץ למודל. אין הכרעה בהשפעת הביטול על זכויות, חבויות, עבירות ופעולות שקדמו לו. תוצאה שלילית אינה קובעת שההוראה בתוקף או חלה.",
+  "facts": {
+    "bankruptcyOrdinanceProvision": "Bool",
+    "withinSection97": "Bool",
+    "proceedingUnder373bPendingOnEve": "Bool",
+    "nonprofitOrPublicBenefitCompanyWindingUpUnder376": "Bool",
+    "asOfDate": "Nat"
+  },
+  "when": "bankruptcyOrdinanceProvision and not withinSection97 and not proceedingUnder373bPendingOnEve and not nonprofitOrPublicBenefitCompanyWindingUpUnder376 and asOfDate >= 20190915",
+  "requires": "not withinSection97 and not proceedingUnder373bPendingOnEve and not nonprofitOrPublicBenefitCompanyWindingUpUnder376",
+  "examples": [
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20190915
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20190914
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20190916
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20261224
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": true,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": true,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": false,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": true,
+        "proceedingUnder373bPendingOnEve": true,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": true,
+        "asOfDate": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": false,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": true,
+        "asOfDate": 20261224
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bankruptcyOrdinanceProvision": true,
+        "withinSection97": false,
+        "proceedingUnder373bPendingOnEve": true,
+        "nonprofitOrPublicBenefitCompanyWindingUpUnder376": false,
+        "asOfDate": 20261224
+      },
+      "supports": false
+    }
+  ]
+}

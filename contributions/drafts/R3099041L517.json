@@ -1,0 +1,245 @@
+{
+  "source": "R3099041L517:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "(1) לדון ולהחליט בערר על החלטה הנוגעת להיטל השבחה לפי [[פרק ח׳1]];\n: (2) לדון ולהחליט בערר על החלטה הנוגעת לתביעת פיצויים לפי [[פרק ט׳]]",
+  "effect": "Tests whether an appeal against a decision on a betterment levy or on a compensation claim falls to the district compensation and betterment levy appeals committee under s.12g(1)-(2). It checks the appeal routes that send such a decision elsewhere, the Dead Sea exclusion and the fee for compensation appeals.",
+  "limits": "Paragraphs (3)-(5) (natural gas, oil infrastructure and fuel line claims) are not tested, including claims that s.202a sends to the Natural Gas Sector Law. A true result does not mean the appeal is in time or will succeed: time limits, extensions, standing and other procedure are not modelled. District committee decisions under s.12 go to a National Council sub-committee (s.12(e)). For decisions of a special planning committee, s.74 sends appeals to the Interior and Housing Ministers. Whether the later s.12g and s.198(d) displace s.74 is open, so the rule claims nothing there. Under s.255יב Chapters 8.1 and 9 do not apply to the Dead Sea concession holder (including a sub-concession holder) in the concession area, which another law defines. Only a holder who is the claimant or levy debtor is excluded. The fee bar in s.198(e1)(2) is applied to every compensation claim appeal. Defence-facility compensation under s.176, which borrows Chapter 9, is not treated as a Chapter 9 claim here. The district condition reads s.12f as giving each committee its own district. Commencement and transition terms of the amending laws are not checked. A false result means only that this rule does not establish the power.",
+  "facts": {
+    "appealAgainstDecision": "Bool",
+    "decisionOnBettermentLevyUnderChapter8_1": "Bool",
+    "decisionOnCompensationClaimUnderChapter9": "Bool",
+    "landInCommitteeDistrict": "Bool",
+    "decidedByDistrictCommitteeUnderSection12": "Bool",
+    "decidedBySpecialPlanningCommittee": "Bool",
+    "claimantOrLevyDebtorIsDeadSeaConcessionHolder": "Bool",
+    "landInDeadSeaConcessionArea": "Bool",
+    "filingFeePaidOrExemptWhenFiled": "Bool"
+  },
+  "when": "appealAgainstDecision and landInCommitteeDistrict and (decisionOnBettermentLevyUnderChapter8_1 or decisionOnCompensationClaimUnderChapter9) and not decidedByDistrictCommitteeUnderSection12 and not decidedBySpecialPlanningCommittee and not (claimantOrLevyDebtorIsDeadSeaConcessionHolder and landInDeadSeaConcessionArea) and (not decisionOnCompensationClaimUnderChapter9 or filingFeePaidOrExemptWhenFiled)",
+  "requires": "(decisionOnBettermentLevyUnderChapter8_1 or decisionOnCompensationClaimUnderChapter9) and not decidedByDistrictCommitteeUnderSection12",
+  "examples": [
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": false,
+        "decisionOnCompensationClaimUnderChapter9": true,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": false,
+        "decisionOnCompensationClaimUnderChapter9": true,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": false,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": false,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": false,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": false,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": false,
+        "decisionOnCompensationClaimUnderChapter9": true,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": true,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": true,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": true,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": true,
+        "landInDeadSeaConcessionArea": true,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": false,
+        "decisionOnCompensationClaimUnderChapter9": true,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": true,
+        "landInDeadSeaConcessionArea": true,
+        "filingFeePaidOrExemptWhenFiled": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": true,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": false,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": true,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": true,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appealAgainstDecision": true,
+        "decisionOnBettermentLevyUnderChapter8_1": true,
+        "decisionOnCompensationClaimUnderChapter9": true,
+        "landInCommitteeDistrict": true,
+        "decidedByDistrictCommitteeUnderSection12": false,
+        "decidedBySpecialPlanningCommittee": false,
+        "claimantOrLevyDebtorIsDeadSeaConcessionHolder": false,
+        "landInDeadSeaConcessionArea": false,
+        "filingFeePaidOrExemptWhenFiled": true
+      },
+      "supports": true
+    }
+  ]
+}

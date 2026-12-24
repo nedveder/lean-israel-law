@@ -1,0 +1,175 @@
+{
+  "source": "R3099041L406:b77ef58bb5bf97610e334004b44f2237246083523e5a7c049ae8f230b33b69af",
+  "quote": "”תכנית להתחדשות עירונית” – כל אחת מאלה, ובלבד שמספר יחידות הדיור החדשות הכלולות בה הוא 70 לפחות:",
+  "effect": "A plan counts as an urban renewal plan under section 11א4(א) when it includes at least 70 new housing units and is either a pinui-binui plan on mainly residential land with built dwelling units, or a TAMA 38 earthquake strengthening plan that has detailed plan provisions and designates land for residence.",
+  "limits": "The definition is stated for section 11א4. Other sections that borrow all or part of it are not modelled. 'תכנית לפינוי ובינוי' takes its meaning from the Government Authority for Urban Renewal Law (section 1 definitions), so whether a plan is one is an outside input. Whether the land is mainly residential and has built dwelling units, whether the plan aims at strengthening buildings against earthquakes under the TAMA 38 provisions, whether it includes detailed plan provisions and whether it designates land for residence (accompanying uses included) are planning judgments given as inputs. 'שיש בה יחידות דיור בנויות' is read as describing the land. newHousingUnits is the number of new units included in the plan, taken as given; the text does not say how replacement units are counted. Whether TAMA 38 is still in force for a given plan is not checked. The sub-committee's composition and powers, including the exclusion of powers under section 62א(ו) in subsection (ח), are not modelled. Commencement and transition of the amendments to this section are not checked. A false result means only that this rule does not place the plan in the category.",
+  "facts": {
+    "newHousingUnits": "Nat",
+    "isPinuiBinuiPlan": "Bool",
+    "landMainlyResidential": "Bool",
+    "landHasBuiltHomes": "Bool",
+    "strengtheningPlanUnderTama38": "Bool",
+    "hasDetailedPlanProvisions": "Bool",
+    "designatesLandForResidence": "Bool"
+  },
+  "when": "newHousingUnits >= 70 and ((isPinuiBinuiPlan and landMainlyResidential and landHasBuiltHomes) or (strengtheningPlanUnderTama38 and hasDetailedPlanProvisions and designatesLandForResidence))",
+  "requires": "newHousingUnits >= 70",
+  "examples": [
+    {
+      "input": {
+        "newHousingUnits": 70,
+        "isPinuiBinuiPlan": true,
+        "landMainlyResidential": true,
+        "landHasBuiltHomes": true,
+        "strengtheningPlanUnderTama38": false,
+        "hasDetailedPlanProvisions": false,
+        "designatesLandForResidence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newHousingUnits": 69,
+        "isPinuiBinuiPlan": true,
+        "landMainlyResidential": true,
+        "landHasBuiltHomes": true,
+        "strengtheningPlanUnderTama38": false,
+        "hasDetailedPlanProvisions": false,
+        "designatesLandForResidence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 200,
+        "isPinuiBinuiPlan": true,
+        "landMainlyResidential": false,
+        "landHasBuiltHomes": true,
+        "strengtheningPlanUnderTama38": false,
+        "hasDetailedPlanProvisions": false,
+        "designatesLandForResidence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 200,
+        "isPinuiBinuiPlan": true,
+        "landMainlyResidential": true,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": false,
+        "hasDetailedPlanProvisions": false,
+        "designatesLandForResidence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 200,
+        "isPinuiBinuiPlan": false,
+        "landMainlyResidential": true,
+        "landHasBuiltHomes": true,
+        "strengtheningPlanUnderTama38": false,
+        "hasDetailedPlanProvisions": false,
+        "designatesLandForResidence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 70,
+        "isPinuiBinuiPlan": false,
+        "landMainlyResidential": false,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": true,
+        "hasDetailedPlanProvisions": true,
+        "designatesLandForResidence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newHousingUnits": 69,
+        "isPinuiBinuiPlan": false,
+        "landMainlyResidential": false,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": true,
+        "hasDetailedPlanProvisions": true,
+        "designatesLandForResidence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 150,
+        "isPinuiBinuiPlan": false,
+        "landMainlyResidential": false,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": true,
+        "hasDetailedPlanProvisions": false,
+        "designatesLandForResidence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 150,
+        "isPinuiBinuiPlan": false,
+        "landMainlyResidential": false,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": true,
+        "hasDetailedPlanProvisions": true,
+        "designatesLandForResidence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 150,
+        "isPinuiBinuiPlan": false,
+        "landMainlyResidential": false,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": false,
+        "hasDetailedPlanProvisions": true,
+        "designatesLandForResidence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 150,
+        "isPinuiBinuiPlan": false,
+        "landMainlyResidential": false,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": false,
+        "hasDetailedPlanProvisions": false,
+        "designatesLandForResidence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "newHousingUnits": 120,
+        "isPinuiBinuiPlan": true,
+        "landMainlyResidential": true,
+        "landHasBuiltHomes": true,
+        "strengtheningPlanUnderTama38": true,
+        "hasDetailedPlanProvisions": true,
+        "designatesLandForResidence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "newHousingUnits": 300,
+        "isPinuiBinuiPlan": true,
+        "landMainlyResidential": true,
+        "landHasBuiltHomes": false,
+        "strengtheningPlanUnderTama38": true,
+        "hasDetailedPlanProvisions": true,
+        "designatesLandForResidence": true
+      },
+      "supports": true
+    }
+  ]
+}

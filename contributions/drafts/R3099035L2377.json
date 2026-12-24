@@ -1,0 +1,176 @@
+{
+  "source": "R3099035L2377:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": בית המשפט רשאי, לבקשת נושה, להסיר את ההגנות הקבועות [[בסעיף 339(א)]] החלות כלפיו, כולן או חלקן, או להעניק לו סעד אחר כפי שיראה לנכון בנסיבות העניין, אם מצא כי תחולת ההגנות עלולה לפגוע בנושה פגיעה מהותית; לעניין זה יראו את ההגנות כעלולות לפגוע פגיעה מהותית בנושה, בין השאר, אם מתקיים אחד מאלה:\n: (1) יש חשש ממשי כי התאגיד פועל במטרה להונות את נושיו;\n: (2) יש חשש ממשי כי התאגיד פועל לגריעת נכס מנכסיו במטרה להבריח אותו מנושיו;\n: (3) יש חשש ממשי לפגיעה בשווי הנכס המשועבד לטובת הנושה;\n: (4) יש חשש ממשי כי התאגיד עושה שימוש לרעה בהגנות שניתנו לו לפי [[פרק זה]].",
+  "effect": "Tests whether the court has power, on a creditor's request, to lift some or all of the section 339(a) protections as against that creditor or to grant other relief. Any one of the four listed real concerns is enough, and so is a court finding on another ground that the protections may materially harm that creditor.",
+  "limits": "The power is discretionary: the rule does not say that relief will or must be given, or which relief. All facts concern the same negotiation, corporation and creditor. protectionsApplyToRequester means the section 339(a) protections of a reporting corporation currently apply to this creditor (lawful opening under section 338, notice delivered to him, period under section 339(b) not ended); none of that is tested here. The four concern facts are true only when the court finds that the real concern exists about that corporation; the collateral concern is about an asset charged to the requesting creditor. Chapter D is temporary under section 345: four years from commencement on 15.9.2019 (section 373(a)). The window is computed, 15.9.2023 is left open, and no extension appears in the pinned source. Talks opened in the window and still unfinished stay under the chapter. talksOpeningYmd is an existing calendar date in the form YYYYMMDD. Given the six month cap in section 339(b)(2), the rule appears to matter only for past negotiations. A negative result does not rule out other relief under other provisions.",
+  "facts": {
+    "talksOpeningYmd": "Nat",
+    "protectionsApplyToRequester": "Bool",
+    "requesterAskedCourt": "Bool",
+    "courtFoundOtherMaterialHarmRisk": "Bool",
+    "fearIntentToDefraud": "Bool",
+    "fearAssetRemovalToEvade": "Bool",
+    "fearHarmToRequesterCollateral": "Bool",
+    "fearAbuseOfProtections": "Bool"
+  },
+  "when": "talksOpeningYmd >= 20190915 and talksOpeningYmd <= 20230914 and protectionsApplyToRequester and requesterAskedCourt and (courtFoundOtherMaterialHarmRisk or fearIntentToDefraud or fearAssetRemovalToEvade or fearHarmToRequesterCollateral or fearAbuseOfProtections)",
+  "requires": "protectionsApplyToRequester and requesterAskedCourt",
+  "examples": [
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": true,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": true,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": true,
+        "fearAbuseOfProtections": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": true,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": false,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": true,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20210301,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": false,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20190915,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": true,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20190914,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": true,
+        "fearAssetRemovalToEvade": false,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20230914,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": true,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "talksOpeningYmd": 20230915,
+        "protectionsApplyToRequester": true,
+        "requesterAskedCourt": true,
+        "courtFoundOtherMaterialHarmRisk": false,
+        "fearIntentToDefraud": false,
+        "fearAssetRemovalToEvade": true,
+        "fearHarmToRequesterCollateral": false,
+        "fearAbuseOfProtections": false
+      },
+      "supports": false
+    }
+  ]
+}

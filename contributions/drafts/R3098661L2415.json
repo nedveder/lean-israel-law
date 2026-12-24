@@ -1,0 +1,189 @@
+{
+  "source": "R3098661L2415:ae76f78148bb81a260946c2d5762daabb8c79717598d960c72d5aeca12c1c208",
+  "quote": "החובה להתקין ברז כיבוי אש לפי אותו פרט משנה לא תחול במקרים האלה",
+  "effect": "A hydrant duty under item 3.4.5.1(a) does not apply if a hydrant of the same type is within 45 metres of the staging area's centre (of the main entrance if there is no staging area). It also does not apply to an uncovered open-sky car park that is not used for לינה or for parking a commercial vehicle carrying hazardous material.",
+  "limits": "The duty input must already reflect item 3.4.5.1, including the residential exclusion in (b) and any different rule in section 11 (סימן י\"א); a hydrant required by section 11 itself is not covered. 'Same type' is not defined; diameter is one likely meaning. The 45 metres is applied to hydrants both inside and outside the lot; the reading that any hydrant inside the lot is enough is left open. The method of measuring is not stated; enter whole metres rounded up. Whether לינה means people sleeping there or vehicles kept overnight is not decided; answer true in a doubtful case. Hazardous material takes its meaning from the 2001 transport services regulations, which were not checked. Partly roofed car parks are not addressed. Other equipment duties are not affected by this rule. Commencement and transition of amendment תשפ\"ד-2 are not in the staged source. A false result leaves other grounds open.",
+  "facts": {
+    "hydrantDutyUnderSubItemA": "Bool",
+    "sameTypeHydrantExists": "Bool",
+    "stagingAreaExists": "Bool",
+    "metersToStagingAreaCenter": "Nat",
+    "metersToMainEntrance": "Nat",
+    "dutyIsForUncoveredOpenSkyCarPark": "Bool",
+    "carParkUsedForLina": "Bool",
+    "carParkUsedForHazmatCommercialParking": "Bool"
+  },
+  "when": "hydrantDutyUnderSubItemA and ((sameTypeHydrantExists and ((stagingAreaExists and metersToStagingAreaCenter <= 45) or (not stagingAreaExists and metersToMainEntrance <= 45))) or (dutyIsForUncoveredOpenSkyCarPark and not carParkUsedForLina and not carParkUsedForHazmatCommercialParking))",
+  "requires": "hydrantDutyUnderSubItemA and (sameTypeHydrantExists or (dutyIsForUncoveredOpenSkyCarPark and not carParkUsedForLina and not carParkUsedForHazmatCommercialParking))",
+  "examples": [
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": true,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 45,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": true,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 46,
+        "metersToMainEntrance": 10,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": true,
+        "stagingAreaExists": false,
+        "metersToStagingAreaCenter": 200,
+        "metersToMainEntrance": 45,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": true,
+        "stagingAreaExists": false,
+        "metersToStagingAreaCenter": 10,
+        "metersToMainEntrance": 46,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": true,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 20,
+        "metersToMainEntrance": 90,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": false,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 10,
+        "metersToMainEntrance": 10,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": false,
+        "sameTypeHydrantExists": true,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 10,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": false,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 100,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": true,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": false,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 100,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": true,
+        "carParkUsedForLina": true,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": false,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 100,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": true,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": false,
+        "sameTypeHydrantExists": false,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 100,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": true,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": true,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 30,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": true,
+        "carParkUsedForLina": true,
+        "carParkUsedForHazmatCommercialParking": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hydrantDutyUnderSubItemA": true,
+        "sameTypeHydrantExists": false,
+        "stagingAreaExists": true,
+        "metersToStagingAreaCenter": 100,
+        "metersToMainEntrance": 100,
+        "dutyIsForUncoveredOpenSkyCarPark": false,
+        "carParkUsedForLina": false,
+        "carParkUsedForHazmatCommercialParking": false
+      },
+      "supports": false
+    }
+  ]
+}
