@@ -1,0 +1,139 @@
+{
+  "source": "R3099035L1101:fb91a832c6eaf4930285ee68082de72469fd964f7c290c9bee74fab0325d9712",
+  "quote": ": (א) בית המשפט לא יטיל על יחיד שכושר ההשתכרות שלו אינו עולה על דמי המחיה חובת תשלומים, וייתן לו הפטר כאמור [[פרק ט|בפרק ט': הפטר]], לאלתר.\n: (ב) על אף האמור בסעיף קטן (א), לא יינתן הפטר לאלתר ליחיד שמתקיים לגביו תנאי מהתנאים שבשלהם אפשר להאריך את תקופת התשלומים לפי [[סעיף 163(ג)]], אלא בהתקיים נסיבות מיוחדות המצדיקות זאת.",
+  "effect": "נבדק אם בקביעת הצו לשיקום כלכלי יש לתת ליחיד, שלא נפטר, הפטר לאלתר ולא להטיל עליו חובת תשלומים. נדרש שכושר ההשתכרות שלו אינו עולה על דמי המחיה, ושאין לגביו תנאי להארכת תקופת התשלומים לפי סעיף 163(ג) או שמתקיימות נסיבות מיוחדות המצדיקות הפטר לאלתר למרות התנאי.",
+  "limits": "כל הקלטים מתייחסים לאותו יחיד ולאותו הליך. proceedingUnderThisLaw הוא הליך לפי חוק זה שהחל ביום 15.9.2019 ואילך (סעיף 373); הליך פשיטת רגל שהיה תלוי ערב אותו יום אינו נתמך. settingRehabilitationOrder פירושו שנקבע כעת הצו לשיקום כלכלי לגבי היחיד, לאחר הדיון הנדרש, בידי בית המשפט או, בחובות בסכום נמוך, בידי רשם ההוצאה לפועל (סעיפים 201, 203 ו-204(2)). ההנחה היא שהצו לפתיחת הליכים בתוקף ולא בוטל. individualDied אמת כשהיחיד נפטר לאחר שניתן לגביו צו לפתיחת הליכים; אז ההליכים נמשכים לפי סעיף 177(ה) (סעיף 178), לפי ההוראות החלות על תאגיד בפירוק, והכלל אינו טוען דבר. שינוי צו קיים לשם מתן הפטר לאלתר (סעיף 170(א)(3)) אינו נבדק. earningCapacity ו-livingCosts הם כושר ההשתכרות ודמי המחיה כהגדרתם בסעיף 160, באותו מטבע ולאותה תקופה; חישובם לפי הכללים שמכוח סעיף 162(ב) נתון. extensionGroundUnder163c אמת כשמתקיים תנאי כלשהו מפסקאות (1) עד (4) בסעיף 163(ג), לרבות צו כינוס ישן לעניין פסקה (4) (סעיף 375(ב)); נסיבות לפי סעיף 163(ה) בלבד אינן תנאי כזה. specialCircumstancesJustify הוא ממצא חיצוני; בהתקיימן הכלל קורא את סעיף קטן (ב) כמסיר את החריג, כך שסעיף קטן (א) וסעיף 161(ב)(1) חלים. לא נבדקים הכללת נכסים לפי סעיף קטן (ג), תחולת ההפטר וחריגיו (סעיפים 174 ו-175) וביטולו (סעיף 176). תשובה שלילית אינה קובעת שתוטל חובת תשלומים ואינה שוללת הפטר מכוח הוראה אחרת.",
+  "facts": {
+    "proceedingUnderThisLaw": "Bool",
+    "settingRehabilitationOrder": "Bool",
+    "individualDied": "Bool",
+    "earningCapacity": "Nat",
+    "livingCosts": "Nat",
+    "extensionGroundUnder163c": "Bool",
+    "specialCircumstancesJustify": "Bool"
+  },
+  "when": "proceedingUnderThisLaw and settingRehabilitationOrder and not individualDied and earningCapacity <= livingCosts and (not extensionGroundUnder163c or specialCircumstancesJustify)",
+  "requires": "not individualDied and earningCapacity <= livingCosts and (not extensionGroundUnder163c or specialCircumstancesJustify)",
+  "examples": [
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 4000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": false,
+        "specialCircumstancesJustify": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 5000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": false,
+        "specialCircumstancesJustify": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 5001,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": false,
+        "specialCircumstancesJustify": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 4000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": true,
+        "specialCircumstancesJustify": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 4000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": true,
+        "specialCircumstancesJustify": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 5001,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": true,
+        "specialCircumstancesJustify": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 4000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": false,
+        "specialCircumstancesJustify": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": false,
+        "settingRehabilitationOrder": true,
+        "individualDied": false,
+        "earningCapacity": 4000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": false,
+        "specialCircumstancesJustify": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": false,
+        "individualDied": false,
+        "earningCapacity": 4000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": false,
+        "specialCircumstancesJustify": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderThisLaw": true,
+        "settingRehabilitationOrder": true,
+        "individualDied": true,
+        "earningCapacity": 4000,
+        "livingCosts": 5000,
+        "extensionGroundUnder163c": false,
+        "specialCircumstancesJustify": false
+      },
+      "supports": false
+    }
+  ]
+}
