@@ -1,0 +1,128 @@
+{
+  "source": "R3084941L1113:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "על אף האמור בתקנות משנה (א) עד (ה), החייב יהיה פטור מהכשרה והדרכה כאמור של עובדים המספקים שירות באופן חד-פעמי, רק במשך שעות אחדות ביום אחד בלבד, ובלבד שבעת מתן השירות נוכח במקום עוד עובד אחד לפחות אשר עבר הכשרה והדרכה כאמור, והמספק שירות דומה.",
+  "effect": "Tests whether reg. 89(f) exempts the liable party from giving one worker the reg. 89 training: the worker serves on a one-off basis, only for a few hours on a single day, while at least one other trained worker who provides a similar service is present.",
+  "limits": "All facts concern one liable party, one worker of that party and one occasion of service. workerServesOneOff means that this person is the party's own employee and provides the service on a one-off basis. Whether reg. 89(f) also reaches contractor workers or volunteers through reg. 90 is open, and the rule claims nothing for them. daysWorkerProvidesService counts the calendar days on which this worker provides the service in this engagement. onlyFewHoursOnThatDay is an outside judgment about that worker on that day. The text gives no number of hours. otherTrainedSimilarWorkersPresent is the number of the party's other employees who are at the place the whole time this worker serves, who have completed the training and instruction reg. 89 requires, and who provide a similar service. The one-off worker is not counted. serviceYmd is the day of that service as YYYYMMDD. Only days after 1 November 2018, the latest completion date printed in chapter ח', are tested. This is a cautious floor, not the date the duty started: reg. 108 sets commencement six months after publication and the pinned text does not print that calendar date. serviceUnderHealthEducationOrEmergencySiman means that the service is one that siman ו' (health), ז' (education) or י' (emergency) of chapter ה'1 of the Law applies to. Section 19יב(י) of the Law keeps those services out of regulations made under section 19יב, so the rule claims nothing for them. The result is limited to the reg. 89 training of this worker. It does not decide whether informing under reg. 87 or the duties of reg. 88 are still owed. A false result does not mean that training is due: other parts of reg. 89, such as its headcount conditions and the exemption for temporary workers from experiential training, are not tested.",
+  "facts": {
+    "serviceUnderHealthEducationOrEmergencySiman": "Bool",
+    "serviceYmd": "Nat",
+    "workerServesOneOff": "Bool",
+    "daysWorkerProvidesService": "Nat",
+    "onlyFewHoursOnThatDay": "Bool",
+    "otherTrainedSimilarWorkersPresent": "Nat"
+  },
+  "when": "not serviceUnderHealthEducationOrEmergencySiman and serviceYmd > 20181101 and workerServesOneOff and daysWorkerProvidesService == 1 and onlyFewHoursOnThatDay and otherTrainedSimilarWorkersPresent >= 1",
+  "requires": "daysWorkerProvidesService == 1 and otherTrainedSimilarWorkersPresent > 0",
+  "examples": [
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 2,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 0,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": false,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": false,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": true,
+        "serviceYmd": 20260301,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20181101,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20181102,
+        "workerServesOneOff": true,
+        "daysWorkerProvidesService": 1,
+        "onlyFewHoursOnThatDay": true,
+        "otherTrainedSimilarWorkersPresent": 1
+      },
+      "supports": true
+    }
+  ]
+}
