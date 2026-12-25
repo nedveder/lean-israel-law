@@ -1,0 +1,217 @@
+{
+  "source": "R3098664L1205:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מפר שנמסרה לו הודעה על כוונת חיוב לפי הוראות [[סעיף 26ח]] רשאי לטעון את טענותיו בכתב לפני הממונה, לעניין הכוונה להטיל עליו עיצום כספי, סכומו או קיומו של פטור מביצוע התאמת נגישות מסוימת שהמפר קיבל או זכאי לו לפי חוק זה או לפי הוראות הנגישות שלפי [[חוק התכנון והבנייה]], בתוך 30 ימים ממועד מסירת ההודעה; הממונה רשאי להאריך את התקופה האמורה מטעמים מיוחדים שיירשמו.",
+  "effect": "A violator who was delivered a section 26ח notice of intent to impose a financial sanction may argue in writing before the Supervisor about the intent, the amount, or an exemption from a particular accessibility adjustment, within 30 days of delivery or within an extension granted for recorded special reasons (section 26ט). This tests whether a given submission falls within that right.",
+  "limits": "All facts concern one violator, one section 26ח notice and the submission made about it. noticeDelivered means that notice was delivered to this violator; its validity, delivery method and contents are not checked. The three concerns facts describe the subject of the submission, and one is enough. concernsAccessibilityExemption means it argues that there is an exemption from a particular accessibility adjustment which the violator received or is entitled to under this Law or under the accessibility provisions under the Planning and Building Law; whether the exemption really exists is the merits and is not tested. Days are counted from delivery of the notice, which is day 0 (Interpretation Law section 10(א), staged in sources/2934042.txt). filedDay is the day of the submission. lastDay is the ordinary last day supplied by the reader: 30, or later only because day 30 is a rest or holiday day (section 10(ג)); values below 30 are rejected and the calendar is not checked. extensionForRecordedSpecialReasons means the Supervisor extended the period for this violator and notice for special reasons that were recorded, and extendedLastDay is the last day under that extension, ignored otherwise (enter 0). The text does not say whether an extension may be granted after the period ended, and the rule does not test when it was granted. The rule claims nothing once an indictment has been filed for the breach, because the Supervisor then takes no proceedings under this chapter (26כט(ג)). False does not deny other opportunities to be heard, for example on publishing an individual violator's name (26כח(ג)) or before a deposit is forfeited (26כד(א)(2)). It does not test how the Supervisor must weigh the arguments (26י) or the effect of submitting none (26י(ד)).",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "writtenBeforeSupervisor": "Bool",
+    "concernsIntentToImpose": "Bool",
+    "concernsAmount": "Bool",
+    "concernsAccessibilityExemption": "Bool",
+    "filedDay": "Nat",
+    "lastDay": "Nat",
+    "extensionForRecordedSpecialReasons": "Bool",
+    "extendedLastDay": "Nat",
+    "indictmentFiledForBreach": "Bool"
+  },
+  "when": "noticeDelivered and writtenBeforeSupervisor and (concernsIntentToImpose or concernsAmount or concernsAccessibilityExemption) and lastDay >= 30 and (filedDay <= lastDay or (extensionForRecordedSpecialReasons and filedDay <= extendedLastDay)) and not indictmentFiledForBreach",
+  "requires": "noticeDelivered and writtenBeforeSupervisor and (filedDay <= lastDay or (extensionForRecordedSpecialReasons and filedDay <= extendedLastDay))",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 30,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 31,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": true,
+        "concernsAmount": false,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 10,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": false,
+        "concernsAccessibilityExemption": true,
+        "filedDay": 10,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": false,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 10,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": false,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 10,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 10,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 45,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": true,
+        "extendedLastDay": 45,
+        "indictmentFiledForBreach": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 46,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": true,
+        "extendedLastDay": 45,
+        "indictmentFiledForBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 40,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 45,
+        "indictmentFiledForBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 31,
+        "lastDay": 31,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 10,
+        "lastDay": 29,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "writtenBeforeSupervisor": true,
+        "concernsIntentToImpose": false,
+        "concernsAmount": true,
+        "concernsAccessibilityExemption": false,
+        "filedDay": 10,
+        "lastDay": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDay": 0,
+        "indictmentFiledForBreach": true
+      },
+      "supports": false
+    }
+  ]
+}
