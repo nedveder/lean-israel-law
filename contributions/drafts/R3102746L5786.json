@@ -1,0 +1,115 @@
+{
+ "source": "R3102746L5786:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+ "quote": "נהג שהוטל עליו אמצעי תיקון לפי [[תקנה 549(א) או (ב)]] ונעדר מעל 20% משעות הלימוד בקורס, או נכשל שלוש פעמים במבחן שבסופו, יראו אותו כמי שלא ביצע את אמצעי התיקון.",
+ "effect": "Tests whether a driver on a course imposed under regulation 549(a) or (b) is treated as not having performed that measure, because they missed more than 20% of its study time or failed its final exam three times.",
+ "limits": "All facts concern one driver and one sitting of one course, with the exam at its end. courseImposedUnder549aOrB: that course is the corrective measure imposed on this driver under regulation 549(a) or (b) and still required; a course imposed only as another measure under 551(d), or a 549 course that 551(d) replaced, is not covered. courseStudyMinutes and missedStudyMinutes are minutes of study in that course, the second being those this driver was absent from; exactly 20% is not enough. finalExamFailures counts the times this driver failed the exam at the end of that course. Absence and failures are separate grounds and are not added together. How study hours and breaks are counted, whether an excused absence counts, and whether a later course cures the result are not decided. Commencement and transition of amendments are not modelled. A false result does not mean the measure was performed.",
+ "facts": {
+  "courseImposedUnder549aOrB": "Bool",
+  "courseStudyMinutes": "Nat",
+  "missedStudyMinutes": "Nat",
+  "finalExamFailures": "Nat"
+ },
+ "when": "courseImposedUnder549aOrB and ((missedStudyMinutes <= courseStudyMinutes and missedStudyMinutes * 5 > courseStudyMinutes) or finalExamFailures >= 3)",
+ "requires": "courseImposedUnder549aOrB and (missedStudyMinutes * 5 > courseStudyMinutes or finalExamFailures >= 3)",
+ "examples": [
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 241,
+    "finalExamFailures": 0
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 240,
+    "finalExamFailures": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 0,
+    "finalExamFailures": 3
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 0,
+    "finalExamFailures": 2
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 0,
+    "finalExamFailures": 4
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 240,
+    "finalExamFailures": 2
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 1200,
+    "finalExamFailures": 0
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 1201,
+    "finalExamFailures": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": false,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 0,
+    "finalExamFailures": 3
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": false,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 600,
+    "finalExamFailures": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "courseImposedUnder549aOrB": true,
+    "courseStudyMinutes": 1200,
+    "missedStudyMinutes": 0,
+    "finalExamFailures": 0
+   },
+   "supports": false
+  }
+ ]
+}
