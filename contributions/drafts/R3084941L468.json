@@ -1,0 +1,296 @@
+{
+  "source": "R3084941L468:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "תנאי השהייה במעצר או במאסר, לרבות תנאי השהייה בתא, יותאמו לבקשת אדם עם מוגבלות, בהתאם למוגבלותו, ולפי תיעוד מגורם מוסמך, המומחה בתחום המוגבלות שלגבי המתבקשת ההתאמה, והמעיד על הצורך בהתאמה, אלא אם כן עלול הדבר, לדעת מנהל המיתקן או סגנו, לפגוע באופן השירות לרבות ביטחון בית הסוהר ושלום האסיר או העציר, בהחלטה מנומקת בכתב;",
+  "effect": "Tests whether reg 41(6) requires a requested change to the conditions of detention or imprisonment of a person with a disability: expert documentation shows the need, the day for carrying it out has passed, and no reasoned written decision of the facility's manager or deputy about possible harm displaces the duty.",
+  "limits": "All facts concern one person, one requested adjustment and one facility. heldWithDisability: the person is a detainee or prisoner staying there and is a person with a disability. changesStayConditions: what is asked is an adjustment of the conditions of that stay, including conditions in the cell. askedForIt: the person asked for it, or, for a person unable to express a view in any way, a guardian or escort did (reg 7). fitsTheDisability: it matches the person's disability. documentFromAuthorisedExpert: documentation from an authorised source who is an expert in the field of the disability for which this adjustment is sought. documentShowsNeed: that documentation attests the need for it. The exception needs all three decision facts: taken by the facility's manager or deputy manager, both written and reasoned, and holding that the adjustment may harm the way the service is given, including prison security and the welfare of the prisoner or detainee. An oral or unreasoned objection is read as not meeting it. Whether such a decision is justified is not judged. exempted: an exemption under the Law or these regulations covers this adjustment; alternative accessibility under reg 86 is not tested. effectiveLastDay is the last day that applies in law for this facility to carry out reg 41(6), written YYYYMMDD: 1 July 2014 (reg 99(2) with reg 97(a)) or a later day. observationDay is the day assessed, also written YYYYMMDD; nothing is claimed up to and including effectiveLastDay. A false result does not mean that no other adjustment is owed, for instance under regs 9-34 or the other items of reg 41.",
+  "facts": {
+    "heldWithDisability": "Bool",
+    "changesStayConditions": "Bool",
+    "askedForIt": "Bool",
+    "fitsTheDisability": "Bool",
+    "documentFromAuthorisedExpert": "Bool",
+    "documentShowsNeed": "Bool",
+    "decidedByManagerOrDeputy": "Bool",
+    "decisionWrittenAndReasoned": "Bool",
+    "decisionFindsPossibleHarm": "Bool",
+    "exempted": "Bool",
+    "effectiveLastDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "heldWithDisability and changesStayConditions and askedForIt and fitsTheDisability and documentFromAuthorisedExpert and documentShowsNeed and not (decidedByManagerOrDeputy and decisionWrittenAndReasoned and decisionFindsPossibleHarm) and not exempted and effectiveLastDay >= 20140701 and observationDay > effectiveLastDay",
+  "requires": "askedForIt and documentShowsNeed",
+  "examples": [
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldWithDisability": false,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": false,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": false,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": false,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": false,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": false,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": true,
+        "decisionWrittenAndReasoned": true,
+        "decisionFindsPossibleHarm": true,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": true,
+        "decisionFindsPossibleHarm": true,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": true,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": true,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": true,
+        "decisionWrittenAndReasoned": true,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": true,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20140701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140701,
+        "observationDay": 20140702
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20140630,
+        "observationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "heldWithDisability": true,
+        "changesStayConditions": true,
+        "askedForIt": true,
+        "fitsTheDisability": true,
+        "documentFromAuthorisedExpert": true,
+        "documentShowsNeed": true,
+        "decidedByManagerOrDeputy": false,
+        "decisionWrittenAndReasoned": false,
+        "decisionFindsPossibleHarm": false,
+        "exempted": false,
+        "effectiveLastDay": 20210301,
+        "observationDay": 20200105
+      },
+      "supports": false
+    }
+  ]
+}
