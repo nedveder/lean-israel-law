@@ -1,0 +1,175 @@
+{
+  "source": "R3098664L16:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "חוק זה מטרתו להגן על כבודו וחירותו של אדם עם מוגבלות, ולעגן את זכותו להשתתפות שוויונית ופעילה בחברה בכל תחומי החיים, וכן לתת מענה הולם לצרכיו המיוחדים באופן שיאפשר לו לחיות את חייו בעצמאות מרבית, בפרטיות ובכבוד, תוך מיצוי מלוא יכולתו.",
+  "effect": "Tests whether an aim falls within the purpose section 2 declares for this Law: protecting the dignity or liberty of a person with a disability, anchoring their right to equal and active participation in society, or answering their special needs in the way the section describes.",
+  "limits": "A classification of the declared purpose only. It creates no right or duty, decides no operative provision and gives no aim weight against another. All facts concern one aim and one person. concernsPersonWithDisability: the aim is about a person with a disability as defined in section 5. protectsDignity and protectsLiberty: protecting that person's dignity or liberty; either is treated as part of the purpose. anchorsEqualActiveParticipation: the aim is to anchor that person's right to participate in society both equally and actively; the section speaks of all areas of life, and an aim about any one of them counts as a part. The third part needs an appropriate response to that person's special needs, given in a way that enables them to live with all of: maximal independence, privacy and dignity, while realising their full ability; the rule reads these as cumulative. Whether an aim answers to any description is an outside judgment. A true result means the aim matches a part of the declared purpose, not the whole of it. A false result does not make an aim unlawful or irrelevant to interpreting a provision of this Law.",
+  "facts": {
+    "concernsPersonWithDisability": "Bool",
+    "protectsDignity": "Bool",
+    "protectsLiberty": "Bool",
+    "anchorsEqualActiveParticipation": "Bool",
+    "givesAppropriateResponseToSpecialNeeds": "Bool",
+    "enablesMaximalIndependence": "Bool",
+    "enablesPrivacy": "Bool",
+    "enablesDignifiedLife": "Bool",
+    "drawsOutFullAbility": "Bool"
+  },
+  "when": "concernsPersonWithDisability and (protectsDignity or protectsLiberty or anchorsEqualActiveParticipation or (givesAppropriateResponseToSpecialNeeds and enablesMaximalIndependence and enablesPrivacy and enablesDignifiedLife and drawsOutFullAbility))",
+  "requires": "concernsPersonWithDisability",
+  "examples": [
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": true,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": false,
+        "enablesMaximalIndependence": false,
+        "enablesPrivacy": false,
+        "enablesDignifiedLife": false,
+        "drawsOutFullAbility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": true,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": false,
+        "enablesMaximalIndependence": false,
+        "enablesPrivacy": false,
+        "enablesDignifiedLife": false,
+        "drawsOutFullAbility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": true,
+        "givesAppropriateResponseToSpecialNeeds": false,
+        "enablesMaximalIndependence": false,
+        "enablesPrivacy": false,
+        "enablesDignifiedLife": false,
+        "drawsOutFullAbility": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": true,
+        "enablesMaximalIndependence": true,
+        "enablesPrivacy": true,
+        "enablesDignifiedLife": true,
+        "drawsOutFullAbility": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": false,
+        "enablesMaximalIndependence": false,
+        "enablesPrivacy": false,
+        "enablesDignifiedLife": false,
+        "drawsOutFullAbility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": false,
+        "protectsDignity": true,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": false,
+        "enablesMaximalIndependence": false,
+        "enablesPrivacy": false,
+        "enablesDignifiedLife": false,
+        "drawsOutFullAbility": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": false,
+        "enablesMaximalIndependence": true,
+        "enablesPrivacy": true,
+        "enablesDignifiedLife": true,
+        "drawsOutFullAbility": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": true,
+        "enablesMaximalIndependence": false,
+        "enablesPrivacy": true,
+        "enablesDignifiedLife": true,
+        "drawsOutFullAbility": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": true,
+        "enablesMaximalIndependence": true,
+        "enablesPrivacy": false,
+        "enablesDignifiedLife": true,
+        "drawsOutFullAbility": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": true,
+        "enablesMaximalIndependence": true,
+        "enablesPrivacy": true,
+        "enablesDignifiedLife": false,
+        "drawsOutFullAbility": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsPersonWithDisability": true,
+        "protectsDignity": false,
+        "protectsLiberty": false,
+        "anchorsEqualActiveParticipation": false,
+        "givesAppropriateResponseToSpecialNeeds": true,
+        "enablesMaximalIndependence": true,
+        "enablesPrivacy": true,
+        "enablesDignifiedLife": true,
+        "drawsOutFullAbility": false
+      },
+      "supports": false
+    }
+  ]
+}
