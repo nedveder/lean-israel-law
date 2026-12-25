@@ -1,0 +1,139 @@
+{
+  "source": "R3099001L565:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "התעורר חשד לביצוע עבירה לפי [[סימן זה]], רשאי מי שהוסמך לפי [[סעיף 227 לפקודת מס הכנסה]] לעשות שימוש בסמכויות הנתונות לו [[בפסקאות (1) ו-(2) לסעיף האמור]] לשם מניעת עבירות לפי [[סימן זה]] או לשם גילוין.",
+  "effect": "Tests whether §53 lets a person authorised under section 227 of the Income Tax Ordinance use a particular power from paragraph (1) or (2) of that section. A suspicion of an offence under the levy subchapter must have arisen, and the use must be to prevent or to detect offences under that subchapter.",
+  "limits": "All facts concern one person and one use of one power. suspicionOfSubchapterOffenceHadArisen: before this use, a suspicion had arisen that an offence under this subchapter (the metro financing levy; see the offence provisions applied by §50) was committed. A suspicion of another offence, such as an income tax offence only, does not count. personAuthorisedUnderSection227: the user of the power was authorised under section 227 of the Ordinance. section227Paragraph is the number of the paragraph of section 227 that gives the power used; enter 0 for a power that comes from no numbered paragraph of it. conditionsOfThatPowerMet: whatever section 227 itself requires for this power is satisfied. The Ordinance is not in the staged source, so the content of those paragraphs and their conditions are outside judgments. useToPreventSubchapterOffences and useToDetectSubchapterOffences: the purpose of this use is to prevent, or to detect, offences under this subchapter. How strong the suspicion must be, proportionality and other general law on searches or investigations are not tested. currentWordingInForce: the wording of §53 marked as amended in 5784 was in force on the day of the use; its commencement day is not in the staged source. The power is permissive. A false result leaves powers from other provisions open.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "suspicionOfSubchapterOffenceHadArisen": "Bool",
+    "personAuthorisedUnderSection227": "Bool",
+    "section227Paragraph": "Nat",
+    "conditionsOfThatPowerMet": "Bool",
+    "useToPreventSubchapterOffences": "Bool",
+    "useToDetectSubchapterOffences": "Bool"
+  },
+  "when": "currentWordingInForce and suspicionOfSubchapterOffenceHadArisen and personAuthorisedUnderSection227 and (section227Paragraph == 1 or section227Paragraph == 2) and conditionsOfThatPowerMet and (useToPreventSubchapterOffences or useToDetectSubchapterOffences)",
+  "requires": "suspicionOfSubchapterOffenceHadArisen and section227Paragraph >= 1 and section227Paragraph <= 2",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 1,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 2,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": false,
+        "useToDetectSubchapterOffences": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 3,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 0,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": false,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 1,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": false,
+        "section227Paragraph": 1,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 1,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": false,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 1,
+        "conditionsOfThatPowerMet": false,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 1,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "suspicionOfSubchapterOffenceHadArisen": true,
+        "personAuthorisedUnderSection227": true,
+        "section227Paragraph": 2,
+        "conditionsOfThatPowerMet": true,
+        "useToPreventSubchapterOffences": true,
+        "useToDetectSubchapterOffences": false
+      },
+      "supports": true
+    }
+  ]
+}
