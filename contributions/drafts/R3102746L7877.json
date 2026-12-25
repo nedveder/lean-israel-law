@@ -1,0 +1,61 @@
+{
+  "source": "R3102746L7877:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "משא רכין מנוף קדמי",
+  "effect": "Tests whether a vehicle of the category in Tenth Schedule item 3 (משא רכין מנוף קדמי) must have an additional identification plate meeting the Third Schedule conditions, under regulations 300(ג)(1) and 301(ג).",
+  "limits": "Covers item 3 only: a false result leaves open that another item or another plate duty applies. The fact asks whether the vehicle is of this whole category (a tipping cargo vehicle with a front crane); the schedule does not define it, and a tipper or a crane alone is not enough for this item. Registration in Israel follows the opening words of regulation 300(א), to which 300(ג) is an exception; regulation 301(ג) is not worded that way, and the rule claims nothing for an unregistered vehicle. An exemption of this vehicle from 300(ג) or 301(ג) under regulation 269(א), or the security service and Mossad exclusion in regulation 32(ד), withholds the conclusion; exclusions outside these two provisions are not modelled. It does not test whether a plate is actually installed, or its design, position or condition. Third Schedule item 1(ז) sets a rear mounting height for an additional plate on vehicles of the Ninth Schedule, not the Tenth; that cross-reference is left unresolved. Transition provisions of amending regulations are not modelled.",
+  "facts": {
+    "vehicleRegisteredInIsrael": "Bool",
+    "vehicleIsCargoTipperWithFrontCrane": "Bool",
+    "vehicleExemptedUnder269aFrom300cOr301c": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "vehicleRegisteredInIsrael and vehicleIsCargoTipperWithFrontCrane and not vehicleExemptedUnder269aFrom300cOr301c and not vehicleExcludedFromPartDUnder32d",
+  "requires": "vehicleIsCargoTipperWithFrontCrane",
+  "examples": [
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsCargoTipperWithFrontCrane": true,
+        "vehicleExemptedUnder269aFrom300cOr301c": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsCargoTipperWithFrontCrane": false,
+        "vehicleExemptedUnder269aFrom300cOr301c": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": false,
+        "vehicleIsCargoTipperWithFrontCrane": true,
+        "vehicleExemptedUnder269aFrom300cOr301c": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsCargoTipperWithFrontCrane": true,
+        "vehicleExemptedUnder269aFrom300cOr301c": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsCargoTipperWithFrontCrane": true,
+        "vehicleExemptedUnder269aFrom300cOr301c": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    }
+  ]
+}
