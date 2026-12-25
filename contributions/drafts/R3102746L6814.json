@@ -1,0 +1,97 @@
+{
+ "source": "R3102746L6814:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+ "quote": ": התקני חיבור סובב המתאימים לאחד מהתקנים האלה:\n: (1) למפמ\"כ 120;\n: (2) לתקן I.S.O;\n: (3) לתקן EN;\n: (4) לתקן DIN.",
+ "effect": "Tests whether a container twist-lock device is of a kind item 6 lists: one that conforms to מפמ\"כ 120, or to an ISO, EN or DIN standard.",
+ "limits": "All facts concern the same device. Conformity is an external finding. The item gives no number or edition for the ISO, EN or DIN standard; each of those facts means a standard of that body that covers twist-lock devices, and which one is left open. In this schedule an EN standard is one published by CEN, Cenelec or ETSI. A device that meets only another body's standard is not supported. Not tested: which vehicles may have the devices and at what weight (regulation 85א(c)-(d)), their number and fitting (85א(e)), the conditions for carrying a container (85א(f)) and the approvals in 85א(f)-(h). A positive result is therefore not permission to fit the device or to carry a container. Commencement and transition of the amendments are not checked. A negative result does not by itself prove a breach.",
+ "facts": {
+  "isContainerTwistLock": "Bool",
+  "meetsMifmak120": "Bool",
+  "meetsIsoTwistLockStandard": "Bool",
+  "meetsEnTwistLockStandard": "Bool",
+  "meetsDinTwistLockStandard": "Bool"
+ },
+ "when": "isContainerTwistLock and (meetsMifmak120 or meetsIsoTwistLockStandard or meetsEnTwistLockStandard or meetsDinTwistLockStandard)",
+ "requires": "meetsMifmak120 or meetsIsoTwistLockStandard or meetsEnTwistLockStandard or meetsDinTwistLockStandard",
+ "examples": [
+  {
+   "input": {
+    "isContainerTwistLock": true,
+    "meetsMifmak120": true,
+    "meetsIsoTwistLockStandard": false,
+    "meetsEnTwistLockStandard": false,
+    "meetsDinTwistLockStandard": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "isContainerTwistLock": true,
+    "meetsMifmak120": false,
+    "meetsIsoTwistLockStandard": true,
+    "meetsEnTwistLockStandard": false,
+    "meetsDinTwistLockStandard": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "isContainerTwistLock": true,
+    "meetsMifmak120": false,
+    "meetsIsoTwistLockStandard": false,
+    "meetsEnTwistLockStandard": true,
+    "meetsDinTwistLockStandard": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "isContainerTwistLock": true,
+    "meetsMifmak120": false,
+    "meetsIsoTwistLockStandard": false,
+    "meetsEnTwistLockStandard": false,
+    "meetsDinTwistLockStandard": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "isContainerTwistLock": true,
+    "meetsMifmak120": false,
+    "meetsIsoTwistLockStandard": true,
+    "meetsEnTwistLockStandard": false,
+    "meetsDinTwistLockStandard": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "isContainerTwistLock": true,
+    "meetsMifmak120": false,
+    "meetsIsoTwistLockStandard": false,
+    "meetsEnTwistLockStandard": false,
+    "meetsDinTwistLockStandard": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "isContainerTwistLock": false,
+    "meetsMifmak120": true,
+    "meetsIsoTwistLockStandard": false,
+    "meetsEnTwistLockStandard": false,
+    "meetsDinTwistLockStandard": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "isContainerTwistLock": false,
+    "meetsMifmak120": false,
+    "meetsIsoTwistLockStandard": true,
+    "meetsEnTwistLockStandard": false,
+    "meetsDinTwistLockStandard": false
+   },
+   "supports": false
+  }
+ ]
+}
