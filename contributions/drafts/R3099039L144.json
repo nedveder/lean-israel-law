@@ -1,0 +1,330 @@
+{
+  "source": "R3099039L144:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "בתקופות המפורטות להלן לא ינהג נהג חדש צעיר ברכב מנועי, למעט אופנוע, מכונה ניידת וטרקטור, אלא אם כן יושב, במושב שלצדו, מלווה:\n:: (1) בשלושת החודשים ממועד מתן היתר הנהיגה כאמור ברישה של סעיף קטן (ב);",
+  "effect": "Tests whether section 12א1(ד)(1) forbids a young new driver to drive a motor vehicle in the first three months from the grant of the driving permit because no escort, as section 12א1(ז) defines one, sits in the seat beside the driver.",
+  "limits": "All facts concern one driver, one moment of driving, one vehicle and the one person, if any, in the seat beside the driver. driverGivenPermit: this driver was given the permit under the opening of subsection (ב). Such a permit is given only to a young new driver, so new-driver status is not a separate input. driverAge and escortAge are ages in completed years at that moment. monthsSincePermit counts calendar months completed at that moment from the day that permit was given; counting them is done outside, and once a third month is complete the rule claims nothing. vehicleSubjectToBan: a motor vehicle as section 1 defines it (not one outside that definition, for example by the Minister's exemption order) and not a motorcycle, mobile machine or tractor. onDutyServiceExclusion: the driver is a soldier or police officer driving as part of service duty by a valid army or police licence (subsection (ו)). regulationExemption: regulations under subsection (ה) exempt this driver from the accompaniment programme; whether that also lifts subsection (ד) is open, so the rule claims nothing. escortLicenceValidSameClass and escortYearsLicensed concern a valid licence for the same vehicle class, in completed years held; whether the years must be continuous is not decided. escortIsDrunk is drunk as section 64ב defines it. The night-hours period in subsection (ד)(2), the programme duty, the passenger limit in section 12א2, the offence and penalty are not tested. A false result does not mean the driving is lawful. Commencement and transition of the amendments are not modelled.",
+  "facts": {
+    "driverGivenPermit": "Bool",
+    "driverAge": "Nat",
+    "monthsSincePermit": "Nat",
+    "vehicleSubjectToBan": "Bool",
+    "onDutyServiceExclusion": "Bool",
+    "regulationExemption": "Bool",
+    "personSitsBeside": "Bool",
+    "escortLicenceValidSameClass": "Bool",
+    "escortYearsLicensed": "Nat",
+    "escortAge": "Nat",
+    "escortIsInstructor": "Bool",
+    "escortIsDrunk": "Bool"
+  },
+  "when": "driverGivenPermit and driverAge < 24 and monthsSincePermit < 3 and vehicleSubjectToBan and not onDutyServiceExclusion and not regulationExemption and not (personSitsBeside and escortLicenceValidSameClass and not escortIsDrunk and ((escortYearsLicensed >= 5 and (escortAge >= 24 or escortIsInstructor)) or (escortYearsLicensed >= 3 and escortAge >= 30)))",
+  "requires": "driverGivenPermit and driverAge < 24 and monthsSincePermit < 3",
+  "examples": [
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 23,
+        "monthsSincePermit": 2,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 3,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 24,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": false,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": false,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": true,
+        "regulationExemption": false,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": true,
+        "personSitsBeside": false,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": false,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 10,
+        "escortAge": 40,
+        "escortIsInstructor": false,
+        "escortIsDrunk": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 5,
+        "escortAge": 24,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 4,
+        "escortAge": 29,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 5,
+        "escortAge": 23,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 5,
+        "escortAge": 23,
+        "escortIsInstructor": true,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 4,
+        "escortAge": 23,
+        "escortIsInstructor": true,
+        "escortIsDrunk": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 3,
+        "escortAge": 30,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "driverGivenPermit": true,
+        "driverAge": 18,
+        "monthsSincePermit": 0,
+        "vehicleSubjectToBan": true,
+        "onDutyServiceExclusion": false,
+        "regulationExemption": false,
+        "personSitsBeside": true,
+        "escortLicenceValidSameClass": true,
+        "escortYearsLicensed": 2,
+        "escortAge": 30,
+        "escortIsInstructor": false,
+        "escortIsDrunk": false
+      },
+      "supports": true
+    }
+  ]
+}
