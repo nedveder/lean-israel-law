@@ -1,0 +1,313 @@
+{
+  "source": "R3098664L519:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(א) מי שחייב בביצוע התאמות נגישות לפי הוראות [[פרק זה]] במקום ציבורי קיים או בשירות ציבורי, יהיה פטור, בכפוף להוראות [[פרק זה]], מביצוע התאמת נגישות מסוימת, אם מתקיים אחד מאלה:\n:: (1) התאמת הנגישות אינה ניתנת לביצוע מסיבות הנדסיות ומורשה לנגישות מבנים, תשתיות וסביבה אישר זאת;\n:: (2) התאמת הנגישות מטילה נטל כבד מדי בהתחשב בין השאר בכל אחד מאלה, לפי הענין -\n::: (א) סוג השירות או המקום;\n::: (ב) היקף הפעילות לרבות היקף האוכלוסיה הנדרשת לשירות או למקום;\n::: (ג) טיב התאמת הנגישות ועלות התאמת הנגישות;\n::: (ד) קיומם של מקורות מימון חיצוניים וממלכתיים לביצוע התאמת הנגישות;\n::: (ה) קיומן של חלופות לאותו שירות או מקום, הניתנות בידי אותו גורם, בקרבת מקום ושהן נגישות על פי [[פרק זה]];\n::: (ו) היקף מחזור ההכנסות או שיעור הרווח של מי שאחראי לביצוע התאמות הנגישות על פי הוראות [[פרק זה]];\n:: (3) התאמת הנגישות פוגעת באופן מהותי באופיו המיוחד של המקום, בשל ערכי הסטוריה, ארכיאולוגיה, אדריכלות או טבע;\n:: (4) התאמת הנגישות מחייבת שינוי יסודי במהותו של מקום ציבורי קיים או של שירות ציבורי.",
+  "effect": "Tests whether section 19יג(א) exempts a person who owes a particular accessibility adjustment in an existing public place or a public service from performing it. The grounds are engineering impossibility approved by an accessibility licensee, too heavy a burden where sections 19יג1(א) and 19יח do not bar that ground, material harm to the place's special character, or a needed fundamental change.",
+  "limits": "All facts concern one person, one particular adjustment and one existing public place or public service. owesThisAdjustment: the person owes this adjustment under Chapter ה'1 in an existing public place (as section 19ז defines it) or in a public service (section 19י). impossibleForEngineeringReasons and licenseeConfirmedImpossibility: the adjustment cannot be carried out for engineering reasons, and a licensee for accessibility of buildings, infrastructure and environment approved exactly that. imposesTooHeavyBurden is an external judgment under paragraph (2), weighing among other things each of factors (א) to (ו) as relevant. harmsSpecialCharacter: the adjustment materially harms the special character of the place, because of its history, archaeology, architecture or nature values. requiresFundamentalChange: it requires a fundamental change in the essence of an existing public place or of a public service. The next four facts bar only the burden ground here. publicAuthorityPlaceOrService: the adjustment is in a public place that a public authority (section 19א) operates or holds, or in a public service that a public authority gives. preRegulationsPlanningDuty: the duty is one under the Planning and Building Law that applied before the regulations under section 19ט(א) took effect. badFaithOnThisAdjustment: the person who must perform it acted in bad faith regarding it. stateHealthServiceOrItsPlace: it concerns a state health service or a public place where one is given (section 19יח). postSecondaryExistingPlace: the adjustment is in an existing public place that is a post-secondary institution; section 19כט1 gives such places their own grounds, decided by the Commissioner, so this rule claims nothing for them (a cautious reading). currentWordingInForce: this wording applied on the day asked about; the commencement of the amendments is not in the source. The exemption is stated to be subject to the chapter; other limits or special exemptions in it, for example for road infrastructure, are not modelled. Not tested: subsections (ב) and (ג), the Commissioner's power under section 19יג1(ב), exemptions by regulations, and the alternative adjustments that section 19יד may require. A false result does not mean that no exemption exists.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "owesThisAdjustment": "Bool",
+    "impossibleForEngineeringReasons": "Bool",
+    "licenseeConfirmedImpossibility": "Bool",
+    "imposesTooHeavyBurden": "Bool",
+    "harmsSpecialCharacter": "Bool",
+    "requiresFundamentalChange": "Bool",
+    "publicAuthorityPlaceOrService": "Bool",
+    "preRegulationsPlanningDuty": "Bool",
+    "badFaithOnThisAdjustment": "Bool",
+    "stateHealthServiceOrItsPlace": "Bool",
+    "postSecondaryExistingPlace": "Bool"
+  },
+  "when": "currentWordingInForce and owesThisAdjustment and not postSecondaryExistingPlace and (impossibleForEngineeringReasons and licenseeConfirmedImpossibility or imposesTooHeavyBurden and not (publicAuthorityPlaceOrService or preRegulationsPlanningDuty or badFaithOnThisAdjustment or stateHealthServiceOrItsPlace) or harmsSpecialCharacter or requiresFundamentalChange)",
+  "requires": "owesThisAdjustment and (impossibleForEngineeringReasons or imposesTooHeavyBurden or harmsSpecialCharacter or requiresFundamentalChange)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": true,
+        "licenseeConfirmedImpossibility": true,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": true,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": true,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": true,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": true,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": true,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": true,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": true,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": true,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": true,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": true,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": true,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": true,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": true,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": true,
+        "licenseeConfirmedImpossibility": true,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": true,
+        "preRegulationsPlanningDuty": true,
+        "badFaithOnThisAdjustment": true,
+        "stateHealthServiceOrItsPlace": true,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": true,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": true,
+        "preRegulationsPlanningDuty": true,
+        "badFaithOnThisAdjustment": true,
+        "stateHealthServiceOrItsPlace": true,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": true,
+        "publicAuthorityPlaceOrService": true,
+        "preRegulationsPlanningDuty": true,
+        "badFaithOnThisAdjustment": true,
+        "stateHealthServiceOrItsPlace": true,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": false,
+        "licenseeConfirmedImpossibility": false,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": false,
+        "impossibleForEngineeringReasons": true,
+        "licenseeConfirmedImpossibility": true,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": true,
+        "licenseeConfirmedImpossibility": true,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "owesThisAdjustment": true,
+        "impossibleForEngineeringReasons": true,
+        "licenseeConfirmedImpossibility": true,
+        "imposesTooHeavyBurden": false,
+        "harmsSpecialCharacter": false,
+        "requiresFundamentalChange": false,
+        "publicAuthorityPlaceOrService": false,
+        "preRegulationsPlanningDuty": false,
+        "badFaithOnThisAdjustment": false,
+        "stateHealthServiceOrItsPlace": false,
+        "postSecondaryExistingPlace": true
+      },
+      "supports": false
+    }
+  ]
+}
