@@ -1,0 +1,107 @@
+{
+  "source": "R3099039L1118:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "החלטת שופט התעבורה לפי [[סעיף 57]] נתונה לערעור לפני בית המשפט המחוזי תוך 10 ימים מיום שהודעה לבעל רשיון הנהיגה.",
+  "effect": "Tests whether an appeal against a traffic judge's decision under section 57 is filed with the District Court inside the time section 60 gives. The filing day must be no earlier than the day the decision was notified to the driving licence holder and no later than the effective last day, which is at least 10 days after that notification.",
+  "limits": "All facts concern the same decision and appeal. Days are whole calendar days on one running count; the 10 days are counted from the day the decision was notified to the licence holder. The effective last day is supplied by the caller, who accounts for counting rules, rest days and any lawful extension; the rule only rejects a last day earlier than the tenth day after notification and does not check how a later one was reached. It is assumed that the day of notification is not counted, so the tenth day after it is still in time; that counting rule is not in this text. The text does not say whether a filing before notification is in time, so it gets no support here. Who may appeal, what counts as notification, the procedure regulations, fees and the merits of the appeal are not tested. Appeals against licensing authority decisions under section 55 are a different route. Commencement and transition of the amendment are not in the pinned text. A false result means only that this rule does not establish a timely appeal.",
+  "facts": {
+    "trafficJudgeDecisionUnderSection57": "Bool",
+    "appealFiledWithDistrictCourt": "Bool",
+    "dayDecisionNotifiedToLicenceHolder": "Nat",
+    "effectiveLastDayToAppeal": "Nat",
+    "dayAppealFiled": "Nat"
+  },
+  "when": "trafficJudgeDecisionUnderSection57 and appealFiledWithDistrictCourt and effectiveLastDayToAppeal >= dayDecisionNotifiedToLicenceHolder + 10 and dayAppealFiled >= dayDecisionNotifiedToLicenceHolder and dayAppealFiled <= effectiveLastDayToAppeal",
+  "requires": "trafficJudgeDecisionUnderSection57 and dayAppealFiled <= effectiveLastDayToAppeal",
+  "examples": [
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 110,
+        "dayAppealFiled": 110
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 110,
+        "dayAppealFiled": 111
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 112,
+        "dayAppealFiled": 112
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 112,
+        "dayAppealFiled": 113
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 109,
+        "dayAppealFiled": 105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 110,
+        "dayAppealFiled": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 110,
+        "dayAppealFiled": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": true,
+        "appealFiledWithDistrictCourt": false,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 110,
+        "dayAppealFiled": 105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trafficJudgeDecisionUnderSection57": false,
+        "appealFiledWithDistrictCourt": true,
+        "dayDecisionNotifiedToLicenceHolder": 100,
+        "effectiveLastDayToAppeal": 110,
+        "dayAppealFiled": 105
+      },
+      "supports": false
+    }
+  ]
+}
