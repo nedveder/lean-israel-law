@@ -1,0 +1,97 @@
+{
+ "source": "R3099001L343:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+ "quote": "תביא הוועדה המקומית לידיעתו גם את שיעור ההשבחה שבעדו הוא חייב במס השבחת המטרו ואת זכותו לערער על החיוב במס",
+ "effect": "Tests whether a local committee's betterment levy notice to a person who also owes metro betterment tax on that betterment falls short of section 20(a), because it omits the betterment figure for the tax or the right to appeal the tax.",
+ "limits": "All facts concern one notice, one person and one betterment. planDepositDate is the calendar date, written as YYYYMMDD, on which the plan behind the betterment (directly, or through a relief or non-conforming use under it) was deposited. Plans deposited before 1.1.2023 are not covered, including one that section 104(a) keeps in this subchapter because it was later enlarged. isLevyNoticeUnderSection6b: the local committee's notice under section 6(b) of the third schedule, to this person as liable for the levy. recipientOwesMetroTax: this person is liable for metro betterment tax on the same betterment; it takes in the rest of section 104 and every exclusion or exemption, including sections 19(c), 26, 27 and 63(1). The words שיעור ההשבחה are read as the betterment figure the notice must give; whether that is a sum or a percentage is not settled. The notice wording set by the Finance Minister under section 20(b), including the account details, is not tested, nor are service, timing or the effect of a defect. The section heading also mentions the State, but its text sets no notice to the State. A false result does not show that the notice is otherwise valid.",
+ "facts": {
+  "planDepositDate": "Nat",
+  "isLevyNoticeUnderSection6b": "Bool",
+  "recipientOwesMetroTax": "Bool",
+  "statesMetroTaxBetterment": "Bool",
+  "statesMetroTaxAppealRight": "Bool"
+ },
+ "when": "planDepositDate >= 20230101 and isLevyNoticeUnderSection6b and recipientOwesMetroTax and (not statesMetroTaxBetterment or not statesMetroTaxAppealRight)",
+ "requires": "recipientOwesMetroTax and not (statesMetroTaxBetterment and statesMetroTaxAppealRight)",
+ "examples": [
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "isLevyNoticeUnderSection6b": true,
+    "recipientOwesMetroTax": true,
+    "statesMetroTaxBetterment": false,
+    "statesMetroTaxAppealRight": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "isLevyNoticeUnderSection6b": true,
+    "recipientOwesMetroTax": true,
+    "statesMetroTaxBetterment": true,
+    "statesMetroTaxAppealRight": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "isLevyNoticeUnderSection6b": true,
+    "recipientOwesMetroTax": true,
+    "statesMetroTaxBetterment": false,
+    "statesMetroTaxAppealRight": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "isLevyNoticeUnderSection6b": true,
+    "recipientOwesMetroTax": true,
+    "statesMetroTaxBetterment": true,
+    "statesMetroTaxAppealRight": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "isLevyNoticeUnderSection6b": true,
+    "recipientOwesMetroTax": false,
+    "statesMetroTaxBetterment": false,
+    "statesMetroTaxAppealRight": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "isLevyNoticeUnderSection6b": false,
+    "recipientOwesMetroTax": true,
+    "statesMetroTaxBetterment": false,
+    "statesMetroTaxAppealRight": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20221231,
+    "isLevyNoticeUnderSection6b": true,
+    "recipientOwesMetroTax": true,
+    "statesMetroTaxBetterment": false,
+    "statesMetroTaxAppealRight": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20230101,
+    "isLevyNoticeUnderSection6b": true,
+    "recipientOwesMetroTax": true,
+    "statesMetroTaxBetterment": true,
+    "statesMetroTaxAppealRight": false
+   },
+   "supports": true
+  }
+ ]
+}
