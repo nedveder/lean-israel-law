@@ -1,0 +1,139 @@
+{
+  "source": "R3082725L904:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "השר רשאי לקבוע מקרים או נסיבות שבהם יהיה אדם פטור מחובת קבלת רישיון לנהיגת רכבת מקומית או מעמידה בתנאי מהתנאים לקבלת רישיון כאמור, בתנאים שיקבע, וכן רשאי הוא לקבוע מקרים או נסיבות שבהם רשאי המנהל לפטור אדם מחובת קבלת רישיון או מעמידה בתנאי מהתנאים כאמור, בתנאים שיקבע.",
+  "effect": "Tests whether a person is exempt under section 46כ from the duty to get a local-train driving licence, or from a condition for getting one. The exemption must come through a case the Minister determined, either one that exempts directly or one in which the Administrator has exempted the person, with the set conditions met.",
+  "limits": "All facts concern one person, one requirement and the same time. requirementIsLicenceDuty: the requirement is the duty to get a local-train driving licence. requirementIsConditionForLicence: it is a condition for receiving one. withinDirectExemptionCase: the person's case or circumstances fall within one the Minister determined as exempting from that very requirement, and directExemptionConditionsMet: every condition the Minister set for it is met. withinAdministratorExemptionCase: they fall within a case the Minister determined as one where the Administrator may exempt from that requirement. administratorExemptedPerson: the Administrator exempted this person from that requirement. administratorExemptionConditionsMet: every condition set for that exemption is met; the wording leaves open whether the Minister or the Administrator sets them, so all count. The section itself exempts nobody: whether any determination was made, and whether it is valid and in force, are outside inputs. Whether a condition that applies only to renewal is covered is left open, and the rule claims nothing for it. Licence conditions under section 46כא and other duties are not reached. Commencement of Amendment 6 (2011) was postponed by order and is not determined here. A false result only means this rule does not establish an exemption.",
+  "facts": {
+    "requirementIsLicenceDuty": "Bool",
+    "requirementIsConditionForLicence": "Bool",
+    "withinDirectExemptionCase": "Bool",
+    "directExemptionConditionsMet": "Bool",
+    "withinAdministratorExemptionCase": "Bool",
+    "administratorExemptedPerson": "Bool",
+    "administratorExemptionConditionsMet": "Bool"
+  },
+  "when": "(requirementIsLicenceDuty or requirementIsConditionForLicence) and ((withinDirectExemptionCase and directExemptionConditionsMet) or (withinAdministratorExemptionCase and administratorExemptedPerson and administratorExemptionConditionsMet))",
+  "requires": "withinDirectExemptionCase or withinAdministratorExemptionCase",
+  "examples": [
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": true,
+        "directExemptionConditionsMet": true,
+        "withinAdministratorExemptionCase": false,
+        "administratorExemptedPerson": false,
+        "administratorExemptionConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": false,
+        "requirementIsConditionForLicence": true,
+        "withinDirectExemptionCase": true,
+        "directExemptionConditionsMet": true,
+        "withinAdministratorExemptionCase": false,
+        "administratorExemptedPerson": false,
+        "administratorExemptionConditionsMet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": true,
+        "directExemptionConditionsMet": false,
+        "withinAdministratorExemptionCase": false,
+        "administratorExemptedPerson": false,
+        "administratorExemptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": false,
+        "directExemptionConditionsMet": true,
+        "withinAdministratorExemptionCase": false,
+        "administratorExemptedPerson": false,
+        "administratorExemptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": false,
+        "directExemptionConditionsMet": false,
+        "withinAdministratorExemptionCase": true,
+        "administratorExemptedPerson": true,
+        "administratorExemptionConditionsMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": false,
+        "directExemptionConditionsMet": false,
+        "withinAdministratorExemptionCase": true,
+        "administratorExemptedPerson": false,
+        "administratorExemptionConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": false,
+        "directExemptionConditionsMet": false,
+        "withinAdministratorExemptionCase": false,
+        "administratorExemptedPerson": true,
+        "administratorExemptionConditionsMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": false,
+        "directExemptionConditionsMet": false,
+        "withinAdministratorExemptionCase": true,
+        "administratorExemptedPerson": true,
+        "administratorExemptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": false,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": true,
+        "directExemptionConditionsMet": true,
+        "withinAdministratorExemptionCase": false,
+        "administratorExemptedPerson": false,
+        "administratorExemptionConditionsMet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "requirementIsLicenceDuty": true,
+        "requirementIsConditionForLicence": false,
+        "withinDirectExemptionCase": false,
+        "directExemptionConditionsMet": false,
+        "withinAdministratorExemptionCase": false,
+        "administratorExemptedPerson": false,
+        "administratorExemptionConditionsMet": false
+      },
+      "supports": false
+    }
+  ]
+}
