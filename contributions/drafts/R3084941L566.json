@@ -1,0 +1,163 @@
+{
+  "source": "R3084941L566:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ": (א) היה אדם עם מוגבלות מיוצג על ידי בא כוח בהליכים לפני בית דין או בית משפט כאמור [[בתקנת משנה 42(א)(1)]] או לפני ערכאה או רשות כאמור [[בתקנה 42(א)(2) עד (5)]], יספק לו בא כוחו, כמפורט [[בתקנה 29]], התאמות נגישות למידע הנמסר בכתב לבית המשפט במסגרת ההליך, שלא בעת הדיון, ואולם [[תקנה 29(ה)]] לא תחול לעניין זה.",
+  "effect": "Tests whether reg 49(a) requires the representative of a person with a disability to give that person, on request, a reg 29 accessibility adjustment for information handed in writing to the court or other instance in the person's proceeding, outside a hearing.",
+  "limits": "All facts concern one person, that person's representative, one proceeding and one item of written information. proceedingUnderReg42a: the proceeding is before a court or tribunal in reg 42(a)(1), or an instance or authority in reg 42(a)(2)-(5). representsThisPerson: this representative (בא כוח) represents the person in that proceeding, and the person is a person with a disability. writtenToInstanceInProceeding: the information is handed in writing to that instance as part of the proceeding; reg 49(a) says 'to the court' although it also lists other instances, and this is read as the instance hearing the case. outsideHearing: the adjustment concerns the information outside the hearing itself. requestDay and effectiveLastDay are dates as YYYYMMDD; requestDay is the day the person, or a guardian or escort for one unable to express a view (reg 7), asked for the adjustment, 0 if none. effectiveLastDay is the last day for having the reg 29 adjustment in place: reg 94(2) states 1 July 2015, and 1 January 2016 for reg 29(d)(2)-(3); the later date is used as a floor (at least 20160101), and the rule claims nothing for requests made on or before effectiveLastDay. Reg 29(e) does not apply here, so legal or professional language does not exempt the representative from plain-language versions under reg 29(d)(3) and (5); which adjustment is given is still chosen under reg 29(b)-(d). exemptFromThisAdjustment covers any exemption for it under these regulations or the Law, including undue burden (the Law is not in this text), and the reg 29(a) carve-outs (advertisements, and an adjustment already made to internet information under siman ג'). Alternative accessibility under reg 86 and court files under reg 49(b) are not tested.",
+  "facts": {
+    "proceedingUnderReg42a": "Bool",
+    "representsThisPerson": "Bool",
+    "writtenToInstanceInProceeding": "Bool",
+    "outsideHearing": "Bool",
+    "requestDay": "Nat",
+    "effectiveLastDay": "Nat",
+    "exemptFromThisAdjustment": "Bool"
+  },
+  "when": "proceedingUnderReg42a and representsThisPerson and writtenToInstanceInProceeding and outsideHearing and effectiveLastDay >= 20160101 and requestDay > effectiveLastDay and not exemptFromThisAdjustment",
+  "requires": "representsThisPerson and requestDay > 20160101",
+  "examples": [
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": false,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": false,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": false,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": false,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 0,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20160101,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20160102,
+        "effectiveLastDay": 20160101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20170301,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20170228,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "proceedingUnderReg42a": true,
+        "representsThisPerson": true,
+        "writtenToInstanceInProceeding": true,
+        "outsideHearing": true,
+        "requestDay": 20170301,
+        "effectiveLastDay": 20151231,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    }
+  ]
+}
