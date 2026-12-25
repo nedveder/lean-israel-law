@@ -1,0 +1,337 @@
+{
+  "source": "R3084941L789:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "מתוך כלל הסיורים המודרכים המוצעים לציבור על ידי החייב, בכל שנה, יוצעו –\n::: (1) 5 אחוזים לפחות מן הסיורים, ולא פחות משניים בשנה – עם תרגום לשפת הסימנים;",
+  "effect": "Tests whether a public body, company, association or other incorporated body fell short of reg 66(1)(c)(1) in a year, offering fewer than two guided tours, or less than 5 percent of its guided tours, with sign language translation.",
+  "limits": "All counts are one liable party's tours in one year; yearStartDay and yearEndDay are its first and last days, and the text does not say which kind of year. bodyOffersPublicTours: a public authority, company, association or other incorporated body, liable for the accessibility of a public service, that offers guided tours to the general public. toursOffered: all guided tours it offers the public that year. signLanguageTours: those among them offered with sign language translation, also where none was given because no request arrived by the published deadline (reg 66(3)(c)). The reg 67 exemptions are applied cautiously: smallestTourAreaSqm is the total area, in square metres rounded up, of its smallest-area tour that year, so any tour of 200 or less gives no conclusion; toursProvided, all guided tours it provides that year, including any not offered to the public, must be at least 30. Fewer than two tours offered to the public gives no conclusion. exemptFromThisAdjustment: any other full or partial exemption under the regulations or the Law (not in this text); alternative accessibility under reg 86 is not tested. Dates are YYYYMMDD numbers, assumed valid. effectiveLastDay is the last day this party had for this adjustment under chapter ח', at least 1 July 2014 (regs 95(a) and 97(a)), later where the law moves it; a year starting on or before it gets no conclusion. The plain-language count, publication duties and the other reg 66 adjustments are not tested. A false result does not establish compliance.",
+  "facts": {
+    "bodyOffersPublicTours": "Bool",
+    "exemptFromThisAdjustment": "Bool",
+    "smallestTourAreaSqm": "Nat",
+    "toursProvided": "Nat",
+    "toursOffered": "Nat",
+    "signLanguageTours": "Nat",
+    "effectiveLastDay": "Nat",
+    "yearStartDay": "Nat",
+    "yearEndDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "bodyOffersPublicTours and not exemptFromThisAdjustment and smallestTourAreaSqm > 200 and toursProvided >= 30 and toursOffered >= 2 and effectiveLastDay >= 20140701 and yearStartDay > effectiveLastDay and yearEndDay > yearStartDay and observationDay > yearEndDay and (signLanguageTours < 2 or signLanguageTours * 20 < toursOffered)",
+  "requires": "smallestTourAreaSqm > 200 and toursProvided >= 30 and observationDay > 20140701",
+  "examples": [
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 2,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 41,
+        "toursOffered": 41,
+        "signLanguageTours": 2,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 41,
+        "toursOffered": 41,
+        "signLanguageTours": 3,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 30,
+        "toursOffered": 30,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 30,
+        "toursOffered": 30,
+        "signLanguageTours": 2,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 200,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 201,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 29,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": false,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": true,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20140701,
+        "yearEndDay": 20150630,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20140702,
+        "yearEndDay": 20150701,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20151231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140630,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20141231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 40,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20150101,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 30,
+        "toursOffered": 20,
+        "signLanguageTours": 1,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 30,
+        "toursOffered": 20,
+        "signLanguageTours": 2,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 2,
+        "signLanguageTours": 0,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyOffersPublicTours": true,
+        "exemptFromThisAdjustment": false,
+        "smallestTourAreaSqm": 300,
+        "toursProvided": 40,
+        "toursOffered": 1,
+        "signLanguageTours": 0,
+        "effectiveLastDay": 20140701,
+        "yearStartDay": 20150101,
+        "yearEndDay": 20151231,
+        "observationDay": 20160101
+      },
+      "supports": false
+    }
+  ]
+}
