@@ -1,0 +1,245 @@
+{
+  "source": "R3084941L675:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "החייב יפרסם, כמפורט [[בתקנה 34(ג)]], זמן סביר לפני האירוע, את דרכי הגשת בקשה לקבלת אמצעי עזר או שירות עזר המסופק לפי בקשה, כגון תרגום לשפת סימנים או תקציר בפישוט לשוני, ואת המועדים להגשת בקשה זו.",
+  "effect": "Tests whether, for an event with an aid or service supplied on request, the liable party failed to publish by a reasonable time before the event both the ways to ask for it and the deadlines for asking.",
+  "limits": "All facts concern one liable person and one event. liableForThisEvent: the person must make the accessibility adjustments for this event (as reg 1 defines it, so not a training or sport and leisure service) under reg 53, as owner, renter or outside producer. aidSuppliedOnRequest: at least one aid or service for this event is supplied on request, such as sign language translation or a plain-language summary. Days are counted from 1 January 2010 (day 0). lastReasonableDay is the last day on which publishing would still be a reasonable time before the event, judged outside this rule. requestWaysPublishedDay and requestDeadlinesPublishedDay are the days each item was first published for this event, 0 if not published by observationDay. dueDay is the last day this party had for reg 57 under chapter ח', at least day 1642 (1 July 2014, reg 94(1)), later for example for a service opened later; the rule claims nothing where lastReasonableDay is not after it. exemptFromThisPublication: any exemption from this publication duty under these regulations or the Law (the Law is not in this text). Not tested: the publication channels and formats of reg 34(א) and (ג), including print and oral notice at the place, the content of the notice beyond the two items, and reg 57(א). A false result is not a finding of compliance.",
+  "facts": {
+    "liableForThisEvent": "Bool",
+    "aidSuppliedOnRequest": "Bool",
+    "exemptFromThisPublication": "Bool",
+    "dueDay": "Nat",
+    "lastReasonableDay": "Nat",
+    "eventDay": "Nat",
+    "observationDay": "Nat",
+    "requestWaysPublishedDay": "Nat",
+    "requestDeadlinesPublishedDay": "Nat"
+  },
+  "when": "liableForThisEvent and aidSuppliedOnRequest and not exemptFromThisPublication and dueDay >= 1642 and lastReasonableDay > dueDay and eventDay > lastReasonableDay and observationDay > lastReasonableDay and (requestWaysPublishedDay == 0 or requestWaysPublishedDay > lastReasonableDay or requestDeadlinesPublishedDay == 0 or requestDeadlinesPublishedDay > lastReasonableDay)",
+  "requires": "observationDay > 1642",
+  "examples": [
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 1990,
+        "requestDeadlinesPublishedDay": 1990
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 2000,
+        "requestDeadlinesPublishedDay": 2000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 1990
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 1990,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 2001,
+        "requestDeadlinesPublishedDay": 1990
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 1990,
+        "requestDeadlinesPublishedDay": 2001
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForThisEvent": false,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": false,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": true,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2000,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2000,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1642,
+        "lastReasonableDay": 2000,
+        "eventDay": 2001,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 2000,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1999,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForThisEvent": true,
+        "aidSuppliedOnRequest": true,
+        "exemptFromThisPublication": false,
+        "dueDay": 1641,
+        "lastReasonableDay": 2000,
+        "eventDay": 2014,
+        "observationDay": 2001,
+        "requestWaysPublishedDay": 0,
+        "requestDeadlinesPublishedDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
