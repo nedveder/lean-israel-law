@@ -1,0 +1,202 @@
+{
+  "source": "R3098664L639:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא נקבע צו לפי סעיף קטן (א), תחול חובת הנגישות על פי [[סימן משנה זה|חלק זה]] במלואה, לא יאוחר מיום כ\"ג בחשוון התשע\"ט (1 בנובמבר 2018) לעניין רשות ציבורית, ולא יאוחר מיום י\"ב בחשוון התשע\"ח (1 בנובמבר 2017) לעניין מי שאינו רשות ציבורית.",
+  "effect": "Tests whether, with no phasing order under section 19לא(א), the latest statutory date has arrived for a post-secondary institution to owe a given accessibility adjustment required by this Part: 1 November 2017 if it is not a public authority and 1 November 2018 if it is, subject to a later date set for its public place under subsection (ה).",
+  "limits": "All facts concern one institution, one adjustment and one day; dates are calendar days written YYYYMMDD. adjustmentRequiredByThisPart means this Part's provisions require the adjustment of this institution's existing public place or education services. adjustmentExempted means an exemption from this specific adjustment is in force, by a Commissioner determination under section 19כט1 or Sign E (subject to section 19יג1) or under regulations; its validity is decided outside the rule. phasingOrderMadeUnder19LaA means an order under subsection (א) covering this institution was made; whether one was made is not in the source, and if it was, the rule claims nothing. institutionIsPublicAuthority uses the definition in section 19א. adjustmentConcernsPublicPlace is true if the adjustment concerns the public place as defined in section 19ז, even if it also concerns education services, and false for a service adjustment only. extensionOrderDateYmd is the date set for this institution's public place by an order under subsection (ה), or 0 if there is none. The order's validity (committee approval, submission by 30 June 2018, required details) is not tested: the rule waits for its date, but never past 1 November 2021. Before these dates the rule claims nothing, although a duty may already apply, including the student duty under subsection (ב). Who bears the duty, alternative adjustments, enforcement, planning-law duties and commencement of the amendments are not modelled.",
+  "facts": {
+    "institutionIsPostSecondaryUnder19Kz": "Bool",
+    "adjustmentRequiredByThisPart": "Bool",
+    "adjustmentExempted": "Bool",
+    "phasingOrderMadeUnder19LaA": "Bool",
+    "institutionIsPublicAuthority": "Bool",
+    "adjustmentConcernsPublicPlace": "Bool",
+    "extensionOrderDateYmd": "Nat",
+    "dayYmd": "Nat"
+  },
+  "when": "institutionIsPostSecondaryUnder19Kz and adjustmentRequiredByThisPart and not adjustmentExempted and not phasingOrderMadeUnder19LaA and dayYmd >= 20171101 and (not institutionIsPublicAuthority or (dayYmd >= 20181101 and (not adjustmentConcernsPublicPlace or dayYmd >= extensionOrderDateYmd or dayYmd >= 20211101)))",
+  "requires": "not phasingOrderMadeUnder19LaA and dayYmd >= 20171101",
+  "examples": [
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": false,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20171101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": false,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20171031
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": true,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20181101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": true,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20181031
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": false,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": false,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20171101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": false,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": false,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20171101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": true,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": false,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20171101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": true,
+        "institutionIsPublicAuthority": false,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 0,
+        "dayYmd": 20171101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": true,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 20200901,
+        "dayYmd": 20200831
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": true,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 20200901,
+        "dayYmd": 20200901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": true,
+        "adjustmentConcernsPublicPlace": false,
+        "extensionOrderDateYmd": 20200901,
+        "dayYmd": 20190101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": true,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 20230101,
+        "dayYmd": 20211101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": true,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 20230101,
+        "dayYmd": 20211031
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "adjustmentRequiredByThisPart": true,
+        "adjustmentExempted": false,
+        "phasingOrderMadeUnder19LaA": false,
+        "institutionIsPublicAuthority": false,
+        "adjustmentConcernsPublicPlace": true,
+        "extensionOrderDateYmd": 20200901,
+        "dayYmd": 20190101
+      },
+      "supports": true
+    }
+  ]
+}
