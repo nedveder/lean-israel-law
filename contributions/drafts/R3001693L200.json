@@ -1,0 +1,115 @@
+{
+  "source": "R3001693L200:c528d48b37f2785f199c06ed705e28aee0d9c177d2c9aa7d414c9c3b99718632",
+  "quote": "מעסיק לא ימנע מנציג של ארגון עובדים להיכנס למקום עבודה שבו מועסק עובד, לשם קידום הזכות כאמור [[בסעיף 33ח]] ולשם קידום עניני עובדים, וזאת בהתחשב בצורכי העבודה ובצנעת הפרט",
+  "effect": "Under section 33ט, an employer may not prevent a workers' organization's representative from entering a workplace where an employee is employed, when the entry is to advance both the section 33ח right and workers' matters and takes account of work needs and individual privacy. The rule does not apply for an employee whom a law bars from organizing (section 33טז).",
+  "limits": "A sufficient condition for the duty not to prevent entry, for one representative, one workplace, one requested entry and the employee or employees whose right and matters it concerns. The text joins the two purposes with 'and'. Whether one purpose alone is enough is open, so this rule claims nothing for an entry with only one of them. 'Taking account of the needs of the work and individual privacy' is modeled as two judgments about the entry as requested, including its time, place and manner. A false answer to either does not show that the employer may refuse all entry; the section may only shape how entry happens, and the balancing is for the labour court. The text does not require the organization to be representative (יציג), and none is read in. Section 33טז disapplies sections 33ח to 33טו to a person whom a law bars from organizing; reading that as turning on the employee concerned is an interpretation, and a workplace with both barred and other workers is not modeled beyond the employee chosen. The State as employer is treated like any employer (section 33טו). Who counts as a workers' organization, its representative or an employee, and whether the employer actually prevented entry, are external findings. Notice, frequency, remedies, standing, the limitation period and penalties (sections 33יא to 33יד) are not modeled. The date of the facts is not checked against when the section or its amendments took effect. A failed test leaves other grounds open.",
+  "facts": {
+    "personIsWorkersOrgRepresentative": "Bool",
+    "employeeEmployedAtThisEmployersWorkplace": "Bool",
+    "entryToAdvanceSection33hRight": "Bool",
+    "entryToAdvanceWorkersMatters": "Bool",
+    "entryTakesAccountOfWorkNeeds": "Bool",
+    "entryTakesAccountOfPrivacy": "Bool",
+    "thatEmployeeBarredByLawFromOrganizing": "Bool"
+  },
+  "when": "personIsWorkersOrgRepresentative and employeeEmployedAtThisEmployersWorkplace and entryToAdvanceSection33hRight and entryToAdvanceWorkersMatters and entryTakesAccountOfWorkNeeds and entryTakesAccountOfPrivacy and not thatEmployeeBarredByLawFromOrganizing",
+  "requires": "entryTakesAccountOfWorkNeeds and entryTakesAccountOfPrivacy and not thatEmployeeBarredByLawFromOrganizing",
+  "examples": [
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": true,
+        "employeeEmployedAtThisEmployersWorkplace": true,
+        "entryToAdvanceSection33hRight": true,
+        "entryToAdvanceWorkersMatters": true,
+        "entryTakesAccountOfWorkNeeds": true,
+        "entryTakesAccountOfPrivacy": true,
+        "thatEmployeeBarredByLawFromOrganizing": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": false,
+        "employeeEmployedAtThisEmployersWorkplace": true,
+        "entryToAdvanceSection33hRight": true,
+        "entryToAdvanceWorkersMatters": true,
+        "entryTakesAccountOfWorkNeeds": true,
+        "entryTakesAccountOfPrivacy": true,
+        "thatEmployeeBarredByLawFromOrganizing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": true,
+        "employeeEmployedAtThisEmployersWorkplace": false,
+        "entryToAdvanceSection33hRight": true,
+        "entryToAdvanceWorkersMatters": true,
+        "entryTakesAccountOfWorkNeeds": true,
+        "entryTakesAccountOfPrivacy": true,
+        "thatEmployeeBarredByLawFromOrganizing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": true,
+        "employeeEmployedAtThisEmployersWorkplace": true,
+        "entryToAdvanceSection33hRight": false,
+        "entryToAdvanceWorkersMatters": true,
+        "entryTakesAccountOfWorkNeeds": true,
+        "entryTakesAccountOfPrivacy": true,
+        "thatEmployeeBarredByLawFromOrganizing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": true,
+        "employeeEmployedAtThisEmployersWorkplace": true,
+        "entryToAdvanceSection33hRight": true,
+        "entryToAdvanceWorkersMatters": false,
+        "entryTakesAccountOfWorkNeeds": true,
+        "entryTakesAccountOfPrivacy": true,
+        "thatEmployeeBarredByLawFromOrganizing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": true,
+        "employeeEmployedAtThisEmployersWorkplace": true,
+        "entryToAdvanceSection33hRight": true,
+        "entryToAdvanceWorkersMatters": true,
+        "entryTakesAccountOfWorkNeeds": false,
+        "entryTakesAccountOfPrivacy": true,
+        "thatEmployeeBarredByLawFromOrganizing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": true,
+        "employeeEmployedAtThisEmployersWorkplace": true,
+        "entryToAdvanceSection33hRight": true,
+        "entryToAdvanceWorkersMatters": true,
+        "entryTakesAccountOfWorkNeeds": true,
+        "entryTakesAccountOfPrivacy": false,
+        "thatEmployeeBarredByLawFromOrganizing": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personIsWorkersOrgRepresentative": true,
+        "employeeEmployedAtThisEmployersWorkplace": true,
+        "entryToAdvanceSection33hRight": true,
+        "entryToAdvanceWorkersMatters": true,
+        "entryTakesAccountOfWorkNeeds": true,
+        "entryTakesAccountOfPrivacy": true,
+        "thatEmployeeBarredByLawFromOrganizing": true
+      },
+      "supports": false
+    }
+  ]
+}
