@@ -1,0 +1,296 @@
+{
+  "source": "R3098664L886:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא יוציא הנציב צו נגישות לפי הוראות הנגישות שלפי [[חוק התכנון והבניה]], אלא לאחר שעברו 21 ימים מהיום שבו הוא הודיע לוועדה המקומית לתכנון ולבניה הנוגעת בדבר, על כוונתו להוציא צו כאמור, ובלבד שהוועדה האמורה לא הודיעה על התנגדותה בתוך תקופה זו בשל פרשנות שונה של הוראות [[חוק התכנון והבניה]]",
+  "effect": "Tests whether section 19מג permits the Commissioner to issue a given accessibility order to a person who owes the adjustments, after hearing that person. For an order under the accessibility provisions of the Planning and Building Law it also tests the prior notice to the local planning committee, the 21 days and the committee's objection.",
+  "limits": "All facts concern one order, its addressee and the relevant local planning and building committee. Only the Commissioner's own orders are tested: an authorized inspector may also issue one under subsection (א), with further conditions elsewhere in the Law, and subsections (ג) and (ד) name only the Commissioner. addresseeOwesAdjustments is the duty under this Law or the Planning and Building Law accessibility provisions, before exemptions; exemptionReleasesAddressee means an exemption (for example under section 19יג, 19יג1 or 19יד1, or regulations) releases the addressee from the ordered adjustments. orderListsActionsForAdjustments and orderSetsPerformancePeriod describe the order (subsections (א) and (ה)). addresseeGivenHearing means an opportunity to argue was given before issue. underPlanningLawProvisions is true if the order rests wholly or partly on those provisions; a mixed order is tested as a whole. The day numbers count days from the day the Commissioner notified the committee, which is day 0: committeePeriodLastDay is the effective last day of the 21-day period (at least 21, later if that day is moved by law), orderDay the day the order is issued, objectionDay the day the committee announced its objection (ignored without one). interpretationObjectionAnnounced covers only an objection due to a different interpretation of the Planning and Building Law. After such a timely objection the Attorney General decides the dispute; the rule then claims nothing, even if the decision favors the order. Committee facts and day numbers are ignored for an order not under the Planning and Building Law provisions. Not modeled: the order under subsection (ב) for the relative part where no phasing order was made, service of the order, breach and penalties, other grounds of validity, and commencement of the amendments, which is not in the source.",
+  "facts": {
+    "issuerIsCommissioner": "Bool",
+    "addresseeOwesAdjustments": "Bool",
+    "exemptionReleasesAddressee": "Bool",
+    "orderListsActionsForAdjustments": "Bool",
+    "orderSetsPerformancePeriod": "Bool",
+    "addresseeGivenHearing": "Bool",
+    "underPlanningLawProvisions": "Bool",
+    "committeeNotifiedOfIntent": "Bool",
+    "committeePeriodLastDay": "Nat",
+    "orderDay": "Nat",
+    "interpretationObjectionAnnounced": "Bool",
+    "objectionDay": "Nat"
+  },
+  "when": "issuerIsCommissioner and addresseeOwesAdjustments and not exemptionReleasesAddressee and orderListsActionsForAdjustments and orderSetsPerformancePeriod and addresseeGivenHearing and (not underPlanningLawProvisions or (committeeNotifiedOfIntent and committeePeriodLastDay >= 21 and orderDay > committeePeriodLastDay and (not interpretationObjectionAnnounced or objectionDay > committeePeriodLastDay)))",
+  "requires": "addresseeGivenHearing and (not underPlanningLawProvisions or orderDay > 21)",
+  "examples": [
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": false,
+        "committeeNotifiedOfIntent": false,
+        "committeePeriodLastDay": 0,
+        "orderDay": 0,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": false,
+        "underPlanningLawProvisions": false,
+        "committeeNotifiedOfIntent": false,
+        "committeePeriodLastDay": 0,
+        "orderDay": 0,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": false,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": false,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": true,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": false,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": false,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": false,
+        "committeePeriodLastDay": 21,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 21,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 23,
+        "orderDay": 23,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 23,
+        "orderDay": 24,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 20,
+        "orderDay": 22,
+        "interpretationObjectionAnnounced": false,
+        "objectionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 40,
+        "interpretationObjectionAnnounced": true,
+        "objectionDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 40,
+        "interpretationObjectionAnnounced": true,
+        "objectionDay": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsCommissioner": true,
+        "addresseeOwesAdjustments": true,
+        "exemptionReleasesAddressee": false,
+        "orderListsActionsForAdjustments": true,
+        "orderSetsPerformancePeriod": true,
+        "addresseeGivenHearing": true,
+        "underPlanningLawProvisions": true,
+        "committeeNotifiedOfIntent": true,
+        "committeePeriodLastDay": 21,
+        "orderDay": 40,
+        "interpretationObjectionAnnounced": true,
+        "objectionDay": 22
+      },
+      "supports": true
+    }
+  ]
+}
