@@ -1,0 +1,277 @@
+{
+  "source": "R3084941L541:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "התקבלה בקשתו של המבקש, יצוין בתיק הערכאה כי בכל הדיונים בעניינו ייעשה שימוש באמצעי העזר או שירות העזר, לפי העניין וההתאמות האמורות יסופקו על ידי הערכאה בכל הדיונים בלא צורך להיזקק לבקשה נוספת;",
+  "effect": "Tests whether a reg 42(a)(1) instance must supply an already accepted aid at a later hearing in the requester's matter without a further request, under reg 47(ב)(6).",
+  "limits": "All facts concern one requester, one accepted request, one aid and one hearing. reg42a1Instance: the instance that accepted the request is listed in reg 42(a)(1); reg 47(ג) instances are not covered. litigantOrCounselWithDisability: the requester is a litigant or counsel who is a person with a disability (reg 47(ב)(1)); how a witness who is not a party is treated is left open. reg45or46Aid: the accepted aid or service is one listed in reg 45 or 46; reg 44 systems are not covered. hearingInSameMatter: the hearing is before that instance in the requester's matter; for counsel this is read as the case in which the request was made. aidCalledFor records 'as the matter requires': the accepted aid is relevant to this hearing. declinesAid: the requester does not wish to use it at this hearing (reg 3(ב)). exempt covers any exemption for it under the Law or these regulations; alternative accessibility under reg 86 is not tested. Days are counted from 1 January 2010 (day 0). acceptanceDay is the day the request was accepted, 0 if it was not; acceptance before commencement (computed as day 1325, 18 August 2013) is not covered. dueDay is the effective last day under chapter 8 for this aid at this instance, never taken as earlier than 1 July 2014 (day 1642); hearings up to it are not covered. A hearing on the day of acceptance is left open. Timeliness, contents and affidavit of the original request and the note in the file are not tested: the rule starts from the acceptance.",
+  "facts": {
+    "reg42a1Instance": "Bool",
+    "litigantOrCounselWithDisability": "Bool",
+    "reg45or46Aid": "Bool",
+    "acceptanceDay": "Nat",
+    "hearingDay": "Nat",
+    "hearingInSameMatter": "Bool",
+    "aidCalledFor": "Bool",
+    "declinesAid": "Bool",
+    "exempt": "Bool",
+    "dueDay": "Nat"
+  },
+  "when": "reg42a1Instance and litigantOrCounselWithDisability and reg45or46Aid and acceptanceDay >= 1325 and hearingDay > acceptanceDay and hearingInSameMatter and aidCalledFor and not declinesAid and not exempt and dueDay >= 1642 and hearingDay > dueDay",
+  "requires": "acceptanceDay >= 1325 and hearingDay > acceptanceDay",
+  "examples": [
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 0,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2000,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2001,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": false,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": false,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": false,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": false,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": false,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": true,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": true,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 1324,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 1325,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 1500,
+        "hearingDay": 1642,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 1500,
+        "hearingDay": 1643,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1642
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 1641
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "litigantOrCounselWithDisability": true,
+        "reg45or46Aid": true,
+        "acceptanceDay": 2000,
+        "hearingDay": 2100,
+        "hearingInSameMatter": true,
+        "aidCalledFor": true,
+        "declinesAid": false,
+        "exempt": false,
+        "dueDay": 2500
+      },
+      "supports": false
+    }
+  ]
+}
