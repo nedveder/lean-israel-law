@@ -1,0 +1,187 @@
+{
+  "source": "R3099039L1870:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": ": 1. פעולת כל רכב לפני התאונה ובעת התאונה.\n: 2. פעולות גורמים אחרים לפני התאונה ובמהלכה (כגון: הולכי רגל, רכב חונה, בעלי חיים).",
+  "effect": "Tests whether section 83(a)(1), read with part ה of the Sixth Schedule, requires the police to make a detail about an action before or during a road accident available to the director of the National Road Safety Authority or the director's representative.",
+  "limits": "All facts concern one road accident and one detail about one actor. A vehicle means one taking part in the accident (a reading of כל רכב under the heading on how the accident occurred). Other factors are not limited to the named examples of pedestrians, a parked vehicle and animals; whether someone or something is a factor, and whether conduct or an omission is an action, are external judgments. A vehicle that section 1 leaves out of רכב because the Minister exempted it by order can be entered as another factor, so the exemption is not a separate input. How long before the accident still counts is not decided. An action only after the accident is not reached by part ה. Judging a real injury (חבלה של ממש) is external. s74NoticeRemovesS83AtPlace means a notice under section 74 has stopped section 83 applying to this type of place; whether one exists is an input. The 24-hour periods (from when police first learned of the accident, and for later information from when it reached them) are not tested, so a true result says nothing about timeliness. Reads revision 3099039; schedule changes by order under section 83(a)(2) and commencement of past amendments are not checked. A false result leaves other grounds open.",
+  "facts": {
+    "roadAccident": "Bool",
+    "accidentKilledSomeone": "Bool",
+    "accidentCausedRealInjury": "Bool",
+    "s74NoticeRemovesS83AtPlace": "Bool",
+    "policeHoldDetail": "Bool",
+    "detailDescribesAction": "Bool",
+    "actorIsVehicleInAccident": "Bool",
+    "actorIsOtherFactorInAccident": "Bool",
+    "actionBeforeAccident": "Bool",
+    "actionDuringAccident": "Bool"
+  },
+  "when": "roadAccident and (accidentKilledSomeone or accidentCausedRealInjury) and not s74NoticeRemovesS83AtPlace and policeHoldDetail and detailDescribesAction and (actorIsVehicleInAccident or actorIsOtherFactorInAccident) and (actionBeforeAccident or actionDuringAccident)",
+  "requires": "policeHoldDetail and (actionBeforeAccident or actionDuringAccident)",
+  "examples": [
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": false,
+        "actionDuringAccident": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": false,
+        "actorIsOtherFactorInAccident": true,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": true,
+        "accidentCausedRealInjury": false,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": false,
+        "actorIsOtherFactorInAccident": true,
+        "actionBeforeAccident": false,
+        "actionDuringAccident": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": false,
+        "actionDuringAccident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": false,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": false,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": false,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": false,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": false,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": true,
+        "policeHoldDetail": true,
+        "detailDescribesAction": true,
+        "actorIsVehicleInAccident": true,
+        "actorIsOtherFactorInAccident": false,
+        "actionBeforeAccident": true,
+        "actionDuringAccident": false
+      },
+      "supports": false
+    }
+  ]
+}
