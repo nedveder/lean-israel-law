@@ -1,0 +1,247 @@
+{
+  "source": "R3099001L390:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא תדרוש רשות מקומית מבעל מקרקעין במתחם השפעה לבצע עבודות פיתוח, אלא אם כן התקיימו כל אלה:\n:: (1) העבודות יבוצעו מכוח התקשרות בין בעל המקרקעין ובין הרשות המקומית באחת הדרכים הקבועות [[+|בסעיפים 197]], [[+|198]] [[או 198א(ב) לפקודת העיריות]];\n:: (2) בעד ביצוע עבודות הפיתוח תשולם לבעל המקרקעין תמורה שאינה חורגת מהתמורה המקובלת לביצוע עבודות כאמור כמשמעותה [[בסעיף 198א(ב)(3) לפקודת העיריות]];\n:: (3) התמורה כאמור בפסקה (2) תשולם באחת הדרכים הקבועות [[בסעיף 198א(ג) לפקודת העיריות]].",
+  "effect": "Tests whether §28(b) bars a local authority's demand that a landowner in an impact area carry out development works, because at least one condition is missing: a contract in a listed way, consideration that is to be paid and does not exceed the customary amount, and payment in a listed way.",
+  "limits": "All facts concern one demand, its addressee, the land and the works demanded. demandByAuthority: made by a local authority or someone acting for it. addresseeIsOwner: the addressee is an owner or long-term lessee of that land, or acts for one. addresseeExcludedBody: the addressee is, or acts for, the Israel Land Authority, the Development Authority or the Jewish National Fund, which §28(a) excludes; a long-term lessee of their land is not excluded on that ground. isDevelopmentWorks: development works as in §198a of the Municipalities Ordinance, which is not in the source. publicAreaInMixedBuilding: areas for the municipality's public needs located in buildings with other designated uses, which §28(a) excludes; a demand mixing such areas with other works is judged part by part. excludedBy104a: the demand arises under a plan to which §104(a) says this chapter's betterment part does not apply; reading §104(a) to reach such a demand is uncertain, so the rule then claims nothing. listedContract: the works are to be done under a contract between the owner and the authority in one of the ways in §197, §198 or §198a(b) of the Ordinance. considerationNis is what the owner is to be paid for these works and customaryNis the customary consideration within §198a(b)(3), both in whole new shekels on the same VAT and indexation basis; 0 means none, and cases where rounding would change the comparison are outside the rule. listedPaymentWay: it is to be paid in one of the ways in §198a(c). The conditions are read as terms of the arrangement when the demand is made. A false result does not establish that the demand is lawful. §28(c), on works already done and the betterment assessment, and the commencement of the current wording are not tested.",
+  "facts": {
+    "demandByAuthority": "Bool",
+    "addresseeIsOwner": "Bool",
+    "addresseeExcludedBody": "Bool",
+    "landInImpactArea": "Bool",
+    "isDevelopmentWorks": "Bool",
+    "publicAreaInMixedBuilding": "Bool",
+    "excludedBy104a": "Bool",
+    "listedContract": "Bool",
+    "considerationNis": "Nat",
+    "customaryNis": "Nat",
+    "listedPaymentWay": "Bool"
+  },
+  "when": "demandByAuthority and addresseeIsOwner and not addresseeExcludedBody and landInImpactArea and isDevelopmentWorks and not publicAreaInMixedBuilding and not excludedBy104a and not (listedContract and considerationNis > 0 and considerationNis <= customaryNis and listedPaymentWay)",
+  "requires": "demandByAuthority and landInImpactArea",
+  "examples": [
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": true,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": true,
+        "considerationNis": 500001,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": true,
+        "considerationNis": 499999,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": true,
+        "considerationNis": 1,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": true,
+        "considerationNis": 0,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": true,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demandByAuthority": false,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": false,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": true,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": false,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": false,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": false,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": true,
+        "excludedBy104a": false,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demandByAuthority": true,
+        "addresseeIsOwner": true,
+        "addresseeExcludedBody": false,
+        "landInImpactArea": true,
+        "isDevelopmentWorks": true,
+        "publicAreaInMixedBuilding": false,
+        "excludedBy104a": true,
+        "listedContract": false,
+        "considerationNis": 500000,
+        "customaryNis": 500000,
+        "listedPaymentWay": true
+      },
+      "supports": false
+    }
+  ]
+}
