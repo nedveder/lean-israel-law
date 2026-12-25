@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L5644:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בנק הדואר ואגף השיקום במשרד הבטחון יעבירו למפקח על התעבורה את הבקשות שנתקבלו אצלם סמוך לאחר קבלתם.",
+  "effect": "Tests whether regulation 522 requires this body, the Postal Bank or the Rehabilitation Department of the Ministry of Defence, to pass this taxi operating licence application on to the Supervisor of Traffic.",
+  "limits": "All facts concern one application, its applicant and one body. from1997Quota: the applicant is the מבקש of regulation 519, who asks for a taxi operating licence out of the licences allocated in the 1997 quota. disabledShareApplicant: the applicant is a מבקש נכה, a נכה as regulation 518 defines it who asks for a licence out of the part of the quota that the annual quota notice allocated to disabled persons. Chapter 7 reaches only these two; the chapter 8 route is not covered. bodyReceivedApplication: this same body received this application. bodyIsPostalBank and bodyIsRehabDepartment say which body it is (אגף השיקום in the Ministry of Defence). The text says soon after receipt and gives no number of days, so the rule does not test whether forwarding was timely. The regulation covers the applications either body received; whether an application sent to a body that regulation 521(א) does not name for that applicant was validly filed is not decided. The form, the filing window of regulation 519 (16 September to 8 October 1997), the conditions of regulations 520 and 521 and whether the committee may consider the application (regulation 523) are not tested. A false result means only that this rule does not establish a duty to forward.",
+  "facts": {
+    "from1997Quota": "Bool",
+    "disabledShareApplicant": "Bool",
+    "bodyReceivedApplication": "Bool",
+    "bodyIsPostalBank": "Bool",
+    "bodyIsRehabDepartment": "Bool"
+  },
+  "when": "(from1997Quota or disabledShareApplicant) and bodyReceivedApplication and (bodyIsPostalBank or bodyIsRehabDepartment)",
+  "requires": "bodyReceivedApplication",
+  "examples": [
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "bodyReceivedApplication": true,
+        "bodyIsPostalBank": true,
+        "bodyIsRehabDepartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": true,
+        "bodyReceivedApplication": true,
+        "bodyIsPostalBank": false,
+        "bodyIsRehabDepartment": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": true,
+        "bodyReceivedApplication": true,
+        "bodyIsPostalBank": true,
+        "bodyIsRehabDepartment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": false,
+        "bodyReceivedApplication": true,
+        "bodyIsPostalBank": true,
+        "bodyIsRehabDepartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "bodyReceivedApplication": false,
+        "bodyIsPostalBank": true,
+        "bodyIsRehabDepartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "bodyReceivedApplication": true,
+        "bodyIsPostalBank": false,
+        "bodyIsRehabDepartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": true,
+        "bodyReceivedApplication": false,
+        "bodyIsPostalBank": false,
+        "bodyIsRehabDepartment": true
+      },
+      "supports": false
+    }
+  ]
+}
