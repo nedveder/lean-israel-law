@@ -1,0 +1,115 @@
+{
+  "source": "R3098664L313:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(1) הוראות [[חוק איסור הפליית אנשים עם עיוורון]] לעניין אדם עם עיוורון המלווה בכלב נחייה יחולו, בשינויים המחויבים, על אדם עם מוגבלות המלווה בחיית סיוע, ובלבד שהוא נושא תעודת חיית סיוע וחיית הסיוע מסומנת באופן שקבע שר הרווחה לפי סעיף קטן (יג);",
+  "effect": "Tests whether section 19ו1(ב)(1) makes the guide-dog law's provisions about a blind person accompanied by a guide dog apply, with the necessary changes, to a particular person with a disability accompanied by a particular assistance animal.",
+  "limits": "All facts concern one person and one animal at one time. wordingInForce: this wording of the section was in force at that time. personWithDisability: a person with a disability as defined in section 5. accompaniedByAnimal: this animal is accompanying this person. typeInSeventhSchedule: it is of a type listed in the Seventh Schedule. centreCardForAnimal: a training centre entitled to do so issued an assistance animal card for this animal, not since cancelled; a centre recognised only under subsection (ו) may not issue one. carriesCard: the person carries an assistance animal card, as defined in subsection (א), that is theirs for this animal. markedAsMinisterSet: the animal is marked in the way the Minister of Welfare set under subsection (יג). Whether a card was properly issued, including which definition of the training process applied (a temporary one runs for three years from 1 January 2025), is taken as given. An animal whose only certificate meets the conditions under subsection (יד)(4), with no card from a training centre, is left open and gets no support, because the definition of assistance animal speaks of a card issued by a centre. What the guide-dog law then provides, including its own limits, is not in the source and not tested, nor are trainers and foster raisers (paragraph (2)), the entitlements and entry restrictions of subsection (ג), or animal-care law (subsection (יז)). A false result does not mean the person has no right under other provisions. Commencement of the amendments is not in the source.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "personWithDisability": "Bool",
+    "accompaniedByAnimal": "Bool",
+    "typeInSeventhSchedule": "Bool",
+    "centreCardForAnimal": "Bool",
+    "carriesCard": "Bool",
+    "markedAsMinisterSet": "Bool"
+  },
+  "when": "wordingInForce and personWithDisability and accompaniedByAnimal and typeInSeventhSchedule and centreCardForAnimal and carriesCard and markedAsMinisterSet",
+  "requires": "carriesCard and markedAsMinisterSet",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "personWithDisability": true,
+        "accompaniedByAnimal": true,
+        "typeInSeventhSchedule": true,
+        "centreCardForAnimal": true,
+        "carriesCard": true,
+        "markedAsMinisterSet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "personWithDisability": true,
+        "accompaniedByAnimal": true,
+        "typeInSeventhSchedule": true,
+        "centreCardForAnimal": true,
+        "carriesCard": true,
+        "markedAsMinisterSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "personWithDisability": false,
+        "accompaniedByAnimal": true,
+        "typeInSeventhSchedule": true,
+        "centreCardForAnimal": true,
+        "carriesCard": true,
+        "markedAsMinisterSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "personWithDisability": true,
+        "accompaniedByAnimal": false,
+        "typeInSeventhSchedule": true,
+        "centreCardForAnimal": true,
+        "carriesCard": true,
+        "markedAsMinisterSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "personWithDisability": true,
+        "accompaniedByAnimal": true,
+        "typeInSeventhSchedule": false,
+        "centreCardForAnimal": true,
+        "carriesCard": true,
+        "markedAsMinisterSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "personWithDisability": true,
+        "accompaniedByAnimal": true,
+        "typeInSeventhSchedule": true,
+        "centreCardForAnimal": false,
+        "carriesCard": true,
+        "markedAsMinisterSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "personWithDisability": true,
+        "accompaniedByAnimal": true,
+        "typeInSeventhSchedule": true,
+        "centreCardForAnimal": true,
+        "carriesCard": false,
+        "markedAsMinisterSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "personWithDisability": true,
+        "accompaniedByAnimal": true,
+        "typeInSeventhSchedule": true,
+        "centreCardForAnimal": true,
+        "carriesCard": true,
+        "markedAsMinisterSet": false
+      },
+      "supports": false
+    }
+  ]
+}
