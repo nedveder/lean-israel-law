@@ -1,0 +1,150 @@
+{
+  "source": "R3099039L1762:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "אגרת רשיון לרכב מנועי, למעט לתלת אופנוע ולאופנוע עם רכב צדי או עם גרור או בלעדיהם, או חידושו, שסכומה נקבע בתקנות לפי פקודה זו (להלן - אגרת רשיון), תוגדל, החל ביום י\"ב בניסן התשנ\"ו (1 באפריל 1996), בסכום של 94 שקלים חדשים",
+  "effect": "Tests whether section 84(a) increases a vehicle licence fee, or licence renewal fee, for a motor vehicle by the section's additional sum. Three-wheeled motorcycles and motorcycles, with or without a sidecar or trailer, are excluded.",
+  "limits": "All facts concern one fee, for one vehicle and one licence period. Only the fact of the increase is tested: the size of the additional sum (94 new shekels in April 1996 terms, reduced, index-updated and raised under subsections (c) and (c1)), the Director General's notice under (d) and the transfer of the money under (b) are not computed. The text says the fee is increased starting 1 April 1996 without saying whether the day the fee is charged or the start of the licence period decides, so the rule claims the increase only when both are on or after that day. Both dates are calendar dates written as YYYYMMDD. The motor-vehicle input carries the section 1 meaning: mechanically powered, not a vehicle towed by a motor vehicle, and not a vehicle the Minister has exempted from the Ordinance. The exemption input covers any full or partial exemption from this licence fee, or from the duty to hold the licence, for this vehicle or owner (for example sections 17 to 20); whether a partly exempt fee still carries the whole additional sum is open, so the rule claims nothing for it. A registration fee, a driving licence fee and the compulsory charge on an unlicensed vehicle under section 5 are not treated as a licence fee here. The current wording is tested; earlier wording, including who the sum was collected for, commencement and transition of amendments, and later law are not modelled.",
+  "facts": {
+    "feeIsVehicleLicenceOrRenewalFee": "Bool",
+    "amountOfFeeSetInRegulationsUnderOrdinance": "Bool",
+    "vehicleIsMotorVehicle": "Bool",
+    "vehicleIsThreeWheeledMotorcycle": "Bool",
+    "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": "Bool",
+    "anyExemptionFromThisLicenceFeeApplies": "Bool",
+    "feeChargedDateYmd": "Nat",
+    "licencePeriodStartDateYmd": "Nat"
+  },
+  "when": "feeIsVehicleLicenceOrRenewalFee and amountOfFeeSetInRegulationsUnderOrdinance and vehicleIsMotorVehicle and not vehicleIsThreeWheeledMotorcycle and not vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer and not anyExemptionFromThisLicenceFeeApplies and feeChargedDateYmd >= 19960401 and licencePeriodStartDateYmd >= 19960401",
+  "requires": "vehicleIsMotorVehicle and not vehicleIsThreeWheeledMotorcycle and not vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer and feeChargedDateYmd >= 19960401",
+  "examples": [
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 20250610,
+        "licencePeriodStartDateYmd": 20250701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 19960401,
+        "licencePeriodStartDateYmd": 19960401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 19960331,
+        "licencePeriodStartDateYmd": 19960401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 19960401,
+        "licencePeriodStartDateYmd": 19960331
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": true,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 20250610,
+        "licencePeriodStartDateYmd": 20250701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": true,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 20250610,
+        "licencePeriodStartDateYmd": 20250701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": false,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 20250610,
+        "licencePeriodStartDateYmd": 20250701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": true,
+        "feeChargedDateYmd": 20250610,
+        "licencePeriodStartDateYmd": 20250701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": false,
+        "amountOfFeeSetInRegulationsUnderOrdinance": true,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 20250610,
+        "licencePeriodStartDateYmd": 20250701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsVehicleLicenceOrRenewalFee": true,
+        "amountOfFeeSetInRegulationsUnderOrdinance": false,
+        "vehicleIsMotorVehicle": true,
+        "vehicleIsThreeWheeledMotorcycle": false,
+        "vehicleIsMotorcycleWithOrWithoutSidecarOrTrailer": false,
+        "anyExemptionFromThisLicenceFeeApplies": false,
+        "feeChargedDateYmd": 20250610,
+        "licencePeriodStartDateYmd": 20250701
+      },
+      "supports": false
+    }
+  ]
+}
