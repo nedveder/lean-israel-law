@@ -1,0 +1,150 @@
+{
+  "source": "R3102746L7044:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "החיבורים לבדיקת לחץ האוויר יתאימו בכל פרטיהם לתקן - I.S.O. 3583/1975.",
+  "effect": "Tests whether a particular brake air-pressure test connection on a vehicle is of the kind that regulation 326(a) and item 15 require for air-operated service brakes. It must conform in all its details to ISO 3583/1975.",
+  "limits": "Conformity of every detail to the 1975 edition is an external technical finding; conformity only to another edition is not counted. Whether a given braking system, including an air-actuated hydraulic one, is a service brake operated by air pressure is also an external classification. The manufacture year is a calendar year. The first registration date is a calendar date written as YYYYMMDD. Under regulation 333ב, a vehicle made in 1976 or earlier and first registered before 4 June 1978 keeps the earlier brake rules unless brakes were fitted to it under the 1978 amendment (amendment 4), wholly or partly; no conclusion is drawn under the earlier rules. Regulation 270a's road-entry date is not substituted for the manufacture year in that test. The exemption input means this vehicle was exempted from regulation 326(a) under regulation 269(a); the regulation 32(d) input means a Shin Bet or Mossad vehicle on qualifying operational duty where complying would prevent the duty. The number and placement of connections (regulation 326(d)) and the other brake equipment are not tested. Commencement provisions of later amendments are not modelled. A false result does not say that fitting this connection is prohibited.",
+  "facts": {
+    "itemIsAirPressureTestConnection": "Bool",
+    "connectionBelongsToAirOperatedServiceBrakes": "Bool",
+    "connectionConformsToIso3583Of1975InEveryDetail": "Bool",
+    "vehicleManufactureYear": "Nat",
+    "vehicleFirstRegistrationDate": "Nat",
+    "brakesFittedToVehicleUnder1978Amendment": "Bool",
+    "vehicleExemptedUnder269aFromReg326a": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "itemIsAirPressureTestConnection and connectionBelongsToAirOperatedServiceBrakes and connectionConformsToIso3583Of1975InEveryDetail and (vehicleManufactureYear > 1976 or vehicleFirstRegistrationDate >= 19780604 or brakesFittedToVehicleUnder1978Amendment) and not vehicleExemptedUnder269aFromReg326a and not vehicleExcludedFromPartDUnder32d",
+  "requires": "connectionConformsToIso3583Of1975InEveryDetail",
+  "examples": [
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 2005,
+        "vehicleFirstRegistrationDate": 20050301,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": false,
+        "vehicleManufactureYear": 2005,
+        "vehicleFirstRegistrationDate": 20050301,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": false,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 2005,
+        "vehicleFirstRegistrationDate": 20050301,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": false,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 2005,
+        "vehicleFirstRegistrationDate": 20050301,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 2005,
+        "vehicleFirstRegistrationDate": 20050301,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 2005,
+        "vehicleFirstRegistrationDate": 20050301,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 1976,
+        "vehicleFirstRegistrationDate": 19780603,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 1976,
+        "vehicleFirstRegistrationDate": 19780604,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 1977,
+        "vehicleFirstRegistrationDate": 19780101,
+        "brakesFittedToVehicleUnder1978Amendment": false,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemIsAirPressureTestConnection": true,
+        "connectionBelongsToAirOperatedServiceBrakes": true,
+        "connectionConformsToIso3583Of1975InEveryDetail": true,
+        "vehicleManufactureYear": 1976,
+        "vehicleFirstRegistrationDate": 19770101,
+        "brakesFittedToVehicleUnder1978Amendment": true,
+        "vehicleExemptedUnder269aFromReg326a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    }
+  ]
+}
