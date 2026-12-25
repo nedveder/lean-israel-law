@@ -1,0 +1,175 @@
+{
+  "source": "R3099039L370:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "מי שבידו רישיון להוראת נהיגה לא ישתמש, בשעת הוראת נהיגה, בטלפון קבוע או נייד, אלא באמצעות דיבורית",
+  "effect": "Tests whether section 16(ב) forbids a licensed driving instructor's use of a telephone while giving driving instruction, because the use is not through a hands-free device as the section defines it. Instruction at an army or police driving school is excluded under section 20(ג).",
+  "limits": "All facts concern one person, one device and one moment of use. A telephone is a device intended for communication that has buttons for dialling; fixed and mobile are both covered. Whether on-screen buttons on a touch screen count is not decided and is left to the input. A hands-free device allows use of the telephone without holding it; if that device is in the telephone, the telephone must also be placed in the vehicle stably so that it cannot fall. The rule does not claim a violation where a qualifying hands-free device is used but the person also holds the telephone; that case is open. Whether theory lessons count as driving instruction is left to the input. Subsection (א), the duty to hold an instruction licence and keep its conditions, is not tested, so instruction by a person without a licence is not claimed. Offences, penalties and other telephone rules for drivers are not modelled. The pinned text states no commencement date for subsection (ב).",
+  "facts": {
+    "holdsDrivingInstructionLicence": "Bool",
+    "instructionIsAtIdfOrIsraelPoliceDrivingSchool": "Bool",
+    "givingDrivingInstructionAtTimeOfUse": "Bool",
+    "personUsesTheDevice": "Bool",
+    "deviceIsIntendedForCommunication": "Bool",
+    "deviceHasButtonsForDialling": "Bool",
+    "useIsThroughDeviceAllowingUseWithoutHoldingPhone": "Bool",
+    "thatHandsFreeDeviceIsInThePhone": "Bool",
+    "phoneIsPlacedStablyInVehicleSoItCannotFall": "Bool"
+  },
+  "when": "holdsDrivingInstructionLicence and not instructionIsAtIdfOrIsraelPoliceDrivingSchool and givingDrivingInstructionAtTimeOfUse and personUsesTheDevice and deviceIsIntendedForCommunication and deviceHasButtonsForDialling and not (useIsThroughDeviceAllowingUseWithoutHoldingPhone and (not thatHandsFreeDeviceIsInThePhone or phoneIsPlacedStablyInVehicleSoItCannotFall))",
+  "requires": "givingDrivingInstructionAtTimeOfUse and not (useIsThroughDeviceAllowingUseWithoutHoldingPhone and (not thatHandsFreeDeviceIsInThePhone or phoneIsPlacedStablyInVehicleSoItCannotFall))",
+  "examples": [
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": true,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": true,
+        "thatHandsFreeDeviceIsInThePhone": true,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": true,
+        "thatHandsFreeDeviceIsInThePhone": true,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": false,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": true,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": false,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": false,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": false,
+        "deviceHasButtonsForDialling": true,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingInstructionLicence": true,
+        "instructionIsAtIdfOrIsraelPoliceDrivingSchool": false,
+        "givingDrivingInstructionAtTimeOfUse": true,
+        "personUsesTheDevice": true,
+        "deviceIsIntendedForCommunication": true,
+        "deviceHasButtonsForDialling": false,
+        "useIsThroughDeviceAllowingUseWithoutHoldingPhone": false,
+        "thatHandsFreeDeviceIsInThePhone": false,
+        "phoneIsPlacedStablyInVehicleSoItCannotFall": false
+      },
+      "supports": false
+    }
+  ]
+}
