@@ -1,0 +1,97 @@
+{
+  "source": "R3084941L464:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "אין בהפרת הוראות [[סימן זה]] כדי לפגוע בחוקיותה של חקירה אך ורק מן הטעם שנערכה בלא אמצעי הנגשה.",
+  "effect": "Tests whether reg 40(a) stops the absence of an accessibility aid, raised as the only ground, from affecting the legality of an interrogation held in breach of siman 4 of chapter 5.",
+  "limits": "All facts concern one interrogation and one objection to its legality. isInterrogation: it is an interrogation as reg 38 defines it, questioning or taking a statement in connection with an offence by an investigator; other investigative acts reached through reg 39(c) are not claimed. breachOfSiman4: a provision of siman 4 was breached in it; whether the duty already applied, including under chapter 8, and whether an exception in reg 39 covered it, are judged outside the rule. groundIsNoAid: the objection is that the interrogation was held without an accessibility aid. otherGroundRaised: any other ground against its legality is also raised, such as one under another law (reg 39(e)) or a different defect; the rule then claims nothing about the outcome. The heading mentions admissibility but the quoted text speaks only of legality: admissibility and weight of what was said are not decided. Under reg 40(b) other rights of the person interrogated are kept, subject to this rule; they are not tested. interrogationDay is written YYYYMMDD. The commencement date is not stated; it is computed from publication on 18 February 2013 as about 18 August 2013, so nothing is claimed up to 19 August 2013.",
+  "facts": {
+    "isInterrogation": "Bool",
+    "breachOfSiman4": "Bool",
+    "groundIsNoAid": "Bool",
+    "otherGroundRaised": "Bool",
+    "interrogationDay": "Nat"
+  },
+  "when": "isInterrogation and breachOfSiman4 and groundIsNoAid and not otherGroundRaised and interrogationDay > 20130819",
+  "requires": "not otherGroundRaised",
+  "examples": [
+    {
+      "input": {
+        "isInterrogation": true,
+        "breachOfSiman4": true,
+        "groundIsNoAid": true,
+        "otherGroundRaised": false,
+        "interrogationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInterrogation": true,
+        "breachOfSiman4": true,
+        "groundIsNoAid": true,
+        "otherGroundRaised": true,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterrogation": true,
+        "breachOfSiman4": true,
+        "groundIsNoAid": false,
+        "otherGroundRaised": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterrogation": true,
+        "breachOfSiman4": true,
+        "groundIsNoAid": false,
+        "otherGroundRaised": true,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterrogation": true,
+        "breachOfSiman4": false,
+        "groundIsNoAid": true,
+        "otherGroundRaised": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterrogation": false,
+        "breachOfSiman4": true,
+        "groundIsNoAid": true,
+        "otherGroundRaised": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterrogation": true,
+        "breachOfSiman4": true,
+        "groundIsNoAid": true,
+        "otherGroundRaised": false,
+        "interrogationDay": 20130819
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInterrogation": true,
+        "breachOfSiman4": true,
+        "groundIsNoAid": true,
+        "otherGroundRaised": false,
+        "interrogationDay": 20130820
+      },
+      "supports": true
+    }
+  ]
+}
