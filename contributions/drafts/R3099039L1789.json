@@ -1,0 +1,97 @@
+{
+  "source": "R3099039L1789:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "עבירה לפי [[תקנה 320(א) לתקנות התעבורה]] או [[סימן ה' לפרק השלישי בחלק ד' לתקנות האמורות]], אם קבע בית המשפט כי במצב הבלמים או ההגה יש משום סכנה.",
+  "effect": "Tests whether an offence counts as one listed in item 3 of the Second Schedule: an offence under regulation 320(a) of the Traffic Regulations, or under Sign E of Chapter 3 of Part 4 of them, where the court determined that the condition of the brakes or steering was dangerous.",
+  "limits": "Classification only. It does not establish a conviction, a road accident, a prior conviction or any disqualification; sections 36 to 39 set their own conditions. The court's determination is applied to both the regulation 320(a) route and the Sign E route. A reading that attaches it to the Sign E route alone would also list a regulation 320(a) offence without one, and this draft claims nothing for that case. All facts concern the same offence, and the determination concerns the brakes or steering involved in it. The cited Traffic Regulations are outside this source and are not checked for later amendment or replacement. Conduct handled as an administrative traffic infraction (הפרת תעבורה) is not an input. Schedules may be changed under section 41; commencement and transition of amendments are not modelled.",
+  "facts": {
+    "offenceUnderRegulation320a": "Bool",
+    "offenceUnderPart4Chapter3SignE": "Bool",
+    "courtFoundBrakeConditionDangerous": "Bool",
+    "courtFoundSteeringConditionDangerous": "Bool"
+  },
+  "when": "(offenceUnderRegulation320a or offenceUnderPart4Chapter3SignE) and (courtFoundBrakeConditionDangerous or courtFoundSteeringConditionDangerous)",
+  "requires": "courtFoundBrakeConditionDangerous or courtFoundSteeringConditionDangerous",
+  "examples": [
+    {
+      "input": {
+        "offenceUnderRegulation320a": true,
+        "offenceUnderPart4Chapter3SignE": false,
+        "courtFoundBrakeConditionDangerous": true,
+        "courtFoundSteeringConditionDangerous": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": true,
+        "offenceUnderPart4Chapter3SignE": false,
+        "courtFoundBrakeConditionDangerous": false,
+        "courtFoundSteeringConditionDangerous": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": false,
+        "offenceUnderPart4Chapter3SignE": true,
+        "courtFoundBrakeConditionDangerous": true,
+        "courtFoundSteeringConditionDangerous": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": false,
+        "offenceUnderPart4Chapter3SignE": true,
+        "courtFoundBrakeConditionDangerous": false,
+        "courtFoundSteeringConditionDangerous": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": true,
+        "offenceUnderPart4Chapter3SignE": false,
+        "courtFoundBrakeConditionDangerous": false,
+        "courtFoundSteeringConditionDangerous": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": false,
+        "offenceUnderPart4Chapter3SignE": true,
+        "courtFoundBrakeConditionDangerous": false,
+        "courtFoundSteeringConditionDangerous": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": false,
+        "offenceUnderPart4Chapter3SignE": false,
+        "courtFoundBrakeConditionDangerous": true,
+        "courtFoundSteeringConditionDangerous": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": true,
+        "offenceUnderPart4Chapter3SignE": true,
+        "courtFoundBrakeConditionDangerous": true,
+        "courtFoundSteeringConditionDangerous": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceUnderRegulation320a": false,
+        "offenceUnderPart4Chapter3SignE": false,
+        "courtFoundBrakeConditionDangerous": false,
+        "courtFoundSteeringConditionDangerous": false
+      },
+      "supports": false
+    }
+  ]
+}
