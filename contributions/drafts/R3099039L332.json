@@ -1,0 +1,127 @@
+{
+  "source": "R3099039L332:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "”נסיעה שיתופית” – נסיעה במונית של כמה נוסעים שהזמינו את נסיעתם מראש, ממקום איסוף אחד או יותר אל יעד אחד או יותר, בהתאם לבחירת כל נוסע, שכל אחד מהנוסעים משלם בעדה בנפרד.",
+  "effect": "Tests whether a ride is a shared ride (נסיעה שיתופית) as section 14יט defines it for this sign: a taxi ride of several passengers who booked in advance, to and from places each passenger chose, with each passenger paying separately.",
+  "limits": "Definition only: a true result does not say the ride is permitted, which sections 14כ to 14כב govern. All facts concern one ride. passengersOnTheRide counts persons carried as passengers on that ride, not the driver; 'several' (כמה) is read as two or more. There may be one or more pickup points and destinations, so their number is not a condition. 'Taxi' has its section 1 meaning. The other definitions in section 14יט (meter, special ride, special-ride licence, estimated special-ride price) are not tested. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle, which leaves out a vehicle the Minister exempted by order from all or part of the Ordinance. The second exclusion input is true if, for this vehicle, regulations or the national supervisor under section 16M (autonomous vehicle) or section 78A (trial of a partly automated vehicle) disapplied or adapted a provision of this sign that bears on this test; the rule then claims nothing. Whether such relief was validly given, including the limit in section 16M(e) for autonomous taxis, is not tested. The source gives no commencement or transition date for this sign; current wording only.",
+  "facts": {
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "signC2ReliefForVehicleUnderSection16MOr78A": "Bool",
+    "rideIsInATaxi": "Bool",
+    "passengersOnTheRide": "Nat",
+    "everyPassengerBookedTheRideInAdvance": "Bool",
+    "pickupAndDestinationFollowEachPassengersChoice": "Bool",
+    "everyPassengerPaysSeparatelyForTheRide": "Bool"
+  },
+  "when": "not vehicleExemptedByMinisterOrder and not signC2ReliefForVehicleUnderSection16MOr78A and rideIsInATaxi and passengersOnTheRide >= 2 and everyPassengerBookedTheRideInAdvance and pickupAndDestinationFollowEachPassengersChoice and everyPassengerPaysSeparatelyForTheRide",
+  "requires": "passengersOnTheRide >= 2 and everyPassengerPaysSeparatelyForTheRide",
+  "examples": [
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 3,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 2,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 1,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": false,
+        "passengersOnTheRide": 3,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 3,
+        "everyPassengerBookedTheRideInAdvance": false,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 3,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": false,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 3,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": true,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 3,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": true,
+        "rideIsInATaxi": true,
+        "passengersOnTheRide": 3,
+        "everyPassengerBookedTheRideInAdvance": true,
+        "pickupAndDestinationFollowEachPassengersChoice": true,
+        "everyPassengerPaysSeparatelyForTheRide": true
+      },
+      "supports": false
+    }
+  ]
+}
