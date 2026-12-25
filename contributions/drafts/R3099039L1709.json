@@ -1,0 +1,187 @@
+{
+  "source": "R3099039L1709:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(ה) כספי הקרן וזכותה של הרשות המקומית לקבל כספים כאמור לא יהיו ניתנים לעיקול; ואולם כספי הקרן המוחזקים בחשבון הבנק יהיו ניתנים לעיקול אם העיקול הוטל בידי מי שהרשות המקומית התקשרה עמו כדין בהתקשרות לביצוע תשתיות, בשל אי-תשלום כספים לפי התקשרות כאמור.",
+  "effect": "Tests whether the exception in section 77C(e) allows money of a local authority's transport pollution fund to be attached despite the general bar. It covers money in the fund's bank account, attached by the party to a lawful infrastructure contract with the authority for non-payment under that contract.",
+  "limits": "All facts concern the same attachment, money, authority, attaching party and contract. heldInFundBankAccount refers to the separate account of subsection (c). attacherHasLawfulContract means the party that imposed the attachment lawfully contracted with the authority. The three contract facts are the kinds in subsection (d): building or improving the infrastructure, particular work in its planning, construction, purchase or expansion, or financing any of these. inAuthorityArea is about that infrastructure. That the fund is one kept under section 77C(a), by an authority within the definition in section 77A(a) (more than 30,000 registered residents), is part of the first fact. The authority's right to receive the fines is not money held in the account and is outside the exception. Whether infrastructure serving only public transport or only clean vehicles is enough is an open reading, and the rule claims nothing for it. The section 77E fact is true only where a towns union or statutory authority took over these matters and nothing provides otherwise; attachment of that body's fund is not tested. A true result only lifts this bar: the debt, the attachment order and other enforcement law are not tested. Charging the money (subsection (d)), its permitted uses (subsection (b)) and commencement are not modelled.",
+  "facts": {
+    "assetIsSection77cFundMoney": "Bool",
+    "heldInFundBankAccount": "Bool",
+    "attacherHasLawfulContract": "Bool",
+    "contractBuildsOrImproves": "Bool",
+    "contractForParticularWork": "Bool",
+    "contractFinancesThese": "Bool",
+    "forPublicTransportAndCleanVehicles": "Bool",
+    "inAuthorityArea": "Bool",
+    "forNonPaymentUnderContract": "Bool",
+    "movedBySection77e": "Bool"
+  },
+  "when": "assetIsSection77cFundMoney and heldInFundBankAccount and attacherHasLawfulContract and (contractBuildsOrImproves or contractForParticularWork or contractFinancesThese) and forPublicTransportAndCleanVehicles and inAuthorityArea and forNonPaymentUnderContract and not movedBySection77e",
+  "requires": "heldInFundBankAccount and attacherHasLawfulContract and forNonPaymentUnderContract",
+  "examples": [
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": false,
+        "contractForParticularWork": true,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": false,
+        "contractForParticularWork": false,
+        "contractFinancesThese": true,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": false,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": false,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": false,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": false,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": false,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": false,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": false,
+        "movedBySection77e": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assetIsSection77cFundMoney": true,
+        "heldInFundBankAccount": true,
+        "attacherHasLawfulContract": true,
+        "contractBuildsOrImproves": true,
+        "contractForParticularWork": false,
+        "contractFinancesThese": false,
+        "forPublicTransportAndCleanVehicles": true,
+        "inAuthorityArea": true,
+        "forNonPaymentUnderContract": true,
+        "movedBySection77e": true
+      },
+      "supports": false
+    }
+  ]
+}
