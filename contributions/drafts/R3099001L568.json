@@ -1,0 +1,79 @@
+{
+  "source": "R3099001L568:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "[[סעיף 144 לפקודת מס הכנסה]] וההוראות הכלליות לפי [[חלק י\"ב לאותה פקודה]], יחולו, בשינויים המחויבים, על היטל מימון המטרו.",
+  "effect": "Tests whether §54 applies a particular Income Tax Ordinance provision to a metro financing levy matter, with the necessary changes. The provision must be section 144 of the Ordinance or one of the general provisions under its Part XII.",
+  "limits": "All facts concern one provision of the Income Tax Ordinance and one matter to which it would be applied. provisionIsSection144: the provision is section 144 itself; a lettered neighbouring section is a different section. provisionIsGeneralProvisionUnderPartTwelve: the provision is one of the general provisions under Part XII of the Ordinance. The Ordinance is not in the staged source, so what section 144 and Part XII contain, and which provisions count as general, are outside judgments. matterConcernsMetroLevy: the matter is about the metro financing levy of §38, not income tax or another charge. currentWordingInForce: the wording of §54 marked as amended in 5784 was in force for the matter; its commencement day and any transition rule are not in the staged source. What the necessary changes are, and how a specific rule of this subchapter on the same subject relates to a general provision, are not decided. Other routes by which this subchapter applies Ordinance provisions to the levy (for example §§46-51) are not tested, so a false result does not mean that a provision is inapplicable.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "matterConcernsMetroLevy": "Bool",
+    "provisionIsSection144": "Bool",
+    "provisionIsGeneralProvisionUnderPartTwelve": "Bool"
+  },
+  "when": "currentWordingInForce and matterConcernsMetroLevy and (provisionIsSection144 or provisionIsGeneralProvisionUnderPartTwelve)",
+  "requires": "matterConcernsMetroLevy",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "matterConcernsMetroLevy": true,
+        "provisionIsSection144": true,
+        "provisionIsGeneralProvisionUnderPartTwelve": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "matterConcernsMetroLevy": true,
+        "provisionIsSection144": false,
+        "provisionIsGeneralProvisionUnderPartTwelve": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "matterConcernsMetroLevy": true,
+        "provisionIsSection144": false,
+        "provisionIsGeneralProvisionUnderPartTwelve": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "matterConcernsMetroLevy": false,
+        "provisionIsSection144": true,
+        "provisionIsGeneralProvisionUnderPartTwelve": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "matterConcernsMetroLevy": false,
+        "provisionIsSection144": false,
+        "provisionIsGeneralProvisionUnderPartTwelve": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "matterConcernsMetroLevy": true,
+        "provisionIsSection144": true,
+        "provisionIsGeneralProvisionUnderPartTwelve": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "matterConcernsMetroLevy": true,
+        "provisionIsSection144": true,
+        "provisionIsGeneralProvisionUnderPartTwelve": true
+      },
+      "supports": true
+    }
+  ]
+}
