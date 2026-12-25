@@ -1,0 +1,115 @@
+{
+  "source": "R3098664L1220:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הממונה אינו רשאי להטיל עיצום כספי בסכום הנמוך מהסכומים הקבועים [[בסימן זה]], אלא לפי הוראות סעיף קטן (ב).",
+  "effect": "Under section 26יב the Supervisor (הממונה) may not impose a financial sanction that is below the amount fixed in sign A for the breach, unless regulations made under 26יב(ב) allow an amount that low. This tests whether a proposed amount above zero is barred on that ground.",
+  "limits": "All amounts are whole new Israeli shekels for one breach by one violator. fixedAmountShekels is the amount fixed under sign A for that breach: the section 26ז sum for the violator's category, with any section 26יא addition, as updated under 26יג. 26יג sets the updating day (ordinarily the day the payment demand is delivered). The reader computes it, and the rule does not check it. proposedAmountShekels is what the Supervisor proposes to impose. reductionRegulationApplies means a circumstance or consideration set in regulations made under 26יב(ב) applies to this violator and this breach, and lowestRegulationAmountShekels is then the lowest amount the rate set there permits. It is ignored when no ground applies. The two sets of reduction regulations the source says were published (accessibility and adequate representation, 2023) are not in the source file, so their grounds, rates, combination limits and commencement are external judgments. A proposed amount of zero is treated as not imposing a sanction (26י(ב)(2)) and is not tested. False does not mean the amount is lawful: an amount at or above the fixed one, or one within the regulations, can still be wrong or barred for other reasons (for example 26כו, 26כט(ג), a warning under 26יח or an undertaking under 26כג). The rule binds the Supervisor only and says nothing about a court's reduction on appeal under 26כז, or about instalments, the deposit under 26כב or collection. Amounts that are not whole shekels are not modelled.",
+  "facts": {
+    "fixedAmountShekels": "Nat",
+    "proposedAmountShekels": "Nat",
+    "reductionRegulationApplies": "Bool",
+    "lowestRegulationAmountShekels": "Nat"
+  },
+  "when": "proposedAmountShekels > 0 and proposedAmountShekels < fixedAmountShekels and (not reductionRegulationApplies or proposedAmountShekels < lowestRegulationAmountShekels)",
+  "requires": "proposedAmountShekels < fixedAmountShekels",
+  "examples": [
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 20000,
+        "reductionRegulationApplies": false,
+        "lowestRegulationAmountShekels": 27360
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 27360,
+        "reductionRegulationApplies": false,
+        "lowestRegulationAmountShekels": 27360
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 27359,
+        "reductionRegulationApplies": false,
+        "lowestRegulationAmountShekels": 27360
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 30000,
+        "reductionRegulationApplies": false,
+        "lowestRegulationAmountShekels": 27360
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 0,
+        "reductionRegulationApplies": false,
+        "lowestRegulationAmountShekels": 27360
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 20000,
+        "reductionRegulationApplies": true,
+        "lowestRegulationAmountShekels": 19000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 19000,
+        "reductionRegulationApplies": true,
+        "lowestRegulationAmountShekels": 19000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 18999,
+        "reductionRegulationApplies": true,
+        "lowestRegulationAmountShekels": 19000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 20000,
+        "reductionRegulationApplies": false,
+        "lowestRegulationAmountShekels": 15000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 20000,
+        "reductionRegulationApplies": true,
+        "lowestRegulationAmountShekels": 27360
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fixedAmountShekels": 27360,
+        "proposedAmountShekels": 27360,
+        "reductionRegulationApplies": true,
+        "lowestRegulationAmountShekels": 30000
+      },
+      "supports": false
+    }
+  ]
+}
