@@ -1,0 +1,137 @@
+{
+  "source": "R3099039L982:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "הוגש כתב אישום נגד בעל רישיון נהיגה בעבירה שגרמה לתאונת דרכים שבה נהרג אדם, יורה בית המשפט על פסילתו מהחזיק ברישיון נהיגה עד למתן פסק דין בענינו.",
+  "effect": "Tests whether section 46ב requires the court to disqualify an accused driving-licence holder from holding a licence until judgment in his case. It does once he is indicted for an offence that caused a road accident in which a person was killed and has had an adequate opportunity to argue, unless the court is persuaded, for reasons it sets out, that his driving is no danger to the public.",
+  "limits": "All facts concern one accused, one indictment and one accident. The licence-holder input includes the holder of a young new driver's permit, which section 1 defines as a driving licence. Causation is read from the offence as charged; guilt is not decided at this stage. The text does not say in so many words that the accused was the driver, and the rule adds no such condition. Where the court is persuaded, for stated reasons, that there is no danger, subsection (ב) says it may refrain: the rule then claims no duty, although the court may still disqualify. Where the accused has not yet had the opportunity to argue, the rule claims nothing yet. Section 1 leaves vehicles exempted by ministerial order out of its definition of vehicle; whether section 46ב reaches a case of driving such a vehicle is not decided, so the rule claims nothing there. Subsection (ג) lets the court defer the start of the disqualification; the start date is not tested. Whether a military licence is covered (compare section 41א), which vehicle classes are covered (section 36א), review and appeal (section 49), disqualification under other sections, and commencement or transition of the 2007 amendment are not modelled.",
+  "facts": {
+    "indictmentFiledAgainstAccused": "Bool",
+    "accusedHoldsDrivingLicence": "Bool",
+    "offenceChargedCausedARoadAccident": "Bool",
+    "personKilledInThatAccident": "Bool",
+    "judgmentAlreadyGivenInHisCase": "Bool",
+    "accusedHadAdequateOpportunityToArgue": "Bool",
+    "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": "Bool",
+    "accusedWasDrivingVehicleExemptedByMinisterOrder": "Bool"
+  },
+  "when": "indictmentFiledAgainstAccused and accusedHoldsDrivingLicence and offenceChargedCausedARoadAccident and personKilledInThatAccident and not judgmentAlreadyGivenInHisCase and accusedHadAdequateOpportunityToArgue and not courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger and not accusedWasDrivingVehicleExemptedByMinisterOrder",
+  "requires": "offenceChargedCausedARoadAccident and personKilledInThatAccident and accusedHadAdequateOpportunityToArgue",
+  "examples": [
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": false,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": false,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": false,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": false,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": true,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": false,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": true,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "indictmentFiledAgainstAccused": true,
+        "accusedHoldsDrivingLicence": true,
+        "offenceChargedCausedARoadAccident": true,
+        "personKilledInThatAccident": true,
+        "judgmentAlreadyGivenInHisCase": false,
+        "accusedHadAdequateOpportunityToArgue": true,
+        "courtPersuadedForStatedReasonsHisDrivingIsNoPublicDanger": false,
+        "accusedWasDrivingVehicleExemptedByMinisterOrder": true
+      },
+      "supports": false
+    }
+  ]
+}
