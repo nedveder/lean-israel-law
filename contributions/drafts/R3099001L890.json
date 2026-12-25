@@ -1,0 +1,263 @@
+{
+  "source": "R3099001L890:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "נציג ציבור שהוא כלכלן בעל ניסיון של שבע שנים לפחות, מתוכן שנתיים לפחות בתחום התשתיות; מינוי לפי פסקה זו יהיה בהסכמת שר התחבורה",
+  "effect": "Tests whether a candidate meets the conditions of §97(a)(4)(c) for the economist public-representative seat on the committee for a metro dispute to which a private infrastructure body is a party: a public representative and economist with at least seven years' experience, at least two of them in infrastructure, appointed by the Finance Minister with the Transport Minister's consent.",
+  "limits": "metroDispute and privateBodyParty are about the dispute the committee sits on: it concerns the metro project, and a private infrastructure body (§1) is a party. applicationDay is the day the infrastructure body's application bringing that dispute to the committee was made; amendmentDay is the commencement day of Amendment No. 4 (תשפ\"ד). Both are calendar day numbers counted from one fixed day. For an earlier application §108 keeps the composition under the earlier laws, so the rule claims nothing; the file gives no commencement date. The other facts are about one candidate and this appointment. publicRep: the candidate is a representative of the public. experienceYears: completed years of experience as an economist on the appointment day; infraYears: the completed years among them in infrastructure. Reading the seven years as experience as an economist is an assumption. byFinanceMinister: the Finance Minister makes the appointment. transportConsent: the Transport Minister consented to it. barred: §59כד of the Government Companies Law, applied to the committee by §99, bars this candidate; its text is not in this file. Other disqualifications and §99 provisions, substitutes (§97(b)), pay (§97(c)), the other seats including (a)(4)(ה), and the validity of the committee as a whole are not tested. A false result does not show that an appointment is invalid.",
+  "facts": {
+    "metroDispute": "Bool",
+    "privateBodyParty": "Bool",
+    "applicationDay": "Nat",
+    "amendmentDay": "Nat",
+    "publicRep": "Bool",
+    "economist": "Bool",
+    "experienceYears": "Nat",
+    "infraYears": "Nat",
+    "byFinanceMinister": "Bool",
+    "transportConsent": "Bool",
+    "barred": "Bool"
+  },
+  "when": "metroDispute and privateBodyParty and applicationDay >= amendmentDay and publicRep and economist and experienceYears >= 7 and infraYears >= 2 and infraYears <= experienceYears and byFinanceMinister and transportConsent and not barred",
+  "requires": "transportConsent and experienceYears >= 7 and infraYears >= 2",
+  "examples": [
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 6,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 1,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 20,
+        "infraYears": 5,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 7,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 8,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": false,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": false,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": false,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": false,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": false,
+        "privateBodyParty": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 299,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "privateBodyParty": true,
+        "applicationDay": 300,
+        "amendmentDay": 300,
+        "publicRep": true,
+        "economist": true,
+        "experienceYears": 7,
+        "infraYears": 2,
+        "byFinanceMinister": true,
+        "transportConsent": true,
+        "barred": false
+      },
+      "supports": true
+    }
+  ]
+}
