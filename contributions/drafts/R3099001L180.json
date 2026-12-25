@@ -1,0 +1,137 @@
+{
+  "source": "R3099001L180:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "חבר המועצה המאסדרת שאינו עובד המדינה, עובד גוף מתוקצב או עובד גוף נתמך יהיה זכאי לתשלום מאת רשות המטרו בעד השתתפות בישיבות המועצה המאסדרת, בהתאם להוראות של החשב הכללי במשרד האוצר החלות לעניין חברי ועדות ציבוריות; לעניין זה, \"עובד המדינה\", \"עובד גוף מתוקצב\" ו\"עובד גוף נתמך\" - כהגדרתם [[בסעיף 32 לחוק יסודות התקציב]].",
+  "effect": "Tests whether section 8ח entitles a Regulatory Council member to payment from the Metro Authority for participating in one council meeting.",
+  "limits": "All facts concern one person and one meeting of the Regulatory Council. councilMember: the person is a member of the council established under section 8א; an official invited under section 8א(c) is not a member, and whether a substitute member is covered is not decided, so answer false for one. participated: that person participated in that meeting. stateEmployee, budgetedBodyEmployee and supportedBodyEmployee: the person is, at the time of the meeting, a state employee, an employee of a budgeted body or an employee of a supported body, each as section 32 of the Budget Foundations Law defines it; that text is not in this file and the classification is made outside the rule. instructionsProvidePayment: the Accountant General's instructions that apply to members of public committees, applied to this participation, provide for a payment; the instructions are not in this file. meetingDay and amendmentDay are calendar dates written as YYYYMMDD: the day of the meeting and the commencement day of the 5784 amendment (Amendment 4). Section 8ח carries no amendment mark, but the council is the one set up under section 8א, which does; nothing is claimed for earlier meetings, without deciding that nothing was due for them. Not tested: the amount, the time of payment, and reimbursement of expenses, which the heading mentions and the text does not. A false result does not show that no payment is due under another source.",
+  "facts": {
+    "councilMember": "Bool",
+    "participated": "Bool",
+    "stateEmployee": "Bool",
+    "budgetedBodyEmployee": "Bool",
+    "supportedBodyEmployee": "Bool",
+    "instructionsProvidePayment": "Bool",
+    "meetingDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "councilMember and participated and not stateEmployee and not budgetedBodyEmployee and not supportedBodyEmployee and instructionsProvidePayment and meetingDay >= amendmentDay",
+  "requires": "participated and not stateEmployee and not budgetedBodyEmployee and not supportedBodyEmployee",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "participated": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "participated": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "participated": false,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "participated": true,
+        "stateEmployee": true,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "participated": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": true,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "participated": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": true,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "participated": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": false,
+        "meetingDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "participated": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20240401,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "participated": true,
+        "stateEmployee": false,
+        "budgetedBodyEmployee": false,
+        "supportedBodyEmployee": false,
+        "instructionsProvidePayment": true,
+        "meetingDay": 20240331,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
