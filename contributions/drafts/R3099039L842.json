@@ -1,0 +1,215 @@
+{
+  "source": "R3099039L842:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) רישום שנעשה בדיסקה או ברישום ממוחשב בטכוגרף המותקן ברכב כפי שנקבע בתקנות ובדרך שנקבעה בתקנות, והפועל באופן שנקבע בהן, יהיה ראיה קבילה בכל הליך משפטי לגבי -\n:: (1) שעות העבודה והמנוחה של הנוהג ברכב;\n:: (2) מהירות נסיעתו של הרכב;\n:: (3) מרחק נסיעתו של הרכב;\n:: ובלבד שהוכח כי הרישום בדיסקה או ברישום הממוחשב שהוגש לבית המשפט או לבית הדין הוא הרישום שנעשה על ידי הטכוגרף בעת ביצוע העבירה או ההפרה, וכי מרגע שהדיסקה או הרישום הממוחשב הוצא מהטכוגרף עד שהוגש לבית המשפט או לבית הדין לא נעשתה בהם שום פעולה שיש בה כדי לשנות פרט מהפרטים שנרשמו בעת שהיו מותקנים בטכוגרף.",
+  "effect": "Tests whether section 27ג(a) makes a tachograph disk or computerised record admissible evidence, in a legal proceeding, on the driver's working and rest hours or the vehicle's speed or travel distance. The prescribed conditions must be met, and both provisos on identity and on no possible alteration must be proven.",
+  "limits": "Admissibility only: it does not decide weight, the hours, speed or distance, or any offence. A false result does not make the record inadmissible under other law. All facts concern one record, tachograph, vehicle, driver, offence or violation and proceeding. 'Tachograph' has its section 1 meaning. What regulations prescribe on installation, recording and operation is outside this source and not checked; reading 'as prescribed' and 'in the manner prescribed' as separate conditions on installation and on recording is an assumption. The two proof inputs are findings of the court or tribunal; no standard or method of proof is modelled. The second covers any act, from removal from the tachograph until submission, that could change a recorded detail, whether or not it did. Keeping and submission rules under section 27ג(b) are not made a condition by 27ג(a) and are not tested. How the first proviso applies in a proceeding with no offence or violation is open, so the rule claims nothing there. The exemption input follows section 1, where 'רכב' leaves out a vehicle the Minister exempted by order from all or part of the Ordinance. Commencement and transition of the amendments are not modelled.",
+  "facts": {
+    "itemIsDiskOrComputerisedRecordMadeInTachograph": "Bool",
+    "tachographInstalledInTheVehicleAsPrescribed": "Bool",
+    "recordMadeInThePrescribedManner": "Bool",
+    "tachographOperatesInThePrescribedManner": "Bool",
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "offeredInLegalProceeding": "Bool",
+    "offeredOnDriversWorkAndRestHours": "Bool",
+    "offeredOnVehicleSpeed": "Bool",
+    "offeredOnVehicleTravelDistance": "Bool",
+    "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": "Bool",
+    "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": "Bool"
+  },
+  "when": "itemIsDiskOrComputerisedRecordMadeInTachograph and tachographInstalledInTheVehicleAsPrescribed and recordMadeInThePrescribedManner and tachographOperatesInThePrescribedManner and not vehicleExemptedByMinisterOrder and offeredInLegalProceeding and (offeredOnDriversWorkAndRestHours or offeredOnVehicleSpeed or offeredOnVehicleTravelDistance) and provedItIsTheRecordMadeAtTimeOfOffenceOrViolation and provedNothingCapableOfAlteringItDoneFromRemovalToSubmission",
+  "requires": "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation and provedNothingCapableOfAlteringItDoneFromRemovalToSubmission",
+  "examples": [
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": true,
+        "offeredOnVehicleSpeed": false,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": false,
+        "offeredOnVehicleTravelDistance": true,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": false,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": false,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": false,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": false,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": false,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": true,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": false,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": false,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsDiskOrComputerisedRecordMadeInTachograph": true,
+        "tachographInstalledInTheVehicleAsPrescribed": true,
+        "recordMadeInThePrescribedManner": true,
+        "tachographOperatesInThePrescribedManner": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "offeredInLegalProceeding": true,
+        "offeredOnDriversWorkAndRestHours": false,
+        "offeredOnVehicleSpeed": true,
+        "offeredOnVehicleTravelDistance": false,
+        "provedItIsTheRecordMadeAtTimeOfOffenceOrViolation": true,
+        "provedNothingCapableOfAlteringItDoneFromRemovalToSubmission": false
+      },
+      "supports": false
+    }
+  ]
+}
