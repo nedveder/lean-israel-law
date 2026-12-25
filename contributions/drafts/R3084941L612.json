@@ -1,0 +1,115 @@
+{
+  "source": "R3084941L612:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "ואולם אם מופק האירוע במקום הציבורי בידי מי שאינו הבעלים או השוכר, תחול חובת ביצוע התאמות כאמור על בעל המקום או השוכר, לפי העניין, ועל מפיק האירוע, ביחד ולחוד, בכפוף לתקנות אלה.",
+  "effect": "Tests whether regulation 53 puts the event accessibility duty on an outside producer: a person who produces an event for an unspecified public in a public place, without being its owner or renter, bears the duty jointly and severally with the owner or renter, as the case may be.",
+  "limits": "All facts concern one person, one event and the place where it is held. eventForUnspecifiedPublic: an event of the kind reg 1 calls אירוע, such as a lecture, conference, rally, sports display or ceremony, held for an unspecified public, paid or free. trainingOrSportLeisureService: a guidance or training service (siman י\"ג) or a sport or leisure service (siman י\"ט), which reg 1 excludes from אירוע. publicPlace: the venue is a public place. adjustmentsRequired: at least one adjustment under siman ט' must be provided at this event, after any exemption under regs 54(3) and 55 or the Law and according to the chapter ח' dates that apply on the day of the event; the rule does not decide those. producesEventThere: this person produces the event at that place; who counts as a producer is a judgment. ownerOfPlace and renterOfPlace are about this person and this place. A producer who is the owner or the renter is outside this rule, and the first clause of reg 53 may still make them liable. Which of the owner and the renter shares the duty, as the case may be, is not decided, nor is the division of liability between those who bear it. The film subtitle duties that reg 56(b) places on named providers, and the interim-period duties of reg 59, are not tested.",
+  "facts": {
+    "eventForUnspecifiedPublic": "Bool",
+    "trainingOrSportLeisureService": "Bool",
+    "publicPlace": "Bool",
+    "adjustmentsRequired": "Bool",
+    "producesEventThere": "Bool",
+    "ownerOfPlace": "Bool",
+    "renterOfPlace": "Bool"
+  },
+  "when": "eventForUnspecifiedPublic and not trainingOrSportLeisureService and publicPlace and adjustmentsRequired and producesEventThere and not ownerOfPlace and not renterOfPlace",
+  "requires": "producesEventThere and not ownerOfPlace and not renterOfPlace",
+  "examples": [
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "publicPlace": true,
+        "adjustmentsRequired": true,
+        "producesEventThere": true,
+        "ownerOfPlace": false,
+        "renterOfPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "publicPlace": true,
+        "adjustmentsRequired": true,
+        "producesEventThere": true,
+        "ownerOfPlace": true,
+        "renterOfPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "publicPlace": true,
+        "adjustmentsRequired": true,
+        "producesEventThere": true,
+        "ownerOfPlace": false,
+        "renterOfPlace": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "publicPlace": true,
+        "adjustmentsRequired": true,
+        "producesEventThere": false,
+        "ownerOfPlace": false,
+        "renterOfPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": false,
+        "trainingOrSportLeisureService": false,
+        "publicPlace": true,
+        "adjustmentsRequired": true,
+        "producesEventThere": true,
+        "ownerOfPlace": false,
+        "renterOfPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": true,
+        "publicPlace": true,
+        "adjustmentsRequired": true,
+        "producesEventThere": true,
+        "ownerOfPlace": false,
+        "renterOfPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "publicPlace": false,
+        "adjustmentsRequired": true,
+        "producesEventThere": true,
+        "ownerOfPlace": false,
+        "renterOfPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "publicPlace": true,
+        "adjustmentsRequired": false,
+        "producesEventThere": true,
+        "ownerOfPlace": false,
+        "renterOfPlace": false
+      },
+      "supports": false
+    }
+  ]
+}
