@@ -1,0 +1,215 @@
+{
+  "source": "R3099001L252:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא יראו בדירקטור בחברה מבצעת, ובכלל זה ביושב ראש הדירקטוריון, שהוא עובד רשות המטרו, כמי שעלול להימצא בניגוד עניינים או כמי שפועל בניגוד עניינים מעצם היותו עובד רשות המטרו, ולא יחול לגביו כל איסור על פעולה בניגוד עניינים הקבוע בדין לעניין זה; ואולם הוראות סעיף קטן זה לא יחולו לגבי עניין מהעניינים המפורטים בסעיף קטן (ב).",
+  "effect": "Tests whether section 14(a) removes a conflict of interest that a director of an executing company, including its chair, would have on a given matter only because he is a Metro Authority employee. It does not do so for the matters listed in section 14(b).",
+  "limits": "All facts concern one director, one board and one matter on one day. executingCompanyBoard: the board is that of an executing company (sections 4(b) and 110). authorityEmployee: this director is a Metro Authority employee. onlyBecauseEmployee: the alleged or possible conflict arises from nothing but that employment; any other personal or institutional interest is not covered. negotiationOnDevelopmentAgreement: the matter is negotiation between the company and the Authority toward signing a development agreement with it, or about amending such an agreement. revenueDesignation: the matter is designating revenue of the company; the listed matter is only its own revenue outside the budget plan, so revenueIsStateAgreementPayment (consideration from the State under a development agreement) and revenueInBudgetPlan are read only when revenueDesignation is true and describe the revenue being designated. implementationDisputeWithAuthority: the matter is a dispute that arose between the company and the Authority about implementing the development agreement. legalProceedingWithListedBody: the matter is a legal proceeding between the company and the Finance Ministry, the Transportation Ministry or the Authority; the text names proceedings of the company against them, and a proceeding they bring against it is left open and not claimed. askedDayYmd and amendmentDayYmd are calendar dates written as YYYYMMDD: the day the matter is handled and the commencement day of the 5784 amendment (Amendment 4), which marks this part of the Law and whose date is not in the source. A false result does not mean the director is in a conflict of interest. It does not decide who attends a discussion under section 14(b), the lead director of section 14(c), or any other duty of a director.",
+  "facts": {
+    "executingCompanyBoard": "Bool",
+    "authorityEmployee": "Bool",
+    "onlyBecauseEmployee": "Bool",
+    "negotiationOnDevelopmentAgreement": "Bool",
+    "revenueDesignation": "Bool",
+    "revenueIsStateAgreementPayment": "Bool",
+    "revenueInBudgetPlan": "Bool",
+    "implementationDisputeWithAuthority": "Bool",
+    "legalProceedingWithListedBody": "Bool",
+    "askedDayYmd": "Nat",
+    "amendmentDayYmd": "Nat"
+  },
+  "when": "executingCompanyBoard and authorityEmployee and onlyBecauseEmployee and not negotiationOnDevelopmentAgreement and not (revenueDesignation and not revenueIsStateAgreementPayment and not revenueInBudgetPlan) and not implementationDisputeWithAuthority and not legalProceedingWithListedBody and askedDayYmd >= amendmentDayYmd",
+  "requires": "authorityEmployee and onlyBecauseEmployee and not negotiationOnDevelopmentAgreement and not implementationDisputeWithAuthority and not legalProceedingWithListedBody",
+  "examples": [
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": true,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": true,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": true,
+        "revenueIsStateAgreementPayment": true,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": true,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": true,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": true,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": true,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": false,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": false,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": false,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20250310,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20240401,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "authorityEmployee": true,
+        "onlyBecauseEmployee": true,
+        "negotiationOnDevelopmentAgreement": false,
+        "revenueDesignation": false,
+        "revenueIsStateAgreementPayment": false,
+        "revenueInBudgetPlan": false,
+        "implementationDisputeWithAuthority": false,
+        "legalProceedingWithListedBody": false,
+        "askedDayYmd": 20240331,
+        "amendmentDayYmd": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
