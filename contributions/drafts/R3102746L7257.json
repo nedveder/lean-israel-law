@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L7257:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מיתקן מגביל המהירות יתאים ל-Annex 1 בהנחייה ‎92/24/EEC.",
+  "effect": "The speed-limiting device meets item 24ב, which asks it to conform to Annex 1 of Directive 92/24/EEC.",
+  "limits": "speedLimiter: the thing tested is a vehicle speed limiter of the kind reg 364ה refers to. meetsDirectiveAnnex1: an external technical finding that this same device conforms to Annex 1 of Directive 92/24/EEC. The item says nothing about later amendments or equivalent standards, and the rule claims nothing for them. Does not decide which vehicles need the device, the 100 and 85 km/h limits or the working order and seals in reg 364ה, exemptions under reg 364ה(ד) or 269(א), registration or licence renewal.",
+  "facts": {
+    "speedLimiter": "Bool",
+    "meetsDirectiveAnnex1": "Bool"
+  },
+  "when": "speedLimiter and meetsDirectiveAnnex1",
+  "requires": "meetsDirectiveAnnex1",
+  "examples": [
+    {
+      "input": {
+        "speedLimiter": true,
+        "meetsDirectiveAnnex1": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "speedLimiter": true,
+        "meetsDirectiveAnnex1": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "speedLimiter": false,
+        "meetsDirectiveAnnex1": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "speedLimiter": false,
+        "meetsDirectiveAnnex1": false
+      },
+      "supports": false
+    }
+  ]
+}
