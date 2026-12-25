@@ -1,0 +1,175 @@
+{
+  "source": "R3099039L1829:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "אבנר, איגוד לביטוח נפגעי רכב בע\"מ | שם בעל רכב, מספר זהותו ומענו",
+  "effect": "Tests whether section 82, with item 2 of the Fifth Schedule, permits the licensing authority to give the body named there, Avner (an association for insurance of vehicle casualties), data from a database it manages. The delivery must consist only of a vehicle owner's name, identity number or address.",
+  "limits": "A permission, not a duty. False means only that this item does not establish it; another item (item 3 covers insurers through their associations) or other law may apply. Each fact is about one delivery, the database it is taken from and the person it describes. Each of the three listed details may be given alone or together. 'Licensing authority' and 'vehicle owner' (בעל) carry their section 1 meanings, including delegation and the several kinds of owner; whether someone meets them is supplied as an input, not derived. Privacy and data-security law and the recipient's later use are not modelled. Whether Avner still exists or has a successor is not checked, and no successor is covered. Commencement and transition of amendments to section 82 are not stated in this text and are not modelled.",
+  "facts": {
+    "giverIsLicensingAuthority": "Bool",
+    "recipientIsAvner": "Bool",
+    "sourceIsDatabaseUnderPrivacyLaw": "Bool",
+    "databaseManagedByLicensingAuthority": "Bool",
+    "detailsDescribeVehicleOwner": "Bool",
+    "includesOwnerName": "Bool",
+    "includesOwnerIdNumber": "Bool",
+    "includesOwnerAddress": "Bool",
+    "includesOtherDetail": "Bool"
+  },
+  "when": "giverIsLicensingAuthority and recipientIsAvner and sourceIsDatabaseUnderPrivacyLaw and databaseManagedByLicensingAuthority and detailsDescribeVehicleOwner and (includesOwnerName or includesOwnerIdNumber or includesOwnerAddress) and not includesOtherDetail",
+  "requires": "recipientIsAvner and detailsDescribeVehicleOwner and not includesOtherDetail",
+  "examples": [
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": false,
+        "includesOwnerAddress": false,
+        "includesOtherDetail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": false,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": false,
+        "includesOtherDetail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": false,
+        "includesOwnerIdNumber": false,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": false,
+        "includesOwnerIdNumber": false,
+        "includesOwnerAddress": false,
+        "includesOtherDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": false,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": false,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": false,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": false,
+        "detailsDescribeVehicleOwner": true,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsAvner": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "detailsDescribeVehicleOwner": false,
+        "includesOwnerName": true,
+        "includesOwnerIdNumber": true,
+        "includesOwnerAddress": true,
+        "includesOtherDetail": false
+      },
+      "supports": false
+    }
+  ]
+}
