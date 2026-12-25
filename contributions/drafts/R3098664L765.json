@@ -1,0 +1,150 @@
+{
+  "source": "R3098664L765:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "[[סימן זה]] יחול, בשינויים המחויבים, גם לענין סירוב להרחיב חוזה ביטוח קיים או מתן יחס שונה בקשר לבקשה כאמור",
+  "effect": "Tests whether the insurance-contract sign (Sign ח' of Chapter ה'1) also applies, with the necessary changes, to an insurer's refusal to extend a person's existing insurance contract, or to different treatment in connection with the request to extend it. Extending means raising the sum insured or adding coverage.",
+  "limits": "All facts concern one person, one insurer, one existing contract and one request. currentWordingInForce: this wording was in force on the day of the insurer's refusal or treatment; the section is tagged 5765 (תשס\"ה), and that amendment's commencement and transition rules are not in the source. existingInsuranceContract: the contract already existed when the request was made; a request for a new contract is left to the rest of the sign. requestRaisesSumInsured and requestAddsCoverage are the two forms of extension the section defines. insurerRefusedExtension: the insurer refused that request. differentTreatmentOnRequest: the insurer gave this person different treatment, in the sense of section 19לה(א), in connection with that request. personHasDisability: a person with a disability as defined in section 5. personWithin19SamechVav: the discrimination alleged is because the person had a disability in the past, is considered to have one, accompanies a person with a disability or is a family member of one as defined in section 19סו. Requiring one of these two is taken from the sign and section 19סו, not from the wording of this section. A true result says only that the sign applies to the matter. It does not say that the refusal or treatment is unlawful: under section 19לה(א) different treatment based on reliable and relevant data and reasonable in the circumstances is not discrimination. What the necessary changes are, and each remedy, time limit and procedure of the sign, are not modelled. A false result does not mean that the sign or another law cannot apply.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "existingInsuranceContract": "Bool",
+    "requestRaisesSumInsured": "Bool",
+    "requestAddsCoverage": "Bool",
+    "insurerRefusedExtension": "Bool",
+    "differentTreatmentOnRequest": "Bool",
+    "personHasDisability": "Bool",
+    "personWithin19SamechVav": "Bool"
+  },
+  "when": "currentWordingInForce and existingInsuranceContract and (requestRaisesSumInsured or requestAddsCoverage) and (insurerRefusedExtension or differentTreatmentOnRequest) and (personHasDisability or personWithin19SamechVav)",
+  "requires": "existingInsuranceContract and (requestRaisesSumInsured or requestAddsCoverage)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": true,
+        "personWithin19SamechVav": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": false,
+        "requestAddsCoverage": true,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": true,
+        "personWithin19SamechVav": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": false,
+        "differentTreatmentOnRequest": true,
+        "personHasDisability": true,
+        "personWithin19SamechVav": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": false,
+        "personWithin19SamechVav": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": true,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": true,
+        "personHasDisability": true,
+        "personWithin19SamechVav": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": false,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": true,
+        "personWithin19SamechVav": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": false,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": true,
+        "personWithin19SamechVav": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": false,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": true,
+        "personWithin19SamechVav": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": false,
+        "personWithin19SamechVav": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "existingInsuranceContract": true,
+        "requestRaisesSumInsured": true,
+        "requestAddsCoverage": false,
+        "insurerRefusedExtension": true,
+        "differentTreatmentOnRequest": false,
+        "personHasDisability": true,
+        "personWithin19SamechVav": false
+      },
+      "supports": false
+    }
+  ]
+}
