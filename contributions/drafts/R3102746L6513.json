@@ -1,0 +1,228 @@
+{
+  "source": "R3102746L6513:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד חידוש רישיון רכב לפי [[פרטים 2 עד 15]] באמצעות פקיד בסניף של רשות הרישוי תוספת של 32 שקלים חדשים.",
+  "effect": "Tests whether a 32-shekel addition applies to one renewal of a vehicle licence priced under items 2 to 15, made through a clerk at a branch of the licensing authority.",
+  "limits": "All facts concern one renewal of one vehicle's licence. partCItemNumber is the number of the Part ג item that sets that licence's fee, and a lettered item such as 11א counts under its number. Trade licences are left out: the schedule names them apart from vehicle licences, although item 13 falls within the numbered range. A vehicle exempt from the licence fee (for example under regulation 276ב or 290א, or section 17 of the Ordinance) is left out because the text does not say whether the addition is still charged. renewalDateYmd is the renewal date stated in the licence, read as the last day the current licence is valid, and paymentDayYmd is the day of payment; both are real calendar dates as YYYYMMDD. surchargeShekels is whole new shekels. 32 is the figure updated to 1.4.2026 and regulation 15א(א) changes the fees every 1 April, so payment must be on or after 1.4.2026 and the renewal date no later than 31.3.2027. Payment after the renewal date falls under regulation 272(ב), which can change the sum, and is not tested. The licence fee itself and the addition for duplicates under item 16 are not tested. A false result does not mean that no addition is due.",
+  "facts": {
+    "isRenewal": "Bool",
+    "isTradeLicence": "Bool",
+    "partCItemNumber": "Nat",
+    "renewedThroughClerkAtLicensingBranch": "Bool",
+    "vehicleExemptFromLicenceFee": "Bool",
+    "renewalDateYmd": "Nat",
+    "paymentDayYmd": "Nat",
+    "surchargeShekels": "Nat"
+  },
+  "when": "isRenewal and not isTradeLicence and partCItemNumber >= 2 and partCItemNumber <= 15 and renewedThroughClerkAtLicensingBranch and not vehicleExemptFromLicenceFee and paymentDayYmd >= 20260401 and paymentDayYmd <= renewalDateYmd and renewalDateYmd <= 20270331 and surchargeShekels == 32",
+  "requires": "isRenewal and renewedThroughClerkAtLicensingBranch and partCItemNumber >= 2 and partCItemNumber <= 15",
+  "examples": [
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 2,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 15,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 1,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 16,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": false,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": true,
+        "partCItemNumber": 13,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": false,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": true,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260815,
+        "surchargeShekels": 33
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260401,
+        "paymentDayYmd": 20260401,
+        "surchargeShekels": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260401,
+        "paymentDayYmd": 20260331,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20270331,
+        "paymentDayYmd": 20270331,
+        "surchargeShekels": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20270401,
+        "paymentDayYmd": 20270301,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTradeLicence": false,
+        "partCItemNumber": 3,
+        "renewedThroughClerkAtLicensingBranch": true,
+        "vehicleExemptFromLicenceFee": false,
+        "renewalDateYmd": 20260901,
+        "paymentDayYmd": 20260902,
+        "surchargeShekels": 32
+      },
+      "supports": false
+    }
+  ]
+}
