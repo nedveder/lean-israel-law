@@ -1,0 +1,161 @@
+{
+  "source": "R3099001L944:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "הוראות [[סימן ג' לפרק ג']] לא יחולו על תכנית משביחה שהופקדה לפני יום ח' בטבת התשפ\"ג (1 בינואר 2023) (להלן - המועד הקובע) ועל תוכנית משביחה במתחם פינוי ובינוי שהופקדה לפני המועד הקובע או אושרה לפני אישורה של תמ\"א 70, למעט תכנית שהופקדה לפני המועד הקובע ולאחר מועד זה הגדילה את השטח הכולל המותר לבנייה במקרקעין בעקבות הליך לפי [[סעיף 106 לחוק התכנון והבנייה]], בשיעור העולה על 10% ולפחות ב-1,500 מ\"ר מהשטח האמור שנכלל במסגרת התכנית שהופקדה לפני המועד הקובע.",
+  "effect": "Tests the first limb of §104(a): the betterment-payment rules of סימן ג' in פרק ג' do not apply to a betterment plan deposited before 1 January 2023, unless after that date a procedure under §106 of the Planning and Building Law increased its total permitted building area by more than 10% and by at least 1,500 square metres over the area in the plan as deposited before that date.",
+  "limits": "Only betterment plans (תכנית משביחה) are tested. §15 defines that term for פרק ג' and excludes evacuation-reconstruction plans; reading §104 in the same sense is an inference, and whether the plan meets the definition is an input. The separate limb for evacuation-reconstruction plans (deposited before the determining date or approved before TAMA 70 was approved), and whether the area exception reaches them, are not tested. All inputs concern the same plan. Dates are YYYYMMDD calendar dates assumed valid. depositDayYmd is the day the plan was first deposited, 0 if it was never deposited. increaseViaSection106 means the enlargement of the total permitted building area followed a procedure under §106 of the Planning and Building Law; increaseDayYmd is the day of that enlargement (which act fixes that day is not decided), 0 if none. depositedAreaSqm is the total permitted building area, in whole square metres, in the plan as deposited before 1 January 2023; addedAreaSqm is the net increase over it in whole square metres. Where several enlargements after 1 January 2023 followed §106 procedures, enter their combined increase and the day of the last one; combining them is a reading. Cases where rounding a fraction would change a threshold comparison are outside the rule. Area is measured as §15 defines total permitted building area (without floor area for public use that may be expropriated). A supported result concerns סימן ג' only: it does not decide any levy under the Planning and Building Law or other law, the metro levy, §106 of this law, or a relief or non-conforming use granted under the plan. A false result does not establish that סימן ג' applies.",
+  "facts": {
+    "isBettermentPlan": "Bool",
+    "depositDayYmd": "Nat",
+    "increaseViaSection106": "Bool",
+    "increaseDayYmd": "Nat",
+    "depositedAreaSqm": "Nat",
+    "addedAreaSqm": "Nat"
+  },
+  "when": "isBettermentPlan and depositDayYmd > 0 and depositDayYmd < 20230101 and not (increaseViaSection106 and increaseDayYmd > 20230101 and addedAreaSqm * 10 > depositedAreaSqm and addedAreaSqm >= 1500)",
+  "requires": "depositDayYmd < 20230101",
+  "examples": [
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": false,
+        "increaseDayYmd": 0,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20221231,
+        "increaseViaSection106": false,
+        "increaseDayYmd": 0,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20230101,
+        "increaseViaSection106": false,
+        "increaseDayYmd": 0,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 0,
+        "increaseViaSection106": false,
+        "increaseDayYmd": 0,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": false,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": false,
+        "increaseDayYmd": 0,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": true,
+        "increaseDayYmd": 20240310,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": true,
+        "increaseDayYmd": 20240310,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": true,
+        "increaseDayYmd": 20240310,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 2001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": true,
+        "increaseDayYmd": 20240310,
+        "depositedAreaSqm": 10000,
+        "addedAreaSqm": 1499
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": true,
+        "increaseDayYmd": 20240310,
+        "depositedAreaSqm": 10000,
+        "addedAreaSqm": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": false,
+        "increaseDayYmd": 20240310,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": true,
+        "increaseDayYmd": 20230101,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "depositDayYmd": 20220615,
+        "increaseViaSection106": true,
+        "increaseDayYmd": 20230102,
+        "depositedAreaSqm": 20000,
+        "addedAreaSqm": 3000
+      },
+      "supports": false
+    }
+  ]
+}
