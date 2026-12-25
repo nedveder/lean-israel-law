@@ -1,0 +1,117 @@
+{
+  "source": "R3099001L693:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "הוגשה תביעה לפי סעיף זה, תודיע הוועדה לפיצויים למיזם המטרו לכל מי שעלול לשאת בתשלום הפיצויים נושא התביעה, כולם או חלקם, בין על פי דין ובין על פי הסכם עם הוועדה המקומית או עם המדינה, על הגשתה ותיתן לו הזדמנות להשמיע את טענותיו.",
+  "effect": "Tests whether, under the §198(a) wording that §70 substitutes, the Metro Compensation Claims Committee must tell one person that a compensation claim was filed and give that person an opportunity to be heard, because the person may bear all or part of the compensation claimed.",
+  "limits": "All facts concern one claim and one person. claimOnListedInfraPlan: the claim is about a national infrastructure plan listed in the first schedule (§§68(a), 69(a)). filedDayYmd: the day this claim was filed with the Metro committee, 0 if it was not. wordingDayYmd: the day the current wording of §70 took effect (amended in תשפ\"ד and תשפ\"ו; the file gives no commencement date); the rule claims nothing for earlier claims. Both are YYYYMMDD calendar dates assumed valid. Each mayBear fact says the person may have to pay all or part of the compensation claimed in this claim on that basis: byLaw under a law; byLocalAgreement under an agreement with the local committee; byStateAgreement under an agreement with the State. An agreement only with someone else is none of these, and whether the Metro Authority counts as the State is not decided. The general direction in §70 to read the Metro committee in place of a local committee is not applied inside the substituted text, which names the local committee itself; that is a reading. The time and form of the notice and hearing, the other provisions §70 applies, the changes they require and the effect of a failure to notify are not tested. A false result does not show that the person has no right to be heard on another basis.",
+  "facts": {
+    "claimOnListedInfraPlan": "Bool",
+    "filedDayYmd": "Nat",
+    "wordingDayYmd": "Nat",
+    "mayBearByLaw": "Bool",
+    "mayBearByLocalAgreement": "Bool",
+    "mayBearByStateAgreement": "Bool"
+  },
+  "when": "claimOnListedInfraPlan and wordingDayYmd > 0 and filedDayYmd >= wordingDayYmd and (mayBearByLaw or mayBearByLocalAgreement or mayBearByStateAgreement)",
+  "requires": "filedDayYmd >= wordingDayYmd and (mayBearByLaw or mayBearByLocalAgreement or mayBearByStateAgreement)",
+  "examples": [
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 20260510,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": true,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 20260510,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": false,
+        "mayBearByLocalAgreement": true,
+        "mayBearByStateAgreement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 20260510,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": false,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 20260510,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": false,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": false,
+        "filedDayYmd": 20260510,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": true,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 20251231,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": true,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 20260101,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": true,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 0,
+        "wordingDayYmd": 20260101,
+        "mayBearByLaw": true,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "claimOnListedInfraPlan": true,
+        "filedDayYmd": 20260510,
+        "wordingDayYmd": 0,
+        "mayBearByLaw": true,
+        "mayBearByLocalAgreement": false,
+        "mayBearByStateAgreement": false
+      },
+      "supports": false
+    }
+  ]
+}
