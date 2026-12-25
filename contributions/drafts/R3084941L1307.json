@@ -1,0 +1,279 @@
+{
+  "source": "R3084941L1307:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "חייב בביצוע נגישות יפעל לפי ההוראות הטכניות שפורסמו כאמור בתקנת משנה (ב) ולפי העניין, אלא אם כן ביצע קודם לתחילתן של ההנחיות כאמור בתקנת משנה (ב), התאמת נגישות סבירה אחרת.",
+  "effect": "A person obliged to make an accessibility adjustment must follow the Commissioner's published technical instruction for it once that instruction has started. The rule switches off where another reasonable adjustment was made for the same matter before the start.",
+  "limits": "All facts concern one obligor, one adjustment and one technical instruction. Each number is a day on one consecutive calendar-day count (not YYYYMMDD): publicationDay the day the instruction was published, startDay the start day the Commissioner published for it, actionDay the day on which the duty is assessed, otherDay the day another adjustment was first ordered, begun or made (read only when otherAdjustment is true). startDay must be at least 60 days after publicationDay, counted as day 0. An earlier start day is outside this rule. obligor: bound to make this adjustment under these regulations, in force, with no exemption. instructionApplies: the Commissioner's technical instruction for adjustments under these regulations, meant to ensure accessibility, covers this adjustment by its published applicability. onWebsite and atOffices: it is in the dedicated section of the Commission's website and open to public inspection at its offices. addsMuchCost: it significantly adds to the cost of adjustments for a similar type of service. stricter: it makes this adjustment's requirements stricter than the regulations and standards existing at publication. otherAdjustment: another reasonable adjustment for the same matter. Ordering or beginning it before the start switches the rule off to stay narrow; whether that is enough under (d) is open. Guidelines in (d) is read as these instructions.",
+  "facts": {
+    "obligor": "Bool",
+    "instructionApplies": "Bool",
+    "onWebsite": "Bool",
+    "atOffices": "Bool",
+    "addsMuchCost": "Bool",
+    "stricter": "Bool",
+    "publicationDay": "Nat",
+    "startDay": "Nat",
+    "actionDay": "Nat",
+    "otherAdjustment": "Bool",
+    "otherDay": "Nat"
+  },
+  "when": "obligor and instructionApplies and onWebsite and atOffices and not addsMuchCost and not stricter and startDay >= publicationDay + 60 and actionDay >= startDay and not (otherAdjustment and otherDay < startDay)",
+  "requires": "actionDay >= publicationDay + 60",
+  "examples": [
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 400,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 190,
+        "actionDay": 190,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 159,
+        "actionDay": 200,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 159,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 190,
+        "actionDay": 170,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": false,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": false,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": false,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": false,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": true,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": true,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": true,
+        "otherDay": 159
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": true,
+        "otherDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": true,
+        "otherDay": 160
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "obligor": true,
+        "instructionApplies": true,
+        "onWebsite": true,
+        "atOffices": true,
+        "addsMuchCost": false,
+        "stricter": false,
+        "publicationDay": 100,
+        "startDay": 160,
+        "actionDay": 160,
+        "otherAdjustment": false,
+        "otherDay": 120
+      },
+      "supports": true
+    }
+  ]
+}
