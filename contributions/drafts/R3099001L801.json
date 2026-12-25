@@ -1,0 +1,127 @@
+{
+  "source": "R3099001L801:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לבקשת חברה מבצעת רשאית המועצה המאסדרת לאשר הסדר חלופי באתר מסוים, שיחול במקום ההוראות שקבע שר האוצר לפי סעיף קטן (א), ובלבד שההסדר יבטיח לכל הפחות רמה דומה של הגנה מפני זיהום קרקע שלא יחייב ביצוע פעולה שקבע השר לפי אותו סעיף קטן בהיקף או בתדירות העולים על אלה שקבע שר האוצר.",
+  "effect": "Tests whether the Regulating Council has the power, not a duty, to approve at an executing company's request an alternative soil-contamination survey arrangement for a specific site, to apply there instead of the Finance Minister's §86(a) provisions.",
+  "limits": "All facts concern one request, one proposed arrangement and one site. currentTextGoverns: the current wording of §86 (marked amendment תשפ\"ד) governs the request; that amendment's commencement and transition provisions are not in the staged source. requestedByExecutingCompany: the requester is a חברה מבצעת under §4(b), or NTA while §110 treats it as one. ministerProvisionsApplyAtSite: the Finance Minister has set, with the Environmental Protection Minister's consent, §86(a) provisions that would otherwise apply to this company's surveys at this site; whether any were set is not shown in the source. arrangementForSpecificSite: a general arrangement is not covered. protectionAtLeastSimilar: the arrangement ensures at least a similar level of protection against soil contamination as those provisions; this is a professional judgment that is not tested. The last two facts concern only actions the Finance Minister set under §86(a): whether the arrangement requires any of them at a greater scope, or at a greater frequency, than the minister set. The Hebrew joins the protection condition and this cap without the word 'and'; they are read as cumulative. The cap's words do not reach a different action the minister did not set, and the rule does not test one. The council's discretion, its quorum, majority and reasons under §8ז and its considerations under §8ב(ב) are not tested, so a true result does not mean the arrangement was or must be approved. §82 gives this chapter priority over any other law. A false result leaves other grounds open.",
+  "facts": {
+    "currentTextGoverns": "Bool",
+    "requestedByExecutingCompany": "Bool",
+    "ministerProvisionsApplyAtSite": "Bool",
+    "arrangementForSpecificSite": "Bool",
+    "protectionAtLeastSimilar": "Bool",
+    "requiresMinisterActionAtGreaterScope": "Bool",
+    "requiresMinisterActionAtGreaterFrequency": "Bool"
+  },
+  "when": "currentTextGoverns and requestedByExecutingCompany and ministerProvisionsApplyAtSite and arrangementForSpecificSite and protectionAtLeastSimilar and not requiresMinisterActionAtGreaterScope and not requiresMinisterActionAtGreaterFrequency",
+  "requires": "protectionAtLeastSimilar and not requiresMinisterActionAtGreaterScope and not requiresMinisterActionAtGreaterFrequency",
+  "examples": [
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": false,
+        "requiresMinisterActionAtGreaterFrequency": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": false,
+        "requiresMinisterActionAtGreaterScope": false,
+        "requiresMinisterActionAtGreaterFrequency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": true,
+        "requiresMinisterActionAtGreaterFrequency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": false,
+        "requiresMinisterActionAtGreaterFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": true,
+        "requiresMinisterActionAtGreaterFrequency": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": false,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": false,
+        "requiresMinisterActionAtGreaterFrequency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": false,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": false,
+        "requiresMinisterActionAtGreaterFrequency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": true,
+        "requestedByExecutingCompany": false,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": false,
+        "requiresMinisterActionAtGreaterFrequency": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentTextGoverns": false,
+        "requestedByExecutingCompany": true,
+        "ministerProvisionsApplyAtSite": true,
+        "arrangementForSpecificSite": true,
+        "protectionAtLeastSimilar": true,
+        "requiresMinisterActionAtGreaterScope": false,
+        "requiresMinisterActionAtGreaterFrequency": false
+      },
+      "supports": false
+    }
+  ]
+}
