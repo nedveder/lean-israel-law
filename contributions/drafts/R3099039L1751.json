@@ -1,0 +1,79 @@
+{
+  "source": "R3099039L1751:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "פקודה זו תחול על כלי רכב ועל בני אדם שבשירות המדינה, והוא כשאין הוראה מפורשת אחרת.",
+  "effect": "Tests whether section 81 makes a provision of the Traffic Ordinance apply to a vehicle or a person in state service. It does where no other express provision says otherwise.",
+  "limits": "Section 81 only says that state service does not take a vehicle or person outside the Ordinance. Whether the provision's own conditions are met, and what duty, right or offence follows, is not tested. All facts concern one provision and the same vehicle or person: the vehicle input is true when the question is about a vehicle that is in state service, the person input when it is about a person who is. 'State service' is not defined in this text, so whether, for example, a soldier, a police officer or a local authority employee or vehicle is in it is supplied as an input. The express-provision input means an express provision, in this Ordinance or elsewhere, that provides otherwise for that subject on that matter; the Ordinance has such provisions for some army and police vehicles and drivers (for example sections 20, 12A1(f), 65D(g) and 77B(g)), which must be checked against the case. An implied exception is not treated as express. Whether 'this Ordinance' also reaches regulations and bylaws made under it is open, and the rule claims nothing for them. A false result exempts no one: it only means that this rule does not establish application, and the provision may apply for other reasons. Commencement and transition of the 1980 amendment and of the provisions applied are not modelled.",
+  "facts": {
+    "vehicleConcernedIsInStateService": "Bool",
+    "personConcernedIsInStateService": "Bool",
+    "provisionIsInTheTrafficOrdinanceItself": "Bool",
+    "otherExpressProvisionSaysOtherwise": "Bool"
+  },
+  "when": "(vehicleConcernedIsInStateService or personConcernedIsInStateService) and provisionIsInTheTrafficOrdinanceItself and not otherExpressProvisionSaysOtherwise",
+  "requires": "provisionIsInTheTrafficOrdinanceItself and not otherExpressProvisionSaysOtherwise",
+  "examples": [
+    {
+      "input": {
+        "vehicleConcernedIsInStateService": true,
+        "personConcernedIsInStateService": false,
+        "provisionIsInTheTrafficOrdinanceItself": true,
+        "otherExpressProvisionSaysOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleConcernedIsInStateService": false,
+        "personConcernedIsInStateService": true,
+        "provisionIsInTheTrafficOrdinanceItself": true,
+        "otherExpressProvisionSaysOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleConcernedIsInStateService": true,
+        "personConcernedIsInStateService": true,
+        "provisionIsInTheTrafficOrdinanceItself": true,
+        "otherExpressProvisionSaysOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleConcernedIsInStateService": true,
+        "personConcernedIsInStateService": false,
+        "provisionIsInTheTrafficOrdinanceItself": true,
+        "otherExpressProvisionSaysOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleConcernedIsInStateService": false,
+        "personConcernedIsInStateService": true,
+        "provisionIsInTheTrafficOrdinanceItself": true,
+        "otherExpressProvisionSaysOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleConcernedIsInStateService": false,
+        "personConcernedIsInStateService": false,
+        "provisionIsInTheTrafficOrdinanceItself": true,
+        "otherExpressProvisionSaysOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleConcernedIsInStateService": true,
+        "personConcernedIsInStateService": false,
+        "provisionIsInTheTrafficOrdinanceItself": false,
+        "otherExpressProvisionSaysOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}
