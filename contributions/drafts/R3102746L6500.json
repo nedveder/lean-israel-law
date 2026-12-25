@@ -1,0 +1,172 @@
+{
+  "source": "R3102746L6500:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה שנתית בעד רישיון סחר שניתן לאחת מן המטרות המנויות [[בתקנה 293(א)]] או בעד חידושו, למעט רישיון שניתן למטרה המנויה [[בתקנה 293(א)(5א)]], היא 1,493 שקלים חדשים.",
+  "effect": "Tests whether 1,493 shekels is the annual item 13 fee for granting or renewing one trade licence given for a purpose listed in regulation 293(א). A licence given for buying and selling vehicles as an occupation, purpose (5א), is excluded.",
+  "limits": "All facts concern one trade licence under regulations 291 to 296. licenceDayYmd is the day it is granted or renewed (0 if it is not) and paymentDayYmd the day the fee is paid, both real calendar dates as YYYYMMDD; annualFeeShekels is whole new shekels for a year. 1,493 is the figure in the pinned text, updated to 1.4.2026, and regulation 15א(א) changes the fees every 1 April. No provision relied on here says which day fixes the rate for a trade licence, so both days must fall from 1.4.2026 to 31.3.2027. statesPurposeOtherThan5a means the licence states at least one purpose in regulation 293(א)(1) to (5) or (6). A licence stating (5א) together with another purpose is not clearly inside or outside the exclusion, so nothing is claimed for it. No fee for a (5א) licence is derived. The conditions for getting a trade licence, including the payment and insurance condition of regulation 296, the duplicate fee under item 16 and pricing for part of a year are not tested.",
+  "facts": {
+    "isTradeLicence": "Bool",
+    "statesPurposeOtherThan5a": "Bool",
+    "statesPurpose5a": "Bool",
+    "licenceDayYmd": "Nat",
+    "paymentDayYmd": "Nat",
+    "annualFeeShekels": "Nat"
+  },
+  "when": "isTradeLicence and statesPurposeOtherThan5a and not statesPurpose5a and licenceDayYmd >= 20260401 and licenceDayYmd <= 20270331 and paymentDayYmd >= 20260401 and paymentDayYmd <= 20270331 and annualFeeShekels == 1493",
+  "requires": "statesPurposeOtherThan5a and not statesPurpose5a",
+  "examples": [
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260610,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1493
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": false,
+        "statesPurpose5a": true,
+        "licenceDayYmd": 20260610,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": true,
+        "licenceDayYmd": 20260610,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": false,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260610,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": false,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260610,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260610,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1492
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260610,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1494
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260401,
+        "paymentDayYmd": 20260401,
+        "annualFeeShekels": 1493
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20270331,
+        "paymentDayYmd": 20270331,
+        "annualFeeShekels": 1493
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 0,
+        "paymentDayYmd": 20260601,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260331,
+        "paymentDayYmd": 20260401,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20260401,
+        "paymentDayYmd": 20260331,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20270401,
+        "paymentDayYmd": 20270331,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTradeLicence": true,
+        "statesPurposeOtherThan5a": true,
+        "statesPurpose5a": false,
+        "licenceDayYmd": 20270331,
+        "paymentDayYmd": 20270401,
+        "annualFeeShekels": 1493
+      },
+      "supports": false
+    }
+  ]
+}
