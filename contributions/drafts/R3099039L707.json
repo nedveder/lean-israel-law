@@ -1,0 +1,137 @@
+{
+  "source": "R3099039L707:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "השר רשאי, בתקנות, לפטור, בנסיבות שנקבעו, בעל רכב מחובת רישום ומחובת רשיון רכב לפי [[סעיף 2]] או מאגרת רישום או מאגרת רשיון, כולן או מקצתן, ולהורות על החזרת אגרת רשיון ששולמה, כולה או מקצתה.",
+  "effect": "Tests whether the section 18 power covers exempting a vehicle owner, by the Minister's regulations and in circumstances they set, from vehicle registration or vehicle licensing under section 2 or from the registration fee or vehicle licence fee.",
+  "limits": "All facts concern one exemption, one vehicle, the person relieved and one case. Vehicle owner has the section 1 meaning, which is wider than the registered owner; whether the person meets it is judged outside. The Minister is the one defined in section 1. caseWithinCircumstancesSetInRegulations means the regulations set circumstances for this exemption and the case falls within them. The licence fee here is the vehicle licence fee, not the driving licence fee. The exemption may be whole or partial, so its extent is not an input. The separate power in the same section to order the return of a licence fee already paid is not tested. This section mentions no Knesset committee approval; whether other law requires one is not tested. A true result shows only that the power covers the exemption, not that any regulations exist or are otherwise valid; the terms of the published regulations noted in the source are not modelled. A false result leaves other exemptions open, for example under sections 17, 19, 20 and 22. Current wording only; the source gives no commencement or transition provision for the amendments noted on the section.",
+  "facts": {
+    "exemptionMadeByMinister": "Bool",
+    "exemptionMadeInRegulations": "Bool",
+    "caseWithinCircumstancesSetInRegulations": "Bool",
+    "personExemptedIsVehicleOwner": "Bool",
+    "exemptsFromRegistrationDuty": "Bool",
+    "exemptsFromVehicleLicenceDuty": "Bool",
+    "exemptsFromRegistrationFee": "Bool",
+    "exemptsFromVehicleLicenceFee": "Bool"
+  },
+  "when": "exemptionMadeByMinister and exemptionMadeInRegulations and caseWithinCircumstancesSetInRegulations and personExemptedIsVehicleOwner and (exemptsFromRegistrationDuty or exemptsFromVehicleLicenceDuty or exemptsFromRegistrationFee or exemptsFromVehicleLicenceFee)",
+  "requires": "exemptionMadeInRegulations and caseWithinCircumstancesSetInRegulations and personExemptedIsVehicleOwner",
+  "examples": [
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": true,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": false,
+        "exemptsFromVehicleLicenceFee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": false,
+        "exemptsFromVehicleLicenceDuty": true,
+        "exemptsFromRegistrationFee": false,
+        "exemptsFromVehicleLicenceFee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": false,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": true,
+        "exemptsFromVehicleLicenceFee": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": false,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": false,
+        "exemptsFromVehicleLicenceFee": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": false,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": false,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": false,
+        "exemptsFromVehicleLicenceFee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": false,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": false,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": false,
+        "exemptsFromVehicleLicenceFee": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": false,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": true,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": false,
+        "exemptsFromVehicleLicenceFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": false,
+        "exemptsFromRegistrationDuty": false,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": true,
+        "exemptsFromVehicleLicenceFee": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "exemptionMadeByMinister": true,
+        "exemptionMadeInRegulations": true,
+        "caseWithinCircumstancesSetInRegulations": true,
+        "personExemptedIsVehicleOwner": true,
+        "exemptsFromRegistrationDuty": false,
+        "exemptsFromVehicleLicenceDuty": false,
+        "exemptsFromRegistrationFee": false,
+        "exemptsFromVehicleLicenceFee": false
+      },
+      "supports": false
+    }
+  ]
+}
