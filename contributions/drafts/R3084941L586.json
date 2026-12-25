@@ -1,0 +1,343 @@
+{
+  "source": "R3084941L586:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ": (2) התקיימה ישיבה –\n:: (א) בחדר ישיבות שהוא מקום להתקהלות כמשמעותו [[בתקנות הנגישות למקום ציבורי קיים]], שתפוסתו למעלה מ-50 אנשים וקיימת בו מערכת הגברה סביבתית, תסופק דרך קבע נגישות באמצעות מערכת עזר לשמיעה קבועה או ניידת, הכוללת מקלטים בשיעור 5 אחוזים מתפוסת המקום; ואולם נעשה שימוש במערכת עזר מסוג לולאת השראה, יסופקו מקלטי אוזניות בשיעור של 1% לפחות מתפוסת המקום, ולא פחות משני מקלטים;",
+  "effect": "Tests whether, after the last day for compliance, a public authority holds a meeting in an amplified assembly room for more than 50 people without the permanent assistive-listening system of reg 51(2)(a), or with too few receivers.",
+  "limits": "All facts concern one public authority, one meeting and the room it is held in. invitingPublicAuthority: a public authority, as defined in section 19a of the Law, that invites people to its meetings and hearings. assemblyRoom: the meeting is held in a meeting room that is a place of assembly (מקום להתקהלות) as defined in the existing-public-place accessibility regulations, which are not in this text. reg42aHearing: the meeting is a hearing governed by siman ה' (reg 42(a)); the rule claims nothing for it, because how the two simanim combine is open. capacity: the number of people the room holds (תפוסה). ambientAmplification: the room has an ambient amplification system. dueDay and meetingDay are dates as YYYYMMDD; dueDay is the last day this authority had for this adjustment under chapter ח', at least 1 July 2014 (reg 97), later for example for a service opened later. permanentSystem: a fixed or portable assistive-listening system is permanently provided in that room. inductionLoop: the system used is of the induction-loop type. receivers: the number of receivers provided with that system; for an induction loop, only headset receivers (מקלטי אוזניות). The 5 and 1 percent shares are of capacity, and a required fraction of a receiver counts as a whole one. exemptFromThisAdjustment covers any exemption for it under these regulations or the Law (the Law is not in this text); alternative accessibility under reg 86 is not tested. Personal systems (reg 51(2)(b)), the other items of reg 51 and reg 29 are not tested. A false result is not a finding of compliance.",
+  "facts": {
+    "invitingPublicAuthority": "Bool",
+    "assemblyRoom": "Bool",
+    "reg42aHearing": "Bool",
+    "capacity": "Nat",
+    "ambientAmplification": "Bool",
+    "exemptFromThisAdjustment": "Bool",
+    "dueDay": "Nat",
+    "meetingDay": "Nat",
+    "permanentSystem": "Bool",
+    "inductionLoop": "Bool",
+    "receivers": "Nat"
+  },
+  "when": "invitingPublicAuthority and assemblyRoom and not reg42aHearing and capacity > 50 and ambientAmplification and not exemptFromThisAdjustment and dueDay >= 20140701 and meetingDay > dueDay and (not permanentSystem or (not inductionLoop and receivers * 20 < capacity) or (inductionLoop and (receivers < 2 or receivers * 100 < capacity)))",
+  "requires": "capacity > 50 and meetingDay > 20140701",
+  "examples": [
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 70,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 70,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 50,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": false,
+        "inductionLoop": false,
+        "receivers": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 51,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": false,
+        "inductionLoop": false,
+        "receivers": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": false,
+        "inductionLoop": false,
+        "receivers": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": true,
+        "receivers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": true,
+        "receivers": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 200,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": true,
+        "receivers": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 201,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": true,
+        "receivers": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": false,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": false,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": true,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": false,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": true,
+        "dueDay": 20140701,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20140701,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140701,
+        "meetingDay": 20140702,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20140630,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "invitingPublicAuthority": true,
+        "assemblyRoom": true,
+        "reg42aHearing": false,
+        "capacity": 100,
+        "ambientAmplification": true,
+        "exemptFromThisAdjustment": false,
+        "dueDay": 20160301,
+        "meetingDay": 20160301,
+        "permanentSystem": true,
+        "inductionLoop": false,
+        "receivers": 4
+      },
+      "supports": false
+    }
+  ]
+}
