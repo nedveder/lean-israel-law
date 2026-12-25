@@ -1,0 +1,139 @@
+{
+  "source": "R3102746L5922:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד כניסתו של רכב מסחרי או אוטובוס לישראל ושהותו בה כאמור [[בתקנה 573]] תשולם אגרה כמפורט [[בתוספת הראשונה]].",
+  "effect": "Tests whether regulation 577 makes a First Schedule fee payable for the entry into Israel and stay there of a commercial vehicle or bus as regulation 573 describes.",
+  "limits": "All facts concern one vehicle and one entry and stay. commercialVehicleOrBus: it is a רכב מסחרי or an אוטובוס; how a foreign licence maps to these is decided outside. Regulation 14א extends duties on a commercial vehicle to one noted in its licence as רכב משא; how that combines with the regulation 573 exemption, which is not a duty, is left open, so the fact is false for a vehicle that is only a רכב משא. enteredUnderAgreement: it entered under an agreement between Israel and its country of origin on carrying goods or passengers between the two countries. departureDay is the day the vehicle left Israel, numbering the entry day 1, and 0 while it has not left, so a running stay claims nothing. stayLimitDay is the last day, in the same numbering, on which leaving keeps the stay within the 60 days of regulation 573(2): at least 60, and higher only where the law counts the entry day out or moves the last day, decided outside. scheduleListsVehicle: a First Schedule row (now item 23) covers this vehicle's country of origin, type and weight. scheduleRowExempt: that row says פטור, as the row for an Egyptian public bus does. As staged, item 23 has rows only for vehicles from Egypt. The sum, its currency, exchange rate, payment date and collection are not tested. A false result does not show that nothing is owed, for example after a stay longer than 60 days.",
+  "facts": {
+    "commercialVehicleOrBus": "Bool",
+    "enteredUnderAgreement": "Bool",
+    "departureDay": "Nat",
+    "stayLimitDay": "Nat",
+    "scheduleListsVehicle": "Bool",
+    "scheduleRowExempt": "Bool"
+  },
+  "when": "commercialVehicleOrBus and enteredUnderAgreement and departureDay >= 1 and stayLimitDay >= 60 and departureDay <= stayLimitDay and scheduleListsVehicle and not scheduleRowExempt",
+  "requires": "commercialVehicleOrBus and departureDay <= stayLimitDay and scheduleListsVehicle",
+  "examples": [
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 10,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 1,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 0,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 60,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 61,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 61,
+        "stayLimitDay": 61,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 10,
+        "stayLimitDay": 59,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": false,
+        "enteredUnderAgreement": true,
+        "departureDay": 10,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": false,
+        "departureDay": 10,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 10,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": false,
+        "scheduleRowExempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commercialVehicleOrBus": true,
+        "enteredUnderAgreement": true,
+        "departureDay": 10,
+        "stayLimitDay": 60,
+        "scheduleListsVehicle": true,
+        "scheduleRowExempt": true
+      },
+      "supports": false
+    }
+  ]
+}
