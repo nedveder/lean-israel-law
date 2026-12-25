@@ -1,0 +1,25 @@
+{
+  "source": "R3084941L1397:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "רשויות שבסמכותן לקבוע מוגבלותו של אדם, או זכאותו של אדם עם מוגבלות לשירותי רווחה, שיקום או בריאות",
+  "effect": "When a body listed in part 2 of the second schedule determines, from the commencement day onwards, a person's disability or a disabled person's entitlement to welfare, rehabilitation or health services, §50(א) applies to the proceeding, bringing in §§45, 46(א) and 47(ג) with the necessary changes and adaptation of written information on request.",
+  "limits": "All inputs concern one body, one person and one proceeding. part2Entry: the number (1 to 12) of the item in part 2 of the second schedule that names both this kind of body and the provision under which it acts; 0 if no item does. Matching a real body to an item is an external judgment. An appeals body under the same law is a different body, even where the cited section is the same, and is entered as 0 if only part 1 lists it. A successor body, or a law since replaced or renumbered, is entered as 0; whether it is still covered is open, and later changes to the listed laws were not checked. determinesDisability: in this proceeding the body decides this person's disability under a power given by law. determinesServiceEntitlement: in this proceeding it decides, under a power given by law, the entitlement of this person with a disability to welfare, rehabilitation or health services; other entitlements do not count. §42(א)(5) speaks of medical condition where §50(א) and this heading speak of disability; a decision on medical condition that is neither of the two inputs is left unresolved. commencementDay is the first day in force under §108 and hearingDay the day of the proceeding, both day numbers on one shared count; no calendar date is built in. A true result does not say that any particular adjustment is owed or already due. The changes each provision needs, where the request is filed (including rehabilitation basket committees under §50(א)(3)), the documents under §50(ב)-(ג), §49, the phase-in dates of chapter 8 and exemptions under the Law are not tested. Whether further provisions of this group of rules reach these bodies through §42(א)(5) is not decided. A false result only means this rule does not establish that §50(א) applies.",
+  "facts": {
+    "part2Entry": "Nat",
+    "determinesDisability": "Bool",
+    "determinesServiceEntitlement": "Bool",
+    "commencementDay": "Nat",
+    "hearingDay": "Nat"
+  },
+  "when": "part2Entry >= 1 and part2Entry <= 12 and (determinesDisability or determinesServiceEntitlement) and hearingDay >= commencementDay",
+  "requires": "part2Entry >= 1 and hearingDay >= commencementDay",
+  "examples": [
+    {"input": {"part2Entry": 1, "determinesDisability": true, "determinesServiceEntitlement": false, "commencementDay": 1000, "hearingDay": 1200}, "supports": true},
+    {"input": {"part2Entry": 12, "determinesDisability": false, "determinesServiceEntitlement": true, "commencementDay": 1000, "hearingDay": 1200}, "supports": true},
+    {"input": {"part2Entry": 11, "determinesDisability": true, "determinesServiceEntitlement": true, "commencementDay": 1000, "hearingDay": 1200}, "supports": true},
+    {"input": {"part2Entry": 0, "determinesDisability": true, "determinesServiceEntitlement": false, "commencementDay": 1000, "hearingDay": 1200}, "supports": false},
+    {"input": {"part2Entry": 13, "determinesDisability": true, "determinesServiceEntitlement": false, "commencementDay": 1000, "hearingDay": 1200}, "supports": false},
+    {"input": {"part2Entry": 4, "determinesDisability": false, "determinesServiceEntitlement": false, "commencementDay": 1000, "hearingDay": 1200}, "supports": false},
+    {"input": {"part2Entry": 4, "determinesDisability": true, "determinesServiceEntitlement": false, "commencementDay": 1000, "hearingDay": 1000}, "supports": true},
+    {"input": {"part2Entry": 4, "determinesDisability": true, "determinesServiceEntitlement": false, "commencementDay": 1000, "hearingDay": 999}, "supports": false}
+  ]
+}
