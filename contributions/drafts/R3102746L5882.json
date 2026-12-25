@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L5882:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מי [[שהתקנה האמורה]] חלה עליו אך כניסתו האחרונה בפועל לישראל היתה בלא שניתנה לו אשרה, לא יראו רישיון נהיגה זר שברשותו כרישיון נהיגה בר-תוקף בישראל",
+  "effect": "Tests whether regulation 567ב stops a non-resident's foreign driving licence from being treated as a valid Israeli licence because no visa was given for the person's latest actual entry.",
+  "limits": "All facts concern one person, that person's foreign licence and their latest actual entry into Israel. That entry is not the entry defined in regulation 567(b), which requires three months abroad before it. The person regulation 567 applies to is read as its opening words describe: not an Israeli resident (regulation 170), not an Area resident (regulation 578), and holding a valid foreign driving licence. The age, disqualification, vehicle-class and stay conditions of regulation 567(a) are not tested; failing them does not restore the treatment. visaGivenForThatEntry: a visa under section 2(a)(1) to (4) of the Entry into Israel Law was given to the person for that entry, at or before entering. visaExemptOrGivenLater: the person entered under an exemption from the visa requirement, or was given a visa only after entering; whether regulation 567ב catches these is left open, so nothing is claimed. Returning Israeli residents under regulation 567א are outside this rule. Assumes this wording is in force at the time in question. Not tested: whether the person may be in Israel at all, or any other licence or permit held. A false result does not show that the foreign licence counts as valid.",
+  "facts": {
+    "israeliResident": "Bool",
+    "areaResident": "Bool",
+    "holdsValidForeignLicence": "Bool",
+    "visaGivenForThatEntry": "Bool",
+    "visaExemptOrGivenLater": "Bool"
+  },
+  "when": "not israeliResident and not areaResident and holdsValidForeignLicence and not visaGivenForThatEntry and not visaExemptOrGivenLater",
+  "requires": "not visaGivenForThatEntry",
+  "examples": [
+    {
+      "input": {
+        "israeliResident": false,
+        "areaResident": false,
+        "holdsValidForeignLicence": true,
+        "visaGivenForThatEntry": false,
+        "visaExemptOrGivenLater": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": false,
+        "areaResident": false,
+        "holdsValidForeignLicence": true,
+        "visaGivenForThatEntry": true,
+        "visaExemptOrGivenLater": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": false,
+        "areaResident": false,
+        "holdsValidForeignLicence": true,
+        "visaGivenForThatEntry": false,
+        "visaExemptOrGivenLater": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "areaResident": false,
+        "holdsValidForeignLicence": true,
+        "visaGivenForThatEntry": false,
+        "visaExemptOrGivenLater": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": false,
+        "areaResident": true,
+        "holdsValidForeignLicence": true,
+        "visaGivenForThatEntry": false,
+        "visaExemptOrGivenLater": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": false,
+        "areaResident": false,
+        "holdsValidForeignLicence": false,
+        "visaGivenForThatEntry": false,
+        "visaExemptOrGivenLater": false
+      },
+      "supports": false
+    }
+  ]
+}
