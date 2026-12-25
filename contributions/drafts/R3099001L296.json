@@ -1,0 +1,313 @@
+{
+ "source": "R3099001L296:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+ "quote": "החשב הכללי במשרד האוצר רשאי לקזז חוב של רשות מקומית, כולו או חלקו, בגין סכומים כאמור בסעיף קטן (ג) כנגד תשלומי ארנונה, אגרות, כספים ותשלומים נוספים המגיעים לאותה רשות מקומית מהמדינה",
+ "effect": "Tests whether section 17(e) lets the Accountant General at the Finance Ministry set off a given amount of a local authority's debt for the metro sums under section 17(c) against a given payment the State owes that authority, on a given day.",
+ "limits": "All facts concern one local authority, one debt, one State payment and one set-off. Sums are whole new shekels; days are day numbers on one calendar count. debtIsForSubsectionCSums: an unpaid debt of this authority for sums it must transfer under the order made under section 17(c); debtShekels is what is still owed after any section 17(c1) deduction. The order's amounts are not in the source. paymentDueFromState covers arnona, fees, money or another payment due from the State to this same authority; capping the set-off at paymentShekels is assumed from the nature of set-off. paymentForEducationOrWelfare: the payment is meant for education or welfare. paymentRestricted: it is meant for a specific use for which the authority may not by law use it to pay these sums. That legal qualification is read with specific uses only, and the rule claims nothing for an education or welfare payment under either reading. noticesGiven: the authority received a written notice of the intent to set off this sum and a written notice of its chance to be heard; the text leaves open whether the second must be written. noticeDay is the day the later of the two was given. lastWaitingDay is the effective last day of the wait, at least noticeDay plus 30 and later if rest days move it; a set-off on the thirtieth day itself is not claimed. Whether the authority was in fact heard, delegation of the power and other administrative law limits are not tested. A false result does not decide set-off under any other law.",
+ "facts": {
+  "byAccountantGeneral": "Bool",
+  "debtIsForSubsectionCSums": "Bool",
+  "debtShekels": "Nat",
+  "setOffShekels": "Nat",
+  "paymentDueFromState": "Bool",
+  "paymentShekels": "Nat",
+  "paymentForEducationOrWelfare": "Bool",
+  "paymentRestricted": "Bool",
+  "noticesGiven": "Bool",
+  "noticeDay": "Nat",
+  "lastWaitingDay": "Nat",
+  "setOffDay": "Nat"
+ },
+ "when": "byAccountantGeneral and debtIsForSubsectionCSums and setOffShekels > 0 and setOffShekels <= debtShekels and paymentDueFromState and setOffShekels <= paymentShekels and not paymentForEducationOrWelfare and not paymentRestricted and noticesGiven and lastWaitingDay >= noticeDay + 30 and setOffDay > lastWaitingDay",
+ "requires": "setOffDay > noticeDay + 30 and setOffShekels <= debtShekels",
+ "examples": [
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 1000000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 1000001,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 0,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 400000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 399999,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": false,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": false,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": false,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": true,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": true,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": false,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 130,
+    "setOffDay": 130
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 101,
+    "lastWaitingDay": 130,
+    "setOffDay": 131
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 101,
+    "lastWaitingDay": 131,
+    "setOffDay": 132
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 132,
+    "setOffDay": 132
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "byAccountantGeneral": true,
+    "debtIsForSubsectionCSums": true,
+    "debtShekels": 1000000,
+    "setOffShekels": 400000,
+    "paymentDueFromState": true,
+    "paymentShekels": 2000000,
+    "paymentForEducationOrWelfare": false,
+    "paymentRestricted": false,
+    "noticesGiven": true,
+    "noticeDay": 100,
+    "lastWaitingDay": 132,
+    "setOffDay": 133
+   },
+   "supports": true
+  }
+ ]
+}
