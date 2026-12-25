@@ -1,0 +1,187 @@
+{
+  "source": "R3099001L703:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(ב) גורם מוסמך ימנה את אחד מעובדיו שיהיה אחראי לרכז את הטיפול בכל עניין הקשור למיזם המטרו, ובכלל זה ייתן מענה לפניות של חברה מבצעת בעניין כאמור.",
+  "effect": "Tests whether an appointment made by an authorized body is the appointment of a metro coordinator that section 71(b) requires of it.",
+  "limits": "All facts concern one body, one appointee and one appointment as it stands on the day asked about. publicBody: the body is a guf tziburi as section 1 defines it. infrastructureBody: it operates or holds infrastructure. needsApproval and needsCoordination: an executing company is required to get an approval from this body, or to carry out infrastructure coordination with it, in order to perform an action advancing the metro project; section 1 makes a public or infrastructure body an authorized body (gorem musmakh) only if one of these holds. appointedByBody: that body made the appointment. ownEmployee: the appointee is one of that body's employees, so a consultant, contractor or another body's employee is not claimed; employment status is decided outside the rule. allMetroMatters: the appointee is responsible for coordinating the handling of every matter connected with the metro project. answersCompany: the role includes answering an executing company's inquiries in those matters. askedDay and amendmentDay are calendar dates written as YYYYMMDD: the day asked about and the commencement day of the 5784 amendment (Amendment 4), which marks this section and whose date is not in the source. Nothing is claimed for earlier days. The rule tests one appointee; whether dividing the role among several employees satisfies the subsection is not decided, and a person responsible for only part of the matters is not claimed. Not tested: the time limits of subsection (a), how soon the appointment must be made, and whether the coordinator in fact answers. A false result does not by itself show that the body has no qualifying coordinator.",
+  "facts": {
+    "publicBody": "Bool",
+    "infrastructureBody": "Bool",
+    "needsApproval": "Bool",
+    "needsCoordination": "Bool",
+    "appointedByBody": "Bool",
+    "ownEmployee": "Bool",
+    "allMetroMatters": "Bool",
+    "answersCompany": "Bool",
+    "askedDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "(publicBody or infrastructureBody) and (needsApproval or needsCoordination) and appointedByBody and ownEmployee and allMetroMatters and answersCompany and askedDay >= amendmentDay",
+  "requires": "ownEmployee and (needsApproval or needsCoordination)",
+  "examples": [
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBody": false,
+        "infrastructureBody": true,
+        "needsApproval": false,
+        "needsCoordination": true,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBody": false,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": false,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": true,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": false,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": false,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": false,
+        "answersCompany": true,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": false,
+        "askedDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20240401,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicBody": true,
+        "infrastructureBody": false,
+        "needsApproval": true,
+        "needsCoordination": false,
+        "appointedByBody": true,
+        "ownEmployee": true,
+        "allMetroMatters": true,
+        "answersCompany": true,
+        "askedDay": 20240331,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
