@@ -1,0 +1,127 @@
+{
+  "source": "R3099039L1007:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "ובית המשפט, לאחר ששמע את היועץ המשפטי לממשלה או את בא כוחו או שוטר, רשאי לבטל את הפסילה, בתנאים או ללא תנאי, אם שוכנע שביטול הפסילה לא יפגע בבטחון הציבור.",
+  "effect": "Tests whether section 48 gives the court the power to cancel a driving disqualification that a police officer ordered under section 47, on the application of the disqualified person. It is a power to cancel, with or without conditions, and not a duty.",
+  "limits": "All facts concern one person, one police disqualification order under section 47, one application and one court. An order made in the person's absence or under the local-train extension in section 47 counts as an order under that section; whether the order was lawfully made is not tested. The court must be the one competent to try the offence. Before deciding it must have heard the Attorney General, his representative or a police officer, and it must be satisfied that cancelling will not harm public security (בטחון הציבור); what that includes is left to the court. Requiring the disqualification to be still in force is an assumption: an order that has run out or lapsed (for example under section 50) is treated as leaving nothing to cancel. A true result does not say that the court should cancel or on what conditions. A false result does not keep the disqualification in place: section 47 separately lets the competent court cancel some police disqualifications, lets a police officer return the licence when satisfied no indictment will be filed, and section 50 provides for lapse. Review and appeal under section 49, military licences and commencement or transition dates are not modelled.",
+  "facts": {
+    "disqualifiedByPoliceOfficerOrderUnderSection47": "Bool",
+    "thatDisqualificationStillInForce": "Bool",
+    "disqualifiedPersonAskedCourtToCancel": "Bool",
+    "courtAskedIsCompetentToTryTheOffence": "Bool",
+    "courtHeardAttorneyGeneralOrHisRepresentative": "Bool",
+    "courtHeardAPoliceOfficer": "Bool",
+    "courtSatisfiedCancellingWillNotHarmPublicSecurity": "Bool"
+  },
+  "when": "disqualifiedByPoliceOfficerOrderUnderSection47 and thatDisqualificationStillInForce and disqualifiedPersonAskedCourtToCancel and courtAskedIsCompetentToTryTheOffence and (courtHeardAttorneyGeneralOrHisRepresentative or courtHeardAPoliceOfficer) and courtSatisfiedCancellingWillNotHarmPublicSecurity",
+  "requires": "(courtHeardAttorneyGeneralOrHisRepresentative or courtHeardAPoliceOfficer) and courtSatisfiedCancellingWillNotHarmPublicSecurity",
+  "examples": [
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": true,
+        "courtHeardAPoliceOfficer": false,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": false,
+        "courtHeardAPoliceOfficer": true,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": true,
+        "courtHeardAPoliceOfficer": true,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": false,
+        "courtHeardAPoliceOfficer": false,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": true,
+        "courtHeardAPoliceOfficer": false,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": false,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": true,
+        "courtHeardAPoliceOfficer": false,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": false,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": true,
+        "courtHeardAPoliceOfficer": false,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": false,
+        "courtAskedIsCompetentToTryTheOffence": true,
+        "courtHeardAttorneyGeneralOrHisRepresentative": true,
+        "courtHeardAPoliceOfficer": false,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOfficerOrderUnderSection47": true,
+        "thatDisqualificationStillInForce": true,
+        "disqualifiedPersonAskedCourtToCancel": true,
+        "courtAskedIsCompetentToTryTheOffence": false,
+        "courtHeardAttorneyGeneralOrHisRepresentative": true,
+        "courtHeardAPoliceOfficer": false,
+        "courtSatisfiedCancellingWillNotHarmPublicSecurity": true
+      },
+      "supports": false
+    }
+  ]
+}
