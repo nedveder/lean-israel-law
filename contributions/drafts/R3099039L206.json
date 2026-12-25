@@ -1,0 +1,63 @@
+{
+  "source": "R3099039L206:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "ועדת המוניות תבדוק את הבקשות ותחליט לגבי קיום התנאים, המנויים [[בפסקאות (1) עד (3) שבסעיף 14]], במבקשים לקבל רשיון להפעלת מונית.",
+  "effect": "Tests whether section 14C(b) requires the Taxi Committee to check and decide whether an applicant for a taxi operating licence meets a given numbered condition of section 14.",
+  "limits": "All facts concern one applicant, one application and one condition. supervisorForwardedThatLicenceApplicationToCommittee means that the application for a taxi operating licence was submitted to the Supervisor of Traffic and that the Supervisor passed it, with its attachments, to the Taxi Committee under subsection (a). section14ParagraphNumber is the number of a paragraph of section 14 in this revision: 1 residency, 2 criminal record, 3 state security, 4 payment of the licence fee. Subsection (b) names paragraphs 1 to 3 only; a false result for paragraph 4 does not say who checks the payment. Transfer of a licence has its own procedure in section 14D. Applications of a corporation for licences for its taxi service line under section 14H(e) are left out: that provision applies despite section 14 but does not name section 14C, so a false result there does not show that the Committee has no role. Whether the conditions are in fact met, the timing and procedure of the decision, the appeal and the Supervisor's own duty to forward are not tested. Commencement and transition of the amendments are not modelled.",
+  "facts": {
+    "supervisorForwardedThatLicenceApplicationToCommittee": "Bool",
+    "licencesSoughtByServiceLineCorporationUnderSection14He": "Bool",
+    "section14ParagraphNumber": "Nat"
+  },
+  "when": "supervisorForwardedThatLicenceApplicationToCommittee and not licencesSoughtByServiceLineCorporationUnderSection14He and section14ParagraphNumber >= 1 and section14ParagraphNumber <= 3",
+  "requires": "section14ParagraphNumber < 4",
+  "examples": [
+    {
+      "input": {
+        "supervisorForwardedThatLicenceApplicationToCommittee": true,
+        "licencesSoughtByServiceLineCorporationUnderSection14He": false,
+        "section14ParagraphNumber": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisorForwardedThatLicenceApplicationToCommittee": true,
+        "licencesSoughtByServiceLineCorporationUnderSection14He": false,
+        "section14ParagraphNumber": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisorForwardedThatLicenceApplicationToCommittee": true,
+        "licencesSoughtByServiceLineCorporationUnderSection14He": false,
+        "section14ParagraphNumber": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorForwardedThatLicenceApplicationToCommittee": true,
+        "licencesSoughtByServiceLineCorporationUnderSection14He": false,
+        "section14ParagraphNumber": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorForwardedThatLicenceApplicationToCommittee": false,
+        "licencesSoughtByServiceLineCorporationUnderSection14He": false,
+        "section14ParagraphNumber": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorForwardedThatLicenceApplicationToCommittee": true,
+        "licencesSoughtByServiceLineCorporationUnderSection14He": true,
+        "section14ParagraphNumber": 1
+      },
+      "supports": false
+    }
+  ]
+}
