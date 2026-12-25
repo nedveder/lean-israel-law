@@ -1,0 +1,139 @@
+{
+  "source": "R3099001L985:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "גוף תשתית יערוך הליך להשלמת איתור ומיפוי של התשתית שהוא מחזיק או מפעיל בשטח תוכנית המטרו או בשטח הסמוך לה, ככל הנדרש, כך שעד תום ארבעה חודשים מיום תחילתו של [[25:4758425|חוק רכבת תחתית (מטרו) (תיקון מס' 4), התשפ\"ד-2024]] ([[בפרק זה]] - החוק המתקן), יהיה ברשותו כלל המידע לגבי התשתית שהוא מחזיק או מפעיל כאמור; לעניין זה, \"שטח סמוך\" - כהגדרתו [[בסעיף 74]].",
+  "effect": "Tests whether the §107 target was missed: after the four-month period ended, an infrastructure body had not, by its last day, come to hold all the information about infrastructure it holds or operates in the Metro plan area or the adjacent area.",
+  "limits": "All facts concern one body and one item of infrastructure, held or operated by it when the four months ended. observationDay is the day the position is assessed, and allInformationObtained says whether the body has by then come to hold all the information about that item. Days are calendar days counted from the commencement of Amendment 4 (that day is 0); the source does not give its date. effectiveLastDay is the last day of the four months, with any extension under the rules for computing time, determined outside the rule; 119 is only a floor, as four months are not shorter. metresFromPlanArea is the distance in metres from the boundaries of the Metro plan, 0 inside them. The §74 adjacent area, an area not exceeding a 7 km radius, is read as everything up to 7,000 m; an extension under §76(a) is not applied. allInformationDay is read only when allInformationObtained is true, and is 0 if the body already held everything on the commencement day. Whether the locating and mapping process was carried out as needed, later changes to the plan area, and any sanction or remedy are not modelled. A false result does not show compliance.",
+  "facts": {
+    "bodyHoldsOrOperatesItem": "Bool",
+    "metresFromPlanArea": "Nat",
+    "effectiveLastDay": "Nat",
+    "observationDay": "Nat",
+    "allInformationObtained": "Bool",
+    "allInformationDay": "Nat"
+  },
+  "when": "bodyHoldsOrOperatesItem and metresFromPlanArea <= 7000 and effectiveLastDay >= 119 and observationDay > effectiveLastDay and (not allInformationObtained or allInformationDay > effectiveLastDay)",
+  "requires": "observationDay > effectiveLastDay and metresFromPlanArea <= 7000",
+  "examples": [
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 121,
+        "observationDay": 200,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 121,
+        "observationDay": 200,
+        "allInformationObtained": true,
+        "allInformationDay": 121
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 121,
+        "observationDay": 200,
+        "allInformationObtained": true,
+        "allInformationDay": 122
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 121,
+        "observationDay": 200,
+        "allInformationObtained": true,
+        "allInformationDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 7000,
+        "effectiveLastDay": 121,
+        "observationDay": 200,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 7001,
+        "effectiveLastDay": 121,
+        "observationDay": 200,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 121,
+        "observationDay": 121,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 121,
+        "observationDay": 122,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": false,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 121,
+        "observationDay": 200,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 119,
+        "observationDay": 120,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyHoldsOrOperatesItem": true,
+        "metresFromPlanArea": 0,
+        "effectiveLastDay": 118,
+        "observationDay": 200,
+        "allInformationObtained": false,
+        "allInformationDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
