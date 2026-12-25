@@ -1,0 +1,187 @@
+{
+  "source": "R3102746L6536:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד רישיון לאופניים או לתלת-אופן, לרבות האגרה בעד לוחית מספר שתיקבע בחוק עזר שהתקינה מועצה של עיריה או מועצה מקומית, תהיה בסכום שלא יעלה על המפורט להלן:",
+  "effect": "Tests whether what a municipal or local council by-law charges for a bicycle or tricycle licence, counted together with the number-plate fee, is above the item 22 ceiling of 46 new shekels.",
+  "limits": "All facts concern one by-law and one licence. byLawOfMunicipalOrLocalCouncil: the charges are set in a by-law made by a municipality's council or a local council; whether a regional council counts is left open and claims nothing. bicycleWithoutMotor: the licence is for אופניים with no auxiliary motor; whether אופניים עם מנוע עזר fall under the item is left open, so it is false for one. pedalTricycle: a תלת-אופן, not a motor tricycle (תלת אופנוע). licenceMonths is the length of the licence in months from its start; the item states no period, so only licences of up to 12 months are covered. licenceFeeAgorot and plateFeeAgorot are in agorot, 100 to a new shekel; plateFeeAgorot is what the by-law charges for the number plate with this licence, 0 if nothing. Replacement plates and charges that are not part of the licence or plate fee are not counted. chargeDayYmd is the calendar day the fee is charged, as YYYYMMDD. Regulation 15א changes schedule amounts every 1 April; 46 is read under the editor's note that the part is updated to 1.4.2026, not checked against an official notice, so only 20260401 to 20270331 is covered. A false result does not show that the charge or the by-law is lawful; the power to make the by-law is not tested.",
+  "facts": {
+    "byLawOfMunicipalOrLocalCouncil": "Bool",
+    "bicycleWithoutMotor": "Bool",
+    "pedalTricycle": "Bool",
+    "licenceMonths": "Nat",
+    "licenceFeeAgorot": "Nat",
+    "plateFeeAgorot": "Nat",
+    "chargeDayYmd": "Nat"
+  },
+  "when": "byLawOfMunicipalOrLocalCouncil and (bicycleWithoutMotor or pedalTricycle) and licenceMonths <= 12 and chargeDayYmd >= 20260401 and chargeDayYmd <= 20270331 and licenceFeeAgorot + plateFeeAgorot > 4600",
+  "requires": "byLawOfMunicipalOrLocalCouncil and licenceFeeAgorot + plateFeeAgorot > 4600",
+  "examples": [
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20261225
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4600,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4000,
+        "plateFeeAgorot": 600,
+        "chargeDayYmd": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4000,
+        "plateFeeAgorot": 601,
+        "chargeDayYmd": 20261225
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 0,
+        "plateFeeAgorot": 4601,
+        "chargeDayYmd": 20261225
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": false,
+        "pedalTricycle": true,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20261225
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": false,
+        "pedalTricycle": true,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4600,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": false,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": false,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 13,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20260331
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20260401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20270331
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byLawOfMunicipalOrLocalCouncil": true,
+        "bicycleWithoutMotor": true,
+        "pedalTricycle": false,
+        "licenceMonths": 12,
+        "licenceFeeAgorot": 4601,
+        "plateFeeAgorot": 0,
+        "chargeDayYmd": 20270401
+      },
+      "supports": false
+    }
+  ]
+}
