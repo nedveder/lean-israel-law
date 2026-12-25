@@ -1,0 +1,106 @@
+{
+  "source": "R3098664L679:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא נקבעו צווים לפי סעיף קטן (א), תחול חובת הנגישות על פי [[סימן משנה זה|חלק זה]] במלואה, לא יאוחר מיום כ\"ו בניסן התשע\"ט (1 במאי 2019).",
+  "effect": "Tests whether, on a given day, the accessibility duty under Part B applies in full to a particular adjustment in an educational institution or its education services for which no phasing orders were set.",
+  "limits": "All facts concern one institution and one accessibility adjustment in it or in an education service it gives. educationalInstitution: an official, recognized, exempt or special-education institution as defined in section 19לב. kindergarten: kindergartens are not claimed; the phasing in subsection (א) turns on section 19לג1, which excludes them, and whether subsection (ב) still reaches them is open. adjustmentRequiredByPartB: the provisions of Part B require this adjustment of this institution. For existing school places, the regulations under section 19לג1 may set only a lift shaft in one central building and one accessible toilet each for women and men on the entrance floor of the central building; the content of any regulations is not in the source. phasingOrdersSet: the Minister of Education set any order under subsection (א), at any time; if so the rule claims nothing. Whether one was set is not in the source. adjustmentExempted: an exemption under Sign ה' (sections 19יג to 19יד1) applies to this adjustment. assessmentYmd: the day the duty is asked about, written YYYYMMDD. 1 May 2019 is the latest day the text allows for full application. An earlier application is possible and is not claimed; individual accessibility for a pupil or parent under section 19לד, for example, has its own timing. Later changes to the law and duties under the Planning and Building Law (section 19לד3) are not modelled. A false result does not mean that no duty applies.",
+  "facts": {
+    "educationalInstitution": "Bool",
+    "kindergarten": "Bool",
+    "adjustmentRequiredByPartB": "Bool",
+    "phasingOrdersSet": "Bool",
+    "adjustmentExempted": "Bool",
+    "assessmentYmd": "Nat"
+  },
+  "when": "educationalInstitution and not kindergarten and adjustmentRequiredByPartB and not phasingOrdersSet and not adjustmentExempted and assessmentYmd >= 20190501",
+  "requires": "not phasingOrdersSet and assessmentYmd >= 20190501",
+  "examples": [
+    {
+      "input": {
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "adjustmentRequiredByPartB": true,
+        "phasingOrdersSet": false,
+        "adjustmentExempted": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "adjustmentRequiredByPartB": true,
+        "phasingOrdersSet": false,
+        "adjustmentExempted": false,
+        "assessmentYmd": 20190501
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "adjustmentRequiredByPartB": true,
+        "phasingOrdersSet": false,
+        "adjustmentExempted": false,
+        "assessmentYmd": 20190430
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "adjustmentRequiredByPartB": true,
+        "phasingOrdersSet": true,
+        "adjustmentExempted": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "adjustmentRequiredByPartB": true,
+        "phasingOrdersSet": false,
+        "adjustmentExempted": true,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "educationalInstitution": true,
+        "kindergarten": true,
+        "adjustmentRequiredByPartB": true,
+        "phasingOrdersSet": false,
+        "adjustmentExempted": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "educationalInstitution": false,
+        "kindergarten": false,
+        "adjustmentRequiredByPartB": true,
+        "phasingOrdersSet": false,
+        "adjustmentExempted": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "adjustmentRequiredByPartB": false,
+        "phasingOrdersSet": false,
+        "adjustmentExempted": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    }
+  ]
+}
