@@ -1,0 +1,139 @@
+{
+  "source": "R3098664L690:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "שר החינוך יגיש מדי שנה לוועדה דיווח בדבר התקדמות ההנגשה לפי [[סימן משנה זה|חלק זה]], שבוצעה במהלך השנה החולפת.",
+  "effect": "Tests whether the §19לג6 annual report for a given year is missing: the following year has ended without the Minister of Education having submitted to the Knesset committee, by its end, a report on that year's accessibility progress under Part B.",
+  "limits": "All report facts concern one report, the one relied on for coveredYear. The text says the report is submitted every year about the past year and sets no day; the rule reads this as allowing the whole following year, and claims a miss only after that year ends. coveredYear, submittedYear and observationYear are year numbers on one common basis; whether calendar, school or budget years apply is not stated. submittedYear is the year the report reached the committee, and 0 if none has. observationYear is the year in which the question is asked. The committee is the one §19א calls הוועדה, the Knesset Labor, Welfare and Health Committee; which body stands in for it after a change in Knesset committees is taken as given. coversYearProgress means the report deals with accessibility progress made under Part B (schools and education services) during coveredYear; how detailed it must be is not tested. Owners' reports to the Minister under §19לג5 are a separate duty. Whether this wording was in force for the whole covered year is an input, as the amendment's commencement date is not in the source. A report that reached the committee before coveredYear ended is not treated as a miss if it in fact covers that year's progress. A false result does not establish that the duty was fully met.",
+  "facts": {
+    "dutyInForce": "Bool",
+    "coveredYear": "Nat",
+    "observationYear": "Nat",
+    "submittedYear": "Nat",
+    "byEducationMinister": "Bool",
+    "toCommittee": "Bool",
+    "coversYearProgress": "Bool"
+  },
+  "when": "dutyInForce and observationYear > coveredYear + 1 and (submittedYear == 0 or submittedYear > coveredYear + 1 or not byEducationMinister or not toCommittee or not coversYearProgress)",
+  "requires": "observationYear > coveredYear + 1",
+  "examples": [
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 0,
+        "byEducationMinister": false,
+        "toCommittee": false,
+        "coversYearProgress": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 2011,
+        "byEducationMinister": true,
+        "toCommittee": true,
+        "coversYearProgress": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2011,
+        "submittedYear": 0,
+        "byEducationMinister": false,
+        "toCommittee": false,
+        "coversYearProgress": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 0,
+        "byEducationMinister": true,
+        "toCommittee": true,
+        "coversYearProgress": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2013,
+        "submittedYear": 2012,
+        "byEducationMinister": true,
+        "toCommittee": true,
+        "coversYearProgress": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 2010,
+        "byEducationMinister": true,
+        "toCommittee": true,
+        "coversYearProgress": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 2011,
+        "byEducationMinister": false,
+        "toCommittee": true,
+        "coversYearProgress": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 2011,
+        "byEducationMinister": true,
+        "toCommittee": false,
+        "coversYearProgress": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyInForce": true,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 2011,
+        "byEducationMinister": true,
+        "toCommittee": true,
+        "coversYearProgress": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyInForce": false,
+        "coveredYear": 2010,
+        "observationYear": 2012,
+        "submittedYear": 0,
+        "byEducationMinister": false,
+        "toCommittee": false,
+        "coversYearProgress": false
+      },
+      "supports": false
+    }
+  ]
+}
