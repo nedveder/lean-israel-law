@@ -1,0 +1,364 @@
+{
+  "source": "R3102746L6821:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (1) מידות: משולש שווה צלעות שצלעו 60 ס\"מ, וקדקדיו מעוגלים ברדיוס של 40 מ\"מ.\n: (2) החומר: פח מצופה מחזיר אור לבן.\n: (3) סימון: סימון לפי ת\"י 341 סעיף 105.1 לסימון מ.ת. באותיות שגבהן לא יעלה על 3 מ\"מ; הסימון יהיה בפינה השמאלית התחתונה של בסיס המשולש.\n: (4) צבע המשולש -\n:: (א) לסימון מטען חורג קדמי - יהיה לבן מחזיר אור משני צדיו;\n:: (ב) לסימון מטען חורג אחורי - יהיה לבן מחזיר אור משני צדיו ולו מסגרת בצבע אדום מחזיר אור לאורך היקף המשולש משני צדיו; רוחב המסגרת יהיה 7.5 ס\"מ.",
+  "effect": "Tests whether a triangle for marking a protruding load meets item 7: its shape and size, sheet material and marking, and the colouring required for a front protrusion (white) or a rear one (white with a red frame).",
+  "limits": "All facts are about one triangle and the protrusion it marks. whiteBothSides means white reflective on both faces, anyRedFrame a red frame on either face, and redReflectiveFrameBothSides a red reflective frame along the whole perimeter on both faces. Lengths are in millimetres (side 600, vertex radius 40, rear frame width 75, marking letters at most 3), read as exact where no tolerance is stated; how a side is measured with rounded vertices is not settled. frameWidthMm does not matter for a front triangle. The front colour is read as white without any red frame, so a framed triangle marking a front protrusion is not supported; one triangle said to mark both ends is not supported. markingAtBaseLowerLeft is an external finding that the Israeli Standard 341 section 105.1 marking and the MT mark are at the lower left corner of the base; the words 'לסימון מ.ת.' are read as in neighbouring items, asking for both. The sheet (as defined in part A of the schedule) is an external finding. When a triangle must be used, keeping it clean (reg 88) and commencement of amendments are not tested. A false result is not a finding of breach.",
+  "facts": {
+    "marksFrontLoad": "Bool",
+    "marksRearLoad": "Bool",
+    "equilateral": "Bool",
+    "sideMm": "Nat",
+    "cornerRadiusMm": "Nat",
+    "whiteReflectiveCoatedSheet": "Bool",
+    "markingAtBaseLowerLeft": "Bool",
+    "markLetterHeightMm": "Nat",
+    "whiteBothSides": "Bool",
+    "anyRedFrame": "Bool",
+    "redReflectiveFrameBothSides": "Bool",
+    "frameWidthMm": "Nat"
+  },
+  "when": "equilateral and sideMm == 600 and cornerRadiusMm == 40 and whiteReflectiveCoatedSheet and markingAtBaseLowerLeft and markLetterHeightMm <= 3 and whiteBothSides and (marksFrontLoad or marksRearLoad) and (not marksFrontLoad or not (anyRedFrame or redReflectiveFrameBothSides)) and (not marksRearLoad or (redReflectiveFrameBothSides and frameWidthMm == 75))",
+  "requires": "sideMm == 600 and cornerRadiusMm == 40 and (marksFrontLoad or marksRearLoad)",
+  "examples": [
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "marksFrontLoad": false,
+        "marksRearLoad": true,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 2,
+        "whiteBothSides": true,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": true,
+        "frameWidthMm": 75
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "marksFrontLoad": false,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": true,
+        "frameWidthMm": 75
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": true,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 2,
+        "whiteBothSides": true,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": true,
+        "frameWidthMm": 75
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": false,
+        "marksRearLoad": true,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 2,
+        "whiteBothSides": true,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 75
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": false,
+        "marksRearLoad": true,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 2,
+        "whiteBothSides": true,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": true,
+        "frameWidthMm": 74
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": false,
+        "marksRearLoad": true,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 2,
+        "whiteBothSides": true,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": true,
+        "frameWidthMm": 76
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": true,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 599,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 601,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 39,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 41,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 4,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": false,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": false,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": false,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": true,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": true,
+        "marksRearLoad": false,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 3,
+        "whiteBothSides": false,
+        "anyRedFrame": false,
+        "redReflectiveFrameBothSides": false,
+        "frameWidthMm": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "marksFrontLoad": false,
+        "marksRearLoad": true,
+        "equilateral": true,
+        "sideMm": 600,
+        "cornerRadiusMm": 40,
+        "whiteReflectiveCoatedSheet": true,
+        "markingAtBaseLowerLeft": true,
+        "markLetterHeightMm": 2,
+        "whiteBothSides": false,
+        "anyRedFrame": true,
+        "redReflectiveFrameBothSides": true,
+        "frameWidthMm": 75
+      },
+      "supports": false
+    }
+  ]
+}
