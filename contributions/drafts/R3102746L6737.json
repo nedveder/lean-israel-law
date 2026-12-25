@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L6737:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "סימן תקן בטיחות - ניתן על ידי מינהלת תו-תקן במכון התקנים הישראלי ומעיד על התאמת המוצר למפמ\"כ",
+  "effect": "Tests whether the safety standard mark (סימן תקן בטיחות) on a product, given by the standards mark administration at the Standards Institution of Israel, indicates under item 2 that the product conforms to a specification of that institution (מפמ\"כ).",
+  "limits": "Both facts are about one product and the mark on it. safetyStandardMarkOnProduct means the product bears the mark shown in item 2, not the standard mark of item 1. Whether the standards mark administration gave that mark for this product is an external finding. Which specification is meant is not identified. Item 2 names a specification only, so the rule claims nothing about conformity to an Israeli standard (ת\"י). The result is only what the mark indicates, not proof of actual conformity, that permission to use the mark is still in force, or that the product meets any requirement elsewhere in these regulations. Later changes in which body grants the mark are not checked, and the rule claims nothing for a mark given by another body. The item was amended in 5753, and the text read here states no commencement or transition for that amendment. A false result is not a finding of non-conformity.",
+  "facts": {
+    "safetyStandardMarkOnProduct": "Bool",
+    "markGivenByStandardsMarkAdministrationAtSii": "Bool"
+  },
+  "when": "safetyStandardMarkOnProduct and markGivenByStandardsMarkAdministrationAtSii",
+  "requires": "markGivenByStandardsMarkAdministrationAtSii",
+  "examples": [
+    {
+      "input": {
+        "safetyStandardMarkOnProduct": true,
+        "markGivenByStandardsMarkAdministrationAtSii": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "safetyStandardMarkOnProduct": true,
+        "markGivenByStandardsMarkAdministrationAtSii": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyStandardMarkOnProduct": false,
+        "markGivenByStandardsMarkAdministrationAtSii": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "safetyStandardMarkOnProduct": false,
+        "markGivenByStandardsMarkAdministrationAtSii": false
+      },
+      "supports": false
+    }
+  ]
+}
