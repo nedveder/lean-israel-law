@@ -1,0 +1,128 @@
+{
+  "source": "R3099039L1107:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "רשיון הרכב יוחזר לבעל הרכב בתום תקופת איסור השימוש, או לאחר ביטול איסור השימוש, או אם זוכה הנאשם מעבירה שבשלה ניתנו הודעת איסור השימוש או צו איסור השימוש, כפי שייקבע בתקנות.",
+  "effect": "Tests whether a vehicle licence held under a use ban has become due back to the vehicle owner: the ban's period has ended, the ban was cancelled, or the accused was acquitted of the offence for which the ban notice or order was given.",
+  "limits": "All facts concern one vehicle, its licence and one use-ban notice (section 57א) or order (section 57ג). The owner is the owner as defined in section 1. lastDayOfThisUseBan and observationDay are days counted from the day the notice was given or the order was made (day 0). The last day is the last day the ban actually runs under sections 57א-57ג: it reflects any shortening or later start and, for a court order, leaves the time before the licence was handed in out of the count. A shorter period is not a cancellation. A cancellation or acquittal means one in effect on the observation day, not stayed or reversed. The manner and timing of the return are left to regulations that are not in this source and are not tested. The rule speaks only to this ban; another ban or ground for keeping the licence is not examined. Release of the vehicle itself, including retention until expenses are paid under section 57ד, is not tested.",
+  "facts": {
+    "licenceHeldUnderThisUseBan": "Bool",
+    "recipientIsOwnerOfThisVehicle": "Bool",
+    "lastDayOfThisUseBan": "Nat",
+    "observationDay": "Nat",
+    "thisUseBanCancelled": "Bool",
+    "accusedAcquittedOfOffenceBehindThisBan": "Bool"
+  },
+  "when": "licenceHeldUnderThisUseBan and recipientIsOwnerOfThisVehicle and (observationDay > lastDayOfThisUseBan or thisUseBanCancelled or accusedAcquittedOfOffenceBehindThisBan)",
+  "requires": "observationDay > lastDayOfThisUseBan or thisUseBanCancelled or accusedAcquittedOfOffenceBehindThisBan",
+  "examples": [
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 31,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 30,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 10,
+        "thisUseBanCancelled": true,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 10,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 10,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 60,
+        "observationDay": 45,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 60,
+        "observationDay": 61,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": false,
+        "recipientIsOwnerOfThisVehicle": true,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 31,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": false,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 31,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceHeldUnderThisUseBan": true,
+        "recipientIsOwnerOfThisVehicle": false,
+        "lastDayOfThisUseBan": 30,
+        "observationDay": 10,
+        "thisUseBanCancelled": true,
+        "accusedAcquittedOfOffenceBehindThisBan": false
+      },
+      "supports": false
+    }
+  ]
+}
