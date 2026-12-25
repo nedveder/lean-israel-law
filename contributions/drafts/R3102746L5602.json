@@ -1,0 +1,139 @@
+{
+  "source": "R3102746L5602:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מונית שאין עליה רשיון הסעה בר-תוקף, ושבעליה הפסיק את השימוש בה והודיע על כך לרשות הרישוי כאמור [[בתקנה 290]], או שהותקן והורכב בה מונה שלא מן הסוג המותר לשימוש, חייב בעל המונית, או מי שהמונית בשליטתו, להתייצב אצל נותן שירות מוסמך לשם הסרתו.",
+  "effect": "Tests whether regulation 515(א) requires this person, as the taxi's owner or as whoever controls it, to attend an authorised service provider to have the taxi's meter removed.",
+  "limits": "All facts concern one person and one taxi at the same time. isTaxiOwner: the taxi operating licence is registered in this person's name (regulation 485). controlsTaxi: the taxi is under this person's control, judged outside. meterInstalled: a meter is still installed in the taxi, since otherwise there is nothing to remove. validCarriageLicence: a conveyance licence (רשיון הסעה, regulation 490) on this taxi is in force. ownerStoppedUsingTaxi and ownerNotifiedUnderReg290 concern the taxi's owner; whether the notice to the licensing authority meets regulation 290, including its period of over a month and its listed events, is judged outside. meterOfNonPermittedType: the meter installed and fitted in the taxi is not of a type permitted for use. The text is read as two cases: no valid conveyance licence together with stopped use and notice, or a meter of a type not permitted; the missing licence is not carried into the second case. The regulation states no time for attending; the 15-day default in regulation 10 is not applied, so nothing is said about lateness. The deeming rule in 515(ב) after a failure to remove, and penalties, are not tested.",
+  "facts": {
+    "isTaxiOwner": "Bool",
+    "controlsTaxi": "Bool",
+    "meterInstalled": "Bool",
+    "validCarriageLicence": "Bool",
+    "ownerStoppedUsingTaxi": "Bool",
+    "ownerNotifiedUnderReg290": "Bool",
+    "meterOfNonPermittedType": "Bool"
+  },
+  "when": "(isTaxiOwner or controlsTaxi) and meterInstalled and ((not validCarriageLicence and ownerStoppedUsingTaxi and ownerNotifiedUnderReg290) or meterOfNonPermittedType)",
+  "requires": "meterInstalled and (meterOfNonPermittedType or not validCarriageLicence)",
+  "examples": [
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": true,
+        "ownerNotifiedUnderReg290": true,
+        "meterOfNonPermittedType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": false,
+        "controlsTaxi": true,
+        "meterInstalled": true,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": true,
+        "ownerNotifiedUnderReg290": true,
+        "meterOfNonPermittedType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": false,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": true,
+        "ownerNotifiedUnderReg290": true,
+        "meterOfNonPermittedType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": true,
+        "ownerStoppedUsingTaxi": true,
+        "ownerNotifiedUnderReg290": true,
+        "meterOfNonPermittedType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": true,
+        "ownerNotifiedUnderReg290": false,
+        "meterOfNonPermittedType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": false,
+        "ownerNotifiedUnderReg290": true,
+        "meterOfNonPermittedType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "meterInstalled": false,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": true,
+        "ownerNotifiedUnderReg290": true,
+        "meterOfNonPermittedType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": true,
+        "ownerStoppedUsingTaxi": false,
+        "ownerNotifiedUnderReg290": false,
+        "meterOfNonPermittedType": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": false,
+        "ownerNotifiedUnderReg290": false,
+        "meterOfNonPermittedType": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": false,
+        "controlsTaxi": false,
+        "meterInstalled": true,
+        "validCarriageLicence": false,
+        "ownerStoppedUsingTaxi": true,
+        "ownerNotifiedUnderReg290": true,
+        "meterOfNonPermittedType": true
+      },
+      "supports": false
+    }
+  ]
+}
