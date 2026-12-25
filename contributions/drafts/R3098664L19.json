@@ -1,0 +1,117 @@
+{
+  "source": "R3098664L19:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "אין רואים כהפליה פסולה פעולה שנועדה לתקן הפליה קודמת או קיימת של אנשים עם מוגבלות או שנועדה לקדם את השוויון של אנשים עם מוגבלות.",
+  "effect": "Tests whether section 3 keeps a particular action from being regarded as wrongful discrimination because it was intended to correct past or existing discrimination against people with disabilities, or to promote their equality.",
+  "limits": "All facts concern one action and the question whether that action is wrongful discrimination. questionUnderThisLaw: that question arises under this Law; whether section 3 also answers a claim under another law is left open and the rule claims nothing for it. conductIsAnAction: the section speaks of an action; a pure omission gets no support here, and whether it can be covered is left open. The three intent facts are about what this action was intended to do for people with disabilities as defined in section 5: correct discrimination against them in the past, correct discrimination against them that exists, or promote their equality. One is enough. The test is the aim, not whether the action succeeded; the aim is an outside judgment. actionDayYmd is the calendar day the action was taken (its first day if it continued), written YYYYMMDD; the Law took effect on 1 January 1999 (section 29). The section states no test of proportionality or qualifications and the rule adds none; whether other provisions or case law narrow it, for instance the conditions section 9(ב) mentions for employer preference plans, is not tested. A true result does not make the action required or otherwise lawful. A false result does not mean that the action is discrimination; another provision may permit it.",
+  "facts": {
+    "questionUnderThisLaw": "Bool",
+    "conductIsAnAction": "Bool",
+    "aimsToCorrectPastDiscrimination": "Bool",
+    "aimsToCorrectExistingDiscrimination": "Bool",
+    "aimsToPromoteEquality": "Bool",
+    "actionDayYmd": "Nat"
+  },
+  "when": "questionUnderThisLaw and conductIsAnAction and actionDayYmd >= 19990101 and (aimsToCorrectPastDiscrimination or aimsToCorrectExistingDiscrimination or aimsToPromoteEquality)",
+  "requires": "actionDayYmd >= 19990101 and (aimsToCorrectPastDiscrimination or aimsToCorrectExistingDiscrimination or aimsToPromoteEquality)",
+  "examples": [
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": true,
+        "aimsToCorrectExistingDiscrimination": false,
+        "aimsToPromoteEquality": false,
+        "actionDayYmd": 20250610
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": false,
+        "aimsToCorrectExistingDiscrimination": true,
+        "aimsToPromoteEquality": false,
+        "actionDayYmd": 20250610
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": false,
+        "aimsToCorrectExistingDiscrimination": false,
+        "aimsToPromoteEquality": true,
+        "actionDayYmd": 20250610
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": false,
+        "aimsToCorrectExistingDiscrimination": false,
+        "aimsToPromoteEquality": false,
+        "actionDayYmd": 20250610
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": false,
+        "aimsToCorrectPastDiscrimination": false,
+        "aimsToCorrectExistingDiscrimination": false,
+        "aimsToPromoteEquality": true,
+        "actionDayYmd": 20250610
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": false,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": false,
+        "aimsToCorrectExistingDiscrimination": false,
+        "aimsToPromoteEquality": true,
+        "actionDayYmd": 20250610
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": false,
+        "aimsToCorrectExistingDiscrimination": false,
+        "aimsToPromoteEquality": true,
+        "actionDayYmd": 19990101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": false,
+        "aimsToCorrectExistingDiscrimination": false,
+        "aimsToPromoteEquality": true,
+        "actionDayYmd": 19981231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionUnderThisLaw": true,
+        "conductIsAnAction": true,
+        "aimsToCorrectPastDiscrimination": true,
+        "aimsToCorrectExistingDiscrimination": true,
+        "aimsToPromoteEquality": true,
+        "actionDayYmd": 20250610
+      },
+      "supports": true
+    }
+  ]
+}
