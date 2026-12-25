@@ -1,0 +1,301 @@
+{
+  "source": "R3099039L1863:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": ": 1. גיל.\n: 2. מין.\n: 3. ותק בנהיגה וסוג רשיון.\n: 4. מקום הישיבה ברכב ושימוש בהתקן ריסון.\n: 5. חומרת הפגיעה.\n: 6. מספר רשיון הנהיגה או מספר הזהות של נוהג הרכב, וכן שמו.",
+  "effect": "Tests whether section 83(a)(1), read with part ד of the Sixth Schedule, requires the police to make a particular detail about a driver or casualty of a road accident available to the director of the National Road Safety Authority or the director's representative.",
+  "limits": "All facts concern one road accident, one person and one detail about that person. partEntry is the number of the part ד entry the detail answers to, not a count: 1 age, 2 sex, 3 driving seniority and licence type, 4 seat in the vehicle and use of a restraint, 5 injury severity, 6 driving licence or identity number, and name; 0 or above 6 means none. A casualty is anyone hurt or killed in this accident; the death or real injury that opens section 83 may be another person's. Entry 6 names the driver. Entry 3 does not, but the rule claims it only for a driver and leaves a non-driver's experience or licence open. personsVehicleExempted means the Minister exempted by order the vehicle this person drove or rode in, which section 1 then leaves out of רכב (false for a pedestrian). The rule then claims nothing that rests on driving or a seat, only a casualty's age, sex and injury. That reading is open. Classifying the detail and judging a real injury (חבלה של ממש) are external. s74NoticeRemovesS83AtPlace means a notice under section 74 has stopped section 83 applying to this type of place; whether one exists is an input. The 24-hour periods (from when police first learned of the accident, and for later information from when it reached them) are not tested, so a true result says nothing about timeliness. Reads revision 3099039; schedule changes by order under section 83(a)(2) and commencement of past amendments are not checked. A false result leaves other grounds open.",
+  "facts": {
+    "roadAccident": "Bool",
+    "accidentKilledSomeone": "Bool",
+    "accidentCausedRealInjury": "Bool",
+    "s74NoticeRemovesS83AtPlace": "Bool",
+    "policeHoldDetail": "Bool",
+    "personIsCasualty": "Bool",
+    "personDroveInvolvedVehicle": "Bool",
+    "personsVehicleExempted": "Bool",
+    "partEntry": "Nat"
+  },
+  "when": "roadAccident and (accidentKilledSomeone or accidentCausedRealInjury) and not s74NoticeRemovesS83AtPlace and policeHoldDetail and (personIsCasualty and (partEntry == 1 or partEntry == 2 or partEntry == 5) or not personsVehicleExempted and (personDroveInvolvedVehicle and partEntry >= 1 and partEntry <= 6 or personIsCasualty and partEntry == 4))",
+  "requires": "policeHoldDetail and (personIsCasualty or personDroveInvolvedVehicle)",
+  "examples": [
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": true,
+        "accidentCausedRealInjury": false,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": false,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": false,
+        "partEntry": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": false,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": false,
+        "partEntry": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": false,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": false,
+        "partEntry": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": false,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": false,
+        "partEntry": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": false,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": false,
+        "partEntry": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": false,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": false,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": true,
+        "partEntry": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": true,
+        "partEntry": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": true,
+        "personsVehicleExempted": true,
+        "partEntry": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": true,
+        "partEntry": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": false,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": false,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": false,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": false,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "roadAccident": true,
+        "accidentKilledSomeone": false,
+        "accidentCausedRealInjury": true,
+        "s74NoticeRemovesS83AtPlace": true,
+        "policeHoldDetail": true,
+        "personIsCasualty": true,
+        "personDroveInvolvedVehicle": false,
+        "personsVehicleExempted": false,
+        "partEntry": 1
+      },
+      "supports": false
+    }
+  ]
+}
