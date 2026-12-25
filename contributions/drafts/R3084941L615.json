@@ -1,0 +1,273 @@
+{
+  "source": "R3084941L615:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(3) מספר מיתקני השירותים היבילים, המותאמים כאמור, לא יפחת משמינית מכלל מיתקני השירותים היבילים המוצבים במקום, ולא פחות ממיתקן מותאם אחד;",
+  "effect": "Tests whether an event held on a stage in an open public place is short of adapted portable toilets under regulation 54(5)(d)(3): portable toilets are placed there and the adapted ones are fewer than one eighth of all of them, including when none is adapted.",
+  "limits": "All facts concern one liable party, one event and the place where it is held. eventForUnspecifiedPublic: an event as reg 1 defines it, held before an unspecified public. trainingOrSportLeisureService: a guidance or training service (siman י\"ג) or a sport or leisure service (siman י\"ט), which reg 1 excludes from אירוע. eventOnStage: the event is held on a stage. openPublicPlace: a public place wholly or mainly outside a building, including a site. portableToilets: the number of portable toilet units placed at the event venue, adapted ones included. adaptedToilets: how many of those are adapted for a wheelchair user, allowing independent use including closing and locking the door from inside, with a stable ramp where the cubicle entrance has a level difference. One eighth is a minimum and is not rounded down, so 9 units need 2 adapted ones. With any unit placed, having none adapted is already below one eighth, so the floor of one needs no separate test. exempt: exempt from this adjustment under reg 55 (taking 55(b) into account) or under the Law, which is not in this text; alternative accessibility under reg 86 is not tested. Days are calendar dates written YYYYMMDD, assumed valid. effectiveLastDay is the last day this liable party had for this adjustment under chapter ח', at least 20140701 (regs 95(a) and 97(a)), later for example for a public authority managing a site (reg 104) or a service opened later (reg 105); where it is earlier than 20140701 the rule claims nothing. eventDay is the day of the event. Not tested: the further placing of at least one adapted unit in each area with portable toilets, as the case may be, and near the accessible seating; the rest of reg 54; interim-period duties under reg 59. A false result is not a finding of compliance.",
+  "facts": {
+    "eventForUnspecifiedPublic": "Bool",
+    "trainingOrSportLeisureService": "Bool",
+    "eventOnStage": "Bool",
+    "openPublicPlace": "Bool",
+    "exempt": "Bool",
+    "effectiveLastDay": "Nat",
+    "eventDay": "Nat",
+    "portableToilets": "Nat",
+    "adaptedToilets": "Nat"
+  },
+  "when": "eventForUnspecifiedPublic and not trainingOrSportLeisureService and eventOnStage and openPublicPlace and not exempt and effectiveLastDay >= 20140701 and eventDay > effectiveLastDay and portableToilets > 0 and adaptedToilets * 8 < portableToilets",
+  "requires": "portableToilets > 0 and eventDay > 20140701",
+  "examples": [
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 8,
+        "adaptedToilets": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 9,
+        "adaptedToilets": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 9,
+        "adaptedToilets": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 16,
+        "adaptedToilets": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 17,
+        "adaptedToilets": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 1,
+        "adaptedToilets": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 1,
+        "adaptedToilets": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 0,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": false,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": true,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": false,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": true,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20150515,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20140701,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "eventDay": 20140702,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20140630,
+        "eventDay": 20140702,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "eventOnStage": true,
+        "openPublicPlace": true,
+        "exempt": false,
+        "effectiveLastDay": 20181021,
+        "eventDay": 20180101,
+        "portableToilets": 8,
+        "adaptedToilets": 0
+      },
+      "supports": false
+    }
+  ]
+}
