@@ -1,0 +1,247 @@
+{
+  "source": "R3102746L6860:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (1) מידות השלט 25×45 ס\"מ, מידות האותיות 25×20 מ\"מ;\n: (2) השלט יהיה בצבע לבן מחזיר אור וצבע האותיות יהיה אדום;\n: (3) כתובת בנוסח כלהלן:\n:: <div style=\"text-align: center;\"><div style=\"padding: 5px 30px; border: 1px solid black; display: inline-block;\">רכב בבדיקת מבחן {{ש}} שם המוסך ______________ {{ש}} מספר רישיון המוסך ______________</div></div>",
+  "effect": "Tests whether a vehicle-under-test sign has the size, letter size, colours and wording that item 9ב sets.",
+  "limits": "All facts are about one sign; letter measurements and colour cover all of its letters. Lengths are in whole millimetres. The text gives 25 by 45 cm for the sign and 25 by 20 mm for the letters without naming height or width, so only the shorter and longer sides are tested and orientation is not. The measurements are read as exact, with no tolerance. saysVehicleInTest means the sign carries the words רכב בבדיקת מבחן; showsGarageName and showsGarageLicenceNumber mean the captions שם המוסך and מספר רישיון המוסך are there with their blanks filled in for the garage concerned, which is a reading of the blank lines in the printed wording. Layout and font are not tested. Regulation 190א(d), which requires the sign on a vehicle driven for testing under a permit, its lighting during lighting hours and the 20 km limit from the garage, is not tested, and neither is the permit itself or any exemption from using a sign.",
+  "facts": {
+    "signShortSideMm": "Nat",
+    "signLongSideMm": "Nat",
+    "letterShortSideMm": "Nat",
+    "letterLongSideMm": "Nat",
+    "backgroundWhite": "Bool",
+    "backgroundReflective": "Bool",
+    "lettersRed": "Bool",
+    "saysVehicleInTest": "Bool",
+    "showsGarageName": "Bool",
+    "showsGarageLicenceNumber": "Bool"
+  },
+  "when": "signShortSideMm == 250 and signLongSideMm == 450 and letterShortSideMm == 20 and letterLongSideMm == 25 and backgroundWhite and backgroundReflective and lettersRed and saysVehicleInTest and showsGarageName and showsGarageLicenceNumber",
+  "requires": "backgroundWhite and backgroundReflective and lettersRed",
+  "examples": [
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signShortSideMm": 249,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 251,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 449,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 451,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 19,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 21,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 24,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 26,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": false,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": false,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": false,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": false,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": false,
+        "showsGarageLicenceNumber": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signShortSideMm": 250,
+        "signLongSideMm": 450,
+        "letterShortSideMm": 20,
+        "letterLongSideMm": 25,
+        "backgroundWhite": true,
+        "backgroundReflective": true,
+        "lettersRed": true,
+        "saysVehicleInTest": true,
+        "showsGarageName": true,
+        "showsGarageLicenceNumber": false
+      },
+      "supports": false
+    }
+  ]
+}
