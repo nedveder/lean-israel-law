@@ -1,0 +1,150 @@
+{
+  "source": "R3098664L929:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(ה)(1) נושא משרה בתאגיד חייב לפקח ולעשות כל שניתן למניעת עבירה לפי סעיף קטן (ג) בידי התאגיד או בידי עובד מעובדיו; המפר הוראה זו, דינו - הקנס כאמור [[בסעיף 61(א)(3) לחוק העונשין]]; לענין סעיף זה, \"נושא משרה בתאגיד\" - מנהל פעיל בתאגיד, שותף למעט שותף מוגבל או אדם האחראי מטעם התאגיד על התחום שבו נעברה העבירה.\n:: (2) נעברה עבירה לפי סעיף קטן (ג) בידי תאגיד או בידי עובד מעובדיו, חזקה היא כי נושא משרה בתאגיד הפר חובתו לפי פסקה (1) אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו.",
+  "effect": "Tests whether section 19מח(ה)(2) presumes that a particular corporate officer breached the duty to supervise and do all possible to prevent an accessibility-order offence by the corporation or its employee.",
+  "limits": "All facts concern one person, one corporation and one offence under subsection (ג), breach of an accessibility order. The two offence facts say that the corporation, or one of its employees, committed that offence; one is enough, and its commission is established separately. The role facts describe the person at the time of the offence; the text states no time, so this is a reading. activeManager is an active manager in the corporation. partner is a partner in the corporation; partnerIsLimited removes only the partner route. responsibleForOffenceField means a person responsible on behalf of the corporation for the field in which the offence was committed, whether or not an employee. provedDidAllPossible: this person proved they did everything possible to fulfil the subsection (ה)(1) duty. wordingInForceAtOffenceTime: this wording was in force when the offence was committed; the section is tagged as amended in 5765 (תשס\"ה) and that amendment's commencement and transition are not in the source. Not modelled: conviction or sentence, breach of the duty proved without the presumption, the responsible employee of a public authority that is not a corporation (subsection (ו)), and whether an indictment may be filed. A false result does not mean the person fulfilled the duty.",
+  "facts": {
+    "wordingInForceAtOffenceTime": "Bool",
+    "orderOffenceByCorporation": "Bool",
+    "orderOffenceByEmployee": "Bool",
+    "activeManager": "Bool",
+    "partner": "Bool",
+    "partnerIsLimited": "Bool",
+    "responsibleForOffenceField": "Bool",
+    "provedDidAllPossible": "Bool"
+  },
+  "when": "wordingInForceAtOffenceTime and (orderOffenceByCorporation or orderOffenceByEmployee) and (activeManager or (partner and not partnerIsLimited) or responsibleForOffenceField) and not provedDidAllPossible",
+  "requires": "(orderOffenceByCorporation or orderOffenceByEmployee) and not provedDidAllPossible",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": false,
+        "orderOffenceByEmployee": true,
+        "activeManager": true,
+        "partner": false,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": false,
+        "orderOffenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "partnerIsLimited": true,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": true,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": false,
+        "partner": true,
+        "partnerIsLimited": true,
+        "responsibleForOffenceField": true,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": true,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtOffenceTime": false,
+        "orderOffenceByCorporation": true,
+        "orderOffenceByEmployee": false,
+        "activeManager": true,
+        "partner": false,
+        "partnerIsLimited": false,
+        "responsibleForOffenceField": false,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    }
+  ]
+}
