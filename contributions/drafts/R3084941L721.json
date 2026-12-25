@@ -1,0 +1,347 @@
+{
+  "source": "R3084941L721:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "היו במקום הצגת התערוכה מושבים לשימוש הציבור, יהיו 10 אחוזים מהם לפחות מושבים מותאמים",
+  "effect": "Tests whether, after the last day for compliance, a museum or gallery is short of regulation 61(7) at an exhibition with seats for public use: fewer than 10 percent of those seats are adapted seats.",
+  "limits": "All facts concern one museum or gallery as reg 60 defines them, one exhibition there and the seats for public use where it is presented. culturalDisplay: a group of exhibits of cultural value shown in a dedicated space; displayAreaSqm: its display area in whole square metres, rounded down (reg 60 requires 35). publicSeats and adaptedSeats: the number of those seats, and of those among them that are adapted seats as defined in reg 1. rotatingExhibition: a rotating, temporary exhibition. runMonths (read only for a rotating one): how long it is presented, in calendar months from its opening day, a part month counted as a whole one. groupAtoCMuseum: a recognised museum of groups A to C in the Education Ministry support tests; statutoryMuseum: a museum established by law; reg 63(c) keeps this duty for both in short rotating exhibitions. exemptFromSeats: a full or partial exemption from this adjustment (reg 86(b) or other law); alternative accessibility is not tested. dueDay and observationDay are days counted from 1 January 2010 (day 0). dueDay is the last day this obligor had for this adjustment at this place, at least day 2861 (1 November 2017, reg 102(1a)); where it was earlier, as it may be for some public authorities (reg 97(c)) or new services (reg 105), the rule claims nothing. Not tested: reg 23(b) where the display halls and passages have no public seats, and the rest of reg 61. The section is marked as amended; when its wording took effect is not checked. A false result is not a finding of compliance.",
+  "facts": {
+    "museumOrGallery": "Bool",
+    "culturalDisplay": "Bool",
+    "displayAreaSqm": "Nat",
+    "publicSeats": "Nat",
+    "adaptedSeats": "Nat",
+    "rotatingExhibition": "Bool",
+    "runMonths": "Nat",
+    "groupAtoCMuseum": "Bool",
+    "statutoryMuseum": "Bool",
+    "exemptFromSeats": "Bool",
+    "dueDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "museumOrGallery and culturalDisplay and displayAreaSqm >= 35 and not (rotatingExhibition and runMonths <= 6 and not (groupAtoCMuseum or statutoryMuseum)) and not exemptFromSeats and dueDay >= 2861 and observationDay > dueDay and adaptedSeats * 10 < publicSeats",
+  "requires": "observationDay > 2861 and adaptedSeats * 10 < publicSeats",
+  "examples": [
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 2,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 21,
+        "adaptedSeats": 2,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 5,
+        "adaptedSeats": 0,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 0,
+        "adaptedSeats": 0,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 35,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 34,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": false,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": false,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": true,
+        "runMonths": 6,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": true,
+        "runMonths": 7,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": true,
+        "runMonths": 6,
+        "groupAtoCMuseum": true,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": true,
+        "runMonths": 6,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": true,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 3,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": true,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2860,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 2861
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 2861,
+        "observationDay": 2862
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "culturalDisplay": true,
+        "displayAreaSqm": 100,
+        "publicSeats": 20,
+        "adaptedSeats": 1,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSeats": false,
+        "dueDay": 3100,
+        "observationDay": 3000
+      },
+      "supports": false
+    }
+  ]
+}
