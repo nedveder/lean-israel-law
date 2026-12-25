@@ -1,0 +1,127 @@
+{
+  "source": "R3099039L832:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) נעשתה עבירת תעבורה או הפרת תעבורה שמעורב בה בעל חיים או אירעה תאונת דרכים בין רכב ובין בעל חיים, יראו את מי שרשום כבעליו של בעל החיים במרכז הרישום כמחזיקו, אלא אם כן הוכיח כי מסר את החזקה בבעל החיים לאדם אחר.",
+  "effect": "Tests whether section 27ב1(a) deems the person registered as an animal's owner to be its holder. That follows a traffic offence or violation involving the animal, or a road accident between a vehicle and the animal, unless that person proved handing possession to someone else.",
+  "limits": "Only holder status is deemed: this does not decide who committed an offence, fault, civil liability or penalty. A false result does not show that the person is not in fact the holder. Sections 27ב1(b) and (c), which move the presumption to a person who received possession, are not tested. All facts concern one person, animal and event. The animal input follows section 27ב1(d): an animal as defined in the Animal Diseases Ordinance, which is outside this source, for which a registration centre under that Ordinance is kept. The handover is read as one in force at the time of the event. Subsection (a) does not in terms require naming the recipient, so none is required here. No standard of proof is modelled. The accident route uses section 1's meaning of vehicle, which leaves out a vehicle the Minister exempted by order from all or part of the Ordinance; whether conduct is a traffic offence or violation involving the animal is supplied as an input. Commencement and transition of the 2018 and 2024 amendments are not stated in this text and are not modelled.",
+  "facts": {
+    "animalIsAsDefinedAndHasARegistrationCentre": "Bool",
+    "personIsRegisteredThereAsThisAnimalsOwner": "Bool",
+    "trafficOffenceInvolvingTheAnimalCommitted": "Bool",
+    "trafficViolationInvolvingTheAnimalCommitted": "Bool",
+    "roadAccidentBetweenAVehicleAndTheAnimal": "Bool",
+    "vehicleInThatAccidentExemptedByMinisterOrder": "Bool",
+    "personProvedHeHandedPossessionToAnother": "Bool"
+  },
+  "when": "animalIsAsDefinedAndHasARegistrationCentre and personIsRegisteredThereAsThisAnimalsOwner and (trafficOffenceInvolvingTheAnimalCommitted or trafficViolationInvolvingTheAnimalCommitted or (roadAccidentBetweenAVehicleAndTheAnimal and not vehicleInThatAccidentExemptedByMinisterOrder)) and not personProvedHeHandedPossessionToAnother",
+  "requires": "personIsRegisteredThereAsThisAnimalsOwner and not personProvedHeHandedPossessionToAnother",
+  "examples": [
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": false,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": true,
+        "vehicleInThatAccidentExemptedByMinisterOrder": false,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": true,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": false,
+        "vehicleInThatAccidentExemptedByMinisterOrder": false,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": false,
+        "trafficViolationInvolvingTheAnimalCommitted": true,
+        "roadAccidentBetweenAVehicleAndTheAnimal": false,
+        "vehicleInThatAccidentExemptedByMinisterOrder": false,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": false,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": false,
+        "vehicleInThatAccidentExemptedByMinisterOrder": false,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": false,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": true,
+        "vehicleInThatAccidentExemptedByMinisterOrder": false,
+        "personProvedHeHandedPossessionToAnother": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": false,
+        "trafficOffenceInvolvingTheAnimalCommitted": false,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": true,
+        "vehicleInThatAccidentExemptedByMinisterOrder": false,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": false,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": false,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": true,
+        "vehicleInThatAccidentExemptedByMinisterOrder": false,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": false,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": true,
+        "vehicleInThatAccidentExemptedByMinisterOrder": true,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "animalIsAsDefinedAndHasARegistrationCentre": true,
+        "personIsRegisteredThereAsThisAnimalsOwner": true,
+        "trafficOffenceInvolvingTheAnimalCommitted": true,
+        "trafficViolationInvolvingTheAnimalCommitted": false,
+        "roadAccidentBetweenAVehicleAndTheAnimal": true,
+        "vehicleInThatAccidentExemptedByMinisterOrder": true,
+        "personProvedHeHandedPossessionToAnother": false
+      },
+      "supports": true
+    }
+  ]
+}
