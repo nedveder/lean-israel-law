@@ -1,0 +1,187 @@
+{
+  "source": "R3098664L215:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "תקנות לפי סעיפים קטנים (ב) ו-(ג) יותקנו בהתייעצות גם עם ארגוני עובדים יציגים, שהם לדעת שר העבודה והרווחה נוגעים בדבר, ועם ארגוני מעבידים, שהם לדעת שר העבודה והרווחה יציגים ונוגעים בדבר.",
+  "effect": "Tests whether a regulation on priority in parking places at workplaces, made under section 17(ג), had the maker, consultations, conformity with the law's basic principles and committee approval that section 17(ג) and (ד) require.",
+  "limits": "All facts concern one regulation as it was made. currentWordingInForce: this wording was in force when it was made; the section is tagged תשע\"ו, and that amendment's commencement rules are not in the source. parkingPriorityRegulationUnder17c: the regulation is under subsection (ג), on giving persons with disabilities priority in parking places at workplaces. madeByLaborAndWelfareMinister: made by the Minister of Labor and Welfare the section names; a later transfer of powers between ministers is not in the source. interiorMinisterConsulted: consultation with the Minister of the Interior. commissionConsulted: consultation with the Commission (הנציבות). disabilityOrganisationsConsulted: consultation with organisations that work to advance the rights of persons with disabilities. accordsWithBasicPrinciples: the regulation was made in accordance with the basic principles of this law, a legal judgment made outside the rule. relevantWorkerOrganisationsConsulted: representative employee organisations that the Minister of Labor and Welfare considers concerned. relevantEmployerOrganisationsConsulted: employer organisations that the Minister considers representative and concerned. committeeApproved: approval by the Knesset Labor and Welfare Committee; a successor committee is not addressed. The one-year period in subsection (ה) for submitting regulations for approval is not tested, and neither are regulations under subsections (א) or (ב), orders under section 9ו, publication or other general requirements for regulations. A true result does not establish that the regulation is valid, and a false result does not decide what a defect does to it.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "parkingPriorityRegulationUnder17c": "Bool",
+    "madeByLaborAndWelfareMinister": "Bool",
+    "interiorMinisterConsulted": "Bool",
+    "commissionConsulted": "Bool",
+    "disabilityOrganisationsConsulted": "Bool",
+    "accordsWithBasicPrinciples": "Bool",
+    "relevantWorkerOrganisationsConsulted": "Bool",
+    "relevantEmployerOrganisationsConsulted": "Bool",
+    "committeeApproved": "Bool"
+  },
+  "when": "currentWordingInForce and parkingPriorityRegulationUnder17c and madeByLaborAndWelfareMinister and interiorMinisterConsulted and commissionConsulted and disabilityOrganisationsConsulted and accordsWithBasicPrinciples and relevantWorkerOrganisationsConsulted and relevantEmployerOrganisationsConsulted and committeeApproved",
+  "requires": "committeeApproved and interiorMinisterConsulted and relevantWorkerOrganisationsConsulted and relevantEmployerOrganisationsConsulted",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": false,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": false,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": false,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": false,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": false,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": false,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": false,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": false,
+        "committeeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "parkingPriorityRegulationUnder17c": true,
+        "madeByLaborAndWelfareMinister": true,
+        "interiorMinisterConsulted": true,
+        "commissionConsulted": true,
+        "disabilityOrganisationsConsulted": true,
+        "accordsWithBasicPrinciples": true,
+        "relevantWorkerOrganisationsConsulted": true,
+        "relevantEmployerOrganisationsConsulted": true,
+        "committeeApproved": false
+      },
+      "supports": false
+    }
+  ]
+}
