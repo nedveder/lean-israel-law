@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L5630:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) רשאי להגיש בקשה רק מי שמלאו לו שמונה עשרה שנים במועד הקובע.\n: (ב) מי שרשאי להגיש בקשה יגיש בקשה אחת בשמו בלבד.",
+  "effect": "Tests whether regulation 520 does not allow this application under chapter 7, because the applicant was under 18 on 8 October 1997, the application is not in the applicant's own name only, or the applicant had already filed one.",
+  "limits": "All facts concern one person and one application. applicationUnderPart6Chapter7: it is a request under regulation 519 for a taxi operating licence from the 1997 quota, including its share for נכים; the separate applications of chapter 8 are outside this rule. applicantFullYearsOfAgeOn8Oct1997 counts completed years on המועד הקובע (8 October 1997), not on the filing day; how age is counted is not decided. earlierApplicationsByApplicant counts applications the same person filed under this chapter before this one; what a later filing does to the first is not decided. The filing window of regulation 519, the manner of filing in regulation 521, licensing conditions and the committee's decision are not tested. The window closed in 1997. A false result does not show that the application may be filed or will be considered.",
+  "facts": {
+    "applicationUnderPart6Chapter7": "Bool",
+    "applicantFullYearsOfAgeOn8Oct1997": "Nat",
+    "applicationInApplicantsOwnNameOnly": "Bool",
+    "earlierApplicationsByApplicant": "Nat"
+  },
+  "when": "applicationUnderPart6Chapter7 and (applicantFullYearsOfAgeOn8Oct1997 < 18 or not applicationInApplicantsOwnNameOnly or earlierApplicationsByApplicant > 0)",
+  "requires": "applicationUnderPart6Chapter7",
+  "examples": [
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": true,
+        "applicantFullYearsOfAgeOn8Oct1997": 30,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": true,
+        "applicantFullYearsOfAgeOn8Oct1997": 18,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": true,
+        "applicantFullYearsOfAgeOn8Oct1997": 17,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": true,
+        "applicantFullYearsOfAgeOn8Oct1997": 30,
+        "applicationInApplicantsOwnNameOnly": false,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": true,
+        "applicantFullYearsOfAgeOn8Oct1997": 30,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": true,
+        "applicantFullYearsOfAgeOn8Oct1997": 30,
+        "applicationInApplicantsOwnNameOnly": false,
+        "earlierApplicationsByApplicant": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": false,
+        "applicantFullYearsOfAgeOn8Oct1997": 17,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": false,
+        "applicantFullYearsOfAgeOn8Oct1997": 30,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPart6Chapter7": false,
+        "applicantFullYearsOfAgeOn8Oct1997": 30,
+        "applicationInApplicantsOwnNameOnly": false,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    }
+  ]
+}
