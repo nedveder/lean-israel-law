@@ -1,0 +1,217 @@
+{
+  "source": "R3102746L7791:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ציוד לארגז עזרה ראשונה לכל רכב כאמור [[בתקנה 369א(ב)]] ולכל אוטובוס יכלול הפריטים המפורטים להלן:\n: (1) 1 תחבושת אישית;\n: (2) 2 משולשי בד;\n: (3) 10 אגדים מדבקים;\n: (4) 5 פדים סטריליים שגודל כל אחד מהם 3×3 אינטש;\n: (5) 3 אגדים גליליים שגודל כל אחד מהם 3×3 אינטש;\n: (6) 2 סיכות בטחון;\n: (7) 1 זוג מספריים.",
+  "effect": "Tests whether the first-aid equipment of a bus, or of a vehicle listed in regulation 369א(ב), holds fewer pieces than Seventh Schedule item א lists for at least one of its seven items.",
+  "limits": "All facts describe one vehicle and its first-aid equipment at the same check; each number is a count of pieces (scissors: pairs). The listed vehicles are a טיולית, desert vehicle, tour vehicle, taxi or security vehicle. Pads and roll bandages are counted only in the 3×3 inch size written; whether another size would do is left open. Extra pieces do not matter. Whether the regulation 1 definition of רכב ביטחון, tied to flashing light and siren, governs רכב בטחון in regulation 369א(ב) is not decided. The release fact means an exemption under regulation 269(א) or the security service and Mossad exclusion in regulation 32(ד); both reach Part D, so they do not release a bus from this list under regulation 408, and other exemptions are not modelled. Regulation 369א(ב) requires the equipment at all times, while regulation 408(א) speaks of a bus carrying passengers; the rule compares contents only and does not decide that a duty was engaged or breached, or by whom. A false result does not show compliance: condition, placing, the list sheet and items ב and ג are not tested.",
+  "facts": {
+    "vehicleIsBus": "Bool",
+    "vehicleListedIn369aB": "Bool",
+    "releasedFromRegulation369a": "Bool",
+    "personalBandages": "Nat",
+    "triangularCloths": "Nat",
+    "adhesiveDressings": "Nat",
+    "sterilePads3x3": "Nat",
+    "rollBandages3x3": "Nat",
+    "safetyPins": "Nat",
+    "scissorPairs": "Nat"
+  },
+  "when": "(vehicleIsBus or (vehicleListedIn369aB and not releasedFromRegulation369a)) and (personalBandages < 1 or triangularCloths < 2 or adhesiveDressings < 10 or sterilePads3x3 < 5 or rollBandages3x3 < 3 or safetyPins < 2 or scissorPairs < 1)",
+  "requires": "vehicleIsBus or vehicleListedIn369aB",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": true,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBus": true,
+        "vehicleListedIn369aB": false,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": true,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 0,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": true,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 1,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": true,
+        "vehicleListedIn369aB": false,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 9,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": true,
+        "vehicleListedIn369aB": false,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 4,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": true,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 2,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": true,
+        "vehicleListedIn369aB": false,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 1,
+        "scissorPairs": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": true,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": false,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 0,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": true,
+        "releasedFromRegulation369a": true,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 4,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBus": true,
+        "vehicleListedIn369aB": false,
+        "releasedFromRegulation369a": true,
+        "personalBandages": 1,
+        "triangularCloths": 2,
+        "adhesiveDressings": 10,
+        "sterilePads3x3": 4,
+        "rollBandages3x3": 3,
+        "safetyPins": 2,
+        "scissorPairs": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBus": false,
+        "vehicleListedIn369aB": true,
+        "releasedFromRegulation369a": false,
+        "personalBandages": 2,
+        "triangularCloths": 2,
+        "adhesiveDressings": 12,
+        "sterilePads3x3": 5,
+        "rollBandages3x3": 3,
+        "safetyPins": 4,
+        "scissorPairs": 1
+      },
+      "supports": false
+    }
+  ]
+}
