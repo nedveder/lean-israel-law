@@ -1,0 +1,313 @@
+{
+  "source": "R3098664L181:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "ליתן צו מניעה או צו עשה, אם ראה שהענקת פיצויים בלבד לא תהא צודקת; בבואו ליתן צו לפי פסקה זו, יביא בית הדין בחשבון, בין היתר, את השפעת הצו על יחסי העבודה במקום העבודה ואת האפשרות שעובד אחר ייפגע; הוראות פסקה זו כוחן יפה על אף האמור [[בסעיף 3(2) לחוק החוזים (תרופות בשל הפרת חוזה), התשל\"א-1970]].",
+  "effect": "Tests whether the labour court may grant a preventive or mandatory order under section 14(2) in a civil proceeding over a breach of Chapter D, on a claim brought in time. The court must have found that compensation alone would not be just and must have weighed both matters the paragraph names.",
+  "limits": "All facts concern one claim against one defendant over one breach. wordingGoverns: this wording of section 14, and the provisions section 13(a) imports from the Equal Employment Opportunities Law, including its five-year and three-year periods, govern this claim; later amendments' commencement and transition are not in the source. labourCourt: the claim is heard by the labour court, which has exclusive jurisdiction. civilProceeding: the proceeding is civil, not criminal. breachFound: the court found that the defendant breached a provision of Chapter D, after any defence such as section 8(c). employeeCount: the number of persons the employer concerned employs, counting manpower contractor workers, assumed counted on the day of the breach; an employer of fewer than six is excluded (imported section 21(c)). forEmployersBusiness: the employment, or the job sought, is for the employer's business or occupation (imported section 21(b)). jobSeekerClaim: the claim is that of a job seeker, for which the period is three years; otherwise it is five (imported section 14). daysToFiling: days from the day the cause of action arose, not counting that day, to the day the claim was filed. lastDayToFile: the last day on which this claim could still be filed, counted the same way, after applying any rule that moves or suspends the period; an input below 1826, or below 1095 for a job seeker, is treated as inconsistent and gives false. The rule treats a late claim as one the court does not entertain and does not decide whether the defendant must raise the delay. moneyAloneUnjust: the court saw that awarding compensation alone would not be just. weighedLabourRelations and weighedHarmToOther: in deciding on the order the court took into account its effect on labour relations at the workplace and the possibility that another employee would be harmed; it may weigh other matters too. The paragraph applies despite section 3(2) of the Contracts (Remedies for Breach of Contract) Law, so an order is not ruled out here because it compels personal work or service. Not tested: compensation under paragraph (1), standing under section 12, interim orders and the terms of the order. A true result does not mean the court must grant it.",
+  "facts": {
+    "wordingGoverns": "Bool",
+    "labourCourt": "Bool",
+    "civilProceeding": "Bool",
+    "breachFound": "Bool",
+    "employeeCount": "Nat",
+    "forEmployersBusiness": "Bool",
+    "jobSeekerClaim": "Bool",
+    "daysToFiling": "Nat",
+    "lastDayToFile": "Nat",
+    "moneyAloneUnjust": "Bool",
+    "weighedLabourRelations": "Bool",
+    "weighedHarmToOther": "Bool"
+  },
+  "when": "wordingGoverns and labourCourt and civilProceeding and breachFound and employeeCount >= 6 and forEmployersBusiness and ((not jobSeekerClaim and lastDayToFile >= 1826) or (jobSeekerClaim and lastDayToFile >= 1095)) and daysToFiling <= lastDayToFile and moneyAloneUnjust and weighedLabourRelations and weighedHarmToOther",
+  "requires": "labourCourt and moneyAloneUnjust and daysToFiling <= lastDayToFile",
+  "examples": [
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1827,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1828,
+        "lastDayToFile": 1828,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1000,
+        "lastDayToFile": 1825,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": true,
+        "daysToFiling": 1095,
+        "lastDayToFile": 1095,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": true,
+        "daysToFiling": 1096,
+        "lastDayToFile": 1095,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": true,
+        "daysToFiling": 500,
+        "lastDayToFile": 1094,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 500,
+        "lastDayToFile": 1095,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": false,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": false,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": false,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 5,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": false,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": false,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": false,
+        "weighedHarmToOther": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "labourCourt": true,
+        "civilProceeding": true,
+        "breachFound": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "jobSeekerClaim": false,
+        "daysToFiling": 1826,
+        "lastDayToFile": 1826,
+        "moneyAloneUnjust": true,
+        "weighedLabourRelations": true,
+        "weighedHarmToOther": false
+      },
+      "supports": false
+    }
+  ]
+}
