@@ -1,0 +1,232 @@
+{
+  "source": "R3098664L1078:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הסכומים הנקובים [[בסעיפים 19סט(ג)]] [[ו-19ע(ג)(2)]] יעודכנו ב-15 ביולי בכל שנה בהתאם לשיעור עליית מדד מחירי הדירות שמפרסמת הלשכה המרכזית לסטטיסטיקה הידוע ביום העדכון לעומת המדד כאמור הידוע בעבור החודשים אפריל מאי 2018.",
+  "effect": "Tests whether an update of a shekel amount stated in section 19סט(ג) or 19ע(ג)(2) is made as section 19עד(א)(1) prescribes: on 15 July, by the rate of rise of the Central Bureau of Statistics apartment price index known that day over that index for April-May 2018.",
+  "limits": "All facts concern one amount and one update of it. wordingInForce: this wording of section 19עד was in force on the day of the update; the chapter was added by a תשע\"ח amendment whose commencement is not in the source file, so this is supplied. amountStatedInSection19samechGimelOr19ayinGimel2: the amount is the housing loan ceiling stated in section 19סט(ג) or the life insurance ceiling stated in section 19ע(ג)(2). updateMonth (1-12) and updateDayOfMonth (1-31): the calendar day as of which the update is made, in any year the wording is in force. No shift for a 15 July that falls on a rest day is modelled, and an update made on another day is not claimed, although the editorial note beside these amounts dates the current figures from 16 July 2024; a reviewer should check this. currentFigureIsKnownOnUpdateDay: the newer index figure is the one known on the day of the update. comparisonFigureIsForAprilMay2018: the older figure is the one known for the months April and May 2018. currentIndexHundredths and aprilMay2018IndexHundredths: those two figures in hundredths of an index point, both on the same index base. statedAmountRaisedByThatRiseRate: the amount as stated in the Act, not an earlier year's updated figure, was raised by the proportion by which the newer figure exceeds the older one; applying it to the stated amount follows from the fixed 2018 comparison and is a reading made here. The arithmetic and any rounding are not checked. If the index did not rise, the rule claims nothing; whether an amount then goes down or stays is not decided. The fifth schedule amounts follow a different index and comparison in subsection (א)(2) and are not covered. Publication by the Accountant General under subsection (ב) is not tested. A false result only means this rule does not establish compliance.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "amountStatedInSection19samechGimelOr19ayinGimel2": "Bool",
+    "updateMonth": "Nat",
+    "updateDayOfMonth": "Nat",
+    "usesCbsApartmentPriceIndex": "Bool",
+    "currentFigureIsKnownOnUpdateDay": "Bool",
+    "comparisonFigureIsForAprilMay2018": "Bool",
+    "currentIndexHundredths": "Nat",
+    "aprilMay2018IndexHundredths": "Nat",
+    "statedAmountRaisedByThatRiseRate": "Bool"
+  },
+  "when": "wordingInForce and amountStatedInSection19samechGimelOr19ayinGimel2 and updateMonth == 7 and updateDayOfMonth == 15 and usesCbsApartmentPriceIndex and currentFigureIsKnownOnUpdateDay and comparisonFigureIsForAprilMay2018 and currentIndexHundredths > aprilMay2018IndexHundredths and statedAmountRaisedByThatRiseRate",
+  "requires": "updateMonth == 7 and updateDayOfMonth == 15 and currentIndexHundredths > aprilMay2018IndexHundredths",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 10001,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 10000,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 9999,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 14,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 16,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 6,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 8,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": false,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": false,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": false,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": false,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "amountStatedInSection19samechGimelOr19ayinGimel2": true,
+        "updateMonth": 7,
+        "updateDayOfMonth": 15,
+        "usesCbsApartmentPriceIndex": true,
+        "currentFigureIsKnownOnUpdateDay": true,
+        "comparisonFigureIsForAprilMay2018": true,
+        "currentIndexHundredths": 11500,
+        "aprilMay2018IndexHundredths": 10000,
+        "statedAmountRaisedByThatRiseRate": false
+      },
+      "supports": false
+    }
+  ]
+}
