@@ -1,0 +1,147 @@
+{
+  "source": "R3098664L284:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "חובות החלות לגבי מקום ציבורי, שירות ציבורי ומוצר לפי [[פרק זה]] יחולו בין אם המקום הציבורי, השירות הציבורי או המוצר, הם למטרת רווח ובין שלא למטרת רווח, בין אם נגבה תשלום תמורת הספקת המוצר או מתן השירות הציבורי, הפעלת המקום הציבורי, מתן הכניסה למקום הציבורי או מתן השירות במקום הציבורי ובין שלא נגבה תשלום כאמור.",
+  "effect": "Tests whether section 19ד keeps a Chapter ה'1 duty applying to a particular public place, public service or product although it is not for profit or no payment of the listed kinds is charged.",
+  "limits": "All facts concern one duty, the person bound by it, one public place, public service or product, and one time. subjectIsPublicPlace, subjectIsPublicService and subjectIsProduct say what the duty concerns; the definitions that apply to that duty are used. chapterImposesDuty: a provision of Chapter ה'1 imposes this duty for that subject, leaving aside profit, payment, exemptions and the transport allocation. Section 19ד creates no duty of its own. dutyExempted: an exemption in force releases the bound person from this duty, for example under section 19יג. Turnover or profit rate may still be weighed for an undue burden exemption (section 19יג(א)(2)(ו)), and that is part of this fact. leftToTransportChapter: the duty is about accessibility of a transport service other than vehicle rental, or of a station, port or place under Chapter ה' (schedules 1(16) and 2(7)). subjectIsForProfit: the place, service or product itself is for profit. listedPaymentCharged: payment is charged for supplying the product, giving the public service, operating the public place, granting entry to it or giving a service in it; a payment for anything else does not count. wordingInForce: this wording was in force at that time; the section is tagged 5765 (תשס\"ה) and that amendment's commencement is not in the source. A false result for a subject that is for profit and charged for does not mean the duty falls away: the text covers that case too, but profit and payment raise no question there, so the rule leaves it to the provision that imposes the duty.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "subjectIsPublicPlace": "Bool",
+    "subjectIsPublicService": "Bool",
+    "subjectIsProduct": "Bool",
+    "chapterImposesDuty": "Bool",
+    "dutyExempted": "Bool",
+    "leftToTransportChapter": "Bool",
+    "subjectIsForProfit": "Bool",
+    "listedPaymentCharged": "Bool"
+  },
+  "when": "wordingInForce and (subjectIsPublicPlace or subjectIsPublicService or subjectIsProduct) and chapterImposesDuty and not dutyExempted and not leftToTransportChapter and (not subjectIsForProfit or not listedPaymentCharged)",
+  "requires": "not subjectIsForProfit or not listedPaymentCharged",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": true,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": true,
+        "dutyExempted": false,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": false,
+        "listedPaymentCharged": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": false,
+        "subjectIsPublicService": true,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": true,
+        "dutyExempted": false,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": true,
+        "listedPaymentCharged": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": false,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": true,
+        "chapterImposesDuty": true,
+        "dutyExempted": false,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": false,
+        "listedPaymentCharged": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": true,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": true,
+        "dutyExempted": false,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": true,
+        "listedPaymentCharged": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": false,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": true,
+        "dutyExempted": false,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": false,
+        "listedPaymentCharged": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": true,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": false,
+        "dutyExempted": false,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": false,
+        "listedPaymentCharged": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": true,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": true,
+        "dutyExempted": true,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": false,
+        "listedPaymentCharged": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "subjectIsPublicPlace": true,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": true,
+        "dutyExempted": false,
+        "leftToTransportChapter": true,
+        "subjectIsForProfit": false,
+        "listedPaymentCharged": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "subjectIsPublicPlace": true,
+        "subjectIsPublicService": false,
+        "subjectIsProduct": false,
+        "chapterImposesDuty": true,
+        "dutyExempted": false,
+        "leftToTransportChapter": false,
+        "subjectIsForProfit": false,
+        "listedPaymentCharged": true
+      },
+      "supports": false
+    }
+  ]
+}
