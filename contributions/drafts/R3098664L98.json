@@ -1,0 +1,292 @@
+{
+  "source": "R3098664L98:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "בלי לגרוע מהוראות [[סעיף 9]], לא יראו ייצוג הולם אצל מעסיק ציבורי גדול, אלא אם כן 5% לפחות מקרב עובדיו הם עובדים עם מוגבלות משמעותית; במניין העובדים לפי סעיף קטן זה לא יובאו בחשבון עובדים של קבלן כוח אדם או קבלן שירות המועסקים אצל המעסיק הציבורי הגדול.",
+  "effect": "Tests whether section 9ב(ב) bars regarding representation at a given large public employer as adequate because employees with significant disability are less than 5% of its counted employees.",
+  "limits": "All counts are persons at one employer on the same day, the day for which adequacy is assessed; section 9ב names no counting day. workers: everyone working at the employer, its own employees together with manpower-contractor and service-contractor workers employed there. contractorWorkers: those contractor workers; whether one has since become the employer's own employee under another law is an external judgment. leftOutEmployees: the employer's own employees who are not counted, being police officers, prison guards or staff in operational roles under section 9ה(א)(1), or holders of roles left out by an order under section 9ו(ב). significantCounted: employees with significant disability among the remaining, counted employees, under part A of the fourth schedule and, for the police and prison service, also part B. publicBody: a public body as defined in section 5. excludedMinistry: a government ministry, or a support unit of one, to which section 15א of the Civil Service (Appointments) Law applies. governmentCompany: a government company or government subsidiary. namedInSection9He: the Israel Police, the Prison Service or Magen David Adom. The rule requires at least 100 own employees, including left-out ones, so it claims nothing where 100 is reached only by counting contractor workers (an open reading). It applies the same floor to the three named bodies, although section 9ה(א) may apply section 9ב to them regardless of size. concernsIdfSoldiers: the question is about soldiers serving in the army, for whom section 9ה(ב) changes the count and the definitions; the rule claims nothing then. currentWordingInForce: this wording was in force on that day; the commencement of the amendments is not in the source. A false result does not mean that representation is adequate: reaching 5% is necessary, not sufficient, and section 9 still applies.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "concernsIdfSoldiers": "Bool",
+    "publicBody": "Bool",
+    "excludedMinistry": "Bool",
+    "governmentCompany": "Bool",
+    "namedInSection9He": "Bool",
+    "workers": "Nat",
+    "contractorWorkers": "Nat",
+    "leftOutEmployees": "Nat",
+    "significantCounted": "Nat"
+  },
+  "when": "currentWordingInForce and not concernsIdfSoldiers and ((publicBody and not excludedMinistry) or governmentCompany or namedInSection9He) and workers >= contractorWorkers + 100 and significantCounted * 20 + contractorWorkers + leftOutEmployees < workers",
+  "requires": "workers >= contractorWorkers + 100 and significantCounted * 20 < workers",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 51
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1100,
+        "contractorWorkers": 100,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1100,
+        "contractorWorkers": 100,
+        "leftOutEmployees": 0,
+        "significantCounted": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 200,
+        "significantCounted": 39
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 200,
+        "significantCounted": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 100,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 99,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 121,
+        "contractorWorkers": 21,
+        "leftOutEmployees": 0,
+        "significantCounted": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 120,
+        "contractorWorkers": 21,
+        "leftOutEmployees": 0,
+        "significantCounted": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": true,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": false,
+        "excludedMinistry": false,
+        "governmentCompany": true,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": true,
+        "governmentCompany": false,
+        "namedInSection9He": true,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": false,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": true,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": false,
+        "publicBody": false,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsIdfSoldiers": true,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "concernsIdfSoldiers": false,
+        "publicBody": true,
+        "excludedMinistry": false,
+        "governmentCompany": false,
+        "namedInSection9He": false,
+        "workers": 1000,
+        "contractorWorkers": 0,
+        "leftOutEmployees": 0,
+        "significantCounted": 49
+      },
+      "supports": false
+    }
+  ]
+}
