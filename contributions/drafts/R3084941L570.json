@@ -1,0 +1,262 @@
+{
+  "source": "R3084941L570:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ": (ב) רשות כאמור תספק, יחד עם הטפסים המסופקים לציבור כגון אישור על פתיחת תיק או טופס הזמנה לדיון, מסמך שיפורטו בו אלה:\n:: (1) זכותם של אנשים עם מוגבלות להגיש בקשה להתאמות נגישות, ואופן הגשת בקשה כאמור;\n:: (2) פירוט התאמות הנגישות שאותן ניתן לקבל;\n:: (3) הסבר לגבי התנהלות הדיון, וההחלטה אשר תתקבל בסופו;\n:: (4) זכותו של בעל הדין להיות מלווה באדם מטעמו או זכותו להיות מיוצג על ידי נציגו על פי דין, אם קיימת, ולפי העניין;\n:: (5) זכותו של עותר להגיש ערר על ההחלטה שהתקבלה בדיון, אם התקבלה.",
+  "effect": "Tests whether the document that a reg 50 authority gives out with a public form states every matter listed in reg 50(b), including rights of accompaniment, representation and appeal where they exist.",
+  "limits": "All facts concern one authority, one public form and the one document given with it. givenByReg50AuthorityWithPublicForm: the document is given together with a form provided to the public, by an authority listed in part 2 of the second schedule that has power by law to determine a person's disability or entitlement to welfare, health or rehabilitation services. handedDay and commencementDay are dates as YYYYMMDD; handedDay is the day the form and document were given out. commencementDay is the day under reg 108, six months after publication on 18 February 2013; the text states no date, and 18 August 2013 is computed and used only as a floor. statesRequestRightAndHow covers both the right to ask for adjustments and how to ask (item (1)); explainsHearingAndDecision covers both the conduct of the hearing and the decision to be given at its end (item (3)). The three RightExists facts say whether, for the proceeding the form concerns, the party has a right to be accompanied by a person on their behalf, a right to be represented under law, and the petitioner a right to appeal the decision. Item (4) is read as requiring each of accompaniment and representation that exists. Item (5) ends 'אם התקבלה', which may mean only once a decision was given; the rule asks for the appeal right whenever it exists, which satisfies either reading. A false result on item (4) or (5) alone therefore does not establish a breach. Accuracy and clarity of the wording are outside judgments. An adapted form of the document on request (reg 50(c)), regs 50(a), 29 and 34, the chapter ח' timetable and exemptions are not tested. A false result does not by itself establish a breach.",
+  "facts": {
+    "givenByReg50AuthorityWithPublicForm": "Bool",
+    "commencementDay": "Nat",
+    "handedDay": "Nat",
+    "statesRequestRightAndHow": "Bool",
+    "listsAvailableAdjustments": "Bool",
+    "explainsHearingAndDecision": "Bool",
+    "accompanimentRightExists": "Bool",
+    "statesAccompanimentRight": "Bool",
+    "representationRightExists": "Bool",
+    "statesRepresentationRight": "Bool",
+    "appealRightExists": "Bool",
+    "statesAppealRight": "Bool"
+  },
+  "when": "givenByReg50AuthorityWithPublicForm and commencementDay >= 20130818 and handedDay >= commencementDay and statesRequestRightAndHow and listsAvailableAdjustments and explainsHearingAndDecision and (not accompanimentRightExists or statesAccompanimentRight) and (not representationRightExists or statesRepresentationRight) and (not appealRightExists or statesAppealRight)",
+  "requires": "givenByReg50AuthorityWithPublicForm and statesRequestRightAndHow and listsAvailableAdjustments and explainsHearingAndDecision",
+  "examples": [
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": false,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": false,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": false,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": false,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": false,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": false,
+        "statesAccompanimentRight": false,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": false,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": false,
+        "statesRepresentationRight": false,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": false,
+        "statesAppealRight": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20130818,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130818,
+        "handedDay": 20130817,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "givenByReg50AuthorityWithPublicForm": true,
+        "commencementDay": 20130817,
+        "handedDay": 20160301,
+        "statesRequestRightAndHow": true,
+        "listsAvailableAdjustments": true,
+        "explainsHearingAndDecision": true,
+        "accompanimentRightExists": true,
+        "statesAccompanimentRight": true,
+        "representationRightExists": true,
+        "statesRepresentationRight": true,
+        "appealRightExists": true,
+        "statesAppealRight": true
+      },
+      "supports": false
+    }
+  ]
+}
