@@ -1,0 +1,95 @@
+{
+  "source": "R3082725L871:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "רשות מקומית החולקת על שומת מקרקעין שנקבעה לפי סעיף קטן (א), רשאית לפנות לוועדת ההשגות",
+  "effect": "Tests whether §46טז6(ב) lets a local authority turn to the Objections Committee set up under section 9A of the Land Ordinance because it disputes the appraisal of its rights in local-railway land that it was decided to acquire.",
+  "limits": "All facts concern one appraisal and one approach to the committee. appraisalValuesRightsDecidedToBeAcquired: the appraisal values rights in local-railway land owned by a local authority that it was decided to acquire under Subchapter 7A, for paying that authority compensation (§46טז6(א)). An appraisal only of limitations imposed on rights is left open. determinedByChiefAppraiserOrOnHisBehalf: the chief government appraiser, or a person acting for that appraiser, determined it. objectorIsThatLocalAuthority: the one turning to the committee is the local authority whose rights were valued; this subsection gives no route to the applicant or other holders. authorityDisputesAppraisal: that authority disputes this appraisal. objectionDay is the day it turns to the committee, and lastObjectionDay is the last day on which the Land Ordinance provisions applied by §46טז6(ב) allow that, including any move or extension. Both are whole calendar days numbered from one day zero. That period is not in this source and is determined outside this rule; if none applies, enter objectionDay as lastObjectionDay. Form and other procedure, the merits, delivery of copies of the appraisal and the appeal under §46טז6(ג) are not tested. There is no commencement input: a decision to acquire under Subchapter 7A cannot precede the amendment that added it. A false result leaves other routes open.",
+  "facts": {
+    "appraisalValuesRightsDecidedToBeAcquired": "Bool",
+    "determinedByChiefAppraiserOrOnHisBehalf": "Bool",
+    "objectorIsThatLocalAuthority": "Bool",
+    "authorityDisputesAppraisal": "Bool",
+    "objectionDay": "Nat",
+    "lastObjectionDay": "Nat"
+  },
+  "when": "appraisalValuesRightsDecidedToBeAcquired and determinedByChiefAppraiserOrOnHisBehalf and objectorIsThatLocalAuthority and authorityDisputesAppraisal and objectionDay <= lastObjectionDay",
+  "requires": "objectorIsThatLocalAuthority and authorityDisputesAppraisal",
+  "examples": [
+    {
+      "input": {
+        "appraisalValuesRightsDecidedToBeAcquired": true,
+        "determinedByChiefAppraiserOrOnHisBehalf": true,
+        "objectorIsThatLocalAuthority": true,
+        "authorityDisputesAppraisal": true,
+        "objectionDay": 10,
+        "lastObjectionDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appraisalValuesRightsDecidedToBeAcquired": true,
+        "determinedByChiefAppraiserOrOnHisBehalf": true,
+        "objectorIsThatLocalAuthority": true,
+        "authorityDisputesAppraisal": true,
+        "objectionDay": 40,
+        "lastObjectionDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appraisalValuesRightsDecidedToBeAcquired": true,
+        "determinedByChiefAppraiserOrOnHisBehalf": true,
+        "objectorIsThatLocalAuthority": true,
+        "authorityDisputesAppraisal": true,
+        "objectionDay": 41,
+        "lastObjectionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraisalValuesRightsDecidedToBeAcquired": false,
+        "determinedByChiefAppraiserOrOnHisBehalf": true,
+        "objectorIsThatLocalAuthority": true,
+        "authorityDisputesAppraisal": true,
+        "objectionDay": 10,
+        "lastObjectionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraisalValuesRightsDecidedToBeAcquired": true,
+        "determinedByChiefAppraiserOrOnHisBehalf": false,
+        "objectorIsThatLocalAuthority": true,
+        "authorityDisputesAppraisal": true,
+        "objectionDay": 10,
+        "lastObjectionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraisalValuesRightsDecidedToBeAcquired": true,
+        "determinedByChiefAppraiserOrOnHisBehalf": true,
+        "objectorIsThatLocalAuthority": false,
+        "authorityDisputesAppraisal": true,
+        "objectionDay": 10,
+        "lastObjectionDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appraisalValuesRightsDecidedToBeAcquired": true,
+        "determinedByChiefAppraiserOrOnHisBehalf": true,
+        "objectorIsThatLocalAuthority": true,
+        "authorityDisputesAppraisal": false,
+        "objectionDay": 10,
+        "lastObjectionDay": 40
+      },
+      "supports": false
+    }
+  ]
+}
