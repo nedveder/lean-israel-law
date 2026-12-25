@@ -1,0 +1,330 @@
+{
+  "source": "R3102746L5594:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הוחלף צמיג מהצמיגים שעל גלגלי הסרן המחובר למונה בצמיג מסוג, בגודל, מתוצרת או בעל מספר רבדים אחר, או בצמיג שחודש, או הוחלף חלק או אבזר בתיבת ההילוכים או בסרן האחורי, בחלקים או באבזרים בגודל או מידה אחרים, חייבים בעל המונית והנהג, תוך ארבעים ושמונה שעות מזמן ההחלפה, להבטיח את כיוונון המונה על ידי נותן שירות מוסמך, לשם התאמתו לגודל הצמיגים, החלקים או האבזרים שהוחלפו.",
+  "effect": "Tests whether this person, as the taxi's owner or driver, has let the 48-hour period of regulation 513(א) end without the meter being calibrated by an authorised service provider after a listed tyre, gearbox or rear-axle replacement. The end of the period, after leaving out rest days and holidays, is supplied as an input.",
+  "limits": "All facts concern one person, one taxi and one replacement. All three numbers are minutes of clock time counted from the moment of replacement. deadlineMinutes: when 48 hours have run, not counting rest days and holidays fixed by law (513(ב)); it is at least 2880 and is worked out outside, including how part of a rest day counts. observationMinutes: the moment examined, which must be after that end. calibrationMinutes: when the calibration was done; it matters only if calibratedByAuthorisedProvider, which means such a provider calibrated this meter after the replacement to suit what was replaced. taxiHasMeter: this taxi has a meter to calibrate. replacedMeterAxleTyre: a tyre on a wheel of the axle connected to the meter was replaced. replacedGearboxOrRearAxlePart: a part or accessory in this taxi's gearbox or rear axle was replaced. newTyreDiffers: the new tyre is of another type, size, make or number of plies; any retreaded tyre also counts. newPartDiffersInSizeOrMeasure: the part or accessory put into the gearbox or rear axle differs in size or measure. isTaxiOwner is as defined in regulation 485; which drivers count where a taxi has several is judged outside. The duty to ensure calibration is read as a duty of result; no defence is modelled. Regulation 589(1) names regulations 504 to 514 for a later start by notice; this appears to use the numbering from before Part ו was replaced, which is not verified, and the present text is read as in force. Recording the change (513(ג)) and penalties are not tested. A false result does not show compliance, for instance while the period is still running.",
+  "facts": {
+    "isTaxiOwner": "Bool",
+    "isTaxiDriver": "Bool",
+    "taxiHasMeter": "Bool",
+    "replacedMeterAxleTyre": "Bool",
+    "newTyreDiffers": "Bool",
+    "newTyreRetreaded": "Bool",
+    "replacedGearboxOrRearAxlePart": "Bool",
+    "newPartDiffersInSizeOrMeasure": "Bool",
+    "deadlineMinutes": "Nat",
+    "observationMinutes": "Nat",
+    "calibratedByAuthorisedProvider": "Bool",
+    "calibrationMinutes": "Nat"
+  },
+  "when": "(isTaxiOwner or isTaxiDriver) and taxiHasMeter and (replacedMeterAxleTyre and (newTyreDiffers or newTyreRetreaded) or replacedGearboxOrRearAxlePart and newPartDiffersInSizeOrMeasure) and deadlineMinutes >= 2880 and observationMinutes > deadlineMinutes and not (calibratedByAuthorisedProvider and calibrationMinutes <= deadlineMinutes)",
+  "requires": "deadlineMinutes >= 2880 and observationMinutes > deadlineMinutes",
+  "examples": [
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 2880,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 2881,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": true,
+        "calibrationMinutes": 2880
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": true,
+        "calibrationMinutes": 2881
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": false,
+        "isTaxiDriver": true,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": false,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": false,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": false,
+        "newTyreRetreaded": true,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": false,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": false,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": true,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": false,
+        "newTyreDiffers": false,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": true,
+        "newPartDiffersInSizeOrMeasure": true,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": false,
+        "newTyreDiffers": false,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": true,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": false,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": true,
+        "deadlineMinutes": 2880,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 4320,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 4320,
+        "observationMinutes": 5000,
+        "calibratedByAuthorisedProvider": true,
+        "calibrationMinutes": 4000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "isTaxiDriver": false,
+        "taxiHasMeter": true,
+        "replacedMeterAxleTyre": true,
+        "newTyreDiffers": true,
+        "newTyreRetreaded": false,
+        "replacedGearboxOrRearAxlePart": false,
+        "newPartDiffersInSizeOrMeasure": false,
+        "deadlineMinutes": 2879,
+        "observationMinutes": 3000,
+        "calibratedByAuthorisedProvider": false,
+        "calibrationMinutes": 0
+      },
+      "supports": false
+    }
+  ]
+}
