@@ -1,0 +1,217 @@
+{
+  "source": "R3098664L1208:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא טען המפר את טענותיו לפי הוראות [[סעיף 26ט]] בתוך התקופה האמורה [[באותו סעיף]], יראו את ההודעה על כוונת חיוב, בתום אותה תקופה, כדרישת תשלום שנמסרה למפר במועד האמור.",
+  "effect": "If a violator who received a notice of intent to impose a financial sanction did not submit arguments under section 26ט within the period set there, then once that period has ended the notice is deemed a payment demand delivered to the violator at its end (section 26י(ד)).",
+  "limits": "Models only the deemed payment demand of 26י(ד), not the Supervisor's decision after arguments (26י(א)-(ג)), the amount or payment. All facts concern one violator, one section 26ח notice and the breach it names. noticeDelivered means that notice was delivered to this violator; its validity, delivery method and contents (26ח(ב)) are not checked. argumentsSubmitted means the violator submitted arguments meeting section 26ט: in writing, before the Supervisor, about the intent to impose a sanction, its amount, or an exemption from a particular accessibility adjustment. Days are counted from the delivery of the notice, which is day 0 (Interpretation Law section 10(א), staged in sources/2934042.txt). filedDay is the day the arguments were submitted and is ignored when none were (enter 0). askedDay is the day on which the question is asked; the period has ended only when it is after lastDay. lastDay is the effective last day of the 26ט period, supplied by the reader: 30, or later if day 30 is a rest or holiday day (Interpretation Law section 10(ג)) or the Supervisor extended the period for special reasons that were recorded. Values below 30 are rejected; the calendar and the extension are not checked. The rule claims nothing when an indictment was filed for the breach (26כט(ג)), a sanction under another law was already imposed for the same act (26כו), an undertaking was filed and a deposit made so that no sanction is imposed (26כג(א)), or a warning had to be given instead of a notice (26יח(א)(2) or (3), the latter limited to tiny and small obligors in the four years from 10.8.2023); the reader judges whether one applies. The text does not say what late arguments do to the deemed demand; a late-submission example asserts only that the deeming arose. Under 26יג(א) the amount for such a violator is the updated amount on the day the notice was delivered; this is not tested.",
+  "facts": {
+    "noticeDelivered": "Bool",
+    "argumentsSubmitted": "Bool",
+    "filedDay": "Nat",
+    "lastDay": "Nat",
+    "askedDay": "Nat",
+    "indictmentFiledForBreach": "Bool",
+    "otherLawSanctionImposedForSameAct": "Bool",
+    "undertakingAndDepositForBreach": "Bool",
+    "warningWasMandatory": "Bool"
+  },
+  "when": "noticeDelivered and lastDay >= 30 and askedDay > lastDay and not (argumentsSubmitted and filedDay <= lastDay) and not indictmentFiledForBreach and not otherLawSanctionImposedForSameAct and not undertakingAndDepositForBreach and not warningWasMandatory",
+  "requires": "askedDay > lastDay and not (argumentsSubmitted and filedDay <= lastDay)",
+  "examples": [
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 31,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 30,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": true,
+        "filedDay": 30,
+        "lastDay": 30,
+        "askedDay": 40,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": true,
+        "filedDay": 31,
+        "lastDay": 30,
+        "askedDay": 40,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": true,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 31,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 32,
+        "askedDay": 32,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 32,
+        "askedDay": 33,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": true,
+        "filedDay": 40,
+        "lastDay": 45,
+        "askedDay": 50,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 29,
+        "askedDay": 40,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": false,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 31,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 31,
+        "indictmentFiledForBreach": true,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 31,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": true,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 31,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": true,
+        "warningWasMandatory": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeDelivered": true,
+        "argumentsSubmitted": false,
+        "filedDay": 0,
+        "lastDay": 30,
+        "askedDay": 31,
+        "indictmentFiledForBreach": false,
+        "otherLawSanctionImposedForSameAct": false,
+        "undertakingAndDepositForBreach": false,
+        "warningWasMandatory": true
+      },
+      "supports": false
+    }
+  ]
+}
