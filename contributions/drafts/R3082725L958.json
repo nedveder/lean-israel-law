@@ -1,0 +1,117 @@
+{
+  "source": "R3082725L958:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "\"אירוע בטיחותי עם נפגעים\" - תאונה עם נפגעים, וכן תקרית או תקרית חמורה שבה נהרג או נפגע אדם;",
+  "effect": "Tests whether an event is a \"safety event with casualties\" for the local-railway safety-event subchapter: an accident with casualties (a person killed or seriously injured), or an incident, including a serious incident, in which a person was killed or injured.",
+  "limits": "Only this one definition of §46כט is modelled. All inputs concern the same event. Whether it is connected with operating a local railway, whether it affected or could have affected the safety of that operation, and whether an injury was serious are judgments supplied from outside. The seriousness input matters only if a person was injured. A serious incident is a kind of incident, so it has no separate input. Assumed reading: \"seriously\" qualifies injury, not death, and the incident branch accepts an injury of any severity. Chapter 3A applies this subchapter to the national railway with changes; that application is not covered. The commencement of Amendment 6 (2011), which the section heading cites, was postponed by order, and the effective date is not determined here. A false result only means this definition as modelled does not classify the event.",
+  "facts": {
+    "eventConnectedToLocalRailOperation": "Bool",
+    "aPersonWasKilledInEvent": "Bool",
+    "aPersonWasInjuredInEvent": "Bool",
+    "anInjuryInEventWasSerious": "Bool",
+    "eventAffectedOrCouldHaveAffectedRailSafety": "Bool"
+  },
+  "when": "eventConnectedToLocalRailOperation and (aPersonWasKilledInEvent or (aPersonWasInjuredInEvent and (anInjuryInEventWasSerious or eventAffectedOrCouldHaveAffectedRailSafety)))",
+  "requires": "aPersonWasKilledInEvent or aPersonWasInjuredInEvent",
+  "examples": [
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": true,
+        "aPersonWasInjuredInEvent": false,
+        "anInjuryInEventWasSerious": false,
+        "eventAffectedOrCouldHaveAffectedRailSafety": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": false,
+        "aPersonWasInjuredInEvent": true,
+        "anInjuryInEventWasSerious": true,
+        "eventAffectedOrCouldHaveAffectedRailSafety": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": false,
+        "aPersonWasInjuredInEvent": true,
+        "anInjuryInEventWasSerious": false,
+        "eventAffectedOrCouldHaveAffectedRailSafety": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": false,
+        "aPersonWasInjuredInEvent": true,
+        "anInjuryInEventWasSerious": false,
+        "eventAffectedOrCouldHaveAffectedRailSafety": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": false,
+        "aPersonWasInjuredInEvent": false,
+        "anInjuryInEventWasSerious": false,
+        "eventAffectedOrCouldHaveAffectedRailSafety": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": false,
+        "aPersonWasInjuredInEvent": false,
+        "anInjuryInEventWasSerious": false,
+        "eventAffectedOrCouldHaveAffectedRailSafety": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": false,
+        "aPersonWasInjuredInEvent": false,
+        "anInjuryInEventWasSerious": true,
+        "eventAffectedOrCouldHaveAffectedRailSafety": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": false,
+        "aPersonWasKilledInEvent": true,
+        "aPersonWasInjuredInEvent": false,
+        "anInjuryInEventWasSerious": false,
+        "eventAffectedOrCouldHaveAffectedRailSafety": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": false,
+        "aPersonWasKilledInEvent": false,
+        "aPersonWasInjuredInEvent": true,
+        "anInjuryInEventWasSerious": true,
+        "eventAffectedOrCouldHaveAffectedRailSafety": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventConnectedToLocalRailOperation": true,
+        "aPersonWasKilledInEvent": true,
+        "aPersonWasInjuredInEvent": true,
+        "anInjuryInEventWasSerious": true,
+        "eventAffectedOrCouldHaveAffectedRailSafety": true
+      },
+      "supports": true
+    }
+  ]
+}
