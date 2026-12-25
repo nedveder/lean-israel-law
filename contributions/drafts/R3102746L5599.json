@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L5599:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעל מונית או מי שהמונית בשליטתו יציגו במונית כל הוראות, לוח, תדריך, שכר הסעה או חומר אחר כפי שהורתה הרשות ובמקום שהורתה.",
+  "effect": "Tests whether regulation 514 is not being met for one item that the Authority directed to be displayed in this taxi. It is not met when this person, as owner or as whoever controls the taxi, does not have the item displayed in the taxi as directed and in the place directed.",
+  "limits": "All facts concern one person, one taxi, one item and one moment. The item may be instructions, a board, a briefing sheet, a fare or other material. authorityDirectedDisplay: the Authority, read by regulation 485 as the Supervisor of Traffic or a delegate, has directed that this item be displayed in this taxi, and the direction is in force; its validity and content are judged outside. isTaxiOwner: the taxi operating licence is registered in this person's name (regulation 485). controlsTaxi: the taxi is under this person's control; a driver is covered only if that is so. displayedAsDirected and displayedWhereDirected are true where the direction says nothing on that point. Regulation 589(1) names regulations 504 to 514 for a later start by notice; this appears to use the numbering from before Part ו was replaced, which is not verified, and the present text is read as in force. Other display duties, such as the identification plates of regulation 500, and penalties are not tested. A false result does not show that the taxi meets them.",
+  "facts": {
+    "isTaxiOwner": "Bool",
+    "controlsTaxi": "Bool",
+    "authorityDirectedDisplay": "Bool",
+    "displayedInTaxi": "Bool",
+    "displayedAsDirected": "Bool",
+    "displayedWhereDirected": "Bool"
+  },
+  "when": "(isTaxiOwner or controlsTaxi) and authorityDirectedDisplay and not (displayedInTaxi and displayedAsDirected and displayedWhereDirected)",
+  "requires": "(isTaxiOwner or controlsTaxi) and authorityDirectedDisplay",
+  "examples": [
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "authorityDirectedDisplay": true,
+        "displayedInTaxi": true,
+        "displayedAsDirected": true,
+        "displayedWhereDirected": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "authorityDirectedDisplay": true,
+        "displayedInTaxi": false,
+        "displayedAsDirected": true,
+        "displayedWhereDirected": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "authorityDirectedDisplay": true,
+        "displayedInTaxi": true,
+        "displayedAsDirected": true,
+        "displayedWhereDirected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "authorityDirectedDisplay": true,
+        "displayedInTaxi": true,
+        "displayedAsDirected": false,
+        "displayedWhereDirected": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": false,
+        "controlsTaxi": true,
+        "authorityDirectedDisplay": true,
+        "displayedInTaxi": false,
+        "displayedAsDirected": true,
+        "displayedWhereDirected": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwner": false,
+        "controlsTaxi": false,
+        "authorityDirectedDisplay": true,
+        "displayedInTaxi": false,
+        "displayedAsDirected": true,
+        "displayedWhereDirected": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwner": true,
+        "controlsTaxi": false,
+        "authorityDirectedDisplay": false,
+        "displayedInTaxi": false,
+        "displayedAsDirected": true,
+        "displayedWhereDirected": true
+      },
+      "supports": false
+    }
+  ]
+}
