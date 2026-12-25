@@ -1,0 +1,115 @@
+{
+  "source": "R3102746L7818:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "@ ד. : הציוד המפורט [[פרט ב|בסעיפים ב']] [[פרט ג|ו-ג']] הוא לשימוש רק במקרה של פיגוע או תאונה ואם נעשה בו שימוש כאמור, יושלם מיד לכמות שפורטה כאמור וייסגר שוב באופן הרמטי.",
+  "effect": "Tests whether item D requires supplies from the item B or item C equipment of a tiyulit or a non-private bus, once used in a terrorist attack or an accident, to be replenished immediately to the listed quantity and hermetically sealed again.",
+  "limits": "The vehicle classes summarise items B and C together: a tiyulit, and any bus other than a private bus. The supply input means the used supply belonged to this vehicle's sealed item B or C equipment, not to the item A box. The lifted-duty input means an exemption or disapplication removed this vehicle's duty to carry that equipment; reg 269(a) and reg 32(d) can do that for Part D duties such as reg 369a, and no corresponding power for the reg 408 bus duty was traced. The text gives no period for 'immediately', so timeliness, quantities and whether replenishment actually happened are not tested. Who must replenish is not stated in item D. Use for any other purpose is outside this replenishment rule, and its lawfulness is not decided here. Commencement and transition provisions are not modelled.",
+  "facts": {
+    "vehicleIsTiyulit": "Bool",
+    "vehicleIsBus": "Bool",
+    "busIsPrivate": "Bool",
+    "usedSupplyWasFromItemBOrCEquipment": "Bool",
+    "usedInTerrorAttack": "Bool",
+    "usedInAccident": "Bool",
+    "equipmentDutyLiftedForVehicle": "Bool"
+  },
+  "when": "(vehicleIsTiyulit or (vehicleIsBus and not busIsPrivate)) and usedSupplyWasFromItemBOrCEquipment and (usedInTerrorAttack or usedInAccident) and not equipmentDutyLiftedForVehicle",
+  "requires": "usedSupplyWasFromItemBOrCEquipment and (usedInTerrorAttack or usedInAccident)",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsTiyulit": false,
+        "vehicleIsBus": true,
+        "busIsPrivate": false,
+        "usedSupplyWasFromItemBOrCEquipment": true,
+        "usedInTerrorAttack": true,
+        "usedInAccident": false,
+        "equipmentDutyLiftedForVehicle": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTiyulit": false,
+        "vehicleIsBus": true,
+        "busIsPrivate": false,
+        "usedSupplyWasFromItemBOrCEquipment": true,
+        "usedInTerrorAttack": false,
+        "usedInAccident": true,
+        "equipmentDutyLiftedForVehicle": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTiyulit": true,
+        "vehicleIsBus": false,
+        "busIsPrivate": false,
+        "usedSupplyWasFromItemBOrCEquipment": true,
+        "usedInTerrorAttack": false,
+        "usedInAccident": true,
+        "equipmentDutyLiftedForVehicle": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTiyulit": false,
+        "vehicleIsBus": true,
+        "busIsPrivate": false,
+        "usedSupplyWasFromItemBOrCEquipment": true,
+        "usedInTerrorAttack": false,
+        "usedInAccident": false,
+        "equipmentDutyLiftedForVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTiyulit": false,
+        "vehicleIsBus": true,
+        "busIsPrivate": false,
+        "usedSupplyWasFromItemBOrCEquipment": false,
+        "usedInTerrorAttack": false,
+        "usedInAccident": true,
+        "equipmentDutyLiftedForVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTiyulit": false,
+        "vehicleIsBus": true,
+        "busIsPrivate": true,
+        "usedSupplyWasFromItemBOrCEquipment": true,
+        "usedInTerrorAttack": false,
+        "usedInAccident": true,
+        "equipmentDutyLiftedForVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTiyulit": false,
+        "vehicleIsBus": false,
+        "busIsPrivate": false,
+        "usedSupplyWasFromItemBOrCEquipment": true,
+        "usedInTerrorAttack": false,
+        "usedInAccident": true,
+        "equipmentDutyLiftedForVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTiyulit": true,
+        "vehicleIsBus": false,
+        "busIsPrivate": false,
+        "usedSupplyWasFromItemBOrCEquipment": true,
+        "usedInTerrorAttack": true,
+        "usedInAccident": false,
+        "equipmentDutyLiftedForVehicle": true
+      },
+      "supports": false
+    }
+  ]
+}
