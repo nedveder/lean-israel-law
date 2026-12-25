@@ -1,0 +1,189 @@
+{
+  "source": "R3098664L1261:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "נמסרה למפר התראה מינהלית לפי הוראות [[סימן זה]] והמפר חזר והפר את החובה שבשלה נמסרה לו ההתראה בתוך שנתיים מיום מסירת ההתראה, יראו את ההפרה הנוספת כאמור כהפרה חוזרת לעניין [[סעיף 26יא(ב)]]",
+  "effect": "After an administrative warning, a new breach of the warned duty by the same violator within two years of the warning's delivery is treated as a repeat violation for section 26יא(ב).",
+  "limits": "All facts concern one violator, one warned duty and one new breach. warningDeliveredToViolator: an administrative warning under Chapter 9, Sign B was delivered to this violator for this duty. warnedBreachStopped: the breach named in the warning ended before the new one; a breach that simply went on is the continuing violation of subsection (a), which is not tested. warningDay, newBreachDay and twoYearLastDay are day numbers on one shared count: the day the warning was delivered, the day of the new breach, and the last day of the two calendar years counted from the delivery day, worked out by the caller (leap days included) and at least 730 days after warningDay. A new breach dated on the delivery day itself is not claimed. warningCancelled covers cancellation under section 26יט(ג) or on appeal; treating a cancelled warning as no warning is a reading. A cancellation request or appeal that is still pending is not treated as a cancellation. indictmentForNewBreach reflects section 26כט(ג), which bars Chapter 9 proceedings for a breach charged in an indictment. The notice of intent to charge that the section then requires, its relation to an undertaking notice under section 26כא, the amount added, and repeat violations based on an earlier sanction or conviction (section 26יא(ב)) are not tested. Chapter 9 started on 10.8.2023, as section 26יח(א)(3) records; amendment transition rules are outside this file.",
+  "facts": {
+    "warningDeliveredToViolator": "Bool",
+    "warningCancelled": "Bool",
+    "warnedBreachStopped": "Bool",
+    "sameDutyBreachedAgain": "Bool",
+    "indictmentForNewBreach": "Bool",
+    "warningDay": "Nat",
+    "newBreachDay": "Nat",
+    "twoYearLastDay": "Nat"
+  },
+  "when": "warningDeliveredToViolator and not warningCancelled and warnedBreachStopped and sameDutyBreachedAgain and not indictmentForNewBreach and twoYearLastDay >= warningDay + 730 and newBreachDay > warningDay and newBreachDay <= twoYearLastDay",
+  "requires": "newBreachDay > warningDay and newBreachDay <= twoYearLastDay",
+  "examples": [
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1001,
+        "twoYearLastDay": 1730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1730,
+        "twoYearLastDay": 1730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1731,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1731,
+        "twoYearLastDay": 1731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1000,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 900,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1729
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": false,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": true,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": false,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": false,
+        "indictmentForNewBreach": false,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToViolator": true,
+        "warningCancelled": false,
+        "warnedBreachStopped": true,
+        "sameDutyBreachedAgain": true,
+        "indictmentForNewBreach": true,
+        "warningDay": 1000,
+        "newBreachDay": 1200,
+        "twoYearLastDay": 1730
+      },
+      "supports": false
+    }
+  ]
+}
