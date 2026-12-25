@@ -1,0 +1,187 @@
+{
+  "source": "R3102746L6531:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד בדיקת אב טיפוס של רכב כאמור [[בתקנה 282]] היא:",
+  "effect": "Tests whether an amount is the fee item 21 sets for a prototype test of a vehicle under regulation 282, according to whether the vehicle is private, commercial, a work vehicle or a bus.",
+  "limits": "All facts concern one prototype test and the vehicle model tested. prototypeTestUnderReg282: the charge is for a prototype test of a vehicle as referred to in regulation 282; whether a given inspection or document check is such a test is decided outside. vehicleCategory is a code, not a quantity: 1 is רכב פרטי, 2 רכב מסחרי, 3 רכב עבודה, 4 אוטובוס; any other number means none of these or undecided. The classification is made outside. A bus of any kind that meets the regulation 1 definition of אוטובוס is read as code 4, not as a private vehicle. The definition of רכב פרטי in the international-traffic part, which includes motorcycles, is limited to that part and not applied, so whether a motorcycle is private here is left open; so is whether regulation 14א, on obligations and prohibitions, brings a vehicle noted as רכב משא within רכב מסחרי. Give such cases another number, which claims nothing. chargeDayYmd is the calendar day the fee is charged, as YYYYMMDD. Regulation 15א changes schedule amounts every 1 April; the figures are read under the editor's note that the part is updated to 1.4.2026, not checked against an official notice, so only 20260401 to 20270331 is covered. feeShekels is in whole new shekels and excludes other charges. Fee exemptions under other law are not examined, and a true result does not show that the person must pay. A false result does not show that no fee is owed.",
+  "facts": {
+    "prototypeTestUnderReg282": "Bool",
+    "vehicleCategory": "Nat",
+    "chargeDayYmd": "Nat",
+    "feeShekels": "Nat"
+  },
+  "when": "prototypeTestUnderReg282 and chargeDayYmd >= 20260401 and chargeDayYmd <= 20270331 and ((vehicleCategory == 1 and feeShekels == 274) or (vehicleCategory == 2 and feeShekels == 333) or (vehicleCategory == 3 and feeShekels == 333) or (vehicleCategory == 4 and feeShekels == 583))",
+  "requires": "prototypeTestUnderReg282 and vehicleCategory >= 1 and vehicleCategory <= 4 and feeShekels >= 274 and feeShekels <= 583",
+  "examples": [
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 274
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 2,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 333
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 3,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 333
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 4,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 583
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 333
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 2,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 3,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 583
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 4,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 333
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 0,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 5,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 583
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 273
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 275
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 2,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 334
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 4,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 582
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": false,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20260331,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20260401,
+        "feeShekels": 274
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20270331,
+        "feeShekels": 274
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "prototypeTestUnderReg282": true,
+        "vehicleCategory": 1,
+        "chargeDayYmd": 20270401,
+        "feeShekels": 274
+      },
+      "supports": false
+    }
+  ]
+}
