@@ -1,0 +1,189 @@
+{
+  "source": "R3098664L683:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "תקנות לפי [[סעיפים 19לג1]], [[19לד]] וצו לפי [[סעיף 19לג3]] ייקבעו בהתייעצות עם המרכז לשלטון מקומי, עם הנציבות ועם ארגונים העוסקים בקידום זכויותיהם של אנשים עם מוגבלות, בהתחשב בהוראות התקן הישראלי, לפי הענין, ובהתאם לעקרונות היסוד ולמטרותיו של חוק זה.",
+  "effect": "Tests whether the making of regulations under section 19לג1 or 19לד, or of an order under section 19לג3, met the consultation and consideration requirements of section 19לג4(א).",
+  "limits": "All facts concern one instrument and the process of making it. regulationsForExistingSchools (section 19לג1), regulationsForPupilsAndParents (section 19לד) and phasingOrder (section 19לג3) say which kind of instrument it is. consultedLocalGovernmentCenter and consultedCommission: the Centre for Local Government and the Commission (הנציבות) were consulted in making this instrument. rightsOrganizationsConsulted: number of distinct organizations engaged in advancing the rights of persons with disabilities that were consulted on it. The text says organizations in the plural, so the rule claims compliance only from two; whether one is enough is open. israeliStandardRelevant: an Israeli standard has provisions that bear on this instrument, and consideredStandard: they were taken into account. accordsWithPrinciplesAndPurposes: the instrument accords with the basic principles and purposes of this Law, an external judgment. The quality of a consultation is not tested. Also not tested: committee approval, the Finance Minister's consent under section 19סז, and subsection (ב), which speaks of first regulations under \"subsection (1)\" (apparently meaning subsection (א)) and sets 1 May 2006 for submission and 1 November 2006 for approval. A true result does not show that the instrument is valid, and a false result does not decide that it is void.",
+  "facts": {
+    "regulationsForExistingSchools": "Bool",
+    "regulationsForPupilsAndParents": "Bool",
+    "phasingOrder": "Bool",
+    "consultedLocalGovernmentCenter": "Bool",
+    "consultedCommission": "Bool",
+    "rightsOrganizationsConsulted": "Nat",
+    "israeliStandardRelevant": "Bool",
+    "consideredStandard": "Bool",
+    "accordsWithPrinciplesAndPurposes": "Bool"
+  },
+  "when": "(regulationsForExistingSchools or regulationsForPupilsAndParents or phasingOrder) and consultedLocalGovernmentCenter and consultedCommission and rightsOrganizationsConsulted >= 2 and (not israeliStandardRelevant or consideredStandard) and accordsWithPrinciplesAndPurposes",
+  "requires": "consultedLocalGovernmentCenter and consultedCommission and rightsOrganizationsConsulted >= 2",
+  "examples": [
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": false,
+        "regulationsForPupilsAndParents": true,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": false,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": true,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": false,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": false,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": false,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 1,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 0,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 3,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": false,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": false,
+        "consideredStandard": false,
+        "accordsWithPrinciplesAndPurposes": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsForExistingSchools": true,
+        "regulationsForPupilsAndParents": false,
+        "phasingOrder": false,
+        "consultedLocalGovernmentCenter": true,
+        "consultedCommission": true,
+        "rightsOrganizationsConsulted": 2,
+        "israeliStandardRelevant": true,
+        "consideredStandard": true,
+        "accordsWithPrinciplesAndPurposes": false
+      },
+      "supports": false
+    }
+  ]
+}
