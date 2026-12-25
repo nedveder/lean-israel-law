@@ -1,0 +1,247 @@
+{
+  "source": "R3084941L606:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(ב) לבקשת אדם עם מוגבלות, יספק החייב מושב מותאם.",
+  "effect": "Tests whether a commerce service fell short of regulation 52(b): after the duty was due, an adapted seat was requested for a person with a disability and the liable party did not provide that person an adapted seat.",
+  "limits": "All facts concern one person, one request and one commerce service. commerceService: a commerce service; the regulations do not define the term, so this is a judgment. personHasDisability is about the person the seat is for; proof of disability is not tested (reg 5 bars requiring a certificate unless stated otherwise). personAsked: that person asked for an adapted seat. guardianOrEscortAsked: their guardian or escort asked for it, which under reg 7 counts when the person cannot express their view in any way (personCannotExpressView). seatProvided: the liable party provided that person a seat in answer to the request. adaptedSeat: that seat is an adapted seat as reg 1 defines it, by a section of Israeli Standard 1918 that is not in this text. The text states no time for providing it, so whether a late seat counts is left to the fact finder. The closing words of reg 52(a) on the person's wishes, disability and the circumstances are read as governing 52(a) only. exempt: a full or partial exemption covering this seat, under these regulations or the Law (the Law is not in this text); alternative accessibility under reg 86 is not tested. Days are calendar dates written YYYYMMDD, assumed valid. effectiveLastDay is the last day this liable party had for this adjustment under chapter ח', at least 20140701 (regs 95(a) and 97(a)), later for example for a service opened later (reg 105); where it is earlier than 20140701 the rule claims nothing. requestDay is the day of the request. The ancillary services of reg 52(a), regs 9-34 and interim-period duties are not tested. A false result is not a finding of compliance.",
+  "facts": {
+    "commerceService": "Bool",
+    "personHasDisability": "Bool",
+    "personAsked": "Bool",
+    "guardianOrEscortAsked": "Bool",
+    "personCannotExpressView": "Bool",
+    "exempt": "Bool",
+    "effectiveLastDay": "Nat",
+    "requestDay": "Nat",
+    "seatProvided": "Bool",
+    "adaptedSeat": "Bool"
+  },
+  "when": "commerceService and personHasDisability and (personAsked or (guardianOrEscortAsked and personCannotExpressView)) and not exempt and effectiveLastDay >= 20140701 and requestDay > effectiveLastDay and not (seatProvided and adaptedSeat)",
+  "requires": "personHasDisability and requestDay > 20140701",
+  "examples": [
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": true,
+        "adaptedSeat": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": true,
+        "adaptedSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commerceService": false,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": false,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": false,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": false,
+        "guardianOrEscortAsked": true,
+        "personCannotExpressView": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": false,
+        "guardianOrEscortAsked": true,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": false,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": true,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": true,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20140701,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140701,
+        "requestDay": 20140702,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20140630,
+        "requestDay": 20140702,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "commerceService": true,
+        "personHasDisability": true,
+        "personAsked": true,
+        "guardianOrEscortAsked": false,
+        "personCannotExpressView": false,
+        "exempt": false,
+        "effectiveLastDay": 20160101,
+        "requestDay": 20150310,
+        "seatProvided": false,
+        "adaptedSeat": false
+      },
+      "supports": false
+    }
+  ]
+}
