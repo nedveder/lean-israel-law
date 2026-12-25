@@ -1,0 +1,106 @@
+{
+  "source": "R3084941L1128:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "מעסיק נותן השירות מתנדב במתן שירות לציבור, יהיה נותן השירות אחראי להדרכתו, הכשרתו ויידועו כאמור [[בתקנות 87 עד 89]], ואולם החייב יהיה פטור מהכשרת מתנדב לפי [[תקנה 89(א)(1)]] אם נמצא עם המתנדב באופן קבוע עובד של החייב שהוכשר לפי [[התקנה האמורה]].",
+  "effect": "Tests whether reg. 90(b) exempts the liable party from giving a volunteer the reg. 89(a)(1) experiential training, because an employee of the liable party who had that training is permanently with the volunteer.",
+  "limits": "All facts concern one liable party, one volunteer and one companion, on one day of service. The three companion facts must describe the same person. volunteerEngagedInPublicService means that the person is a volunteer whom the service provider uses in providing service to the public. The rule reads the service provider and the liable party as the same body. companionIsEmployeeOfLiableParty means the companion is that party's own employee, not another volunteer or a contractor's worker. companionPermanentlyWithVolunteer is an outside judgment on the words 'on a permanent basis'; occasional or partial company is false. companionHadExperientialTraining means that the companion completed the experiential training of reg. 89(a)(1). Print, digital or individual instruction alone does not count. serviceYmd is the day of that service as YYYYMMDD. Only days after 1 November 2018, the latest completion date printed in chapter ח', are tested. This is a cautious floor, not the date the duty started: reg. 108 sets commencement six months after publication and the pinned text does not print that calendar date. serviceUnderHealthEducationOrEmergencySiman means that the service is one that siman ו' (health), ז' (education) or י' (emergency) of chapter ה'1 of the Law applies to. Section 19יב(י) of the Law keeps those services out of regulations made under section 19יב, so the rule claims nothing for them. The exemption covers only the reg. 89(a)(1) experiential training of this volunteer. The service provider remains responsible for the volunteer's instruction, other training and informing under regs. 87-89. Where reg. 89(a)(1) would not apply at all, for example because of its headcount condition, a true result adds nothing. Contractor workers, governed by reg. 90(a), are not tested. A false result does not by itself show that experiential training is due.",
+  "facts": {
+    "serviceUnderHealthEducationOrEmergencySiman": "Bool",
+    "serviceYmd": "Nat",
+    "volunteerEngagedInPublicService": "Bool",
+    "companionIsEmployeeOfLiableParty": "Bool",
+    "companionPermanentlyWithVolunteer": "Bool",
+    "companionHadExperientialTraining": "Bool"
+  },
+  "when": "not serviceUnderHealthEducationOrEmergencySiman and serviceYmd > 20181101 and volunteerEngagedInPublicService and companionIsEmployeeOfLiableParty and companionPermanentlyWithVolunteer and companionHadExperientialTraining",
+  "requires": "companionIsEmployeeOfLiableParty and companionHadExperientialTraining",
+  "examples": [
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "volunteerEngagedInPublicService": true,
+        "companionIsEmployeeOfLiableParty": true,
+        "companionPermanentlyWithVolunteer": true,
+        "companionHadExperientialTraining": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "volunteerEngagedInPublicService": false,
+        "companionIsEmployeeOfLiableParty": true,
+        "companionPermanentlyWithVolunteer": true,
+        "companionHadExperientialTraining": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "volunteerEngagedInPublicService": true,
+        "companionIsEmployeeOfLiableParty": false,
+        "companionPermanentlyWithVolunteer": true,
+        "companionHadExperientialTraining": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "volunteerEngagedInPublicService": true,
+        "companionIsEmployeeOfLiableParty": true,
+        "companionPermanentlyWithVolunteer": false,
+        "companionHadExperientialTraining": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20260301,
+        "volunteerEngagedInPublicService": true,
+        "companionIsEmployeeOfLiableParty": true,
+        "companionPermanentlyWithVolunteer": true,
+        "companionHadExperientialTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": true,
+        "serviceYmd": 20260301,
+        "volunteerEngagedInPublicService": true,
+        "companionIsEmployeeOfLiableParty": true,
+        "companionPermanentlyWithVolunteer": true,
+        "companionHadExperientialTraining": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20181101,
+        "volunteerEngagedInPublicService": true,
+        "companionIsEmployeeOfLiableParty": true,
+        "companionPermanentlyWithVolunteer": true,
+        "companionHadExperientialTraining": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "serviceYmd": 20181102,
+        "volunteerEngagedInPublicService": true,
+        "companionIsEmployeeOfLiableParty": true,
+        "companionPermanentlyWithVolunteer": true,
+        "companionHadExperientialTraining": true
+      },
+      "supports": true
+    }
+  ]
+}
