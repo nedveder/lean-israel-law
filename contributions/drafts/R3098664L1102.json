@@ -1,0 +1,63 @@
+{
+  "source": "R3098664L1102:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "עובדי הנציבות יהיו עובדי המדינה.",
+  "effect": "Tests whether section 24 makes a person a State employee: it does when, on a day from the law's commencement on, the person is an employee of the Commission for Equal Rights of Persons with Disabilities.",
+  "limits": "All inputs concern one person, one working relationship and one day. testedDayYyyymmdd: the calendar day on which the status is tested, written as year, month, day (for example 19990101); the law commenced on 1 January 1999 (section 29). isEmployee: in that relationship the person is an employee, as distinct from a contractor's worker, an independent contractor, a volunteer or a member of the advisory committee who is not employed; this is an external employment-law judgment and the source does not define it. employerIsCommission: that employment is in the Commission established by section 20. The rule does not decide which civil service terms, appointment procedures or rights follow from the status. The Commissioner's own status as a State employee is stated separately in section 23 and is not what this rule rests on. A false result does not mean the person is not a State employee: someone employed elsewhere may be one on other grounds.",
+  "facts": {
+    "testedDayYyyymmdd": "Nat",
+    "isEmployee": "Bool",
+    "employerIsCommission": "Bool"
+  },
+  "when": "testedDayYyyymmdd >= 19990101 and isEmployee and employerIsCommission",
+  "requires": "isEmployee and employerIsCommission",
+  "examples": [
+    {
+      "input": {
+        "testedDayYyyymmdd": 20050301,
+        "isEmployee": true,
+        "employerIsCommission": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 19990101,
+        "isEmployee": true,
+        "employerIsCommission": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 19981231,
+        "isEmployee": true,
+        "employerIsCommission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20050301,
+        "isEmployee": false,
+        "employerIsCommission": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20050301,
+        "isEmployee": true,
+        "employerIsCommission": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20050301,
+        "isEmployee": false,
+        "employerIsCommission": false
+      },
+      "supports": false
+    }
+  ]
+}
