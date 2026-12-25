@@ -1,0 +1,163 @@
+{
+  "source": "R3084941L1293:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "חייב בביצוע התאמות נגישות לשירות חדש יבצע התאמות נגישות לשירות שהוא חייב בהן לפי תקנות אלה, עם תחילת מתן השירות, וייערך עד מועד זה להספקת שירות נגיש כאמור.",
+  "effect": "For a service that counts as new, an adjustment the obligor owes for it under these regulations is due when the service starts to be given.",
+  "limits": "All facts concern one service at one place and one adjustment. openingDay, commencementDay and interimEndDay are calendar dates as YYYYMMDD. openingDay is the day the service opened, or the day an existing service began at a place where it was not given before. commencementDay is the day under regulation 108, supplied by the caller. owesAdjustment: these regulations bind the obligor to make it for this service and no exemption covers it. ownersReplaced: the service's owners were replaced. permitWorks: because of that, renovations needing a building permit are done at the place. network: the service is part of a network as defined in regulation 1. The network exclusion is read cautiously: interimEndDay is the latest date set for this obligor under regulations 9, 29 and 23, and a network service that started by then is never treated as new here. Readings limited to those regulations or their separate dates are open. A change of owners without such works switches the rule off even if the place also changed. Alternative adjustments under sub-regulation (c), the duty to prepare and actual performance are not tested.",
+  "facts": {
+    "owesAdjustment": "Bool",
+    "openingDay": "Nat",
+    "commencementDay": "Nat",
+    "ownersReplaced": "Bool",
+    "permitWorks": "Bool",
+    "network": "Bool",
+    "interimEndDay": "Nat"
+  },
+  "when": "owesAdjustment and openingDay > commencementDay and (not ownersReplaced or permitWorks) and (not network or openingDay > interimEndDay)",
+  "requires": "openingDay > commencementDay",
+  "examples": [
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20140301,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20130819,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20130818,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20120101,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesAdjustment": false,
+        "openingDay": 20140301,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20140301,
+        "commencementDay": 20130818,
+        "ownersReplaced": true,
+        "permitWorks": false,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20140301,
+        "commencementDay": 20130818,
+        "ownersReplaced": true,
+        "permitWorks": true,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20140301,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": true,
+        "network": false,
+        "interimEndDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20140301,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": true,
+        "interimEndDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20160101,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": true,
+        "interimEndDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20160102,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": true,
+        "interimEndDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "owesAdjustment": true,
+        "openingDay": 20130101,
+        "commencementDay": 20130818,
+        "ownersReplaced": false,
+        "permitWorks": false,
+        "network": true,
+        "interimEndDay": 20121231
+      },
+      "supports": false
+    }
+  ]
+}
