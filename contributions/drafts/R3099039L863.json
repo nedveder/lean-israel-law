@@ -1,0 +1,245 @@
+{
+  "source": "R3099039L863:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "כל שוטר רשאי לתפוס, בלי צו מעצר, נהג של רכב העובר לעיניו עבירה לפי [[סעיפים 62]] [[ו-63]], אם אינו מגיד את שמו ומענו או אינו מציג את רשיונו, כנדרש לכך, או אם אין על הרכב סימן הזיהוי שנקבע.",
+  "effect": "Tests whether section 28 lets a police officer seize, without an arrest warrant, a vehicle driver who commits a section 62 or 63 offence in that officer's sight. One further ground is needed: the driver does not state his name and address or does not show his licence as required, or the vehicle lacks the prescribed identification mark.",
+  "limits": "A power, not a duty, and only under this section: a false result does not mean the driver may not be arrested under other law. The general law of arrest, including any conditions it places on this power, detention afterwards, use of force and immunities are not modelled. All facts concern one officer, driver, vehicle and occasion. 'An offence under sections 62 and 63' is read as an offence under either one. Whether an act is such an offence, including whether the failure to identify is itself the offence seen, is supplied as an input; an administrative traffic violation (הפרת תעבורה) is not an input. Leaving out either the name or the address counts, as the driver has then not stated both. A driver who states a false name or address is left open, and the rule claims nothing on that ground. 'As required' is read to mean that the driver was in fact required to state or show; who may require it and in what form is not decided, and the words are not applied to the identification mark. Which licence is meant is not decided; another person's licence is not his. The mark input is true only if a mark is prescribed for this vehicle and is not on it. The exemption input follows section 1, where 'רכב' leaves out a vehicle the Minister exempted by order from all or part of the Ordinance. Commencement and changes to sections 62 and 63 are not modelled.",
+  "facts": {
+    "personSeizingIsPoliceOfficer": "Bool",
+    "personSeizedIsDriverOfTheVehicle": "Bool",
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "driverCommitsSection62Offence": "Bool",
+    "driverCommitsSection63Offence": "Bool",
+    "offenceIsCommittedInThatOfficersSight": "Bool",
+    "driverWasRequiredToStateNameAndAddress": "Bool",
+    "driverStatedAName": "Bool",
+    "driverStatedAnAddress": "Bool",
+    "driverWasRequiredToShowHisLicence": "Bool",
+    "driverShowedHisLicence": "Bool",
+    "prescribedIdentificationMarkMissingFromVehicle": "Bool"
+  },
+  "when": "personSeizingIsPoliceOfficer and personSeizedIsDriverOfTheVehicle and not vehicleExemptedByMinisterOrder and (driverCommitsSection62Offence or driverCommitsSection63Offence) and offenceIsCommittedInThatOfficersSight and ((driverWasRequiredToStateNameAndAddress and not (driverStatedAName and driverStatedAnAddress)) or (driverWasRequiredToShowHisLicence and not driverShowedHisLicence) or prescribedIdentificationMarkMissingFromVehicle)",
+  "requires": "offenceIsCommittedInThatOfficersSight and (driverCommitsSection62Offence or driverCommitsSection63Offence)",
+  "examples": [
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": false,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": true,
+        "driverStatedAnAddress": false,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": true,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": false,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": false,
+        "driverStatedAName": true,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": false,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": false,
+        "driverCommitsSection63Offence": true,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": false,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": true,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": false,
+        "driverStatedAName": false,
+        "driverStatedAnAddress": false,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": true,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": false,
+        "driverShowedHisLicence": false,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": false,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": true,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": false,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": false,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": false,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": false,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": false,
+        "vehicleExemptedByMinisterOrder": false,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": false,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": true,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personSeizingIsPoliceOfficer": true,
+        "personSeizedIsDriverOfTheVehicle": true,
+        "vehicleExemptedByMinisterOrder": true,
+        "driverCommitsSection62Offence": true,
+        "driverCommitsSection63Offence": false,
+        "offenceIsCommittedInThatOfficersSight": true,
+        "driverWasRequiredToStateNameAndAddress": true,
+        "driverStatedAName": true,
+        "driverStatedAnAddress": true,
+        "driverWasRequiredToShowHisLicence": true,
+        "driverShowedHisLicence": false,
+        "prescribedIdentificationMarkMissingFromVehicle": false
+      },
+      "supports": false
+    }
+  ]
+}
