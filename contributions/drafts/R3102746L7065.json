@@ -1,0 +1,161 @@
+{
+  "source": "R3102746L7065:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הפנסים להארת לוחית הזיהוי לפי [[תקנה 343]], לרכב ששנת ייצורו 1973 ולאחריה, יתאימו לאחד מאלה",
+  "effect": "Tests whether a lamp lighting the rear identification plate of a motor vehicle of year 1973 or later fails item 16(4) of Part C of the Second Schedule because it conforms to none of ECE Reg. 4, 760/76/EEC or SAE J587.",
+  "limits": "Only paragraph (4) of item 16 is covered, applied through regulation 351(ב); a false result says nothing about other paragraphs and does not establish compliance. All facts concern one lamp and the motor vehicle it is fitted to; trailer plate lighting is not addressed. Regulation 343(א) excludes light transit vehicles. vehicleReferenceYear is a calendar year: that of the on-road date recorded in the licence under regulation 282(א)(4) if there is one (regulation 270א), otherwise the recorded year of manufacture. For a vehicle made to US federal or Canadian standards, regulation 351א(ב) has its lamps installed under FMVSS 108 or CMVSS 108; whether that also displaces this list is unresolved, so no conclusion is drawn for such vehicles. An exemption of this vehicle from regulation 351(ב) under regulation 269(א), or the security service and Mossad exclusion of Part D in regulation 32(ד), withholds the conclusion; other exclusions are not modelled. Lens markings under paragraph (10), and light colour, visibility and switching under regulation 343, are not tested. Which edition of a standard applies and what proves conformity are not decided. Commencement and transition of amendments are not modelled.",
+  "facts": {
+    "lampLightsRearPlateOfMotorVehicle": "Bool",
+    "vehicleIsLightTransit": "Bool",
+    "vehicleMadeToUsOrCanadianStandard": "Bool",
+    "vehicleReferenceYear": "Nat",
+    "conformsToEceReg4": "Bool",
+    "conformsTo76076Eec": "Bool",
+    "conformsToSaeJ587": "Bool",
+    "vehicleExemptedUnder269aFrom351b": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "lampLightsRearPlateOfMotorVehicle and not vehicleIsLightTransit and not vehicleMadeToUsOrCanadianStandard and vehicleReferenceYear >= 1973 and not (conformsToEceReg4 or conformsTo76076Eec or conformsToSaeJ587) and not vehicleExemptedUnder269aFrom351b and not vehicleExcludedFromPartDUnder32d",
+  "requires": "vehicleReferenceYear >= 1973 and not vehicleIsLightTransit",
+  "examples": [
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 1973,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 1972,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": true,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": true,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": true,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": false,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": true,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": true,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lampLightsRearPlateOfMotorVehicle": true,
+        "vehicleIsLightTransit": false,
+        "vehicleMadeToUsOrCanadianStandard": false,
+        "vehicleReferenceYear": 2020,
+        "conformsToEceReg4": false,
+        "conformsTo76076Eec": false,
+        "conformsToSaeJ587": false,
+        "vehicleExemptedUnder269aFrom351b": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    }
+  ]
+}
