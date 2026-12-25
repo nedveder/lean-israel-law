@@ -1,0 +1,262 @@
+{
+  "source": "R3099039L762:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "בית המשפט או בית הדין הדן בעבירת תעבורה או בהפרת תעבורה רשאי, לענין העבירה או ההפרה, לקבל כראיה -\n:: (1) הודעה בכתב של שוטר או של מי שהוסמך כדין לערוך הודעה כאמור, או דו\"ח בוחן של משטרת ישראל, אם אלה נעשו במילוי תפקידו של עורכם;\n:: (2) הודעה בכתב של אדם שנכח בשעת ביצוע עבירה מן העבירות המפורטות [[בתוספת הרביעית]], אם ההודעה נערכה בפני שוטר או בידו ואושרה בחתימת ידו של נותן ההודעה;\n:: ובלבד שהודעה או דו\"ח בוחן כאמור נעשו סמוך ככל האפשר לאירוע העבירה.",
+  "effect": "Tests whether section 27(a), with the requirements of (b), lets a court or traffic tribunal hearing a traffic offence or violation accept a written statement or police examiner report as evidence about it.",
+  "limits": "All facts concern one document, its maker and one offence or violation. courtHearsThatOffence means the document is offered, about that offence or violation, to the court or tribunal hearing it. officerStatement is a written statement of a police officer or of a person lawfully authorised to make one. policeExaminerReport is an Israel Police examiner report. statementOfPersonPresent is a written statement of a person who was present when the offence was committed. offenceInFourthSchedule means that offence is listed in the Fourth Schedule; the text speaks of offences, so the fact should stay false for conduct handled as an administrative violation, which is not decided here. madeAsCloseAsPossible is a judgment about timing relative to the offence, made outside the rule. bothDatesStated means the document states when it was prepared and when the offence occurred. examinerSignatureVerified means a police officer of rank inspector or above verified the examiner's signature. onPrescribedForm follows the regulations. Whether a defect under (b) bars the document or only affects weight is not decided; the rule claims nothing then. Acceptance is discretionary and says nothing about weight or guilt. Examination of the maker under (d), privilege and public servant certificates under (e), the Penal Law effect under (c) and other routes to admission are not modelled. Current wording; amendment dates are not modelled.",
+  "facts": {
+    "courtHearsThatOffence": "Bool",
+    "officerStatement": "Bool",
+    "policeExaminerReport": "Bool",
+    "madeInMakersDuty": "Bool",
+    "statementOfPersonPresent": "Bool",
+    "offenceInFourthSchedule": "Bool",
+    "madeBeforeOrByOfficer": "Bool",
+    "signedByGiver": "Bool",
+    "madeAsCloseAsPossible": "Bool",
+    "bothDatesStated": "Bool",
+    "examinerSignatureVerified": "Bool",
+    "onPrescribedForm": "Bool"
+  },
+  "when": "courtHearsThatOffence and madeAsCloseAsPossible and bothDatesStated and onPrescribedForm and (not policeExaminerReport or examinerSignatureVerified) and (((officerStatement or policeExaminerReport) and madeInMakersDuty) or (statementOfPersonPresent and offenceInFourthSchedule and madeBeforeOrByOfficer and signedByGiver))",
+  "requires": "courtHearsThatOffence and madeAsCloseAsPossible and bothDatesStated and (madeInMakersDuty or (statementOfPersonPresent and offenceInFourthSchedule and signedByGiver))",
+  "examples": [
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": true,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": true,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": false,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": true,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": true,
+        "onPrescribedForm": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": true,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": true,
+        "madeInMakersDuty": false,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": true,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": false,
+        "statementOfPersonPresent": true,
+        "offenceInFourthSchedule": true,
+        "madeBeforeOrByOfficer": true,
+        "signedByGiver": true,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": false,
+        "statementOfPersonPresent": true,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": true,
+        "signedByGiver": true,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": false,
+        "statementOfPersonPresent": true,
+        "offenceInFourthSchedule": true,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": true,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": false,
+        "statementOfPersonPresent": true,
+        "offenceInFourthSchedule": true,
+        "madeBeforeOrByOfficer": true,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": false,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": true,
+        "madeBeforeOrByOfficer": true,
+        "signedByGiver": true,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": true,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": false,
+        "officerStatement": true,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": true,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": false,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": true,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": false,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtHearsThatOffence": true,
+        "officerStatement": true,
+        "policeExaminerReport": false,
+        "madeInMakersDuty": true,
+        "statementOfPersonPresent": false,
+        "offenceInFourthSchedule": false,
+        "madeBeforeOrByOfficer": false,
+        "signedByGiver": false,
+        "madeAsCloseAsPossible": true,
+        "bothDatesStated": true,
+        "examinerSignatureVerified": false,
+        "onPrescribedForm": false
+      },
+      "supports": false
+    }
+  ]
+}
