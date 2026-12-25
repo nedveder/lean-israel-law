@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L6219:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "[[תקנות 276ג]] [[ו-364א]], לענין רכב חדש - ביום כ\"א באדר ב' תשכ\"ז (2 באפריל 1967), ולענין רכב שהיה רשום ערב פרסומן של התקנות האמורות ברשומות - ביום שייקבע על ידי שר התחבורה בהודעה ברשומות.",
+  "effect": "Tests whether, under item (10) of regulation 589, regulations 276ג and 364א had commenced for a particular vehicle by a given day. For a new vehicle the day is 2 April 1967; for a vehicle registered on the eve of those regulations' publication it is the day the Minister of Transport set by notice in Reshumot.",
+  "limits": "All facts concern one vehicle and one of the two regulations. provisionIs276gOr364a asks whether the regulation asked about is 276ג or 364א; items (1) to (9) are not modelled. vehicleIsNew is the statutory 'רכב חדש', which regulation 589 does not define, so the caller decides it. registeredOnEveOfPublication asks whether the vehicle was registered on the eve of the publication of those regulations in Reshumot; the publication day is not in the staged text. A vehicle marked as both, or as neither, is left open and not supported. ministerNoticeDay is the commencement day set by the Minister's notice, not the day the notice appeared, and is 0 if no day has been set; the staged text does not show whether such a notice was published. checkDay is the day asked about. Both days are real Gregorian dates written YYYYMMDD. Only the commencement words are modelled. Both regulations were later amended, 364א by substitution, and amendments may carry their own commencement; which wording applies on the day, whether the vehicle falls within 364א by type or production year, and what either regulation then requires are not tested. A false result does not mean that the vehicle is free of any seat-belt duty.",
+  "facts": {
+    "provisionIs276gOr364a": "Bool",
+    "vehicleIsNew": "Bool",
+    "registeredOnEveOfPublication": "Bool",
+    "ministerNoticeDay": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "provisionIs276gOr364a and ((vehicleIsNew and not registeredOnEveOfPublication and checkDay >= 19670402) or (registeredOnEveOfPublication and not vehicleIsNew and ministerNoticeDay > 0 and checkDay >= ministerNoticeDay))",
+  "requires": "vehicleIsNew or (ministerNoticeDay > 0 and checkDay >= ministerNoticeDay)",
+  "examples": [
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": true,
+        "registeredOnEveOfPublication": false,
+        "ministerNoticeDay": 0,
+        "checkDay": 19670402
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": true,
+        "registeredOnEveOfPublication": false,
+        "ministerNoticeDay": 0,
+        "checkDay": 19670401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": true,
+        "registeredOnEveOfPublication": false,
+        "ministerNoticeDay": 19700101,
+        "checkDay": 19670402
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": false,
+        "registeredOnEveOfPublication": true,
+        "ministerNoticeDay": 19680101,
+        "checkDay": 19680101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": false,
+        "registeredOnEveOfPublication": true,
+        "ministerNoticeDay": 19680101,
+        "checkDay": 19671231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": false,
+        "registeredOnEveOfPublication": true,
+        "ministerNoticeDay": 0,
+        "checkDay": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": false,
+        "registeredOnEveOfPublication": false,
+        "ministerNoticeDay": 19680101,
+        "checkDay": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": true,
+        "vehicleIsNew": true,
+        "registeredOnEveOfPublication": true,
+        "ministerNoticeDay": 19680101,
+        "checkDay": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": false,
+        "vehicleIsNew": true,
+        "registeredOnEveOfPublication": false,
+        "ministerNoticeDay": 0,
+        "checkDay": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "provisionIs276gOr364a": false,
+        "vehicleIsNew": false,
+        "registeredOnEveOfPublication": true,
+        "ministerNoticeDay": 19680101,
+        "checkDay": 19690101
+      },
+      "supports": false
+    }
+  ]
+}
