@@ -1,0 +1,128 @@
+{
+ "source": "R3099001L492:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+ "quote": "חובת תשלום היטל מימון המטרו תחול מיום 1 בינואר שלאחר שנת המס שבה פורסמה הודעה על מועד ההפעלה לעניין מתחם ההשפעה שבו נמצא הנכס (בסעיף זה - המועד הקובע).\n: (ג) היטל מימון המטרו ישולם לכל שנת מס, בתקופה של 30 שנים החל מהמועד הקובע.",
+ "effect": "Tests whether §40 puts a particular tax year inside the period in which the metro financing levy is payable on a particular asset. The period is 30 tax years starting on 1 January after the tax year in which the operation notice for the asset's influence zone was published.",
+ "limits": "All facts concern one owner, one asset and one tax year (taxYear). noticePublishedForAssetZone: the Director has published in Reshumot the notice of the operation date for the influence zone in which this asset lies (§40(a)); a notice for another zone does not count. noticeTaxYear is the tax year in which that notice was published, ignored if none. The period is counted from the year of publication, not from the day the metro starts operating. Tax years are numbered by calendar year; special tax years are not modelled. An asset in more than one influence zone with different notices is not decided. ownerAndAssetWithinSection38: for this year the person is the asset owner of an asset that §38(a) reaches, including the threshold of more than 100 square metres of weighted area. assetExemptUnderSection39AnyPartOfTaxYear: §39, including any order under §39(b), exempts this asset for some part of the year. A year in which the asset is exempt for only part of the time is split under §38(g)-(h); that split is not tested and the rule claims nothing for such a year. A transfer of the asset during the year (§38(f)) is not tested either. currentWordingAppliesToTaxYear: the wording of this subchapter marked as amended in 5784 applies to the year; its commencement day is not in the staged source. The amount, payment dates, reporting and the duty to give the notice under §40(a) are not tested.",
+ "facts": {
+  "currentWordingAppliesToTaxYear": "Bool",
+  "ownerAndAssetWithinSection38": "Bool",
+  "assetExemptUnderSection39AnyPartOfTaxYear": "Bool",
+  "noticePublishedForAssetZone": "Bool",
+  "noticeTaxYear": "Nat",
+  "taxYear": "Nat"
+ },
+ "when": "currentWordingAppliesToTaxYear and ownerAndAssetWithinSection38 and not assetExemptUnderSection39AnyPartOfTaxYear and noticePublishedForAssetZone and taxYear > noticeTaxYear and taxYear <= noticeTaxYear + 30",
+ "requires": "noticePublishedForAssetZone and taxYear > noticeTaxYear",
+ "examples": [
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2029
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2028
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2027
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2058
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2059
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2029,
+    "taxYear": 2029
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": false,
+    "noticeTaxYear": 2028,
+    "taxYear": 2029
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": true,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2029
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": true,
+    "ownerAndAssetWithinSection38": false,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2029
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingAppliesToTaxYear": false,
+    "ownerAndAssetWithinSection38": true,
+    "assetExemptUnderSection39AnyPartOfTaxYear": false,
+    "noticePublishedForAssetZone": true,
+    "noticeTaxYear": 2028,
+    "taxYear": 2029
+   },
+   "supports": false
+  }
+ ]
+}
