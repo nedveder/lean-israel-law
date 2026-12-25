@@ -1,0 +1,175 @@
+{
+  "source": "R3098664L565:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "בתקנות לפי סעיף קטן (א) רשאי השר לקבוע פטור מלא או חלקי מהתאמות הנגישות שקבע ובכלל זה דרישות מופחתות, לגבי כל אחד מהמפורטים בפסקאות (1) ו-(2), אם ביצוע התאמת הנגישות מהווה נטל כבד מדי -\n:: (1) סוג שירות בריאות שאינו שירות בריאות ממלכתי, לגבי כולו או חלקו;\n:: (2) סוג המקום הציבורי שבו ניתן שירות כאמור, לגבי כולו או חלקו.",
+  "effect": "Tests whether section 19יז(ב) lets the Minister of Health set, in regulations under section 19יז(א), a full or partial exemption from a prescribed accessibility adjustment, including reduced requirements, for a type of health service or of public place because the adjustment is an undue burden.",
+  "limits": "All facts concern one proposed exemption from one adjustment for one target category, or the part of it being exempted. setByMinisterOfHealth and inRegulationsUnder19YudZayinA: the Minister of Health sets it in regulations made under subsection (א). fromAdjustmentPrescribedInThoseRegulations: it relieves, fully or partly, from an adjustment those regulations prescribe. forACategory: it applies to a type of service or place, not to one named provider or one particular place. targetIsTypeOfHealthService is paragraph (1). targetIsTypeOfExistingPublicPlaceWithHealthService is paragraph (2): a type of existing public place, as defined in section 19ז, where a health service is given; subsection (א) reaches only existing public places. stateHealthServiceInTargetCategory: for a service, the target type, or the part to be exempted, is a state health service (given under the National Health Insurance Law, section 19טו); for a place, a state health service is given at places of the target type, even if outside the part to be exempted. The words 'such a service' in paragraph (2) are read as a service that is not a state health service; whether places giving both kinds may be exempted is open, and the rule claims nothing for them. undueBurden: carrying out this adjustment is an undue burden for that category, in the sense of section 19יג(א)(2) through the definition in section 19א; this is an external judgment. currentWordingInForce: this wording was in force when the regulations were made; the section is tagged 5765 (תשס\"ה), and that amendment's commencement is not in the source. Procedure is not tested: consultation (section 19כא(א)), the Finance Minister's consent (section 19סז) and Committee approval (section 19כא(ב)), so a true result is not a finding that the regulations are valid. The content of the 5776-2016 regulations is not in the source. Exemptions under Sign ה' and section 19יד alternatives are separate.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "setByMinisterOfHealth": "Bool",
+    "inRegulationsUnder19YudZayinA": "Bool",
+    "fromAdjustmentPrescribedInThoseRegulations": "Bool",
+    "forACategory": "Bool",
+    "targetIsTypeOfHealthService": "Bool",
+    "targetIsTypeOfExistingPublicPlaceWithHealthService": "Bool",
+    "stateHealthServiceInTargetCategory": "Bool",
+    "undueBurden": "Bool"
+  },
+  "when": "currentWordingInForce and setByMinisterOfHealth and inRegulationsUnder19YudZayinA and fromAdjustmentPrescribedInThoseRegulations and forACategory and (targetIsTypeOfHealthService or targetIsTypeOfExistingPublicPlaceWithHealthService) and not stateHealthServiceInTargetCategory and undueBurden",
+  "requires": "undueBurden and not stateHealthServiceInTargetCategory",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": false,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": true,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": true,
+        "undueBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": false,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": true,
+        "stateHealthServiceInTargetCategory": true,
+        "undueBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": false,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": false,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": false,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": false,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "setByMinisterOfHealth": false,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "setByMinisterOfHealth": true,
+        "inRegulationsUnder19YudZayinA": true,
+        "fromAdjustmentPrescribedInThoseRegulations": true,
+        "forACategory": true,
+        "targetIsTypeOfHealthService": true,
+        "targetIsTypeOfExistingPublicPlaceWithHealthService": false,
+        "stateHealthServiceInTargetCategory": false,
+        "undueBurden": true
+      },
+      "supports": false
+    }
+  ]
+}
