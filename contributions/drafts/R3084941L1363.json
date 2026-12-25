@@ -1,0 +1,23 @@
+{
+  "source": "R3084941L1363:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "רשויות אחרות שלהן ניתנה סמכות לפי חוק:",
+  "effect": "A proceeding held from the commencement day onwards before a body listed in part 1 of the second schedule, acting under the listed power, falls within §42(א)(4), so the accessibility rules for judicial and quasi-judicial bodies (§§42-50) apply to it as relevant.",
+  "limits": "All inputs concern one body and one proceeding before it. part1Entry: the number (1 to 32) of the item in part 1 of the second schedule that names both this kind of body and the provision that the item cites for it; 0 if no item does. Matching a real body to an item is an external judgment. A first-instance body is not matched by an item that names only the appeals body under the same law. A successor body, or a provision since replaced or renumbered, is entered as 0; whether such a body is still covered is open, and later changes to the listed laws were not checked. actsUnderListedPower: this proceeding is before the body in its exercise of the power under the provision named in that item; limiting the result to such proceedings is a narrowing made here. commencementDay is the first day in force under §108 and hearingDay the day of the proceeding, both day numbers on one shared count; no calendar date is built in. A true result does not say that any particular adjustment is owed or already due. Which provisions are relevant, the request procedure in §47, the liable party under §42(ב), the added duties under §43, the phase-in dates of chapter 8 and exemptions under the Law are not tested. A false result does not mean the body is outside these rules: it may fall under another paragraph of §42(א), including part 2 of the schedule.",
+  "facts": {
+    "part1Entry": "Nat",
+    "actsUnderListedPower": "Bool",
+    "commencementDay": "Nat",
+    "hearingDay": "Nat"
+  },
+  "when": "part1Entry >= 1 and part1Entry <= 32 and actsUnderListedPower and hearingDay >= commencementDay",
+  "requires": "hearingDay >= commencementDay",
+  "examples": [
+    {"input": {"part1Entry": 1, "actsUnderListedPower": true, "commencementDay": 1000, "hearingDay": 1200}, "supports": true},
+    {"input": {"part1Entry": 32, "actsUnderListedPower": true, "commencementDay": 1000, "hearingDay": 1200}, "supports": true},
+    {"input": {"part1Entry": 0, "actsUnderListedPower": true, "commencementDay": 1000, "hearingDay": 1200}, "supports": false},
+    {"input": {"part1Entry": 33, "actsUnderListedPower": true, "commencementDay": 1000, "hearingDay": 1200}, "supports": false},
+    {"input": {"part1Entry": 8, "actsUnderListedPower": false, "commencementDay": 1000, "hearingDay": 1200}, "supports": false},
+    {"input": {"part1Entry": 21, "actsUnderListedPower": true, "commencementDay": 1000, "hearingDay": 1000}, "supports": true},
+    {"input": {"part1Entry": 21, "actsUnderListedPower": true, "commencementDay": 1000, "hearingDay": 999}, "supports": false}
+  ]
+}
