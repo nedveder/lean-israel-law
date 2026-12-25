@@ -1,0 +1,231 @@
+{
+  "source": "R3084941L1164:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(2) התאמות נגישות לפי [[תקנה 29]] – לא יאוחר מיום י\"ד בתמוז התשע\"ה (1 ביולי 2015), ואולם התאמות נגישות לפי [[תקנה 29(ד)(2) ו-(3)]] – לא יאוחר מיום כ' בטבת התשע\"ו (1 בינואר 2016);",
+  "effect": "Tests whether a reg 29 information adjustment that a public service provider must make is overdue under reg 94(2): its last day has passed (1 July 2015, or 1 January 2016 for reg 29(ד)(2) and (3)) and it was not put in place by then.",
+  "limits": "Covers only reg 94(2), not the dates in 94(1) and 94(3). All facts concern one adjustment, one public service and the person responsible for providing it, whether or not a public authority. reg29AdjustmentRequired means reg 29 requires this provider to make this adjustment for this service: it is false where an exemption applies (for example reg 29(ה) or an exemption under the Law) and for written material owed only under reg 109(ב), which has its own on-request time. accessiblePrint means the adjustment is one under reg 29(ד)(2) or (3) (accessible print, with or without plain language and symbols). courtOrMuseum is true for court and tribunal services (regs 42-43 and 98) and museum or gallery services (regs 61 and 102 modify reg 29 and set another timetable); which date applies there is left open. outsideTheseRegs is true when the service is one to which chapter ה'1 sign ו' (health), ז' (education) or י' (emergency services) of the Equal Rights Law applies: §19יב(י) of the Law (staged revision 3098664) keeps regulations under §19יב, these ones, off such services. That provision's history was not checked. newService means a new service within reg 105(א) (opened, or first given at the place, after the commencement day, subject to the two cases listed there); reg 105(ב) applies on opening instead. inPlace means the provider had made the adjustment available for supply on request; reg 29 supplies are made on request and the time to answer a particular request is not modelled. Dates are yyyymmdd: inPlaceDayYmd is the day it became available (ignored when inPlace is false, enter 0), dayYmd is the day asked about and lastDayYmd is the effective last day, at least 20150701, or 20160101 for accessible print; it may be later if a rest day or lawful extension moves it, and the calendar is not checked. The survey under reg 93, on which reg 94 says the work is based, is not tested. The current wording of reg 29 was amended in תשע\"ח and how that affects this date was not checked. A false result does not mean the provider complied. Fictional examples.",
+  "facts": {
+    "reg29AdjustmentRequired": "Bool",
+    "accessiblePrint": "Bool",
+    "courtOrMuseum": "Bool",
+    "outsideTheseRegs": "Bool",
+    "newService": "Bool",
+    "inPlace": "Bool",
+    "inPlaceDayYmd": "Nat",
+    "dayYmd": "Nat",
+    "lastDayYmd": "Nat"
+  },
+  "when": "reg29AdjustmentRequired and not courtOrMuseum and not outsideTheseRegs and not newService and lastDayYmd >= 20150701 and (not accessiblePrint or lastDayYmd >= 20160101) and dayYmd > lastDayYmd and not (inPlace and inPlaceDayYmd <= lastDayYmd)",
+  "requires": "dayYmd > 20150701 and (not accessiblePrint or dayYmd > 20160101)",
+  "examples": [
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150702,
+        "lastDayYmd": 20150701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150701,
+        "lastDayYmd": 20150701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": true,
+        "inPlaceDayYmd": 20150701,
+        "dayYmd": 20150801,
+        "lastDayYmd": 20150701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": true,
+        "inPlaceDayYmd": 20150702,
+        "dayYmd": 20150801,
+        "lastDayYmd": 20150701
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": true,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150702,
+        "lastDayYmd": 20150701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": true,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20160101,
+        "lastDayYmd": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": true,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20160102,
+        "lastDayYmd": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": true,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": true,
+        "inPlaceDayYmd": 20151231,
+        "dayYmd": 20160201,
+        "lastDayYmd": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": true,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20160103,
+        "lastDayYmd": 20160103
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": true,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20160104,
+        "lastDayYmd": 20160103
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150702,
+        "lastDayYmd": 20150630
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": false,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150702,
+        "lastDayYmd": 20150701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": true,
+        "outsideTheseRegs": false,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150702,
+        "lastDayYmd": 20150701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": true,
+        "newService": false,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150702,
+        "lastDayYmd": 20150701
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg29AdjustmentRequired": true,
+        "accessiblePrint": false,
+        "courtOrMuseum": false,
+        "outsideTheseRegs": false,
+        "newService": true,
+        "inPlace": false,
+        "inPlaceDayYmd": 0,
+        "dayYmd": 20150702,
+        "lastDayYmd": 20150701
+      },
+      "supports": false
+    }
+  ]
+}
