@@ -1,0 +1,262 @@
+{
+  "source": "R3084941L276:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "יספק בכל אחד מן המפלסים שמובילה אליהם דרך נגישה במקום שניתן בו השירות, ושקיימים בהם תאי הלבשה, תא הלבשה אחד לפחות שיבוצעו בו התאמות הנגישות",
+  "effect": "Tests whether, after the last day for this adjustment, a service that requires changing or measuring clothes falls short of reg 24(a) on one level: an accessible route leads to the level, it has fitting rooms, none of them is adapted, and the place's public-use area is over 120 square metres.",
+  "limits": "All facts concern one party, the one place where it gives this service, and one level of that place. liableForPublicService: the party is liable for making this public service accessible (reg 2). changingRequiredInService: changing or measuring clothes is required as part of the service, as in a clothes shop or a gym or pool changing room. fittingRoomsOnLevel and adaptedRoomsOnLevel are numbers of fitting rooms on that level on observationDay; adapted means having the adjustments of the fitting-room section (2.7) of ת\"י 1918 part 3.2, in the version in force when they were made (reg 109(a)). Men's and women's areas are not counted separately, so a level with an adapted room in only one of them is not claimed. publicUseAreaSqm: the area of the whole place used by the public, fitting rooms included, in square metres rounded up. At 120 or less reg 24(d) excuses. Reg 24(d) opens 'notwithstanding subsection (a)' but speaks of 'this regulation'; its reach into (b) and (c) is open and not tested. serviceUnderHealthEducationOrEmergencySiman: the service is one to which siman ו' (health), ז' (education) or י' (emergency) of chapter ה'1 of the Law applies; section 19יב(י) of the Law keeps these out of regulations made under section 19יב, as these are, so nothing is claimed for them. exemptFromThisAdjustment: any full or partial exemption from this adjustment under the regulations or the Law (the Law is not in this text); alternative accessibility under reg 86 is not tested. effectiveLastDay is the last day this party had for this adjustment at this place under chapter ח', a YYYYMMDD calendar date of at least 22 December 2014 (reg 95(b)(1)), later for example for a public authority, hospitality or a network phased by share of places; for a new service it is the day it opened. An earlier last day is not claimed. observationDay (YYYYMMDD) is the day the level is checked. A level with no accessible route (reg 24(b)) and hook contrast (reg 24(c)) are not tested. A false result does not establish compliance.",
+  "facts": {
+    "liableForPublicService": "Bool",
+    "serviceUnderHealthEducationOrEmergencySiman": "Bool",
+    "changingRequiredInService": "Bool",
+    "accessibleRouteToLevel": "Bool",
+    "fittingRoomsOnLevel": "Nat",
+    "adaptedRoomsOnLevel": "Nat",
+    "publicUseAreaSqm": "Nat",
+    "exemptFromThisAdjustment": "Bool",
+    "effectiveLastDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "liableForPublicService and not serviceUnderHealthEducationOrEmergencySiman and changingRequiredInService and accessibleRouteToLevel and fittingRoomsOnLevel > 0 and adaptedRoomsOnLevel == 0 and publicUseAreaSqm > 120 and not exemptFromThisAdjustment and effectiveLastDay >= 20141222 and observationDay > effectiveLastDay",
+  "requires": "publicUseAreaSqm > 120 and adaptedRoomsOnLevel == 0 and observationDay > 20141222",
+  "examples": [
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 1,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 120,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 121,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 1,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 0,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": false,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": false,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": true,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": true,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141221,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20141222
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20141223
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20181101,
+        "observationDay": 20181101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "liableForPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "changingRequiredInService": true,
+        "accessibleRouteToLevel": true,
+        "fittingRoomsOnLevel": 3,
+        "adaptedRoomsOnLevel": 0,
+        "publicUseAreaSqm": 200,
+        "exemptFromThisAdjustment": false,
+        "effectiveLastDay": 20181101,
+        "observationDay": 20181102
+      },
+      "supports": true
+    }
+  ]
+}
