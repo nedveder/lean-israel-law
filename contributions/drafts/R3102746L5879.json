@@ -1,0 +1,311 @@
+{
+  "source": "R3102746L5879:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "תושב ישראל אשר שהה מחוץ לישראל במשך תקופה של שנה רצופה אחת לפחות, בשנתיים שלפני יום כניסתו האחרונה לישראל, ובידו רישיון נהיגה זר בר-תוקף, יראו אותו כבעל רישיון נהיגה בר-תוקף בישראל",
+  "effect": "Tests whether regulation 567א treats a returning Israeli resident's valid foreign driving licence as a valid Israeli licence for the vehicle this person drives on a given day, within one year from the last entry.",
+  "limits": "All facts concern one driver, one vehicle and one day of driving. israeliResident has the meaning in regulation 170. The last entry here is the latest entry straight after 14 consecutive days outside Israel; daysAbroadBeforeEntry counts those consecutive days immediately before the counted entry, and countedEntryIsLatest says no later such entry came before the day of driving. A later absence of 14 days or more therefore gives a new counted entry. fullYearAbroadInPriorTwoYears: one continuous year outside Israel lying wholly within the two years before the day of the counted entry; whether an absence that began before those two years can be partly counted is not decided. holdsValidForeignLicence: an international licence or a national licence issued by a foreign state, valid on the day driven. vehicleFitsForeignGrade: the vehicle suits that foreign licence's grade. Only paragraphs (1) and (1א) of regulation 567(a) are applied: meetsAgeConditions (the age conditions of regulations 188 to 190 alone; answer false where a parent's consent under 188(a) is in doubt), disqualifiedFromReceiving, and disqualifiedFromHoldingSection11Licence (the person has a licence issued under section 11 of the Ordinance and is disqualified from holding it; false for a person with no such licence). The vehicle-class stay limits of paragraph (2) are not applied. drivingDay counts days from the counted entry, that entry day being 0. oneYearLastDay is the last day, numbered the same way, within one year from that entry as counted on the calendar; values of 364 to 366 are accepted, and whether the entry day counts is left to whoever supplies it. Assumes this wording is in force on the day driven. Not tested: carrying documents, insurance, licence conditions, converting the licence under regulation 216, or other permits needed for this vehicle or use. A false result establishes nothing.",
+  "facts": {
+    "israeliResident": "Bool",
+    "fullYearAbroadInPriorTwoYears": "Bool",
+    "daysAbroadBeforeEntry": "Nat",
+    "countedEntryIsLatest": "Bool",
+    "holdsValidForeignLicence": "Bool",
+    "vehicleFitsForeignGrade": "Bool",
+    "meetsAgeConditions": "Bool",
+    "disqualifiedFromReceiving": "Bool",
+    "disqualifiedFromHoldingSection11Licence": "Bool",
+    "drivingDay": "Nat",
+    "oneYearLastDay": "Nat"
+  },
+  "when": "israeliResident and fullYearAbroadInPriorTwoYears and daysAbroadBeforeEntry >= 14 and countedEntryIsLatest and holdsValidForeignLicence and vehicleFitsForeignGrade and meetsAgeConditions and not disqualifiedFromReceiving and not disqualifiedFromHoldingSection11Licence and oneYearLastDay >= 364 and oneYearLastDay <= 366 and drivingDay <= oneYearLastDay",
+  "requires": "israeliResident and daysAbroadBeforeEntry >= 14 and drivingDay <= oneYearLastDay",
+  "examples": [
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 0,
+        "oneYearLastDay": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 14,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 13,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 365,
+        "oneYearLastDay": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 366,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 364,
+        "oneYearLastDay": 364
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 366,
+        "oneYearLastDay": 366
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 363
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 367
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": false,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": false,
+        "daysAbroadBeforeEntry": 200,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": false,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": false,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": false,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": false,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": true,
+        "disqualifiedFromHoldingSection11Licence": false,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "israeliResident": true,
+        "fullYearAbroadInPriorTwoYears": true,
+        "daysAbroadBeforeEntry": 500,
+        "countedEntryIsLatest": true,
+        "holdsValidForeignLicence": true,
+        "vehicleFitsForeignGrade": true,
+        "meetsAgeConditions": true,
+        "disqualifiedFromReceiving": false,
+        "disqualifiedFromHoldingSection11Licence": true,
+        "drivingDay": 100,
+        "oneYearLastDay": 365
+      },
+      "supports": false
+    }
+  ]
+}
