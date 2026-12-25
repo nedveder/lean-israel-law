@@ -1,0 +1,295 @@
+{
+  "source": "R3099001L423:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "בקביעת מיקום המקרקעין המוקנים יפעל מוסד התכנון ככל האפשר בהתאם לעקרונות האלה:\n: (1) מיקום המקרקעין המוקנים יהיה במגרש או במבנה נפרדים, אחד או יותר, כך שפעולות פיתוח או מימוש שלהם יהיו בלתי תלויות בבעלי זכויות אחרים בתחום התוכנית המשביחה;\n: (2) בתוכניות לגבי מקרקעין הכוללים תחנת מטרו, מיקום המקרקעין המוקנים יהיה מעל תחנת המטרו או במיקום קרוב ונגיש אליה",
+  "effect": "Tests whether the location set for vested land departs from principle (2) of §30: in a betterment plan for land that includes a metro station, it was possible to put the vested land above the station or close and accessible to it, and the chosen location is neither above the station nor both close and accessible to it.",
+  "limits": "All facts concern one plan and one lot or building designated in it as vested land. The principles apply only as far as possible; stationPlacementPossible is that planning judgment for principle (2), made with the other principles, the vesting rate and the betterment value in view, and is an input. planIncludesStation: the land the plan concerns includes a metro station. aboveStation, closeToStation and accessibleFromStation describe the chosen location relative to such a station. bettermentPlan: תכנית משביחה under §15, which excludes evacuation-reconstruction plans. addedAreaSqm: the total permitted building area the plan adds on the betterment land, in whole square metres (§29(a)). rateAboveZero: the vesting rate for this plan under §29(d), or the average under §29(h), is above 0%. excludedBy104a: the plan was deposited before 1 January 2023 and the §104(a) exception for enlargement under Planning and Building Law §106 does not apply. rateNoticeDayYmd: day the development committee published its rate decision for the impact area (§29(f)), the latest one if the plan spans several areas, 0 if none. depositDecisionDayYmd: day it was first decided to deposit the plan, 0 if not yet. Days are YYYYMMDD. §104(c) drops §29 where deposit was decided before publication; a same-day case is left open and gets no result, and neither does any case before a rate notice is published. Principles (1) and (3), validity of the plan and remedies are not tested. Commencement of the current wording is not in the source. A false result does not establish that the location complies.",
+  "facts": {
+    "bettermentPlan": "Bool",
+    "addedAreaSqm": "Nat",
+    "rateAboveZero": "Bool",
+    "excludedBy104a": "Bool",
+    "rateNoticeDayYmd": "Nat",
+    "depositDecisionDayYmd": "Nat",
+    "planIncludesStation": "Bool",
+    "stationPlacementPossible": "Bool",
+    "aboveStation": "Bool",
+    "closeToStation": "Bool",
+    "accessibleFromStation": "Bool"
+  },
+  "when": "bettermentPlan and addedAreaSqm >= 80000 and rateAboveZero and not excludedBy104a and rateNoticeDayYmd > 0 and (depositDecisionDayYmd == 0 or depositDecisionDayYmd > rateNoticeDayYmd) and planIncludesStation and stationPlacementPossible and not (aboveStation or (closeToStation and accessibleFromStation))",
+  "requires": "planIncludesStation and stationPlacementPossible",
+  "examples": [
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": true,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": true,
+        "accessibleFromStation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": true,
+        "accessibleFromStation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": false,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": false,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 80000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 79999,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": false,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": false,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": true,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20260301,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 0,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20250602,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20250601,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 20250601,
+        "depositDecisionDayYmd": 20250101,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bettermentPlan": true,
+        "addedAreaSqm": 100000,
+        "rateAboveZero": true,
+        "excludedBy104a": false,
+        "rateNoticeDayYmd": 0,
+        "depositDecisionDayYmd": 0,
+        "planIncludesStation": true,
+        "stationPlacementPossible": true,
+        "aboveStation": false,
+        "closeToStation": false,
+        "accessibleFromStation": false
+      },
+      "supports": false
+    }
+  ]
+}
