@@ -1,0 +1,199 @@
+{
+  "source": "R3102746L6565:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד מתן היתר להעברת רישיון להפעלת מונית לפי צו ירושה או צו קיום צוואה - 882 שקלים חדשים.",
+  "effect": "Tests whether 882 new shekels is the fee stated for a permit to transfer a taxi operating licence under an inheritance order or a will probate order. The permit and the payment must both be dated from 1 April 2026 through 31 March 2027.",
+  "limits": "All facts are about one permit and the fee for it; feeNis is the amount in whole new shekels put forward as that fee. permitDate is the day the permit is given and paymentDate the day the fee is paid. Either order is enough, and both may apply to the same transfer. Whether a particular transfer, for example one following an agreement among heirs or a later transfer by an heir, is under such an order is decided by the caller and is not resolved here. Section 14ח(ה) of the Ordinance gives service-line licence holders taxi operating licences notwithstanding sections 14, 14ב and 14ה and allows their transfer only by the Supervisor's permit; it is not stated whether this fee applies to that permit, so nothing is claimed for those licences. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only 1 April 2026 through 31 March 2027 is covered. The text does not say which day fixes the rate, so both dates must fall in that period. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. Eligibility for the permit, the validity of the order, the application procedure and whether payment was actually received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "permitToTransferTaxiOperatingLicence": "Bool",
+    "transferUnderInheritanceOrder": "Bool",
+    "transferUnderWillProbateOrder": "Bool",
+    "licenceIssuedUnderServiceLineRouteOfSection14HetE": "Bool",
+    "permitDate": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "permitToTransferTaxiOperatingLicence and (transferUnderInheritanceOrder or transferUnderWillProbateOrder) and not licenceIssuedUnderServiceLineRouteOfSection14HetE and permitDate >= 20260401 and permitDate <= 20270331 and paymentDate >= 20260401 and paymentDate <= 20270331 and feeNis == 882",
+  "requires": "(transferUnderInheritanceOrder or transferUnderWillProbateOrder) and feeNis == 882",
+  "examples": [
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 882
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": false,
+        "transferUnderWillProbateOrder": true,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 882
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": true,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 882
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": false,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 882
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 881
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 883
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 2294
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": false,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 882
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": true,
+        "permitDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 882
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260401,
+        "paymentDate": 20260401,
+        "feeNis": 882
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20270331,
+        "paymentDate": 20270331,
+        "feeNis": 882
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260331,
+        "paymentDate": 20260401,
+        "feeNis": 882
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20260401,
+        "paymentDate": 20260331,
+        "feeNis": 882
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20270401,
+        "paymentDate": 20270331,
+        "feeNis": 882
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "permitToTransferTaxiOperatingLicence": true,
+        "transferUnderInheritanceOrder": true,
+        "transferUnderWillProbateOrder": false,
+        "licenceIssuedUnderServiceLineRouteOfSection14HetE": false,
+        "permitDate": 20270331,
+        "paymentDate": 20270401,
+        "feeNis": 882
+      },
+      "supports": false
+    }
+  ]
+}
