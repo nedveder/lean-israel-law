@@ -1,0 +1,124 @@
+{
+  "source": "R3098664L600:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "ספקי שירותים גדולים יפרסמו את שירותי הבריאות והמקומות שבהם ניתנים שירותי בריאות שבאחריותם, הנגישים לאנשים עם מוגבלות",
+  "effect": "Tests whether section 19כד requires a large health service provider to publish a particular health service, or a particular place where health services are given. The item must be under that provider's responsibility and accessible to people with disabilities.",
+  "limits": "All facts concern one provider, one item and one day. The provider categories follow section 19יט: providerIsHospital; providerIsKupatHolim (a קופת חולים as section 19טו defines it); providerIsOtherDeterminedByHealthMinister (another large health service provider that the Minister of Health determined under section 19כו). Section 19כו can also be read to require such a determination for hospitals and קופות חולים; this draft follows the definition in section 19יט. The item need not be a state health service. Accessibility has the meaning in section 19א and is an external judgment; how a partly accessible item is treated is left open. Not tested: whether the provider has published, the manner of publication (left to the Health Minister's provisions, which are not in the source), its timing or frequency, or whether the item had to be made accessible. This draft reads the duty to publish as not depending on those provisions having been made. A false result does not forbid publication or rule out another duty to publish. currentWordingInForce: this wording of section 19כד was in force on that day; the commencement of the 5765 (תשס\"ה) amendment is not in the source.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "providerIsHospital": "Bool",
+    "providerIsKupatHolim": "Bool",
+    "providerIsOtherDeterminedByHealthMinister": "Bool",
+    "itemIsHealthService": "Bool",
+    "itemIsPlaceWhereHealthServiceIsGiven": "Bool",
+    "itemUnderThisProvidersResponsibility": "Bool",
+    "itemAccessibleToPeopleWithDisabilities": "Bool"
+  },
+  "when": "currentWordingInForce and (providerIsHospital or providerIsKupatHolim or providerIsOtherDeterminedByHealthMinister) and (itemIsHealthService or itemIsPlaceWhereHealthServiceIsGiven) and itemUnderThisProvidersResponsibility and itemAccessibleToPeopleWithDisabilities",
+  "requires": "itemUnderThisProvidersResponsibility and itemAccessibleToPeopleWithDisabilities",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "providerIsHospital": true,
+        "providerIsKupatHolim": false,
+        "providerIsOtherDeterminedByHealthMinister": false,
+        "itemIsHealthService": true,
+        "itemIsPlaceWhereHealthServiceIsGiven": false,
+        "itemUnderThisProvidersResponsibility": true,
+        "itemAccessibleToPeopleWithDisabilities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "providerIsHospital": false,
+        "providerIsKupatHolim": true,
+        "providerIsOtherDeterminedByHealthMinister": false,
+        "itemIsHealthService": false,
+        "itemIsPlaceWhereHealthServiceIsGiven": true,
+        "itemUnderThisProvidersResponsibility": true,
+        "itemAccessibleToPeopleWithDisabilities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "providerIsHospital": false,
+        "providerIsKupatHolim": false,
+        "providerIsOtherDeterminedByHealthMinister": true,
+        "itemIsHealthService": true,
+        "itemIsPlaceWhereHealthServiceIsGiven": false,
+        "itemUnderThisProvidersResponsibility": true,
+        "itemAccessibleToPeopleWithDisabilities": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "providerIsHospital": false,
+        "providerIsKupatHolim": false,
+        "providerIsOtherDeterminedByHealthMinister": false,
+        "itemIsHealthService": true,
+        "itemIsPlaceWhereHealthServiceIsGiven": false,
+        "itemUnderThisProvidersResponsibility": true,
+        "itemAccessibleToPeopleWithDisabilities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "providerIsHospital": true,
+        "providerIsKupatHolim": false,
+        "providerIsOtherDeterminedByHealthMinister": false,
+        "itemIsHealthService": true,
+        "itemIsPlaceWhereHealthServiceIsGiven": false,
+        "itemUnderThisProvidersResponsibility": true,
+        "itemAccessibleToPeopleWithDisabilities": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "providerIsHospital": true,
+        "providerIsKupatHolim": false,
+        "providerIsOtherDeterminedByHealthMinister": false,
+        "itemIsHealthService": true,
+        "itemIsPlaceWhereHealthServiceIsGiven": false,
+        "itemUnderThisProvidersResponsibility": false,
+        "itemAccessibleToPeopleWithDisabilities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "providerIsHospital": true,
+        "providerIsKupatHolim": false,
+        "providerIsOtherDeterminedByHealthMinister": false,
+        "itemIsHealthService": false,
+        "itemIsPlaceWhereHealthServiceIsGiven": false,
+        "itemUnderThisProvidersResponsibility": true,
+        "itemAccessibleToPeopleWithDisabilities": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "providerIsHospital": true,
+        "providerIsKupatHolim": false,
+        "providerIsOtherDeterminedByHealthMinister": false,
+        "itemIsHealthService": true,
+        "itemIsPlaceWhereHealthServiceIsGiven": false,
+        "itemUnderThisProvidersResponsibility": true,
+        "itemAccessibleToPeopleWithDisabilities": true
+      },
+      "supports": false
+    }
+  ]
+}
