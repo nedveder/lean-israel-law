@@ -1,0 +1,70 @@
+{
+  "source": "R3098664L22:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "אדם עם מוגבלות זכאי לקבל החלטות הנוגעות לחייו, על פי רצונו והעדפותיו, והכל בהתאם להוראות כל דין.",
+  "effect": "Tests whether section 4 entitles a particular person with a disability to make a particular decision about their own life according to their own will and preferences.",
+  "limits": "All facts concern one person and one decision. personWithDisability: the person is a person with a disability as defined in section 5 (a physical, mental or intellectual, including cognitive, impairment, permanent or temporary, that substantially limits functioning in one or more main areas of life). decisionConcernsOwnLife: the decision concerns that person's own life. accordsWithAllLaw: that person making this decision in this way accords with every provision of law that applies; for example no guardianship appointment, court order, age rule or prohibition takes the decision from them or forbids the choice. The section makes the entitlement subject to all law and the rule does not identify those provisions; capacity and supported decision-making enter only through this fact. decisionDayYmd is the calendar day of the decision, written YYYYMMDD; the Law took effect on 1 January 1999 (section 29). The words about the person's will and preferences describe what the entitlement is and are not a precondition. The rule names no duty on any particular person and no remedy. A false result does not mean that the person may not decide: another law may give that power, and this section says nothing about people without a disability.",
+  "facts": {
+    "personWithDisability": "Bool",
+    "decisionConcernsOwnLife": "Bool",
+    "accordsWithAllLaw": "Bool",
+    "decisionDayYmd": "Nat"
+  },
+  "when": "decisionDayYmd >= 19990101 and personWithDisability and decisionConcernsOwnLife and accordsWithAllLaw",
+  "requires": "personWithDisability and accordsWithAllLaw",
+  "examples": [
+    {
+      "input": {
+        "personWithDisability": true,
+        "decisionConcernsOwnLife": true,
+        "accordsWithAllLaw": true,
+        "decisionDayYmd": 20250610
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personWithDisability": false,
+        "decisionConcernsOwnLife": true,
+        "accordsWithAllLaw": true,
+        "decisionDayYmd": 20250610
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personWithDisability": true,
+        "decisionConcernsOwnLife": false,
+        "accordsWithAllLaw": true,
+        "decisionDayYmd": 20250610
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personWithDisability": true,
+        "decisionConcernsOwnLife": true,
+        "accordsWithAllLaw": false,
+        "decisionDayYmd": 20250610
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personWithDisability": true,
+        "decisionConcernsOwnLife": true,
+        "accordsWithAllLaw": true,
+        "decisionDayYmd": 19990101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personWithDisability": true,
+        "decisionConcernsOwnLife": true,
+        "accordsWithAllLaw": true,
+        "decisionDayYmd": 19981231
+      },
+      "supports": false
+    }
+  ]
+}
