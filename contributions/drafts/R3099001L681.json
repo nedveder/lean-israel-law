@@ -1,0 +1,107 @@
+{
+  "source": "R3099001L681:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(א) על אף האמור [[בסעיף 197(ב) לחוק התכנון והבנייה]], תביעה לפיצויים ביחס לתכניות תשתית לאומית [[תוספת 1|שבתוספת]] תוגש לוועדה לפיצויים למיזם המטרו.",
+  "effect": "Tests whether §68(a) sends a compensation claim about a national infrastructure plan listed in the first schedule to the Metro Compensation Claims Committee, instead of to the local committee under §197(b) of the Planning and Building Law.",
+  "limits": "All facts concern one claim and the one plan it is about. section197Claim: it is a claim for compensation for injury by a plan of the kind §197 of the Planning and Building Law governs; expropriation and other compensation claims are not tested. nationalInfrastructurePlan: that plan is a national infrastructure plan (תכנית תשתית לאומית); a national outline plan such as תמ\"א 70/א is not treated as one, although the schedule lists it. listingDayYmd: the day the plan's entry in the first schedule took effect, 0 if it is not listed; the schedule can be changed (§103). filingDayYmd: the day the claim is filed or is about to be filed. amendmentDayYmd: commencement of Amendment No. 4 (תשפ\"ד), which the rule takes as the start of §68; the file gives no date and no rule for earlier claims, so the rule claims nothing for them. Dates are YYYYMMDD calendar dates assumed valid. Claims filed before the plan was listed are outside the rule. The time limit for filing, the merits, the committee's composition (§68(b)), a claim that concerns both a listed and an unlisted plan, and appeals are not tested. A supported result does not show that compensation is due; a false result does not show that another body is competent.",
+  "facts": {
+    "section197Claim": "Bool",
+    "nationalInfrastructurePlan": "Bool",
+    "listingDayYmd": "Nat",
+    "amendmentDayYmd": "Nat",
+    "filingDayYmd": "Nat"
+  },
+  "when": "section197Claim and nationalInfrastructurePlan and listingDayYmd > 0 and amendmentDayYmd > 0 and filingDayYmd >= amendmentDayYmd and filingDayYmd >= listingDayYmd",
+  "requires": "nationalInfrastructurePlan and listingDayYmd > 0 and filingDayYmd >= amendmentDayYmd",
+  "examples": [
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 20240101,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20250510
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section197Claim": false,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 20240101,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20250510
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": false,
+        "listingDayYmd": 20240101,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20250510
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 0,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20250510
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 20240101,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20240229
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 20240101,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20240301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 20260601,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20260531
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 20260601,
+        "amendmentDayYmd": 20240301,
+        "filingDayYmd": 20260601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section197Claim": true,
+        "nationalInfrastructurePlan": true,
+        "listingDayYmd": 20240101,
+        "amendmentDayYmd": 0,
+        "filingDayYmd": 20250510
+      },
+      "supports": false
+    }
+  ]
+}
