@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L511:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "שר האוצר רשאי לקבוע כי ההוראות לפי [[סעיף 24]] יחולו לעניין תשלום היטל מימון המטרו, בשינויים המחויבים.",
+  "effect": "Tests whether a provision under §24 applies to payment of the metro financing levy by virtue of §43. It does so only where a determination of the Finance Minister that is in force applies it to that payment.",
+  "limits": "All facts concern one provision and one question of payment. aboutLevyPayment: the question concerns payment of the metro financing levy of §38, not of the metro betterment tax, to which §24 applies by its own words. provisionUnderSection24: the provision is one under §24 of this Law; whether regulations made under §24(d) count is a supplied judgment. byFinanceMinister: the determination was made by the holder of the Finance Minister's power under §43. coversProvision: that determination applies this provision to payment of the levy. Whether the Minister may apply only some of the §24 provisions is not decided; the rule takes a determination as covering what it says. inForce: the determination is in force at the time asked about. The pinned source does not say whether any determination was made; the regulations it mentions under §24 concern the betterment tax. The section requires no particular form, so form, publication, validity and the necessary changes (בשינויים המחויבים) are not tested. Neither is the commencement of Amendment No. 4, which added the section. A false result does not mean the levy cannot be enforced: §48(b) applies the Income Tax Ordinance provisions on payment and collection.",
+  "facts": {
+    "aboutLevyPayment": "Bool",
+    "provisionUnderSection24": "Bool",
+    "byFinanceMinister": "Bool",
+    "coversProvision": "Bool",
+    "inForce": "Bool"
+  },
+  "when": "aboutLevyPayment and provisionUnderSection24 and byFinanceMinister and coversProvision and inForce",
+  "requires": "byFinanceMinister and coversProvision and inForce",
+  "examples": [
+    {
+      "input": {
+        "aboutLevyPayment": true,
+        "provisionUnderSection24": true,
+        "byFinanceMinister": true,
+        "coversProvision": true,
+        "inForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "aboutLevyPayment": true,
+        "provisionUnderSection24": true,
+        "byFinanceMinister": false,
+        "coversProvision": false,
+        "inForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutLevyPayment": true,
+        "provisionUnderSection24": true,
+        "byFinanceMinister": true,
+        "coversProvision": false,
+        "inForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutLevyPayment": true,
+        "provisionUnderSection24": true,
+        "byFinanceMinister": true,
+        "coversProvision": true,
+        "inForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutLevyPayment": true,
+        "provisionUnderSection24": true,
+        "byFinanceMinister": false,
+        "coversProvision": true,
+        "inForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutLevyPayment": false,
+        "provisionUnderSection24": true,
+        "byFinanceMinister": true,
+        "coversProvision": true,
+        "inForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "aboutLevyPayment": true,
+        "provisionUnderSection24": false,
+        "byFinanceMinister": true,
+        "coversProvision": true,
+        "inForce": true
+      },
+      "supports": false
+    }
+  ]
+}
