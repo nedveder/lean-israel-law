@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L6747:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "סימן D.O.T.‎ - ניתן על ידי מחלקת התחבורה הפדרלית של ארה\"ב ומעיד על התאמה לתקן FMVSS [---] הסימון: '''D.O.T.‎'''\n: הערה: במקרים מסויימים מחייבים תקני FMVSS סימונים נוספים על פי המפורט בגוף התקן כדוגמת סימוני עומס, לחץ אוויר וכיו\"ב בצמיגים.",
+  "effect": "Tests whether a D.O.T. sign on a product, given by the United States federal Department of Transportation, indicates conformity to an FMVSS standard under item 7 of part B of the second schedule.",
+  "limits": "Both facts are about the D.O.T. sign on one product. Some FMVSS standards require further markings, as set out in the standard itself (load and air pressure markings on tyres are examples); this rule does not test them, and the D.O.T. sign does not show that they are present. Which FMVSS standard applies is not tested. The result is only what the sign indicates, not proof of actual conformity or that the product meets the requirements for helmets, tyres or other parts elsewhere in this schedule. A false result is not a finding of non-conformity.",
+  "facts": {
+    "dotSignOnProduct": "Bool",
+    "signGivenByUsTransportDepartment": "Bool"
+  },
+  "when": "dotSignOnProduct and signGivenByUsTransportDepartment",
+  "requires": "signGivenByUsTransportDepartment",
+  "examples": [
+    {
+      "input": {
+        "dotSignOnProduct": true,
+        "signGivenByUsTransportDepartment": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dotSignOnProduct": false,
+        "signGivenByUsTransportDepartment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dotSignOnProduct": true,
+        "signGivenByUsTransportDepartment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dotSignOnProduct": false,
+        "signGivenByUsTransportDepartment": false
+      },
+      "supports": false
+    }
+  ]
+}
