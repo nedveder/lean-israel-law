@@ -1,0 +1,262 @@
+{
+  "source": "R3082725L92:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "רשאים הם לדרוש מהמנהל לבנות על חשבונם התקנים נוספים שעל נחיצותם יוסכם ביניהם לבינו, ובאין הסכם - כפי שיאשר השר",
+  "effect": "Tests whether §9, read with the exemptions in §§7 and 8, lets an owner or occupier of affected land, or a local authority, require the Administrator to build one additional work at the requester's own expense.",
+  "limits": "All facts concern one requester, one demanded work and one railway. ownerFindsWorksLacking: the requester owns or occupies land affected by the railway, works were built under §6 for that land, and the requester considers them not enough for convenient use of it. The text reads המטילה, taken here as an apparent slip for המסילה; a human should compare the official text. An owner for whom no §6 work was built is not claimed. authorityWantsWorks: the requester is a local authority that wishes to pave a public road or do other works across, over or under the railway. extraWorkAtTheirCost: the demand is that the Administrator (§2A) build an additional work at that requester's expense. needAgreed: the requester and the Administrator agree that the work is needed. ministerApproved: the Minister approved this work; it matters only without agreement. mayDisruptUse: building it as demanded is liable to disrupt use of the railway (§7). section8Applies: the owners and occupiers of the land agreed to take, and did receive, compensation for giving up this work (§8(1)), or it would cross a road or stream for which a crossing work was already built and whoever controls it diverted it by act or omission (§8(3)). openedToTraffic: the railway has opened to public traffic. openingDay (day of that opening), demandDay (day of this demand) and threeYearsLastDay are whole-day numbers on one calendar. threeYearsLastDay is the last day of the three years counted from openingDay, including any move under general law; below openingDay + 1095 days it is not accepted. The three days are ignored before opening. Whether §§7 and 8, which speak of accommodation works, reach a §9 demand made at the requester's cost, including an authority's road, is open; the rule claims nothing where one of them would apply. otherLawBars: an outside finding that another law, preserved by §58, bars this work. Cost amounts, payment, maintenance, design and the changes §46ב makes for local railways are not tested. A false result does not stop the Administrator from agreeing to build.",
+  "facts": {
+    "ownerFindsWorksLacking": "Bool",
+    "authorityWantsWorks": "Bool",
+    "extraWorkAtTheirCost": "Bool",
+    "needAgreed": "Bool",
+    "ministerApproved": "Bool",
+    "mayDisruptUse": "Bool",
+    "section8Applies": "Bool",
+    "openedToTraffic": "Bool",
+    "openingDay": "Nat",
+    "threeYearsLastDay": "Nat",
+    "demandDay": "Nat",
+    "otherLawBars": "Bool"
+  },
+  "when": "(ownerFindsWorksLacking or authorityWantsWorks) and extraWorkAtTheirCost and (needAgreed or ministerApproved) and not mayDisruptUse and not section8Applies and (not openedToTraffic or (threeYearsLastDay >= openingDay + 1095 and demandDay <= threeYearsLastDay)) and not otherLawBars",
+  "requires": "extraWorkAtTheirCost and (needAgreed or ministerApproved) and not mayDisruptUse",
+  "examples": [
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": false,
+        "ministerApproved": true,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": false,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": false,
+        "authorityWantsWorks": true,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": false,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": false,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": true,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": true,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 1195,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 1196,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": false,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 2000,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1194,
+        "demandDay": 500,
+        "otherLawBars": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1196,
+        "demandDay": 1196,
+        "otherLawBars": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownerFindsWorksLacking": true,
+        "authorityWantsWorks": false,
+        "extraWorkAtTheirCost": true,
+        "needAgreed": true,
+        "ministerApproved": false,
+        "mayDisruptUse": false,
+        "section8Applies": false,
+        "openedToTraffic": true,
+        "openingDay": 100,
+        "threeYearsLastDay": 1195,
+        "demandDay": 500,
+        "otherLawBars": true
+      },
+      "supports": false
+    }
+  ]
+}
