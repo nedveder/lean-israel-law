@@ -1,0 +1,215 @@
+{
+  "source": "R3099001L183:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "חברי המועצה המאסדרת שאינם עובדי המדינה, דינם, בפעולתם כחברי המועצה המאסדרת, כדין עובדי המדינה, לעניין חיקוקים אלה:\n: (1) [[חוק שירות הציבור (מתנות), התש\"ם-1979]];\n: (2) [[חוק העונשין, התשל\"ז-1977]] - ההוראות הנוגעות לעובדי הציבור;\n: (3) [[חוק שירות הציבור (הגבלות לאחר פרישה), התשכ\"ט-1969]];\n: (4) [[חוק שירות המדינה (סיוג פעילות מפלגתית ומגבית כספים), התשי\"ט-1959]] - ההוראות הנוגעות לכלל עובדי המדינה;\n: (5) [[פקודת הראיות [נוסח חדש], התשל\"א-1971]] - ההוראות הנוגעות לתעודת עובד הציבור;\n: (6) [[חוק הבחירות לכנסת [נוסח משולב], התשכ\"ט-1969]].",
+  "effect": "Tests whether section 8ט gives a Regulatory Council member who is not a state employee the same status as a state employee, for one of the listed kinds of provision and in the member's action as a council member.",
+  "limits": "All facts concern one person, one act or matter of that person and one provision being applied to it. councilMember: the person was, when acting, a member of the Regulatory Council established under section 8א. stateEmployee: the person was then a state employee, a status decided outside the rule; the section does not speak of such a member, so the rule claims nothing, although a listed law may apply to the person directly. actingAsMember: the matter concerns the person's action as a council member, not private business or another job; how these words fit restrictions that operate after membership ends is not decided. Each remaining Bool says what the applied provision is. giftsLaw: the Public Service (Gifts) Law, 1979. penalPublicServantProvision: a provision of the Penal Law, 1977, that concerns public servants. retirementLaw: the Public Service (Restrictions after Retirement) Law, 1969. partyAllStateEmployeesProvision: a provision of the 1959 law restricting party activity and fund-raising in the state service that concerns all state employees, not only some of them. evidenceCertificateProvision: a provision of the Evidence Ordinance that concerns a public servant's certificate. electionsLaw: the Knesset Elections Law, 1969. Other enactments are not claimed. actDay and amendmentDay are calendar dates written as YYYYMMDD: the day of the act and the commencement day of the 5784 amendment (Amendment 4), which marks this section and whose date is not in the source; nothing is claimed for earlier days. Not tested: what any of those provisions requires, its other conditions, exceptions or penalties, or whether it was breached. A false result does not show that the provision does not apply.",
+  "facts": {
+    "councilMember": "Bool",
+    "stateEmployee": "Bool",
+    "actingAsMember": "Bool",
+    "giftsLaw": "Bool",
+    "penalPublicServantProvision": "Bool",
+    "retirementLaw": "Bool",
+    "partyAllStateEmployeesProvision": "Bool",
+    "evidenceCertificateProvision": "Bool",
+    "electionsLaw": "Bool",
+    "actDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "councilMember and not stateEmployee and actingAsMember and (giftsLaw or penalPublicServantProvision or retirementLaw or partyAllStateEmployeesProvision or evidenceCertificateProvision or electionsLaw) and actDay >= amendmentDay",
+  "requires": "councilMember and not stateEmployee and actingAsMember",
+  "examples": [
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": true,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": false,
+        "penalPublicServantProvision": true,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": false,
+        "penalPublicServantProvision": false,
+        "retirementLaw": true,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": false,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": true,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": false,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": true,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": false,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": true,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": false,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": true,
+        "actingAsMember": true,
+        "giftsLaw": true,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": false,
+        "giftsLaw": true,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": false,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": true,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": true,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20240401,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "councilMember": true,
+        "stateEmployee": false,
+        "actingAsMember": true,
+        "giftsLaw": true,
+        "penalPublicServantProvision": false,
+        "retirementLaw": false,
+        "partyAllStateEmployeesProvision": false,
+        "evidenceCertificateProvision": false,
+        "electionsLaw": false,
+        "actDay": 20240331,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
