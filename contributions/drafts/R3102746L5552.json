@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L5552:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ייצור אדם מפתח, לא יתקין בו תוכנה ולא ישנה תוכנה שהותקנה בו אלא אם כן הוסמך לכך בידי הרשות.",
+  "effect": "Tests whether regulation 509א(א) forbids a person to manufacture a meter key, install software in it, or change software installed in it, because the Authority has not authorised the person for that.",
+  "limits": "All facts concern one person, one device and the act being done. deviceIsMeterKey: the device is a מפתח as regulation 485 defines it, an accessory with an electronic component that operates the meter or certain actions in it; for manufacture, the thing being made is such an accessory. manufacturesKey, installsSoftwareInKey and changesInstalledSoftware say which of the three acts the person does. authorisedByAuthorityForThatAct: the Authority (the Controller of Transportation, or a person to whom the Controller delegated those powers) has authorised this person for that act; if more than one act is marked, it means authorised for every one of them. Permission from a taxi owner, a driver or a service provider is not by itself that authorisation. Reading the authorisation as tied to the particular act is an assumption; whether one general authorisation covers all three is left to whoever supplies the fact. Regulation 589(1), which defers regulations 504 to 514 and Part ו for inter-area or service-line travel until a notice, is not applied: this regulation's amendment history begins in תשס\"ו, long after that clause, and it concerns making and programming a key, not travel. The source states no commencement or transition for the later amendments; the pinned wording is read as in force. Not tested: paragraph (ב) on what the software must contain, regulations 509ב and 509ג, or any penalty. A false result does not mean the act is lawful in other respects.",
+  "facts": {
+    "deviceIsMeterKey": "Bool",
+    "manufacturesKey": "Bool",
+    "installsSoftwareInKey": "Bool",
+    "changesInstalledSoftware": "Bool",
+    "authorisedByAuthorityForThatAct": "Bool"
+  },
+  "when": "deviceIsMeterKey and (manufacturesKey or installsSoftwareInKey or changesInstalledSoftware) and not authorisedByAuthorityForThatAct",
+  "requires": "deviceIsMeterKey and not authorisedByAuthorityForThatAct",
+  "examples": [
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": true,
+        "installsSoftwareInKey": false,
+        "changesInstalledSoftware": false,
+        "authorisedByAuthorityForThatAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": true,
+        "installsSoftwareInKey": false,
+        "changesInstalledSoftware": false,
+        "authorisedByAuthorityForThatAct": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": false,
+        "installsSoftwareInKey": true,
+        "changesInstalledSoftware": false,
+        "authorisedByAuthorityForThatAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": false,
+        "installsSoftwareInKey": true,
+        "changesInstalledSoftware": false,
+        "authorisedByAuthorityForThatAct": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": false,
+        "installsSoftwareInKey": false,
+        "changesInstalledSoftware": true,
+        "authorisedByAuthorityForThatAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": false,
+        "installsSoftwareInKey": false,
+        "changesInstalledSoftware": true,
+        "authorisedByAuthorityForThatAct": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": false,
+        "installsSoftwareInKey": false,
+        "changesInstalledSoftware": false,
+        "authorisedByAuthorityForThatAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": false,
+        "manufacturesKey": false,
+        "installsSoftwareInKey": true,
+        "changesInstalledSoftware": false,
+        "authorisedByAuthorityForThatAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": false,
+        "manufacturesKey": true,
+        "installsSoftwareInKey": false,
+        "changesInstalledSoftware": false,
+        "authorisedByAuthorityForThatAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deviceIsMeterKey": true,
+        "manufacturesKey": true,
+        "installsSoftwareInKey": true,
+        "changesInstalledSoftware": true,
+        "authorisedByAuthorityForThatAct": false
+      },
+      "supports": true
+    }
+  ]
+}
