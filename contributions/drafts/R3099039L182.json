@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L182:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יפעיל אדם מונית אלא אם כן קיבל רישיון להפעלת מונית לפי הוראות [[סימן זה]].",
+  "effect": "Tests whether section 13A(a) forbids a person to operate a taxi because the person has not received a licence to operate a taxi under Sign C of Chapter Two.",
+  "limits": "All facts concern one person, one vehicle and one time of operation. A taxi is read with section 1: a public motor vehicle (one used or intended to carry passengers for pay) intended to carry up to 10 persons besides the driver and recorded as a taxi in its vehicle licence. intendedPassengersBesidesDriver is that number of persons, driver not counted. 'Operate' is not defined for this Sign: whether personOperatesIt is true, for example for a hired driver of another holder's taxi, is decided outside. receivedSignCOperationLicence is true if this person was ever given a licence to operate a taxi that counts as one under Sign C, including one issued to a line licensee under section 14ח(ה). The effect of later cancellation, suspension or transfer, whether the licence must relate to this taxi, and the status of licences given under earlier law are not decided, so the rule claims nothing for a person who was once given one. automatedVehicleReliefFromSection13A is true if regulations, a permit term or a direction under section 16יג or 78א disapplies this duty for this operation; whether that relief is valid and in force is decided outside. A false result does not mean the operation is lawful: vehicle, driving, service line and other licences are not tested. Offence and penalty are not tested. Commencement and transition of the amendments are not modelled.",
+  "facts": {
+    "isPublicMotorVehicle": "Bool",
+    "intendedPassengersBesidesDriver": "Nat",
+    "vehicleLicenceRecordsItAsTaxi": "Bool",
+    "personOperatesIt": "Bool",
+    "receivedSignCOperationLicence": "Bool",
+    "automatedVehicleReliefFromSection13A": "Bool"
+  },
+  "when": "isPublicMotorVehicle and intendedPassengersBesidesDriver <= 10 and vehicleLicenceRecordsItAsTaxi and personOperatesIt and not receivedSignCOperationLicence and not automatedVehicleReliefFromSection13A",
+  "requires": "personOperatesIt and not receivedSignCOperationLicence",
+  "examples": [
+    {
+      "input": {
+        "isPublicMotorVehicle": true,
+        "intendedPassengersBesidesDriver": 4,
+        "vehicleLicenceRecordsItAsTaxi": true,
+        "personOperatesIt": true,
+        "receivedSignCOperationLicence": false,
+        "automatedVehicleReliefFromSection13A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicMotorVehicle": true,
+        "intendedPassengersBesidesDriver": 10,
+        "vehicleLicenceRecordsItAsTaxi": true,
+        "personOperatesIt": true,
+        "receivedSignCOperationLicence": false,
+        "automatedVehicleReliefFromSection13A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPublicMotorVehicle": true,
+        "intendedPassengersBesidesDriver": 11,
+        "vehicleLicenceRecordsItAsTaxi": true,
+        "personOperatesIt": true,
+        "receivedSignCOperationLicence": false,
+        "automatedVehicleReliefFromSection13A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicMotorVehicle": false,
+        "intendedPassengersBesidesDriver": 4,
+        "vehicleLicenceRecordsItAsTaxi": true,
+        "personOperatesIt": true,
+        "receivedSignCOperationLicence": false,
+        "automatedVehicleReliefFromSection13A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicMotorVehicle": true,
+        "intendedPassengersBesidesDriver": 4,
+        "vehicleLicenceRecordsItAsTaxi": false,
+        "personOperatesIt": true,
+        "receivedSignCOperationLicence": false,
+        "automatedVehicleReliefFromSection13A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicMotorVehicle": true,
+        "intendedPassengersBesidesDriver": 4,
+        "vehicleLicenceRecordsItAsTaxi": true,
+        "personOperatesIt": false,
+        "receivedSignCOperationLicence": false,
+        "automatedVehicleReliefFromSection13A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicMotorVehicle": true,
+        "intendedPassengersBesidesDriver": 4,
+        "vehicleLicenceRecordsItAsTaxi": true,
+        "personOperatesIt": true,
+        "receivedSignCOperationLicence": true,
+        "automatedVehicleReliefFromSection13A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPublicMotorVehicle": true,
+        "intendedPassengersBesidesDriver": 4,
+        "vehicleLicenceRecordsItAsTaxi": true,
+        "personOperatesIt": true,
+        "receivedSignCOperationLicence": false,
+        "automatedVehicleReliefFromSection13A": true
+      },
+      "supports": false
+    }
+  ]
+}
