@@ -1,0 +1,217 @@
+{
+  "source": "R3084941L434:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "המספק קו טלפון ייעודי לפניות למוקד בעת חירום, יבצע בקו התאמות נגישות לאנשים עם מוגבלות כדי לאפשר להם להשתמש בשירות באותה מהירות, נוחות ואיכות שבהן ניתן השירות לכלל הציבור, כמפורט להלן:\n: (1) באמצעות פקסימילה, דואר אלקטרוני ומסרון",
+  "effect": "Tests whether the provider of a dedicated emergency telephone line to a call centre falls short of reg. 36(1): people with disabilities cannot reach the call centre by one of fax, email or SMS, and no exemption covers that channel.",
+  "limits": "All facts concern one provider, one dedicated emergency line and its call centre. providesDedicatedEmergencyLine: this party provides a telephone line dedicated to calls to the call centre in an emergency. lineServesGeneralPublic: the line is a service given to the public. faxReachesCallCentre, emailReachesCallCentre and smsReachesCallCentre: a person with a disability can contact that call centre in an emergency by that channel. Each exemptFrom fact: an exemption under the Law covers providing that one channel. Reg. 36(1) joins the three channels with 'and', so one missing channel is enough. observedYmd is the day examined as YYYYMMDD. Only days after 1 November 2018, the latest completion date printed in chapter ח', are tested; this is a cautious floor, not the day the duty started. serviceUnderHealthEducationOrEmergencySiman: siman ו' (health), ז' (education) or י' (emergency) of chapter ה'1 of the Law applies to the service, and s.19יב(י) keeps such services out of regulations made under s.19יב. Some emergency lines may fall there; which lines remain under these regulations is decided outside the rule and is not resolved here. Not tested: reg. 36(2) (language and manner of answering suited to the disability), whether an existing channel gives the same speed, convenience and quality as the service to the general public, and alternative accessibility under reg. 86. A false result is not a finding of compliance.",
+  "facts": {
+    "providesDedicatedEmergencyLine": "Bool",
+    "lineServesGeneralPublic": "Bool",
+    "serviceUnderHealthEducationOrEmergencySiman": "Bool",
+    "observedYmd": "Nat",
+    "faxReachesCallCentre": "Bool",
+    "exemptFromFaxChannel": "Bool",
+    "emailReachesCallCentre": "Bool",
+    "exemptFromEmailChannel": "Bool",
+    "smsReachesCallCentre": "Bool",
+    "exemptFromSmsChannel": "Bool"
+  },
+  "when": "providesDedicatedEmergencyLine and lineServesGeneralPublic and not serviceUnderHealthEducationOrEmergencySiman and observedYmd > 20181101 and ((not faxReachesCallCentre and not exemptFromFaxChannel) or (not emailReachesCallCentre and not exemptFromEmailChannel) or (not smsReachesCallCentre and not exemptFromSmsChannel))",
+  "requires": "providesDedicatedEmergencyLine and not (faxReachesCallCentre and emailReachesCallCentre and smsReachesCallCentre)",
+  "examples": [
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": false,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": true,
+        "exemptFromSmsChannel": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": false,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": true,
+        "exemptFromSmsChannel": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": true,
+        "exemptFromSmsChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": false,
+        "exemptFromFaxChannel": true,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": true,
+        "exemptFromSmsChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": false,
+        "exemptFromEmailChannel": true,
+        "smsReachesCallCentre": true,
+        "exemptFromSmsChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": true,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": false,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": true,
+        "observedYmd": 20250610,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20181101,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesDedicatedEmergencyLine": true,
+        "lineServesGeneralPublic": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "observedYmd": 20181102,
+        "faxReachesCallCentre": true,
+        "exemptFromFaxChannel": false,
+        "emailReachesCallCentre": true,
+        "exemptFromEmailChannel": false,
+        "smsReachesCallCentre": false,
+        "exemptFromSmsChannel": false
+      },
+      "supports": true
+    }
+  ]
+}
