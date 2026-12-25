@@ -1,0 +1,139 @@
+{
+  "source": "R3099039L1846:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": ": 1. המקום, מספר הדרך או שם הרחוב ושם העיר (אם בשטח עירוני).\n: 2. מספר הק\"מ או מספר הבית.\n: 3. שם צומת עם דרך או עם רחוב.\n: 4. מאפיינים מיוחדים (כגון: עבודות בדרך, שמן בכביש, תאונות קודמות במקום).\n: 5. מזג האוויר.\n: 6. מצב הראות.\n: 7. מצב הכביש.\n: 8. נסיבות התנועה בדרך בעת אירוע התאונה (כגון: תנועה צפופה, קלה, פקק).\n: 9. ליקויים בדרך.",
+  "effect": "Tests whether a particular in lines 1 to 9 of item B of the Sixth Schedule is one the police must, under section 83(a)(1), make available to the Road Safety Authority director or representative.",
+  "limits": "The timing windows of section 83(a)(1) are not tested. partBLine is the number of the line of item B that covers the particular. All facts concern one accident. Whether an injury is real and a place urban are taken as answered. The words on an urban area may qualify both the street name and the city name in line 1, so neither is claimed for a non-urban place; detailIsStreetOrCityName belongs to line 1 only. Examples listed in lines 4 and 8 are not exhaustive. Current wording only; the Minister may change the schedule by order.",
+  "facts": {
+    "accidentKilledPerson": "Bool",
+    "accidentCausedRealInjury": "Bool",
+    "partBLine": "Nat",
+    "detailIsStreetOrCityName": "Bool",
+    "accidentPlaceIsUrban": "Bool",
+    "policeHoldDetail": "Bool"
+  },
+  "when": "(accidentKilledPerson or accidentCausedRealInjury) and partBLine >= 1 and partBLine <= 9 and policeHoldDetail and (not detailIsStreetOrCityName or (partBLine == 1 and accidentPlaceIsUrban))",
+  "requires": "not detailIsStreetOrCityName or accidentPlaceIsUrban",
+  "examples": [
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 5,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": false,
+        "accidentCausedRealInjury": true,
+        "partBLine": 7,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": false,
+        "accidentCausedRealInjury": false,
+        "partBLine": 5,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 5,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 1,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 1,
+        "detailIsStreetOrCityName": true,
+        "accidentPlaceIsUrban": true,
+        "policeHoldDetail": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 1,
+        "detailIsStreetOrCityName": true,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 2,
+        "detailIsStreetOrCityName": true,
+        "accidentPlaceIsUrban": true,
+        "policeHoldDetail": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 9,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 10,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "partBLine": 0,
+        "detailIsStreetOrCityName": false,
+        "accidentPlaceIsUrban": false,
+        "policeHoldDetail": true
+      },
+      "supports": false
+    }
+  ]
+}
