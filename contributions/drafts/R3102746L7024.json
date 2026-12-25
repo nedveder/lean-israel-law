@@ -1,0 +1,279 @@
+{
+  "source": "R3102746L7024:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "האופנים ברכב יהיו עשויים לפי אחד מאלה:",
+  "effect": "Tests whether a wheel rim on a vehicle is of a kind item 13 accepts for regulation 321(a). It must be pressed steel in the vehicle maker's dimensions for that type and model with the standards mark, or light alloy that conforms to Standards Institution specification 240, is marked DOT, or is approved by an ABE, JWL or JIS certificate.",
+  "limits": "The vehicle means a motor vehicle, trailer or semi-trailer (regulation 266); how other devices are classified is not decided. Material, dimensions, conformity, marks and certificates are external findings about this rim. For the steel alternative the rule requires the standards mark listed under it; whether the mark is a strict condition is open, so a false result for an unmarked steel rim does not show that it is forbidden. For JWL and JIS the text speaks of approval by certificate, so a mark alone is not counted here. The exemption input means this vehicle was exempted from regulation 321(a) under regulation 269(a); the regulation 32(d) input means a Shin Bet or Mossad vehicle on qualifying operational duty where complying would prevent the duty. Hole diameters under regulation 321(a), and condition, fastening, tyre matching and hub covers under 321(b) to (e), are not tested. Whether an unfitted spare wheel is covered is not decided. Commencement and transition provisions of the amendments are not modelled.",
+  "facts": {
+    "rimIsFittedOnWheelOfVehicle": "Bool",
+    "rimMadeOfPressedSteel": "Bool",
+    "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": "Bool",
+    "rimBearsStandardsInstituteTavTekenMark": "Bool",
+    "rimMadeOfLightAlloy": "Bool",
+    "rimConformsToMifmak240": "Bool",
+    "rimApprovedByAbeCertificate": "Bool",
+    "rimMarkedDot": "Bool",
+    "rimApprovedByJwlCertificate": "Bool",
+    "rimApprovedByJisCertificate": "Bool",
+    "vehicleExemptedUnder269aFromReg321a": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "rimIsFittedOnWheelOfVehicle and ((rimMadeOfPressedSteel and steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly and rimBearsStandardsInstituteTavTekenMark) or (rimMadeOfLightAlloy and (rimConformsToMifmak240 or rimApprovedByAbeCertificate or rimMarkedDot or rimApprovedByJwlCertificate or rimApprovedByJisCertificate))) and not vehicleExemptedUnder269aFromReg321a and not vehicleExcludedFromPartDUnder32d",
+  "requires": "rimMadeOfPressedSteel or rimMadeOfLightAlloy",
+  "examples": [
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": true,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": true,
+        "rimBearsStandardsInstituteTavTekenMark": true,
+        "rimMadeOfLightAlloy": false,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": true,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": true,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": false,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": true,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": true,
+        "rimMadeOfLightAlloy": false,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": true,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": true,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": false,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": true,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": true,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": true,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": true,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": true,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": true,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": true,
+        "rimBearsStandardsInstituteTavTekenMark": true,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": false,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": false,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": true,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": false,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": true,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": true,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "rimIsFittedOnWheelOfVehicle": true,
+        "rimMadeOfPressedSteel": false,
+        "steelRimHasVehicleMakerDimensionsForThisTypeAndModelOnly": false,
+        "rimBearsStandardsInstituteTavTekenMark": false,
+        "rimMadeOfLightAlloy": true,
+        "rimConformsToMifmak240": false,
+        "rimApprovedByAbeCertificate": false,
+        "rimMarkedDot": true,
+        "rimApprovedByJwlCertificate": false,
+        "rimApprovedByJisCertificate": false,
+        "vehicleExemptedUnder269aFromReg321a": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    }
+  ]
+}
