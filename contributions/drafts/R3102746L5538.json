@@ -1,0 +1,137 @@
+{
+  "source": "R3102746L5538:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נהג מונית הפנויה להסעה ידליק את האור בקופסה; עלה נוסע למונית יכבה הנהג את אור הקופסה ולא ידליקו כל עוד לא ירד הנוסע מהמונית.",
+  "effect": "Tests whether the box light of a taxi, at one moment, is contrary to what regulation 507א requires of its driver: lit while the taxi is free for carriage, and off from when a passenger has got in until that passenger gets out.",
+  "limits": "All facts concern one vehicle, the person driving it and one moment. vehicleIsTaxi: the vehicle is a taxi (מונית) and that person is its driver. passengerAboard: a passenger (נוסע under regulations 485 and 384, a person wanting to travel who pays or is willing to pay the fare) has got into this taxi and has not yet got out. taxiAvailableForCarriage: the taxi is free to carry (פנויה להסעה); when that is so, for example during a break, is judged outside. boxLightOn: the light in the box (קופסה) is lit; the fourth schedule lists a box on the taxi roof or built into a roof rack. While a passenger is aboard the second clause governs, even if seats remain free. The text does not say what the light must be when the taxi has no passenger aboard and is not available, so nothing is claimed then. The instant of getting in or out, while the driver is working the switch, is not modelled. startNotDeferred: regulation 589(1) does not hold this regulation back in the case at hand. That clause of the original enactment makes regulations 504 to 514, and Part ו for inter-area travel or a service line, start on a day set by notice; the staged text shows no such notice and does not say how those numbers apply since Part ו was replaced. Answer false while this is in doubt. Not tested: the marking duty in regulation 507, a faulty light, the owner's presumed permission under regulation 505, or any penalty. A false result does not mean the driver met other duties.",
+  "facts": {
+    "startNotDeferred": "Bool",
+    "vehicleIsTaxi": "Bool",
+    "passengerAboard": "Bool",
+    "taxiAvailableForCarriage": "Bool",
+    "boxLightOn": "Bool"
+  },
+  "when": "startNotDeferred and vehicleIsTaxi and ((passengerAboard and boxLightOn) or (not passengerAboard and taxiAvailableForCarriage and not boxLightOn))",
+  "requires": "vehicleIsTaxi and (passengerAboard or (taxiAvailableForCarriage and not boxLightOn))",
+  "examples": [
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": false,
+        "taxiAvailableForCarriage": true,
+        "boxLightOn": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": false,
+        "taxiAvailableForCarriage": true,
+        "boxLightOn": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": true,
+        "taxiAvailableForCarriage": false,
+        "boxLightOn": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": true,
+        "taxiAvailableForCarriage": false,
+        "boxLightOn": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": true,
+        "taxiAvailableForCarriage": true,
+        "boxLightOn": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": true,
+        "taxiAvailableForCarriage": true,
+        "boxLightOn": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": false,
+        "taxiAvailableForCarriage": false,
+        "boxLightOn": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": true,
+        "passengerAboard": false,
+        "taxiAvailableForCarriage": false,
+        "boxLightOn": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": false,
+        "passengerAboard": true,
+        "taxiAvailableForCarriage": false,
+        "boxLightOn": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "vehicleIsTaxi": false,
+        "passengerAboard": false,
+        "taxiAvailableForCarriage": true,
+        "boxLightOn": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": false,
+        "vehicleIsTaxi": true,
+        "passengerAboard": true,
+        "taxiAvailableForCarriage": false,
+        "boxLightOn": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": false,
+        "vehicleIsTaxi": true,
+        "passengerAboard": false,
+        "taxiAvailableForCarriage": true,
+        "boxLightOn": false
+      },
+      "supports": false
+    }
+  ]
+}
