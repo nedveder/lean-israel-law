@@ -1,0 +1,172 @@
+{
+  "source": "R3099001L160:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "חבר המועצה המאסדרת שמונה לפי [[פסקאות (1) או (4) עד (6) של סעיף 8א(א)]] יחדל לכהן לפני תום תקופת כהונתו, אם התפטר במסירת כתב התפטרות לגורם שמינה אותו.",
+  "effect": "Tests whether a Regulatory Council member stops serving before the end of the term by resigning under section 8ה(א).",
+  "limits": "All facts concern one member, one appointment and one resignation. memberParagraph: the number of the paragraph of section 8א(א) under which the member was appointed (a paragraph number, not a count); 0 for a person not appointed to the council under any of them. The text covers paragraphs (1) and (4) to (6) and leaves out (2) and (3). resignationLetterDelivered: the member resigned by delivering a written letter of resignation; an oral or merely announced resignation is not one. recipientIsAppointer: that letter was delivered to the body that appointed this member; for the chair this is the Government (section 8ג(א)). The definition in subsection (d) is stated for subsections (b) and (c) only and is not used here. deliveryDay, termEndDay and amendmentDay are calendar dates written as YYYYMMDD: the day the letter was delivered, the last day of the member's term, and the commencement day of the 5784 amendment (Amendment 4), which marks this section and whose date is not in the source. A letter delivered on the term's last day or later is not claimed. The source states no term for a paragraph (6) member; termEndDay is whatever the appointment sets, and where it sets none the rule cannot be applied. The moment at which the resignation takes effect is not stated and not decided. A permanent substitute is not covered. Removal under subsections (b) to (d) is not tested, so a false result does not show that the member is still in office.",
+  "facts": {
+    "memberParagraph": "Nat",
+    "resignationLetterDelivered": "Bool",
+    "recipientIsAppointer": "Bool",
+    "deliveryDay": "Nat",
+    "termEndDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "(memberParagraph == 1 or memberParagraph >= 4 and memberParagraph <= 6) and resignationLetterDelivered and recipientIsAppointer and deliveryDay < termEndDay and deliveryDay >= amendmentDay",
+  "requires": "resignationLetterDelivered and recipientIsAppointer and deliveryDay < termEndDay",
+  "examples": [
+    {
+      "input": {
+        "memberParagraph": 4,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberParagraph": 1,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberParagraph": 5,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberParagraph": 6,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberParagraph": 0,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberParagraph": 2,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberParagraph": 3,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberParagraph": 7,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberParagraph": 4,
+        "resignationLetterDelivered": false,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberParagraph": 1,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": false,
+        "deliveryDay": 20250610,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberParagraph": 4,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20270629,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberParagraph": 4,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20270630,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "memberParagraph": 4,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20240401,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "memberParagraph": 4,
+        "resignationLetterDelivered": true,
+        "recipientIsAppointer": true,
+        "deliveryDay": 20240331,
+        "termEndDay": 20270630,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
