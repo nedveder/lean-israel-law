@@ -1,0 +1,203 @@
+{
+  "source": "R3098664L1000:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הוראות [[סימנים ב']] [[ו-ח']] יחולו גם על הפליה של אדם בשל כך שמתקיים בו אחד מאלה, לפי הענין:\n: (1) הוא היה בעבר אדם עם מוגבלות;\n: (2) הוא נחשב אדם עם מוגבלות;\n: (3) הוא מלווה אדם עם מוגבלות;\n: (4) הוא בן משפחה של אדם עם מוגבלות;\n: בסעיף זה, \"בן משפחה\" - כל אחד מאלה:\n:: (1) בן זוג;\n:: (2) הורה, ילד, אח, אחות ובן זוגו של כל אחד מאלה;\n:: (3) סב, סבתא, נכד או נכדה.",
+  "effect": "Tests whether Signs B and H of Chapter E1 also apply to an alleged discrimination against a person because he had a disability in the past, is considered a person with a disability, accompanies a person with a disability, or is that person's family member as section 19סו defines it.",
+  "limits": "All inputs concern one alleged discrimination against one person. A person with a disability has the meaning in section 5. pastDisabilityIsReason: this person was himself a person with a disability in the past and that is why he was treated so. perceivedDisabilityIsReason: he is considered a person with a disability and that is why. accompanyingIsReason: he accompanies a person with a disability and that is why. familyTieIsReason: he was treated so because of his family tie to a person with a disability; the four inputs whose names start with is say what he is to that same person, and matter only for this reason: spouse; parent, child, brother or sister; spouse of such a parent, child, brother or sister; grandparent or grandchild. Reading the words ובן זוגו של כל אחד מאלה as attaching to parent, child, brother and sister only is this draft's reading; a parent or sibling of one's spouse is not listed. Who is a spouse (for example a common-law partner) and how step or adoptive relations count are left to the reader. Whether a reason is established when it is one of several motives is an external judgment. A true result means only that those two signs apply, with their own conditions and defences (for example sections 19ו(ג), 19ו(ד) and 19לה(א)); it does not find unlawful discrimination or any remedy. A false result leaves open the direct protection of a person who has a disability now and other laws. This section does not extend the other signs of the chapter, and the separate employment extension in section 8(ד) has its own conditions and family definition. currentWordingInForce: this wording of section 19סו was in force when the alleged discrimination happened; the commencement of the 5765 (תשס\"ה) amendment is not in the source.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "pastDisabilityIsReason": "Bool",
+    "perceivedDisabilityIsReason": "Bool",
+    "accompanyingIsReason": "Bool",
+    "familyTieIsReason": "Bool",
+    "isSpouse": "Bool",
+    "isParentChildOrSibling": "Bool",
+    "isSpouseOfParentChildOrSibling": "Bool",
+    "isGrandparentOrGrandchild": "Bool"
+  },
+  "when": "currentWordingInForce and (pastDisabilityIsReason or perceivedDisabilityIsReason or accompanyingIsReason or (familyTieIsReason and (isSpouse or isParentChildOrSibling or isSpouseOfParentChildOrSibling or isGrandparentOrGrandchild)))",
+  "requires": "pastDisabilityIsReason or perceivedDisabilityIsReason or accompanyingIsReason or familyTieIsReason",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": true,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": false,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": true,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": false,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": true,
+        "familyTieIsReason": false,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": true,
+        "isSpouse": true,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": true,
+        "isSpouse": false,
+        "isParentChildOrSibling": true,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": true,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": true,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": true,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": true,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": false,
+        "isSpouse": true,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": false,
+        "isSpouse": false,
+        "isParentChildOrSibling": true,
+        "isSpouseOfParentChildOrSibling": true,
+        "isGrandparentOrGrandchild": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": false,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "pastDisabilityIsReason": true,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": false,
+        "familyTieIsReason": false,
+        "isSpouse": false,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "pastDisabilityIsReason": false,
+        "perceivedDisabilityIsReason": false,
+        "accompanyingIsReason": true,
+        "familyTieIsReason": false,
+        "isSpouse": true,
+        "isParentChildOrSibling": false,
+        "isSpouseOfParentChildOrSibling": false,
+        "isGrandparentOrGrandchild": false
+      },
+      "supports": true
+    }
+  ]
+}
