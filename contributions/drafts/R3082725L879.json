@@ -1,0 +1,70 @@
+{
+  "source": "R3082725L879:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "השר, בהתייעצות עם שר המשפטים ובאישור ועדת הכלכלה של הכנסת, יקבע הוראות לעניין [[סימן זה]], ובין השאר בעניינים אלה:",
+  "effect": "Tests whether provisions for Sign 7'1 of Chapter 4A (acquiring rights in local-railway land) were made as section 46טז8 requires: by the Minister, in consultation with the Minister of Justice and with the approval of the Knesset Economics Committee.",
+  "limits": "All facts concern one set of provisions. forSignSevenOne: the provisions are on a matter of Sign 7'1 and were made while that sign (added by a 5775 amendment) was in force. The three listed matters (filing a request and its documents, filing a response and its documents, and extending the time to respond for special reasons) are examples only. madeByTransportMinister follows the section 1 definition of the Minister. justiceMinisterConsulted: the Minister of Justice was consulted about these provisions before they were made. economicsCommitteeApproved: the Knesset Economics Committee approved these provisions by the time they were made; the effect of later consultation or approval is left open. Not tested: publication, content or validity on any other ground, whether the Minister has carried out the duty to make provisions or covered the listed matters, and whether section 57(א) could support provisions on these matters without these steps. This section does not itself extend the time to respond under section 46טז3(ג). A false result only means this rule does not establish that the section's conditions for making the provisions were met.",
+  "facts": {
+    "forSignSevenOne": "Bool",
+    "madeByTransportMinister": "Bool",
+    "justiceMinisterConsulted": "Bool",
+    "economicsCommitteeApproved": "Bool"
+  },
+  "when": "forSignSevenOne and madeByTransportMinister and justiceMinisterConsulted and economicsCommitteeApproved",
+  "requires": "justiceMinisterConsulted and economicsCommitteeApproved",
+  "examples": [
+    {
+      "input": {
+        "forSignSevenOne": true,
+        "madeByTransportMinister": true,
+        "justiceMinisterConsulted": true,
+        "economicsCommitteeApproved": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forSignSevenOne": true,
+        "madeByTransportMinister": true,
+        "justiceMinisterConsulted": false,
+        "economicsCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSignSevenOne": true,
+        "madeByTransportMinister": true,
+        "justiceMinisterConsulted": true,
+        "economicsCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSignSevenOne": true,
+        "madeByTransportMinister": true,
+        "justiceMinisterConsulted": false,
+        "economicsCommitteeApproved": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSignSevenOne": true,
+        "madeByTransportMinister": false,
+        "justiceMinisterConsulted": true,
+        "economicsCommitteeApproved": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forSignSevenOne": false,
+        "madeByTransportMinister": true,
+        "justiceMinisterConsulted": true,
+        "economicsCommitteeApproved": true
+      },
+      "supports": false
+    }
+  ]
+}
