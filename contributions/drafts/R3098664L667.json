@@ -1,0 +1,127 @@
+{
+  "source": "R3098664L667:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מוסדות חינוך ושירותי החינוך הניתנים על ידיהם יהיו נגישים בהתאם להוראות [[סעיפים 19ח]] [[ו-19יא]] ובכפוף להוראות לפי [[סימן משנה זה|חלק זה]].",
+  "effect": "Tests whether, on a day from 1 May 2019, section 19לג requires an education institution, or an education service that this institution gives, to be accessible. The manner and extent follow sections 19ח and 19יא and are subject to the provisions under the schools part.",
+  "limits": "All inputs concern one institution and one subject of the requirement: the institution itself, or an education service given by it. A service given by someone else is not reached by this rule. The four institution inputs are the four kinds named in the section 19לב definition of an education institution (official, recognised, exempt, special education); their meanings rest on other laws that are not in the source, so they are external judgments. A kindergarten counts only if it is one of those four kinds. assessmentDayYyyymmdd: the day for which the requirement is assessed, written YYYYMMDD. Section 19לג3 makes 1 May 2019 the latest day for the duty under this part to apply in full; an order may have applied parts of it earlier, so earlier days are not claimed. A true result states only the general requirement and does not say that any particular adjustment is due or missing. For existing institutions other than kindergartens, provisions under section 19לג1 cover only a lift shaft and accessible toilets; pupils and parents have separate individual rights under section 19לד; exemptions from a particular adjustment (for example under section 19יג), alternative adjustments and the provisions applied through sections 19ח and 19יא are not modelled. Duties under the Planning and Building Law are preserved by section 19לד3. A false result does not mean that there is no accessibility duty.",
+  "facts": {
+    "assessmentDayYyyymmdd": "Nat",
+    "officialEducationInstitution": "Bool",
+    "recognisedEducationInstitution": "Bool",
+    "exemptEducationInstitution": "Bool",
+    "specialEducationInstitution": "Bool",
+    "subjectIsTheInstitution": "Bool",
+    "subjectIsEducationServiceGivenByThatInstitution": "Bool"
+  },
+  "when": "assessmentDayYyyymmdd >= 20190501 and (officialEducationInstitution or recognisedEducationInstitution or exemptEducationInstitution or specialEducationInstitution) and (subjectIsTheInstitution or subjectIsEducationServiceGivenByThatInstitution)",
+  "requires": "officialEducationInstitution or recognisedEducationInstitution or exemptEducationInstitution or specialEducationInstitution",
+  "examples": [
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20240901,
+        "officialEducationInstitution": true,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": true,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20240901,
+        "officialEducationInstitution": false,
+        "recognisedEducationInstitution": true,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": true,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20240901,
+        "officialEducationInstitution": false,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": true,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": true,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20240901,
+        "officialEducationInstitution": false,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": true,
+        "subjectIsTheInstitution": true,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20240901,
+        "officialEducationInstitution": true,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": false,
+        "subjectIsEducationServiceGivenByThatInstitution": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20190501,
+        "officialEducationInstitution": true,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": true,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20190430,
+        "officialEducationInstitution": true,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": true,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20240901,
+        "officialEducationInstitution": false,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": true,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "assessmentDayYyyymmdd": 20240901,
+        "officialEducationInstitution": true,
+        "recognisedEducationInstitution": false,
+        "exemptEducationInstitution": false,
+        "specialEducationInstitution": false,
+        "subjectIsTheInstitution": false,
+        "subjectIsEducationServiceGivenByThatInstitution": false
+      },
+      "supports": false
+    }
+  ]
+}
