@@ -1,0 +1,364 @@
+{
+  "source": "R3098664L403:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(ג) חובת הנגישות לענין מקום ציבורי לפי סעיף זה -\n:: (1) לענין התאמות נגישות הדורשות היתר כמשמעותו [[בסעיף 145(א) לחוק התכנון והבניה]], תחול על הבעלים; הושכר המקום הציבורי בשכירות שחל עליה [[חוק הגנת הדייר [נוסח משולב], התשל\"ב-1972]] (בסעיף זה - חוק הגנת הדייר), ישלם הדייר לבעל הבית מחצית מעלות ביצוע התאמות הנגישות; שר הבינוי והשיכון, באישור הממשלה והוועדה, רשאי לקבוע שיעורי השתתפות שונים בתוך שנה מיום פרסומו של חוק זה; בסעיף זה, \"דייר\", \"בעל בית\" - כהגדרתם [[בחוק הגנת הדייר]];\n:: (2) לענין התאמות נגישות אשר אינן דורשות היתר בניה כאמור בפסקה (1), תחול על הבעלים, ואולם אם המקום הציבורי מוחזק או מופעל בידי מי שאיננו הבעלים - חובת הנגישות תחול על המחזיק או המפעיל של המקום הציבורי.",
+  "effect": "Tests whether section 19ח(ג) places on a particular person the duty to make one particular accessibility adjustment at one public place. An adjustment needing a building permit falls on the owner; any other falls on the owner or on a holder or operator who is not the owner, depending on who holds or operates the place.",
+  "limits": "All facts concern one person, one place and one adjustment on the day assessed. wordingInForce: this wording of the section was in force on that day. publicPlace: a public place under section 19ז. adjustmentRequired: Sign ג' or the Planning and Building Law accessibility provisions require this adjustment there now, after any phasing period; an individual adjustment for a pupil or parent under section 19לד, which section 19לד(ד) puts on the institution, does not count. exempted: an exemption or release covers it (for example sections 19יג to 19יד1, regulations under section 19ט, or section 19ט(יא)). needsPermit: it needs a permit as defined in section 145(a) of the Planning and Building Law. The person counts as owner under subsection (ו) if ownsPlace (owns the place) while no one else is a long-term lessee of it (otherLongLessee, including a licensee who counts as one); or if longLessee (is a long-term lessee within the Land Law); or as a licensee whose permission runs over 25 years, with licenceMonths the length of that permission of this place, from its start to its end, in completed months (0 if none; how renewals count is for the user). A protected tenant (דייר) is never an owner. holdsOrOperates: this person holds or operates the place. anotherHoldsOrOperates: any other person, owner or not, also does. For work needing no permit, the rule claims something only where no other person holds or operates the place; how the duty divides between several holders or operators, or between such a person and an owner who also holds or operates, is left open. Not tested: the protected tenant's half share of permit costs or other rates, maintenance, the duty to let the obligor in (subsection (ד)), the operating ban and lease cancellation (subsection (ה)), and service adjustments. A false result does not mean the person has no duty. Commencement of the amendments is not in the source.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "publicPlace": "Bool",
+    "adjustmentRequired": "Bool",
+    "exempted": "Bool",
+    "needsPermit": "Bool",
+    "ownsPlace": "Bool",
+    "otherLongLessee": "Bool",
+    "longLessee": "Bool",
+    "licenceMonths": "Nat",
+    "protectedTenant": "Bool",
+    "holdsOrOperates": "Bool",
+    "anotherHoldsOrOperates": "Bool"
+  },
+  "when": "wordingInForce and publicPlace and adjustmentRequired and not exempted and (needsPermit and not protectedTenant and (longLessee or licenceMonths > 300 or ownsPlace and not otherLongLessee) or not needsPermit and not anotherHoldsOrOperates and (holdsOrOperates or not protectedTenant and (longLessee or licenceMonths > 300 or ownsPlace and not otherLongLessee)))",
+  "requires": "not protectedTenant or not needsPermit and holdsOrOperates",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": true,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": true,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": true,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": true,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": true,
+        "holdsOrOperates": true,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": true,
+        "licenceMonths": 0,
+        "protectedTenant": true,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": true,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": true,
+        "otherLongLessee": true,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 301,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 300,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 301,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": false,
+        "ownsPlace": false,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 300,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": false,
+        "adjustmentRequired": true,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": false,
+        "exempted": false,
+        "needsPermit": true,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "publicPlace": true,
+        "adjustmentRequired": true,
+        "exempted": true,
+        "needsPermit": true,
+        "ownsPlace": true,
+        "otherLongLessee": false,
+        "longLessee": false,
+        "licenceMonths": 0,
+        "protectedTenant": false,
+        "holdsOrOperates": false,
+        "anotherHoldsOrOperates": true
+      },
+      "supports": false
+    }
+  ]
+}
