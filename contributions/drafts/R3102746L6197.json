@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L6197:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בטלים חיקוקים אלה:\n: (1) תקנות התעבורה;\n: (2) תקנות התעבורה (עגלות ציבוריות), 1935;\n: (3) תקנות התעבורה (תנועת מכוניות בין-לאומיות), 1937;\n: (4) תקנות התעבורה (שדה התעופה לוד), תשי\"א-1951;\n: (5) תקנות התעבורה (מונים), תשי\"ב-1952;\n: (6) צו התעבורה (הגבלת נסיעה באופנוע בתל אביב יפו), תשי\"ב-1952;\n: (7) תקנות התעבורה (בתי ספר לנהיגה, הוראה והדרכה), תשי\"ג-1953;\n: (8) תקנות התעבורה (המצאת רשיונות), תשי\"ג-1953;\n: (9) תקנות התעבורה (סדרי תנועה), תשי\"ג-1953;\n: (10) תקנות התעבורה (שירותי הולכה), תשי\"ד-1954;\n: (11) תקנות התעבורה (רישוי נהגים), תשט\"ז-1955;\n: (12) צו המכריז על תקנות [[#62|שסעיף 18(י) ((לפקודה))]] חל עליהן;\n: (13) צו התעבורה (פטור), תשי\"ח-1958;\n: (14) תקנות התעבורה (מוניות), תשי\"ט-1959;\n: (15) תקנות התעבורה (פטור מאגרת רשיון נהיגה), תש\"ך-1959;\n: (16) תקנות התעבורה (פטור מאגרת רישום ורשיון רכב), תש\"ך-1959;\n: (17) תקנות התעבורה (אגרות רשיונות לרכב מנועי), תש\"ך-1959;\n: (18) תקנות התעבורה (רישוי רכב, מבנהו וציודו), תש\"ך-1960;\n: (19) תקנות התעבורה (רשות לקביעת תעריפים בשירות התעבורה), תשכ\"א-1960.",
+  "effect": "Tests whether an instrument is one of the nineteen that regulation 588 lists as repealed, asked about a day after the years in which that list was amended.",
+  "limits": "Both facts concern one instrument and the day asked about. listedEntryNumber is the number, 1 to 19, of the entry in regulation 588 that names this very instrument, with the same title and, where the entry gives one, the same year; it is 0 if no entry names it. Entry (1) is written without a year and entry (12) is described by its content, so matching an instrument to them is the caller's judgment. checkDay is a real Gregorian date written YYYYMMDD. Regulation 589(7) starts the regulations not listed elsewhere in it on 1 August 1961, but the list was amended in תשכ\"א and תשכ\"ד and the staged text does not say which entries were added then, so nothing is claimed before 7 September 1964, the first day after the Hebrew year תשכ\"ד. The rule does not decide what becomes of acts, permits, rights or proceedings under a repealed instrument, whether it had already lapsed or been repealed earlier, or whether a later instrument re-enacted its content. A false result does not mean that the instrument is in force.",
+  "facts": {
+    "listedEntryNumber": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "listedEntryNumber >= 1 and listedEntryNumber <= 19 and checkDay >= 19640907",
+  "requires": "listedEntryNumber > 0 and listedEntryNumber < 20",
+  "examples": [
+    {
+      "input": {
+        "listedEntryNumber": 1,
+        "checkDay": 20261225
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedEntryNumber": 19,
+        "checkDay": 20261225
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedEntryNumber": 0,
+        "checkDay": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedEntryNumber": 20,
+        "checkDay": 20261225
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedEntryNumber": 5,
+        "checkDay": 19640907
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "listedEntryNumber": 5,
+        "checkDay": 19640906
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "listedEntryNumber": 12,
+        "checkDay": 19610801
+      },
+      "supports": false
+    }
+  ]
+}
