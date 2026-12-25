@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L317:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "המפקח על התעבורה רשאי לעדכן מזמן לזמן את הפרסום האמור, ובלבד שחלפה שנה ממועד העדכון האחרון.",
+  "effect": "Tests whether section 14טז1 permits the Supervisor of Traffic to update the published details of the activity areas of demand-adapted taxi service lines. A year must have passed since the last update.",
+  "limits": "All facts concern one proposed update of one publication. updatesDemandLineAreaPublication means the publication on the Transport Ministry website of the activity areas of the demand-adapted taxi service lines for which licences for such lines will be issued under Sign C1; the list of ordinary taxi service lines is under section 14טז. previousUpdateDay is the day of the last update and updateDay the day of the new one. oneYearLastDay is the last day of the year counted from the last update, as it legally ends including any shift or extension; it is at least 365 days after previousUpdateDay. All three are day numbers on one running count. An update on that last day is not claimed. A publication never updated since it first appeared is not covered: the text counts from the last update and does not say whether first publication counts. The matters that section 14טז(b) sets for the list of ordinary service lines are not carried over to this publication. The duty to publish, delegation of the power, other duties of administrative law and commencement of the amendment are not tested.",
+  "facts": {
+    "updateByTrafficSupervisor": "Bool",
+    "updatesDemandLineAreaPublication": "Bool",
+    "publicationUpdatedBefore": "Bool",
+    "previousUpdateDay": "Nat",
+    "oneYearLastDay": "Nat",
+    "updateDay": "Nat"
+  },
+  "when": "updateByTrafficSupervisor and updatesDemandLineAreaPublication and publicationUpdatedBefore and oneYearLastDay >= previousUpdateDay + 365 and updateDay > oneYearLastDay",
+  "requires": "updateDay > previousUpdateDay + 365",
+  "examples": [
+    {
+      "input": {
+        "updateByTrafficSupervisor": true,
+        "updatesDemandLineAreaPublication": true,
+        "publicationUpdatedBefore": true,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 465,
+        "updateDay": 466
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "updateByTrafficSupervisor": true,
+        "updatesDemandLineAreaPublication": true,
+        "publicationUpdatedBefore": true,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 465,
+        "updateDay": 465
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "updateByTrafficSupervisor": true,
+        "updatesDemandLineAreaPublication": true,
+        "publicationUpdatedBefore": true,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 467,
+        "updateDay": 467
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "updateByTrafficSupervisor": true,
+        "updatesDemandLineAreaPublication": true,
+        "publicationUpdatedBefore": true,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 467,
+        "updateDay": 468
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "updateByTrafficSupervisor": true,
+        "updatesDemandLineAreaPublication": true,
+        "publicationUpdatedBefore": true,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 464,
+        "updateDay": 500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "updateByTrafficSupervisor": false,
+        "updatesDemandLineAreaPublication": true,
+        "publicationUpdatedBefore": true,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 465,
+        "updateDay": 466
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "updateByTrafficSupervisor": true,
+        "updatesDemandLineAreaPublication": false,
+        "publicationUpdatedBefore": true,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 465,
+        "updateDay": 466
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "updateByTrafficSupervisor": true,
+        "updatesDemandLineAreaPublication": true,
+        "publicationUpdatedBefore": false,
+        "previousUpdateDay": 100,
+        "oneYearLastDay": 465,
+        "updateDay": 466
+      },
+      "supports": false
+    }
+  ]
+}
