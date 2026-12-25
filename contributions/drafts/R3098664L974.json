@@ -1,0 +1,432 @@
+{
+  "source": "R3098664L974:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(א) בהליך אזרחי או מינהלי שענינו הפרת הוראות לפי [[פרק ה']], לפי [[פרק זה]] או לפי הוראות הנגישות לפי [[חוק התכנון והבניה]], יכול שתוגש, נוסף על מי שהופלה או שנפגעה זכותו לפי הוראות [[פרק זה]] או [[החוק האמור]], תובענה בידי הנציבות, בין בשמה ובין בשם אדם מסוים, או בידי ארגון העוסק בקידום זכויותיהם של אנשים עם מוגבלות ובלבד שאם עילת התביעה היא הפליה או פגיעה בזכותו של אדם מסוים, אותו אדם הסכים לכך.\n: (ב) בהליך אזרחי או מינהלי שענינו הפרת הוראות לפי [[פרק ד']], לפי [[פרק ה']], לפי [[פרק זה]], או לפי הוראות הנגישות לפי [[חוק התכנון והבניה]], רשאי בית המשפט לתת לנציבות ולארגון העוסק בקידום זכויותיהם של אנשים עם מוגבלות להשמיע את דברם, בדרך שיורה.\n: (ג) לא תגיש הנציבות תובענה לפי הוראות סעיף קטן (א) על מעשה או מחדל שעניינו הפרת חובות נגישות כהגדרתן [[בפרק ט']] אם הוטל על המפר עיצום כספי בשל המעשה או המחדל כאמור לפי הוראות [[סימן א' בפרק ט']]; הגנה זו תעמוד לנתבע לפרק הזמן שקבע הנציב לביצוע התאמות נגישות.",
+  "effect": "Tests whether the Commission or an organization promoting the rights of persons with disabilities may file a claim under section 19נג(א), with the specific person's consent where the cause is that person's discrimination or harmed right. For the Commission it also tests the bar in section 19נג(ג) that follows a financial sanction for the same breach of an accessibility duty.",
+  "limits": "All inputs concern one claim by one claimant about one act or omission. Each concerns... input for transport, Chapter E1 or planning means a civil or administrative proceeding about breach of provisions under Chapter E (public transport), under Chapter E1, or under the accessibility provisions of the Planning and Building Law (as defined in section 19א); employment provisions are not covered. causeIsSpecificPersonsRight: the cause of action is discrimination against, or harm to the right of, a specific person; thatPersonConsented: that same person agreed to this claim. The consent condition is applied here to both the Commission and an organization; the wording could also be read to bind only the organization. concernsAccessibilityDuty: the act or omission breaches an accessibility duty as defined in Chapter I (section 26ז(ג) and the Eighth Schedule). Days are whole day numbers on one calendar, counted from any common start before all of them. filingDay: the day this claim is filed, 1 or later. sanctionDay: the day a financial sanction was imposed on the violator for this same act under Sign A of Chapter I, or 0 if none; a warning or an undertaking is not one, and whether a forfeited deposit (section 26כד(ב)) counts is left to the reader. adjustmentPeriodLastDay: the effective last day of the period the Commissioner set for performing the accessibility adjustments, or 0 if none was set; the text does not say when the period starts, so the reader supplies its end. Filing on the sanction day or on that last day is treated as barred, an end day earlier than the sanction day is treated as inconsistent and does not lift the bar, and after a sanction with no period set the rule claims nothing for the Commission. A sanction imposed after the filing day does not bar that filing here; its effect on the pending claim is not decided. Not tested: the injured person's own claim, the court's power under section 19נג(ב) to hear the Commission or organizations, jurisdiction, limitation or merits. currentWordingInForce: this wording, including subsection (ג), was in force on the filing day; the commencement and transition of the amendments are not in the source.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "concernsTransportChapter": "Bool",
+    "concernsChapterE1": "Bool",
+    "concernsPlanningAccessibility": "Bool",
+    "claimantIsCommission": "Bool",
+    "claimantIsRightsOrganization": "Bool",
+    "causeIsSpecificPersonsRight": "Bool",
+    "thatPersonConsented": "Bool",
+    "concernsAccessibilityDuty": "Bool",
+    "sanctionDay": "Nat",
+    "filingDay": "Nat",
+    "adjustmentPeriodLastDay": "Nat"
+  },
+  "when": "currentWordingInForce and filingDay > 0 and (concernsTransportChapter or concernsChapterE1 or concernsPlanningAccessibility) and (claimantIsCommission or claimantIsRightsOrganization) and not (claimantIsCommission and concernsAccessibilityDuty and sanctionDay > 0 and sanctionDay <= filingDay and not (adjustmentPeriodLastDay >= sanctionDay and filingDay > adjustmentPeriodLastDay)) and (not causeIsSpecificPersonsRight or thatPersonConsented)",
+  "requires": "(not causeIsSpecificPersonsRight or thatPersonConsented) and (claimantIsCommission or claimantIsRightsOrganization)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": false,
+        "claimantIsRightsOrganization": true,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": true,
+        "concernsChapterE1": false,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": false,
+        "concernsPlanningAccessibility": true,
+        "claimantIsCommission": false,
+        "claimantIsRightsOrganization": true,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": false,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": false,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": false,
+        "claimantIsRightsOrganization": true,
+        "causeIsSpecificPersonsRight": true,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": true,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": true,
+        "thatPersonConsented": true,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 300,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 301,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 100,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 99,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 900,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 100,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": false,
+        "claimantIsRightsOrganization": true,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": false,
+        "claimantIsRightsOrganization": true,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 0,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": false,
+        "sanctionDay": 0,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 1,
+        "filingDay": 1,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": true,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 200,
+        "adjustmentPeriodLastDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "concernsTransportChapter": false,
+        "concernsChapterE1": true,
+        "concernsPlanningAccessibility": false,
+        "claimantIsCommission": true,
+        "claimantIsRightsOrganization": false,
+        "causeIsSpecificPersonsRight": false,
+        "thatPersonConsented": false,
+        "concernsAccessibilityDuty": true,
+        "sanctionDay": 100,
+        "filingDay": 101,
+        "adjustmentPeriodLastDay": 100
+      },
+      "supports": true
+    }
+  ]
+}
