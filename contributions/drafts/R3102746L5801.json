@@ -1,0 +1,176 @@
+{
+  "source": "R3102746L5801:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ימציא את רשיונו לרשות הרישוי תוך שבעה ימים מיום המסירה או תוך תקופה אחרת שקבעה רשות הרישוי בהחלטתה",
+  "effect": "Tests whether the period in regulation 553(a) has ended without a driving licence holder's licence reaching the licensing authority in time, after he was given its decision to put conditions on that licence under section 53 of the Ordinance.",
+  "limits": "All facts concern one holder, his own licence and one decision. s53DecisionDeliveredToHim means the licensing authority's decision to put conditions on that licence under section 53 was delivered to him; licenceHandedToAuthority means he handed that licence to the licensing authority. All days are whole calendar days counted from the day of that delivery (day 0); observationDay is the day on which the position is tested. effectiveLastDay is the last day of the period after any rest-day or other extension, to be worked out outside this rule; it must be at least 7, or at least otherPeriodDays when the decision sets another period, shorter or longer than seven days. otherPeriodDays is read only when decisionSetsOtherPeriod is true. handInDay is read only when licenceHandedToAuthority is true, and a hand-in to any other body does not count. A lost licence, an expired licence (regulation 557(a) speaks of disqualification and suspension, not conditions), any stay or appeal of the decision, and the validity of the decision or of its delivery are not examined. The general duty in regulation 5 to hand in a certificate is not modelled, nor is the return of the licence under 553(b). Earlier versions of the regulation and penalties are not addressed. A false result does not show that the holder complied.",
+  "facts": {
+    "isDrivingLicenceHolder": "Bool",
+    "s53DecisionDeliveredToHim": "Bool",
+    "decisionSetsOtherPeriod": "Bool",
+    "otherPeriodDays": "Nat",
+    "effectiveLastDay": "Nat",
+    "licenceHandedToAuthority": "Bool",
+    "handInDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "isDrivingLicenceHolder and s53DecisionDeliveredToHim and ((not decisionSetsOtherPeriod and effectiveLastDay >= 7) or (decisionSetsOtherPeriod and effectiveLastDay >= otherPeriodDays)) and observationDay > effectiveLastDay and (not licenceHandedToAuthority or handInDay > effectiveLastDay)",
+  "requires": "observationDay > effectiveLastDay",
+  "examples": [
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 7,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 8
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 7,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 7,
+        "licenceHandedToAuthority": true,
+        "handInDay": 7,
+        "observationDay": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 7,
+        "licenceHandedToAuthority": true,
+        "handInDay": 8,
+        "observationDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 6,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 9,
+        "licenceHandedToAuthority": true,
+        "handInDay": 9,
+        "observationDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": true,
+        "otherPeriodDays": 3,
+        "effectiveLastDay": 3,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 3,
+        "effectiveLastDay": 3,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": true,
+        "otherPeriodDays": 30,
+        "effectiveLastDay": 30,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": true,
+        "otherPeriodDays": 30,
+        "effectiveLastDay": 29,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": false,
+        "s53DecisionDeliveredToHim": true,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 7,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 8
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDrivingLicenceHolder": true,
+        "s53DecisionDeliveredToHim": false,
+        "decisionSetsOtherPeriod": false,
+        "otherPeriodDays": 0,
+        "effectiveLastDay": 7,
+        "licenceHandedToAuthority": false,
+        "handInDay": 0,
+        "observationDay": 8
+      },
+      "supports": false
+    }
+  ]
+}
