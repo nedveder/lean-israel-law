@@ -1,0 +1,337 @@
+{
+  "source": "R3102746L6506:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "על אף האמור [[בתוספת זו]] תהיה האגרה השנתית בעד רישיון רכב הרשום על שם מוסד לסיוע טכני או אגודה לעזרה וצדקה -\n: (1) מוסד לסיוע טכני שהוכר על ידי שר התחבורה והניתן לאחד מכלי הרכב המפורטים [[בתוספת זו]] - 30 שקלים חדשים.\n: (2) אגודה לעזרה וצדקה של עדה דתית שהוכרה בידי שר התחבורה והניתן לרכב שאינו משמש אלא להובלת מתים - 30 שקלים חדשים.\n: (3) \"אילן\" - איגוד ישראלי לילדים נפגעים, לרכב המשמש להסעת ילדים נפגעים - 30 שקלים חדשים.\n: (4) \"אקים\" - אגודה לאומית לקימום אנשים עם מוגבלות שכלית בישראל, לרכב המשמש להסעת אנשים עם מוגבלות שכלית - 30 שקלים חדשים.\n: (5) \"אגודת יד שרה\" - לרכב המשמש להובלת נכים - 30 שקלים חדשים.",
+  "effect": "Tests whether 30 shekels is the annual fee under item 15 on renewing one vehicle's licence. The vehicle must be registered to one of the bodies listed and meet the condition in that body's paragraph.",
+  "limits": "All facts concern one vehicle and one renewal of its licence. listedVehicleKind means the vehicle is one of the kinds listed in this schedule (paragraph (1)). bodyParagraph is the item 15 paragraph whose body the vehicle is registered to: 1 a technical aid institution recognised by the Minister of Transport, 2 a charity of a religious community recognised by the Minister, 3 Ilan, 4 Akim, 5 Yad Sarah, and 0 or any other number stands for anyone else. In paragraph (2) the recognition is read as recognition of the charity itself, not only of the community. Paragraph (2) requires a vehicle used for nothing but carrying the dead. Paragraphs (3) to (5) do not say 'only', and how much use is enough is left to whoever supplies the fact. Only renewals are tested: renewalDateYmd is the renewal date stated in the licence (0 for a first licence), read as the last day the current licence is valid, and regulation 272(א) takes the rate in force on it. paidYmd is the day of payment. Dates are real calendar dates as YYYYMMDD; feeShekels is whole new shekels for a year. 30 is the figure in the pinned text, updated to 1.4.2026, and regulation 15א(א) changes the fees every 1 April, so the renewal date must fall from 1.4.2026 to 31.3.2027. Payment after that date falls under regulation 272(ב) and is not tested. feeExempt means the vehicle pays no licence fee at all under another provision (for example regulation 290א or section 17 of the Ordinance), and then nothing is claimed. The addition for renewal through a branch clerk (item 15א) and fees for a licence period other than a year are not tested. A false result does not set any other fee.",
+  "facts": {
+    "bodyParagraph": "Nat",
+    "listedVehicleKind": "Bool",
+    "onlyCarriesDead": "Bool",
+    "carriesAffectedChildren": "Bool",
+    "carriesIntellectuallyDisabled": "Bool",
+    "carriesDisabled": "Bool",
+    "feeExempt": "Bool",
+    "renewalDateYmd": "Nat",
+    "paidYmd": "Nat",
+    "feeShekels": "Nat"
+  },
+  "when": "((bodyParagraph == 1 and listedVehicleKind) or (bodyParagraph == 2 and onlyCarriesDead) or (bodyParagraph == 3 and carriesAffectedChildren) or (bodyParagraph == 4 and carriesIntellectuallyDisabled) or (bodyParagraph == 5 and carriesDisabled)) and not feeExempt and renewalDateYmd >= 20260401 and renewalDateYmd <= 20270331 and paidYmd <= renewalDateYmd and feeShekels == 30",
+  "requires": "not feeExempt and bodyParagraph >= 1 and bodyParagraph <= 5",
+  "examples": [
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 2,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": true,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyParagraph": 2,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 3,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": true,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyParagraph": 3,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": true,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 4,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": true,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyParagraph": 4,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": true,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 5,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": true,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyParagraph": 5,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": true,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 0,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": true,
+        "carriesAffectedChildren": true,
+        "carriesIntellectuallyDisabled": true,
+        "carriesDisabled": true,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 6,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": true,
+        "carriesAffectedChildren": true,
+        "carriesIntellectuallyDisabled": true,
+        "carriesDisabled": true,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": true,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 2,
+        "listedVehicleKind": false,
+        "onlyCarriesDead": true,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260815,
+        "feeShekels": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260401,
+        "paidYmd": 20260301,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260331,
+        "paidYmd": 20260301,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20270331,
+        "paidYmd": 20270331,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20270401,
+        "paidYmd": 20270301,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 20260901,
+        "paidYmd": 20260902,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyParagraph": 1,
+        "listedVehicleKind": true,
+        "onlyCarriesDead": false,
+        "carriesAffectedChildren": false,
+        "carriesIntellectuallyDisabled": false,
+        "carriesDisabled": false,
+        "feeExempt": false,
+        "renewalDateYmd": 0,
+        "paidYmd": 20260815,
+        "feeShekels": 30
+      },
+      "supports": false
+    }
+  ]
+}
