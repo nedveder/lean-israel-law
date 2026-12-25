@@ -1,0 +1,106 @@
+{
+  "source": "R3098664L289:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "\"מקום ציבורי\", אחד מאלה:\n:: (1) מקום, לרבות מקום מהמקומות המנויים [[בתוספת הראשונה]], או חלק ממנו, העומד לשימושו של הציבור או חלק בלתי מסוים ממנו;\n:: (2) מקום או חלק ממקום שבו ניתן שירות ציבורי;",
+  "effect": "Tests whether a place, or part of a place, is a public place (מקום ציבורי) as section 19ה defines it for Sign ב' of Chapter ה'1.",
+  "limits": "All facts concern one place or part of a place at one time. termReadForSignB: the term is being read for a provision of Sign ב' (sections 19ה to 19ו1). Signs ג' and ה' use a different definition in section 19ז, which is not tested. isPlaceOrPartOfPlace: the thing tested is a place or part of a place. openToPublicOrUnspecifiedPart: as it actually operates, it stands for use by the public or by an unspecified part of it. openButForProhibitedDiscrimination: it would stand for such use if not for a denial of use that is discrimination prohibited under section 19ו; section 19ו(ב) says such a denial does not make it non-public. publicServiceGivenThere: a public service is given in that place or part. To avoid a circle, it is established as a service intended for the public or an unspecified part of it, or one given by a public body, not merely because it is given in a public place. Schedule 1 gives examples only. A listed kind of place still has to stand for public use under paragraph (1), so listing is not an input; this reads the availability words as governing listed places too. wordingInForce: this wording was in force at that time; the section is tagged 5765 (תשס\"ה) and that amendment's commencement is not in the source. Not tested: the other two definitions in the section, and any duty or exception that applies to a public place. A false result does not show that the place is outside other definitions or laws.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "termReadForSignB": "Bool",
+    "isPlaceOrPartOfPlace": "Bool",
+    "openToPublicOrUnspecifiedPart": "Bool",
+    "openButForProhibitedDiscrimination": "Bool",
+    "publicServiceGivenThere": "Bool"
+  },
+  "when": "wordingInForce and termReadForSignB and isPlaceOrPartOfPlace and (openToPublicOrUnspecifiedPart or openButForProhibitedDiscrimination or publicServiceGivenThere)",
+  "requires": "isPlaceOrPartOfPlace and (openToPublicOrUnspecifiedPart or openButForProhibitedDiscrimination or publicServiceGivenThere)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "termReadForSignB": true,
+        "isPlaceOrPartOfPlace": true,
+        "openToPublicOrUnspecifiedPart": true,
+        "openButForProhibitedDiscrimination": false,
+        "publicServiceGivenThere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "termReadForSignB": true,
+        "isPlaceOrPartOfPlace": true,
+        "openToPublicOrUnspecifiedPart": false,
+        "openButForProhibitedDiscrimination": true,
+        "publicServiceGivenThere": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "termReadForSignB": true,
+        "isPlaceOrPartOfPlace": true,
+        "openToPublicOrUnspecifiedPart": false,
+        "openButForProhibitedDiscrimination": false,
+        "publicServiceGivenThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "termReadForSignB": true,
+        "isPlaceOrPartOfPlace": true,
+        "openToPublicOrUnspecifiedPart": true,
+        "openButForProhibitedDiscrimination": false,
+        "publicServiceGivenThere": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "termReadForSignB": true,
+        "isPlaceOrPartOfPlace": true,
+        "openToPublicOrUnspecifiedPart": false,
+        "openButForProhibitedDiscrimination": false,
+        "publicServiceGivenThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "termReadForSignB": true,
+        "isPlaceOrPartOfPlace": false,
+        "openToPublicOrUnspecifiedPart": true,
+        "openButForProhibitedDiscrimination": false,
+        "publicServiceGivenThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "termReadForSignB": false,
+        "isPlaceOrPartOfPlace": true,
+        "openToPublicOrUnspecifiedPart": true,
+        "openButForProhibitedDiscrimination": false,
+        "publicServiceGivenThere": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "termReadForSignB": true,
+        "isPlaceOrPartOfPlace": true,
+        "openToPublicOrUnspecifiedPart": true,
+        "openButForProhibitedDiscrimination": false,
+        "publicServiceGivenThere": false
+      },
+      "supports": false
+    }
+  ]
+}
