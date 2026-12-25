@@ -1,0 +1,163 @@
+{
+  "source": "R3099001L12:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "למעט פעולה להקמת מבנים שאינם מיועדים לצורך תחבורתי מעל תחנות מטרו, מעל מרכזי תחבורה משולבים ומעל מתחמי דפו, מתום חמש שנים מיום סיום בניית התחנה, המרכז או המתחם, לפי העניין",
+  "effect": "Tests whether section 1 takes the erection of a building out of the term \"action to promote the metro project\". It does so for a building not intended for a transport need, above a metro station, integrated transport hub or depot, when the act is done after five years from the completion of construction of that station, hub or depot.",
+  "limits": "One act, one building and the one station, integrated transport hub or depot directly below it. erectsBuilding: the act is for erecting that building. intendedForTransport: the building is intended for a transport need. completionApproved: the planner of the National Infrastructures Committee has approved that the works on that station, hub or depot were completed under the committee's permission (the definition of completion of construction). approvalDay is the day of that approval, fiveYearsLastDay the last day of the five years counted from it, and actDay the day of the act, all calendar day numbers on one scale. fiveYearsLastDay is computed outside this rule under the general rules for counting periods and must be at least 1825 days (five years of 365 days) after approvalDay, which is only a sanity floor and not the computation. Not tested: the second branch, operating and maintaining such buildings. Whether the five-year condition also governs that branch, and which buildings it covers, is left open. Buildings or acts that serve both transport and other purposes are not resolved. The tested wording is that of the pinned revision; the commencement of the amendments marked on section 1 is not stated in it. A false result does not say that the act is an action to promote the metro project: it must still be required for promoting the project, and other parts of the definition may exclude it.",
+  "facts": {
+    "erectsBuilding": "Bool",
+    "intendedForTransport": "Bool",
+    "aboveStationHubOrDepot": "Bool",
+    "completionApproved": "Bool",
+    "approvalDay": "Nat",
+    "fiveYearsLastDay": "Nat",
+    "actDay": "Nat"
+  },
+  "when": "erectsBuilding and not intendedForTransport and aboveStationHubOrDepot and completionApproved and fiveYearsLastDay >= approvalDay + 1825 and actDay > fiveYearsLastDay",
+  "requires": "completionApproved and actDay > approvalDay + 1825",
+  "examples": [
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 2827
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 2826
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 1500
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2827,
+        "actDay": 2828
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2828,
+        "actDay": 2828
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2825,
+        "actDay": 2826
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2824,
+        "actDay": 2900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 4000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "erectsBuilding": false,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 2827
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": true,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 2827
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": false,
+        "completionApproved": true,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 2827
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "erectsBuilding": true,
+        "intendedForTransport": false,
+        "aboveStationHubOrDepot": true,
+        "completionApproved": false,
+        "approvalDay": 1000,
+        "fiveYearsLastDay": 2826,
+        "actDay": 2827
+      },
+      "supports": false
+    }
+  ]
+}
