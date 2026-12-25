@@ -1,0 +1,70 @@
+{
+  "source": "R3098664L1095:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הממשלה, בהתייעצות עם שר המשפטים ושר העבודה והרווחה, תמנה נציב שוויון זכויות לאנשים עם מוגבלות.",
+  "effect": "Tests whether an appointment of the Commissioner for Equal Rights of Persons with Disabilities was made as section 22(a) prescribes: by the Government, in consultation with both the Minister of Justice and the Minister of Labor and Welfare.",
+  "limits": "Inputs all concern one appointment of one person as Commissioner. governmentMadeAppointment: the Government itself made it, not a single minister or another body. justiceMinisterConsulted and labourWelfareMinisterConsulted: that minister was consulted about this appointment before the Government decided it; reading consultation as coming before the decision is a narrowing made here, and whether a consultation was adequate is an external judgment. The text asks for consultation, not consent, so neither minister's agreement is tested. currentWordingInForce: this wording of section 22 was in force on the day of the appointment. The section is tagged as amended in 5765 (תשס\"ה) and the law commenced on 1 January 1999 (section 29); the amendment's commencement and any transition rule are not in the source, so this is supplied, not derived from a date. Not tested: the eligibility conditions of section 23 (Israeli citizen and resident with a relevant academic degree), publication of the appointment in Reshumot, and section 22(b). A true result is therefore not a finding that the appointment is valid. A false result only means this rule does not establish compliance; the effect of a defect is not decided. Later changes to ministry names or to which minister holds these functions are not modelled.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "governmentMadeAppointment": "Bool",
+    "justiceMinisterConsulted": "Bool",
+    "labourWelfareMinisterConsulted": "Bool"
+  },
+  "when": "currentWordingInForce and governmentMadeAppointment and justiceMinisterConsulted and labourWelfareMinisterConsulted",
+  "requires": "justiceMinisterConsulted and labourWelfareMinisterConsulted",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "governmentMadeAppointment": true,
+        "justiceMinisterConsulted": true,
+        "labourWelfareMinisterConsulted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "governmentMadeAppointment": false,
+        "justiceMinisterConsulted": true,
+        "labourWelfareMinisterConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "governmentMadeAppointment": true,
+        "justiceMinisterConsulted": false,
+        "labourWelfareMinisterConsulted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "governmentMadeAppointment": true,
+        "justiceMinisterConsulted": true,
+        "labourWelfareMinisterConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "governmentMadeAppointment": true,
+        "justiceMinisterConsulted": false,
+        "labourWelfareMinisterConsulted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "governmentMadeAppointment": true,
+        "justiceMinisterConsulted": true,
+        "labourWelfareMinisterConsulted": true
+      },
+      "supports": false
+    }
+  ]
+}
