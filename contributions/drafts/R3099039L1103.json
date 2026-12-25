@@ -1,0 +1,161 @@
+{
+  "source": "R3099039L1103:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לצורך פיקוח על ביצוע הודעת איסור שימוש או צו איסור שימוש, שניתנו לפי הוראות [[סעיפים 57א עד 57ג]], תהיה לשוטר סמכות כניסה לכל מקום שבו אמור הרכב להימצא או שיש לו יסוד סביר להניח שהרכב נמצא בו.",
+  "effect": "Tests whether a police officer may enter a place under section 57ו(b) to supervise execution of a use-ban notice or order on a vehicle, because the vehicle is supposed to be there or the officer has reasonable grounds to think it is there.",
+  "limits": "All facts concern one officer, one vehicle, one place and one notice or order under sections 57א-57ג. entryDay and lastDayOfThisUseBan are days counted from the day the notice was given or the order was made (day 0); the last day is the last day the ban actually runs, after any later start, shortening or uncounted time before the licence was handed in. The rule claims nothing after that day, after cancellation, or after an acquittal of the offence behind the ban, when section 57ז returns the licence; the text of subsection (b) does not itself state these end points. The text says any place and states no exception for homes; limits on entry under other law are not examined. Only entry is tested, not search, seizure or use of force. Ways of carrying out the ban under subsection (a), such as towing or wheel clamping, are not modelled.",
+  "facts": {
+    "entrantIsPoliceOfficer": "Bool",
+    "useBanGivenForVehicleUnderSections57ATo57C": "Bool",
+    "thisUseBanCancelled": "Bool",
+    "accusedAcquittedOfOffenceBehindThisBan": "Bool",
+    "lastDayOfThisUseBan": "Nat",
+    "entryDay": "Nat",
+    "entryIsToSuperviseExecutionOfThisBan": "Bool",
+    "vehicleSupposedToBeAtPlace": "Bool",
+    "officerHasReasonableGroundsVehicleIsAtPlace": "Bool"
+  },
+  "when": "entrantIsPoliceOfficer and useBanGivenForVehicleUnderSections57ATo57C and not thisUseBanCancelled and not accusedAcquittedOfOffenceBehindThisBan and entryDay <= lastDayOfThisUseBan and entryIsToSuperviseExecutionOfThisBan and (vehicleSupposedToBeAtPlace or officerHasReasonableGroundsVehicleIsAtPlace)",
+  "requires": "entryIsToSuperviseExecutionOfThisBan and (vehicleSupposedToBeAtPlace or officerHasReasonableGroundsVehicleIsAtPlace)",
+  "examples": [
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": false,
+        "officerHasReasonableGroundsVehicleIsAtPlace": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": false,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": false,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": false,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": true,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": true,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 30,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 31,
+        "entryIsToSuperviseExecutionOfThisBan": true,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entrantIsPoliceOfficer": true,
+        "useBanGivenForVehicleUnderSections57ATo57C": true,
+        "thisUseBanCancelled": false,
+        "accusedAcquittedOfOffenceBehindThisBan": false,
+        "lastDayOfThisUseBan": 30,
+        "entryDay": 5,
+        "entryIsToSuperviseExecutionOfThisBan": false,
+        "vehicleSupposedToBeAtPlace": true,
+        "officerHasReasonableGroundsVehicleIsAtPlace": false
+      },
+      "supports": false
+    }
+  ]
+}
