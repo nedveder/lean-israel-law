@@ -1,0 +1,55 @@
+{
+  "source": "R3099039L453:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "המפקח הארצי על התעבורה רשאי לדרוש ממבקש היתר הפעלה כל מידע הנדרש לו לשם קבלת החלטה בבקשה להיתר הפעלה, והמבקש ימסור לו כל מידע שנדרש ממנו כאמור.",
+  "effect": "Tests whether an applicant for an operating permit must give the National Supervisor of Traffic a particular item of information under section 16G(d). The Supervisor must have required it from that applicant and must need it to decide on that application.",
+  "limits": "All facts concern one person, one application and one item of information. applicationForOperatingPermitPending: whether that person has applied to the National Supervisor of Traffic for a Sign F operating permit and the application still awaits a decision. supervisorRequiredItemFromThatApplicant: whether the National Supervisor of Traffic required this item from that person for that application. itemNeededToDecideThatApplication: whether the Supervisor needs the item in order to decide on that application, an outside judgment. No time limit, form of delivery or consequence of not answering is tested. Privilege, privacy and other law that might excuse disclosure are not modelled, nor is the bar in section 16L(b)(3) on a permit holder handing over information that identifies a non-participant. A request for renewal under section 16I is not covered. Whether someone acting under delegated authority may require information is not decided. False does not mean that no other provision, such as section 16S(a)(2), requires the item. Commencement of Sign F, added by amendment תשפ\"ב-2, is not modelled.",
+  "facts": {
+    "applicationForOperatingPermitPending": "Bool",
+    "supervisorRequiredItemFromThatApplicant": "Bool",
+    "itemNeededToDecideThatApplication": "Bool"
+  },
+  "when": "applicationForOperatingPermitPending and supervisorRequiredItemFromThatApplicant and itemNeededToDecideThatApplication",
+  "requires": "supervisorRequiredItemFromThatApplicant and itemNeededToDecideThatApplication",
+  "examples": [
+    {
+      "input": {
+        "applicationForOperatingPermitPending": true,
+        "supervisorRequiredItemFromThatApplicant": true,
+        "itemNeededToDecideThatApplication": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForOperatingPermitPending": false,
+        "supervisorRequiredItemFromThatApplicant": true,
+        "itemNeededToDecideThatApplication": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForOperatingPermitPending": true,
+        "supervisorRequiredItemFromThatApplicant": false,
+        "itemNeededToDecideThatApplication": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForOperatingPermitPending": true,
+        "supervisorRequiredItemFromThatApplicant": true,
+        "itemNeededToDecideThatApplication": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForOperatingPermitPending": false,
+        "supervisorRequiredItemFromThatApplicant": false,
+        "itemNeededToDecideThatApplication": false
+      },
+      "supports": false
+    }
+  ]
+}
