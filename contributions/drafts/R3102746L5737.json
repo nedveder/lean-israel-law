@@ -1,0 +1,176 @@
+{
+  "source": "R3102746L5737:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הורשע בעל רישיון נהיגה (להלן [[בחלק זה]] - נהג) בעבירה מן העבירות המפורטות [[בתוספת השישית]], יחויב בנקודות כמספר שנקבע בה לצד אותה עבירה שבה הורשע.\n: (ב) התקבלה החלטה סופית לגבי נהג בשל הפרה מן ההפרות המפורטות [[בתוספת השישית]], יחויב בנקודות כמספר שנקבע בה לצד אותה הפרה.",
+  "effect": "Tests whether regulation 544 charges this driver with exactly this number of points for one offence of which he was convicted, or for one violation for which a final decision was given about him. The number must be the one the Sixth Schedule sets next to that very offence or violation.",
+  "limits": "All facts concern one person and one offence or violation. holdsDrivingLicence: he held a driving licence under the Ordinance when he was convicted or when the final decision was given; whether a foreign, expired or disqualified licence is enough is not decided, so leave it false in those cases. convictedOfThisOffence: he was convicted of that offence and the conviction has not been cancelled. finalDecisionForThisViolation: a final decision to impose a fine, as regulation 1 defines it by the Administrative Traffic Violations Law, was given about him for that violation and has not been cancelled. listedPoints is the number of points the Sixth Schedule sets next to that offence or violation, 0 if it is not listed there; which version of the schedule governs an older act is not decided. chargedPoints is the number of points being tested. The last three facts make the rule claim nothing where regulation 545 or 546 keeps these points out of the register or the count, although regulation 544 does not mention this. appealPending: the police have told the licensing authority that he appealed against this conviction, or against the traffic tribunal's decision on this violation, and there is no final judgment yet (regulation 545(c1)). monthsToInfoReceipt is in completed calendar months, counted from the day of the conviction or final decision to the day the licensing authority received the information about it, or to the day tested if it has not arrived (regulation 545(b)). otherItemRecordedInstead: under regulation 546 another offence in the same indictment, or on the driver's request another violation notified on the same occasion, is recorded instead of this one. Not tested: how long points stay valid (regulation 547), corrective measures (regulations 548 to 551), and when amendment תשפ\"ו-14, which brought in violations, took effect, which this source does not state. A false result establishes nothing.",
+  "facts": {
+    "holdsDrivingLicence": "Bool",
+    "convictedOfThisOffence": "Bool",
+    "finalDecisionForThisViolation": "Bool",
+    "listedPoints": "Nat",
+    "chargedPoints": "Nat",
+    "appealPending": "Bool",
+    "monthsToInfoReceipt": "Nat",
+    "otherItemRecordedInstead": "Bool"
+  },
+  "when": "holdsDrivingLicence and (convictedOfThisOffence or finalDecisionForThisViolation) and listedPoints > 0 and chargedPoints == listedPoints and not appealPending and monthsToInfoReceipt < 12 and not otherItemRecordedInstead",
+  "requires": "(convictedOfThisOffence or finalDecisionForThisViolation) and chargedPoints == listedPoints",
+  "examples": [
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 4,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": false,
+        "finalDecisionForThisViolation": true,
+        "listedPoints": 6,
+        "chargedPoints": 6,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": false,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 4,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": false,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 4,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 6,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 6,
+        "chargedPoints": 4,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 0,
+        "chargedPoints": 0,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 2,
+        "chargedPoints": 2,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 4,
+        "appealPending": true,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 4,
+        "appealPending": false,
+        "monthsToInfoReceipt": 11,
+        "otherItemRecordedInstead": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 4,
+        "appealPending": false,
+        "monthsToInfoReceipt": 12,
+        "otherItemRecordedInstead": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holdsDrivingLicence": true,
+        "convictedOfThisOffence": true,
+        "finalDecisionForThisViolation": false,
+        "listedPoints": 4,
+        "chargedPoints": 4,
+        "appealPending": false,
+        "monthsToInfoReceipt": 1,
+        "otherItemRecordedInstead": true
+      },
+      "supports": false
+    }
+  ]
+}
