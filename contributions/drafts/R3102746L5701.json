@@ -1,0 +1,150 @@
+{
+  "source": "R3102746L5701:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יתקבלו מסמכים נוספים לאחר קבלת בקשה אלא בהסכמת ועדת המוניות.",
+  "effect": "Tests whether regulation 532(b) bars accepting this additional document for a taxi operating licence application. The document is offered on a day after the application was received and the Taxi Committee has not consented to accepting it.",
+  "limits": "All facts concern one application for a taxi operating licence and one document offered for it. applicationUnderChapter8: the application is made under regulation 528, in chapter 8 of Part ו; the parallel rule for 1997 quota applications in regulation 523(b) is not modelled. applicationReceived: the application has been received. applicationReceivedDay and documentOfferedDay are whole calendar day numbers on one shared day count: the day this application was received and the day this document was handed in; both are ignored when applicationReceived is false. A document handed in on the day of receipt is left open and the rule does not bar it. documentIsAdditional: it was not among the documents received with the application. committeeConsented: the Taxi Committee has agreed to accept this document. isFeeConfirmationForReg533: it is the confirmation of paying the fee under section 14ה(a) of the Ordinance, which regulation 533 requires before a licence is issued. demandedByChairOrSupervisor: the committee chair required it under regulation 531(b)(6)(d), or the Supervisor demanded it under regulation 3(b). Whether regulation 532(b) reaches these two kinds of document is left open, so the rule does not bar them. Regulation 532(a), on applications not filed as regulations 530 and 531 require, is not tested, nor is how the committee should decide whether to consent. A false result does not mean that the document must be accepted.",
+  "facts": {
+    "applicationUnderChapter8": "Bool",
+    "applicationReceived": "Bool",
+    "applicationReceivedDay": "Nat",
+    "documentOfferedDay": "Nat",
+    "documentIsAdditional": "Bool",
+    "committeeConsented": "Bool",
+    "isFeeConfirmationForReg533": "Bool",
+    "demandedByChairOrSupervisor": "Bool"
+  },
+  "when": "applicationUnderChapter8 and applicationReceived and documentIsAdditional and documentOfferedDay > applicationReceivedDay and not committeeConsented and not isFeeConfirmationForReg533 and not demandedByChairOrSupervisor",
+  "requires": "documentOfferedDay > applicationReceivedDay and not committeeConsented",
+  "examples": [
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 101,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 160,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 100,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 99,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 101,
+        "documentIsAdditional": true,
+        "committeeConsented": true,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 101,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": true,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 101,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 101,
+        "documentIsAdditional": false,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "applicationReceived": false,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 101,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": false,
+        "applicationReceived": true,
+        "applicationReceivedDay": 100,
+        "documentOfferedDay": 101,
+        "documentIsAdditional": true,
+        "committeeConsented": false,
+        "isFeeConfirmationForReg533": false,
+        "demandedByChairOrSupervisor": false
+      },
+      "supports": false
+    }
+  ]
+}
