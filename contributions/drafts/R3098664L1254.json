@@ -1,0 +1,203 @@
+{
+  "source": "R3098664L1254:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "נמסרה למפר התראה מינהלית כאמור [[בסעיף 26יח]], רשאי הוא לפנות לממונה בכתב, בתוך 30 ימים, בבקשה לבטל את ההתראה בשל כל אחד מהטעמים האלה:",
+  "effect": "The recipient of an administrative warning may ask the authorised officer (הממונה) to cancel it: a written application, made in time, on one of the two listed grounds.",
+  "limits": "All facts concern one warning, its recipient and one application. warningDeliveredToApplicant: an administrative warning under section 26יח was delivered to this applicant as the violator. claimsNoBreachCommitted: the application asks for cancellation because the applicant did not commit the breach. claimsActIsNoBreach: it asks for cancellation because the act described in the warning is not a breach. Whether a ground is correct is for the officer to decide. The three numbers count days after the day the warning was delivered (delivery day is 0); running the 30 days from delivery is an inference, as the text names no starting day. lastDayAfterDelivery is the last day of the unextended period, including any move under general law for rest days, and is at least 30. extendedLastDayAfterDelivery is read only when the officer extended the period for special reasons that were recorded (subsection (ב)); when the extension was granted is not tested. Support does not say the warning will be cancelled: under subsection (ג) the officer may cancel it or reject the application, in writing with reasons. The effect of a pending application and any other way of challenging a warning are not modelled. Chapter 9 started on 10.8.2023, as section 26יח(א)(3) records; amendment transition rules are outside this file.",
+  "facts": {
+    "warningDeliveredToApplicant": "Bool",
+    "addressedToAuthorisedOfficer": "Bool",
+    "inWriting": "Bool",
+    "claimsNoBreachCommitted": "Bool",
+    "claimsActIsNoBreach": "Bool",
+    "filingDaysAfterDelivery": "Nat",
+    "lastDayAfterDelivery": "Nat",
+    "extensionForRecordedSpecialReasons": "Bool",
+    "extendedLastDayAfterDelivery": "Nat"
+  },
+  "when": "warningDeliveredToApplicant and addressedToAuthorisedOfficer and inWriting and (claimsNoBreachCommitted or claimsActIsNoBreach) and lastDayAfterDelivery >= 30 and (filingDaysAfterDelivery <= lastDayAfterDelivery or extensionForRecordedSpecialReasons and filingDaysAfterDelivery <= extendedLastDayAfterDelivery)",
+  "requires": "filingDaysAfterDelivery <= lastDayAfterDelivery or extensionForRecordedSpecialReasons and filingDaysAfterDelivery <= extendedLastDayAfterDelivery",
+  "examples": [
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 10,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 30,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 31,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 32,
+        "lastDayAfterDelivery": 32,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 45,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": true,
+        "extendedLastDayAfterDelivery": 45
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 46,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": true,
+        "extendedLastDayAfterDelivery": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 45,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 45
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": false,
+        "claimsActIsNoBreach": true,
+        "filingDaysAfterDelivery": 10,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": false,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 10,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": false,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 10,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": false,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 10,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": false,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 10,
+        "lastDayAfterDelivery": 30,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "warningDeliveredToApplicant": true,
+        "addressedToAuthorisedOfficer": true,
+        "inWriting": true,
+        "claimsNoBreachCommitted": true,
+        "claimsActIsNoBreach": false,
+        "filingDaysAfterDelivery": 10,
+        "lastDayAfterDelivery": 29,
+        "extensionForRecordedSpecialReasons": false,
+        "extendedLastDayAfterDelivery": 0
+      },
+      "supports": false
+    }
+  ]
+}
