@@ -1,0 +1,313 @@
+{
+  "source": "R3098664L192:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא פרסם מעסיק ציבורי גדול תכנית שנתית שהיה חייב לפרסמה, חזקה היא שעובד אחראי הפר את חובתו האמורה בסעיף קטן (ב), אלא אם כן הוכיח כי עשה כל שניתן כדי למלא את חובתו.",
+  "effect": "Tests whether, on a given day, section 15א(ג) presumes that a particular responsible employee of a large public employer breached the duty under section 15א(ב), because the employer's required annual plan for a given year has not been published.",
+  "limits": "All facts concern one employer, one person, one plan year and one assessment day. currentWordingInForce: sections 15א and 9ג in this wording applied to planYear; they are tagged תשע\"ו and תשפ\"ד, and commencement rules of those amendments are not in the source. largePublicEmployer: as defined in section 9ב(א). idfAsToItsSoldiers: the employer is the Israel Defense Forces in respect of soldiers serving in it, where section 9ה(ג) excludes section 15א. The person's role at this employer is read as held when the plan was due: activeManager (מנהל פעיל), hrResponsible (responsible for the employer's manpower management), superiorAsListed: in charge of an active manager or of such a manpower officer, or in charge of those superiors. Whether still higher levels are included is not decided, and the fact should be false for them. noticeShowedShortfall: the notice under section 9ד(ד) given in planYear showed that the employer had not fully met the representation target, which triggers the duty in section 9ג(א). Dates are YYYYMMDD. lastPublicationDayYmd is the effective last day to publish: 31 October of planYear, or a later day if that date lawfully moves; the moving rules are outside the source. assessmentYmd is the day of the question and must be after that last day. planPublicationYmd is the day the annual plan for planYear was published, 0 if none has been. A plan published late but by the assessment day, or one that does not meet section 9ג, is an open reading for which the rule claims nothing. provedDidAllPossible: this person proved having done all that was possible to fulfil the duty. A true result is only the presumption and sets no sanction or remedy. A false result does not decide that subsection (ב) was complied with.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "largePublicEmployer": "Bool",
+    "idfAsToItsSoldiers": "Bool",
+    "activeManager": "Bool",
+    "hrResponsible": "Bool",
+    "superiorAsListed": "Bool",
+    "noticeShowedShortfall": "Bool",
+    "planYear": "Nat",
+    "lastPublicationDayYmd": "Nat",
+    "assessmentYmd": "Nat",
+    "planPublicationYmd": "Nat",
+    "provedDidAllPossible": "Bool"
+  },
+  "when": "currentWordingInForce and largePublicEmployer and not idfAsToItsSoldiers and (activeManager or hrResponsible or superiorAsListed) and noticeShowedShortfall and lastPublicationDayYmd >= planYear * 10000 + 1031 and assessmentYmd > lastPublicationDayYmd and (planPublicationYmd == 0 or planPublicationYmd > assessmentYmd) and not provedDidAllPossible",
+  "requires": "assessmentYmd > lastPublicationDayYmd and not provedDidAllPossible",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": false,
+        "hrResponsible": true,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": false,
+        "hrResponsible": false,
+        "superiorAsListed": true,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": false,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251031,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2026,
+        "lastPublicationDayYmd": 20261101,
+        "assessmentYmd": 20261101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2026,
+        "lastPublicationDayYmd": 20261101,
+        "assessmentYmd": 20261102,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251030,
+        "assessmentYmd": 20251105,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 20251020,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251201,
+        "planPublicationYmd": 20251120,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251201,
+        "planPublicationYmd": 20251201,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251201,
+        "planPublicationYmd": 20251215,
+        "provedDidAllPossible": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": true,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": false,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": false,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "largePublicEmployer": true,
+        "idfAsToItsSoldiers": false,
+        "activeManager": true,
+        "hrResponsible": false,
+        "superiorAsListed": false,
+        "noticeShowedShortfall": true,
+        "planYear": 2025,
+        "lastPublicationDayYmd": 20251031,
+        "assessmentYmd": 20251101,
+        "planPublicationYmd": 0,
+        "provedDidAllPossible": false
+      },
+      "supports": false
+    }
+  ]
+}
