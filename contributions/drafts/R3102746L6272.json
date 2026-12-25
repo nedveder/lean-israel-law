@@ -1,0 +1,273 @@
+{
+  "source": "R3102746L6272:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד בדיקה למבקש רישיון נהיגה לרכב מסחרי שמשקלו הכולל המותר עולה על 14,999 ק\"ג - 1,166 שקלים חדשים",
+  "effect": "Tests whether 1,166 new shekels is the fee that item 10(5) of Part A of the First Schedule states for a medical examination of an applicant for a licence to drive a commercial vehicle whose permitted total weight exceeds 14,999 kg. The examination and the payment must both be dated from 1 April 2026 through 31 March 2027.",
+  "limits": "All facts are about one applicant, the licence applied for, one examination and its fee. permittedTotalWeightKg is the permitted total weight, in whole kilograms, of the commercial vehicle the licence is sought for; 14,999 does not qualify. feeNis is the amount in whole new shekels put forward as the fee. examinationDate is the day of the examination and paymentDate the day the fee is paid. Which licence classes this covers, and whether a vehicle recorded only as a freight vehicle (רכב משא) counts as a commercial vehicle for this fee, are not decided: licenceSoughtForCommercialVehicle is true only where the vehicle is a commercial vehicle. medicalExaminationOfTheApplicant is false for a review of documents in the applicant's absence, a urine drug test or an appeal, which have their own sub-items. Nothing is claimed for a repeat examination, which has its own sub-item (2), or for a licence holder who is not applying for a licence. Whether the fee of sub-item (1) is also due for the same examination or is displaced is not decided. Regulation 218 allows a written exemption from any regulation of Part C of the regulations, including regulation 195ב on this fee; an exempted applicant is outside the rule. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only 1 April 2026 through 31 March 2027 is covered. The text does not say which day fixes the rate, so both dates must fall in that period. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. Whether an examination is required, its result and whether payment was received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "examineeIsApplicantForDrivingLicence": "Bool",
+    "licenceSoughtForCommercialVehicle": "Bool",
+    "medicalExaminationOfTheApplicant": "Bool",
+    "repeatExamination": "Bool",
+    "exemptedFromExaminationFeeUnderReg218": "Bool",
+    "permittedTotalWeightKg": "Nat",
+    "examinationDate": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "examineeIsApplicantForDrivingLicence and licenceSoughtForCommercialVehicle and medicalExaminationOfTheApplicant and not repeatExamination and not exemptedFromExaminationFeeUnderReg218 and permittedTotalWeightKg > 14999 and examinationDate >= 20260401 and examinationDate <= 20270331 and paymentDate >= 20260401 and paymentDate <= 20270331 and feeNis == 1166",
+  "requires": "examineeIsApplicantForDrivingLicence and permittedTotalWeightKg > 14999 and feeNis == 1166",
+  "examples": [
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 15000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 14999,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1165
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1167
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 745
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": false,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": false,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": false,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 140
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": false,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": true,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": true,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260401,
+        "paymentDate": 20260401,
+        "feeNis": 1166
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20270331,
+        "paymentDate": 20270331,
+        "feeNis": 1166
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260331,
+        "paymentDate": 20260401,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20260401,
+        "paymentDate": 20260331,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20270401,
+        "paymentDate": 20270331,
+        "feeNis": 1166
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "examineeIsApplicantForDrivingLicence": true,
+        "licenceSoughtForCommercialVehicle": true,
+        "medicalExaminationOfTheApplicant": true,
+        "repeatExamination": false,
+        "exemptedFromExaminationFeeUnderReg218": false,
+        "permittedTotalWeightKg": 18000,
+        "examinationDate": 20270331,
+        "paymentDate": 20270401,
+        "feeNis": 1166
+      },
+      "supports": false
+    }
+  ]
+}
