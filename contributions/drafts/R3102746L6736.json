@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L6736:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "תו תקן - ניתן על-ידי מינהלת תו תקן במכון התקנים הישראלי, ומעיד על התאמת המוצר לת\"י",
+  "effect": "Tests whether the standard mark (תו תקן) on a product, given by the standards mark administration at the Standards Institution of Israel, indicates under item 1 that the product conforms to an Israeli standard (ת\"י).",
+  "limits": "Both facts are about one product and the mark on it. tavTekenOnProduct means the product bears the mark shown in item 1. Whether the standards mark administration gave that mark for this product is an external finding. Which Israeli standard is meant is not identified. The result is only what the mark indicates. It is not proof of actual conformity, that permission to use the mark is still in force, or that the product meets any requirement elsewhere in these regulations. Later changes in which body grants the mark are not checked, and the rule claims nothing for a mark given by another body. A false result is not a finding of non-conformity.",
+  "facts": {
+    "tavTekenOnProduct": "Bool",
+    "markGivenByStandardsMarkAdministrationAtSii": "Bool"
+  },
+  "when": "tavTekenOnProduct and markGivenByStandardsMarkAdministrationAtSii",
+  "requires": "markGivenByStandardsMarkAdministrationAtSii",
+  "examples": [
+    {
+      "input": {
+        "tavTekenOnProduct": true,
+        "markGivenByStandardsMarkAdministrationAtSii": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tavTekenOnProduct": true,
+        "markGivenByStandardsMarkAdministrationAtSii": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tavTekenOnProduct": false,
+        "markGivenByStandardsMarkAdministrationAtSii": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tavTekenOnProduct": false,
+        "markGivenByStandardsMarkAdministrationAtSii": false
+      },
+      "supports": false
+    }
+  ]
+}
