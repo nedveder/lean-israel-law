@@ -1,0 +1,189 @@
+{
+  "source": "R3099039L276:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יסיע אדם נוסע, במונית, בקו שירות למוניות או בקו שירות מותאם ביקוש למוניות, בנסיעה שבעבורה משלם כל נוסע בנפרד, אלא אם כן נתן המפקח על התעבורה רישיון לכך, לגבי אותה מונית, לפי סעיף זה, ויפעילה בהתאם לתנאי הרישיון",
+  "effect": "Tests whether section 14יא(א) forbids a person to carry a passenger in a taxi on a taxi service line or demand-adapted taxi service line, in a ride each passenger pays for separately. It does so where no service ride licence for that taxi is in force, or the taxi is not operated according to the licence conditions.",
+  "limits": "All facts concern one person, one taxi and one ride. A taxi is as section 1 defines it. The licence fact means a service ride licence the Supervisor of Traffic gave for this taxi under section 14יא that is in force at the time of the ride, taking account of its term under section 14טו and any suspension or revocation under section 14יג. Subsection (ב) lets such a licence be given only for a taxi included in a line service licence or demand-adapted line licence; whether a licence given otherwise counts is not decided here and is left to the licence input. What the licence conditions require is judged outside the rule. Rides not on either kind of line, including shared rides under sign C2, are not claimed. The section 16M or 78A fact covers an exemption or adaptation of this provision set for this holder or vehicle by regulations or by the National Supervisor of Traffic for autonomous vehicles or for trials of partly automated vehicles; whether it was lawfully set is not tested. Section 16M(ה) restricts such relief for taxis. The penalty is not tested. Current wording only: the pinned text states no commencement or transition provision for this section or for the addition of demand-adapted lines.",
+  "facts": {
+    "vehicleIsATaxi": "Bool",
+    "vehicleExemptedFromOrdinanceByMinisterOrder": "Bool",
+    "personCarriesAPassengerInThatTaxi": "Bool",
+    "rideIsOnATaxiServiceLine": "Bool",
+    "rideIsOnADemandAdaptedTaxiServiceLine": "Bool",
+    "eachPassengerPaysSeparately": "Bool",
+    "serviceRideLicenceForThatTaxiInForce": "Bool",
+    "taxiOperatedAccordingToThatLicencesConditions": "Bool",
+    "provisionExemptedOrAdaptedUnderSection16MOr78A": "Bool"
+  },
+  "when": "vehicleIsATaxi and not vehicleExemptedFromOrdinanceByMinisterOrder and personCarriesAPassengerInThatTaxi and (rideIsOnATaxiServiceLine or rideIsOnADemandAdaptedTaxiServiceLine) and eachPassengerPaysSeparately and not (serviceRideLicenceForThatTaxiInForce and taxiOperatedAccordingToThatLicencesConditions) and not provisionExemptedOrAdaptedUnderSection16MOr78A",
+  "requires": "eachPassengerPaysSeparately and not (serviceRideLicenceForThatTaxiInForce and taxiOperatedAccordingToThatLicencesConditions)",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": true,
+        "taxiOperatedAccordingToThatLicencesConditions": true,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": true,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": true,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": false,
+        "rideIsOnADemandAdaptedTaxiServiceLine": true,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": false,
+        "rideIsOnADemandAdaptedTaxiServiceLine": true,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": true,
+        "taxiOperatedAccordingToThatLicencesConditions": true,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": false,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": false,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": false,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": false,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": true,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsATaxi": true,
+        "vehicleExemptedFromOrdinanceByMinisterOrder": false,
+        "personCarriesAPassengerInThatTaxi": true,
+        "rideIsOnATaxiServiceLine": true,
+        "rideIsOnADemandAdaptedTaxiServiceLine": false,
+        "eachPassengerPaysSeparately": true,
+        "serviceRideLicenceForThatTaxiInForce": false,
+        "taxiOperatedAccordingToThatLicencesConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": true
+      },
+      "supports": false
+    }
+  ]
+}
