@@ -1,0 +1,172 @@
+{
+  "source": "R3099039L131:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "ואולם לעניין רישיון נהיגה לרכב פרטי, לא יינתן רישיון לאדם שלא מלאו לו 16 שנים ותשעה חודשים, אלא אם כן השר, באישור ועדת הכלכלה של הכנסת, קבע גיל אחר",
+  "effect": "Tests whether section 12 bars giving a person a driving licence for a private vehicle because the person is below the minimum age: 16 years and 9 months, or another age that the Minister set with the approval of the Knesset Economic Affairs Committee.",
+  "limits": "All facts concern one applicant, one requested licence and the day it would be given. Ages are in completed months since birth on that day; 16 years and 9 months is 201. Where there is doubt about the age, the input is the age the licensing authority decided. Section 1 defines a private vehicle as one that is neither public nor commercial. That wording can also cover a motorcycle, tractor or mobile machine, and whether this clause reaches them is left open, so the rule claims nothing for them. The other age is used only when the Minister set it for this kind of licence with the committee's approval; the source does not show whether any such age was set. A false result does not mean a licence may be given: the general bar below 18 and the need for regulations permitting a licence from 16 are not tested, and neither are fitness, disqualification, fees or other conditions. The source gives no commencement or transition provision for this section; current wording only.",
+  "facts": {
+    "licenceIsForPrivateVehicle": "Bool",
+    "licenceIsForMotorcycleTractorOrMobileMachine": "Bool",
+    "ministerSetAnotherAge": "Bool",
+    "economicCommitteeApprovedThatAge": "Bool",
+    "thatOtherAgeInMonths": "Nat",
+    "applicantAgeInCompletedMonths": "Nat"
+  },
+  "when": "licenceIsForPrivateVehicle and not licenceIsForMotorcycleTractorOrMobileMachine and ((not (ministerSetAnotherAge and economicCommitteeApprovedThatAge) and applicantAgeInCompletedMonths < 201) or (ministerSetAnotherAge and economicCommitteeApprovedThatAge and applicantAgeInCompletedMonths < thatOtherAgeInMonths))",
+  "requires": "licenceIsForPrivateVehicle and (applicantAgeInCompletedMonths < 201 or applicantAgeInCompletedMonths < thatOtherAgeInMonths)",
+  "examples": [
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 0,
+        "applicantAgeInCompletedMonths": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 0,
+        "applicantAgeInCompletedMonths": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 0,
+        "applicantAgeInCompletedMonths": 192
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 0,
+        "applicantAgeInCompletedMonths": 215
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": false,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 0,
+        "applicantAgeInCompletedMonths": 190
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": true,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 0,
+        "applicantAgeInCompletedMonths": 190
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": true,
+        "economicCommitteeApprovedThatAge": true,
+        "thatOtherAgeInMonths": 204,
+        "applicantAgeInCompletedMonths": 203
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": true,
+        "economicCommitteeApprovedThatAge": true,
+        "thatOtherAgeInMonths": 204,
+        "applicantAgeInCompletedMonths": 204
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": true,
+        "economicCommitteeApprovedThatAge": true,
+        "thatOtherAgeInMonths": 198,
+        "applicantAgeInCompletedMonths": 197
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": true,
+        "economicCommitteeApprovedThatAge": true,
+        "thatOtherAgeInMonths": 198,
+        "applicantAgeInCompletedMonths": 199
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": true,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 198,
+        "applicantAgeInCompletedMonths": 199
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": true,
+        "thatOtherAgeInMonths": 198,
+        "applicantAgeInCompletedMonths": 199
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": false,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 210,
+        "applicantAgeInCompletedMonths": 205
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsForPrivateVehicle": true,
+        "licenceIsForMotorcycleTractorOrMobileMachine": false,
+        "ministerSetAnotherAge": true,
+        "economicCommitteeApprovedThatAge": false,
+        "thatOtherAgeInMonths": 210,
+        "applicantAgeInCompletedMonths": 205
+      },
+      "supports": false
+    }
+  ]
+}
