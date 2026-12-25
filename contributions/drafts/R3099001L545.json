@@ -1,0 +1,63 @@
+{
+  "source": "R3099001L545:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "על אף האמור [[בסעיף 48]], לא יחולו על היטל מימון המטרו ההוראות בדבר תשלום מקדמות לפי [[סימן א' לפרק שני בחלק י' לפקודת מס הכנסה]].",
+  "effect": "Tests whether §49(a) keeps an Income Tax Ordinance provision on paying advances from applying to the metro levy, despite §48 treating the levy like income tax for payment and collection.",
+  "limits": "All facts concern one provision and one payment question. concernsMetroLevy: the question is about paying the metro levy, not the owner's income tax. isSimanAAdvanceProvision: the provision relied on is a provision on paying advances under Siman A of Chapter 2 of Part 10 of the Income Tax Ordinance; the Ordinance is not in the source, so whether a given section is in that Siman is an input. ministerAppliedItToLevyAdvances: the Finance Minister, acting under §49(b), has determined that this same provision applies to advances on account of the levy. §49(b) names only §§180 and 190; whether the Minister can apply other provisions under the general power to set advance rules is left open, so the rule claims nothing for any provision so applied. Whether any such determination has been made is not in the source. The rule does not say that no levy advance can be required: the Minister may set advance provisions under §49(b). Other payment and collection provisions under §48 and commencement of Amendment 4 are not tested.",
+  "facts": {
+    "concernsMetroLevy": "Bool",
+    "isSimanAAdvanceProvision": "Bool",
+    "ministerAppliedItToLevyAdvances": "Bool"
+  },
+  "when": "concernsMetroLevy and isSimanAAdvanceProvision and not ministerAppliedItToLevyAdvances",
+  "requires": "concernsMetroLevy and isSimanAAdvanceProvision",
+  "examples": [
+    {
+      "input": {
+        "concernsMetroLevy": true,
+        "isSimanAAdvanceProvision": true,
+        "ministerAppliedItToLevyAdvances": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsMetroLevy": false,
+        "isSimanAAdvanceProvision": true,
+        "ministerAppliedItToLevyAdvances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsMetroLevy": true,
+        "isSimanAAdvanceProvision": false,
+        "ministerAppliedItToLevyAdvances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsMetroLevy": true,
+        "isSimanAAdvanceProvision": true,
+        "ministerAppliedItToLevyAdvances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsMetroLevy": false,
+        "isSimanAAdvanceProvision": false,
+        "ministerAppliedItToLevyAdvances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsMetroLevy": true,
+        "isSimanAAdvanceProvision": false,
+        "ministerAppliedItToLevyAdvances": true
+      },
+      "supports": false
+    }
+  ]
+}
