@@ -1,0 +1,97 @@
+{
+  "source": "R3098664L658:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "\"מוסד חינוך מוכר\" - כהגדרתו [[בחוק לימוד חובה]] לרבות בית ספר הפועל ברישיון מכוח [[חוק פיקוח על בתי ספר, התשכ\"ט-1969]], ולמעט מוסד חינוך רשמי;",
+  "effect": "Tests whether an institution is a recognised education institution (מוסד חינוך מוכר) as section 19לב defines it for the schools part of the accessibility chapter. It must be recognised as defined in the Compulsory Education Law or be a school operating under a licence under the School Supervision Law, and it must not be an official education institution.",
+  "limits": "All inputs concern one institution at one time. recognisedAsDefinedInCompulsoryEducationLaw: it falls within the definition of this term in the Compulsory Education Law, 1949. isSchool and operatesUnderSchoolSupervisionLawLicence: the same institution is a school and is operating under a licence given under the School Supervision Law, 1969; the licence route is stated for schools only. officialEducationInstitution: it is an official education institution as defined in the Compulsory Education Law, and this excludes it under either route. The texts of both other laws are not in the source, so these are external judgments. currentWordingInForce: this wording of section 19לב was in force at that time; the commencement of the 5765 (תשס\"ה) amendment is not in the source. The definition is stated for part B of Sign G only. Recognised institutions are one of four kinds of education institution (מוסד חינוך) there, so a false result does not mean that the institution is outside part B: official, exempt and special education institutions are not tested here. A true result does not by itself say which accessibility duty applies or when.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "recognisedAsDefinedInCompulsoryEducationLaw": "Bool",
+    "isSchool": "Bool",
+    "operatesUnderSchoolSupervisionLawLicence": "Bool",
+    "officialEducationInstitution": "Bool"
+  },
+  "when": "currentWordingInForce and (recognisedAsDefinedInCompulsoryEducationLaw or (isSchool and operatesUnderSchoolSupervisionLawLicence)) and not officialEducationInstitution",
+  "requires": "not officialEducationInstitution",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "recognisedAsDefinedInCompulsoryEducationLaw": true,
+        "isSchool": true,
+        "operatesUnderSchoolSupervisionLawLicence": false,
+        "officialEducationInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "recognisedAsDefinedInCompulsoryEducationLaw": true,
+        "isSchool": false,
+        "operatesUnderSchoolSupervisionLawLicence": false,
+        "officialEducationInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "recognisedAsDefinedInCompulsoryEducationLaw": false,
+        "isSchool": true,
+        "operatesUnderSchoolSupervisionLawLicence": true,
+        "officialEducationInstitution": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "recognisedAsDefinedInCompulsoryEducationLaw": false,
+        "isSchool": true,
+        "operatesUnderSchoolSupervisionLawLicence": false,
+        "officialEducationInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "recognisedAsDefinedInCompulsoryEducationLaw": false,
+        "isSchool": false,
+        "operatesUnderSchoolSupervisionLawLicence": true,
+        "officialEducationInstitution": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "recognisedAsDefinedInCompulsoryEducationLaw": true,
+        "isSchool": true,
+        "operatesUnderSchoolSupervisionLawLicence": false,
+        "officialEducationInstitution": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "recognisedAsDefinedInCompulsoryEducationLaw": false,
+        "isSchool": true,
+        "operatesUnderSchoolSupervisionLawLicence": true,
+        "officialEducationInstitution": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "recognisedAsDefinedInCompulsoryEducationLaw": true,
+        "isSchool": true,
+        "operatesUnderSchoolSupervisionLawLicence": false,
+        "officialEducationInstitution": false
+      },
+      "supports": false
+    }
+  ]
+}
