@@ -1,0 +1,150 @@
+{
+  "source": "R3084941L1301:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "לפי תוצאות הבדיקה יבצע החייב, ככל האפשר, את התאמות הנגישות הנוספות על ההתאמות הנדרשות לפי תקנות אלה.",
+  "effect": "In a service meant wholly or mainly for people with disabilities, or one given by the National Insurance Institute, the obligor must make an additional adjustment that the licensed expert's check calls for, where it is possible.",
+  "limits": "All facts concern one service, one obligor and one adjustment beyond those these regulations already require. forDisabled: the service is meant wholly or mainly for people with disabilities. byNationalInsurance: the National Insurance Institute gives it. obligor: bound to make accessibility adjustments for this service, with the regulations in force. licensedCheck: a licensed service-accessibility expert examined the need for further adjustments in the service generally and in every public place where it is given. checkOnBasis: that check followed the parts of the service and its places and the needs of recipients with and without disabilities. checkCallsForIt: its results call for this adjustment. possible: this adjustment can be made. exempted: an exemption under the Law covers it. These classifications are outside judgments. The section sets no date for the adjustment; timing alongside the regulation 93 check and alternative accessibility under regulation 86 are not tested.",
+  "facts": {
+    "forDisabled": "Bool",
+    "byNationalInsurance": "Bool",
+    "obligor": "Bool",
+    "licensedCheck": "Bool",
+    "checkOnBasis": "Bool",
+    "checkCallsForIt": "Bool",
+    "possible": "Bool",
+    "exempted": "Bool"
+  },
+  "when": "(forDisabled or byNationalInsurance) and obligor and licensedCheck and checkOnBasis and checkCallsForIt and possible and not exempted",
+  "requires": "forDisabled or byNationalInsurance",
+  "examples": [
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": false,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forDisabled": false,
+        "byNationalInsurance": true,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": true,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "forDisabled": false,
+        "byNationalInsurance": false,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": false,
+        "obligor": false,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": false,
+        "obligor": true,
+        "licensedCheck": false,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": false,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": false,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": false,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": false,
+        "possible": true,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": false,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": false,
+        "exempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "forDisabled": true,
+        "byNationalInsurance": false,
+        "obligor": true,
+        "licensedCheck": true,
+        "checkOnBasis": true,
+        "checkCallsForIt": true,
+        "possible": true,
+        "exempted": true
+      },
+      "supports": false
+    }
+  ]
+}
