@@ -1,0 +1,163 @@
+{
+  "source": "R3102746L5896:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נוהג רכב הרשום בארץ מוצאו ואינו רשום לפי [[הפקודה]] יציג לפחות מאחורי הרכב - על גבי הרכב עצמו או על גבי לוחית -",
+  "effect": "Tests whether what is shown behind a vehicle registered abroad, and behind any trailer it tows, includes the origin-country sign and registration number that regulation 570 requires its driver to display.",
+  "limits": "All facts concern one vehicle, its trailer if any, and one occasion of driving it. registeredInOriginCountry: the vehicle is registered in its country of origin, a foreign state. registeredUnderOrdinance: it is registered under the Traffic Ordinance. registeredInArea: it is registered in the Area of Part 9.1; regulation 578ג has its own plate condition for such vehicles and whether regulation 570 also reaches them is left open, so nothing is claimed. signAtVehicleRear: behind the vehicle, on the vehicle itself or on a plate, is the distinguishing sign of its country of origin in the form set in Annex 4 to the Road Traffic Convention; the annex is not in the source, so conformity is judged outside the rule. numberAtVehicleRear: the registration number as set in the country of origin is shown there. towsTrailer: the vehicle is towing a trailer. signAtTrailerRear and numberAtTrailerRear: the same sign and the towing vehicle's registration number are also behind the trailer. The closing words are read as adding the trailer display to the vehicle display, not replacing it. A trailer showing only its own registration number is not counted, a point left to review. Not tested: size, colour or legibility beyond the annex, the conditions for driving such a vehicle in regulation 568, documents under regulation 569, or regulation 571. A true result does not show the driving is otherwise lawful; a false result establishes nothing.",
+  "facts": {
+    "registeredInOriginCountry": "Bool",
+    "registeredUnderOrdinance": "Bool",
+    "registeredInArea": "Bool",
+    "signAtVehicleRear": "Bool",
+    "numberAtVehicleRear": "Bool",
+    "towsTrailer": "Bool",
+    "signAtTrailerRear": "Bool",
+    "numberAtTrailerRear": "Bool"
+  },
+  "when": "registeredInOriginCountry and not registeredUnderOrdinance and not registeredInArea and signAtVehicleRear and numberAtVehicleRear and (not towsTrailer or (signAtTrailerRear and numberAtTrailerRear))",
+  "requires": "signAtVehicleRear and numberAtVehicleRear",
+  "examples": [
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": false,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": false,
+        "numberAtVehicleRear": true,
+        "towsTrailer": false,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": false,
+        "towsTrailer": false,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": true,
+        "signAtTrailerRear": true,
+        "numberAtTrailerRear": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": true,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": true,
+        "signAtTrailerRear": true,
+        "numberAtTrailerRear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": true,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": false,
+        "numberAtVehicleRear": true,
+        "towsTrailer": true,
+        "signAtTrailerRear": true,
+        "numberAtTrailerRear": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": false,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": false,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": true,
+        "registeredInArea": false,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": false,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInOriginCountry": true,
+        "registeredUnderOrdinance": false,
+        "registeredInArea": true,
+        "signAtVehicleRear": true,
+        "numberAtVehicleRear": true,
+        "towsTrailer": false,
+        "signAtTrailerRear": false,
+        "numberAtTrailerRear": false
+      },
+      "supports": false
+    }
+  ]
+}
