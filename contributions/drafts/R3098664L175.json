@@ -1,0 +1,262 @@
+{
+  "source": "R3098664L175:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הוראות [[סעיף 9(ג) לחוק שוויון ההזדמנויות בעבודה, התשמ\"ח-1988]], כפי שהן מוחלות בסעיף קטן (א), והוראות [[סעיף 15(ד) לחוק זה]], לא יחולו על נתבע או נאשם, לפי העניין, אם המידע נדרש כאמור באותם סעיפים לשם אחד מאלה:\n:: (1) מילוי אחר הוראה לפי כל חוק לעניין התאמות כהגדרתן [[בסעיף 8(ה)]], לאנשים עם מוגבלות, או לעניין ייצוג הולם או העדפה מתקנת לאנשים עם מוגבלות;\n:: (2) פעולה בהתאם לתכנית לקידום שוויון בעבודה שמעסיק פועל לפיה, או שמשרד ממשלתי אישר או שהוא מממן באופן מלא או חלקי, הכוללת הוראות בדבר התאמות כאמור בפסקה (1) או העדפה מתקנת בקבלה לעבודה או בקידום בעבודה של אנשים עם מוגבלות.",
+  "effect": "Tests whether section 13(b) stops the information-demand rule from applying to a particular defendant or accused because of why the disability information was demanded. In a civil claim that rule is section 9(c) of the Equal Employment Opportunities Law as imported; in a criminal proceeding it is section 15(d).",
+  "limits": "All facts concern one demand for information and one proceeding against one defendant or accused arising from it. wordingGoverns: this wording of section 13 governs the matter; it is tagged as amended in 5770 and 5774, and those amendments' commencement and transition are not in the source. civilS8Claim: a civil claim by an employee or job seeker for breach of section 8, where imported section 9(c) could move the burden of proof to the defendant. criminalS8Case: a criminal proceeding for an offence under section 8, where section 15(d) could presume the offence. demandedDisabilityInfo: the defendant or accused demanded, directly or indirectly, from an employee or job seeker information about that person's disability. employeeCount: the number of persons the employer concerned employs, counting manpower contractor workers, assumed counted on the day of the demand; an employer of fewer than six is outside the chapter (imported section 21(c)). forEmployersBusiness: the employment, or the job sought, is for the employer's business or occupation (imported section 21(b)). demandForLegalDuty: the demand was in order to carry out an instruction under any law on adjustments as defined in section 8(e) for persons with disabilities, or on appropriate representation or affirmative action for them (paragraph (1)). demandForPlanAction: the demand was for action under a plan for promoting equality at work (paragraph (2)). employerFollowsPlan: the employer concerned acts under that plan. ministryApprovedPlan and ministryFundsPlan: a government ministry approved it, or funds it wholly or partly; any one of the three ties is enough. planCoversDisability: the plan has provisions on adjustments as in paragraph (1) or on affirmative action in hiring or promoting persons with disabilities; this is read as required whichever tie applies. Not tested: the other conditions for either burden rule, section 15(c), the rest of section 13(a) and the merits. A true result only means neither rule applies because of this demand; the claim or charge may still be proved. A false result does not mean the burden or presumption arises.",
+  "facts": {
+    "wordingGoverns": "Bool",
+    "civilS8Claim": "Bool",
+    "criminalS8Case": "Bool",
+    "employeeCount": "Nat",
+    "forEmployersBusiness": "Bool",
+    "demandedDisabilityInfo": "Bool",
+    "demandForLegalDuty": "Bool",
+    "demandForPlanAction": "Bool",
+    "employerFollowsPlan": "Bool",
+    "ministryApprovedPlan": "Bool",
+    "ministryFundsPlan": "Bool",
+    "planCoversDisability": "Bool"
+  },
+  "when": "wordingGoverns and (civilS8Claim or criminalS8Case) and employeeCount >= 6 and forEmployersBusiness and demandedDisabilityInfo and (demandForLegalDuty or (demandForPlanAction and (employerFollowsPlan or ministryApprovedPlan or ministryFundsPlan) and planCoversDisability))",
+  "requires": "demandedDisabilityInfo and (demandForLegalDuty or demandForPlanAction)",
+  "examples": [
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": true,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": false,
+        "criminalS8Case": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": true,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": false,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": true,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": false,
+        "demandForLegalDuty": true,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": false,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": false,
+        "demandForPlanAction": true,
+        "employerFollowsPlan": true,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": false,
+        "demandForPlanAction": true,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": true,
+        "ministryFundsPlan": false,
+        "planCoversDisability": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": false,
+        "demandForPlanAction": true,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": true,
+        "planCoversDisability": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": false,
+        "demandForPlanAction": true,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": false,
+        "demandForPlanAction": true,
+        "employerFollowsPlan": true,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": false,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": true,
+        "ministryApprovedPlan": true,
+        "ministryFundsPlan": true,
+        "planCoversDisability": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 5,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": true,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": true,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": false,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": true,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingGoverns": false,
+        "civilS8Claim": true,
+        "criminalS8Case": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "demandedDisabilityInfo": true,
+        "demandForLegalDuty": true,
+        "demandForPlanAction": false,
+        "employerFollowsPlan": false,
+        "ministryApprovedPlan": false,
+        "ministryFundsPlan": false,
+        "planCoversDisability": false
+      },
+      "supports": false
+    }
+  ]
+}
