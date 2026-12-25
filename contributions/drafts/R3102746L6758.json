@@ -1,0 +1,295 @@
+{
+  "source": "R3102746L6758:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (1) נוסח התווית יהיה \"נהג חדש\", מידותיה 20×12 ס\"מ ויהיה בה אמצעי להצמדתה לחלון.\n: (2) צבע האותיות בתווית יהיה שחור על רקע צהוב מחזיר אור, ומידותיהן: גובה - 40 מ\"מ; רוחב - עד 35 מ\"מ; עובי קו באות - 6 מ\"מ.",
+  "effect": "Tests whether a new-driver label meets Part C item 1: its wording, size, means of attachment to a window, colours, and the height, width and line thickness of its letters.",
+  "limits": "All facts concern one label. isNewDriverLabel: it is offered as the new-driver label that regulation 9א refers to. textReadsNahagChadash: its wording is נהג חדש. longerSideMm and shorterSideMm are the label's two sides in millimetres (20×12 cm); the item does not say which is horizontal. letterHeightMm is the height of the letters, widestLetterWidthMm the width of the widest letter and strokeWidthMm the thickness of the letters' line, all in millimetres. Sizes not written as a maximum are read as exact because no tolerance is stated. Colour and reflectivity are judged outside the rule. Paragraph (3) is deleted. Not tested: fixing the label at the lower edge of the rear window so that a following driver sees it (9א(a)), which drivers and vehicles need it, the ban on driving with it by a person who is not a new driver (9א(b)), and commencement or transition of the amendment. A false result does not by itself prove a breach.",
+  "facts": {
+    "isNewDriverLabel": "Bool",
+    "textReadsNahagChadash": "Bool",
+    "longerSideMm": "Nat",
+    "shorterSideMm": "Nat",
+    "hasWindowAttachment": "Bool",
+    "lettersBlack": "Bool",
+    "backgroundYellow": "Bool",
+    "backgroundReflective": "Bool",
+    "letterHeightMm": "Nat",
+    "widestLetterWidthMm": "Nat",
+    "strokeWidthMm": "Nat"
+  },
+  "when": "isNewDriverLabel and textReadsNahagChadash and longerSideMm == 200 and shorterSideMm == 120 and hasWindowAttachment and lettersBlack and backgroundYellow and backgroundReflective and letterHeightMm == 40 and widestLetterWidthMm <= 35 and strokeWidthMm == 6",
+  "requires": "longerSideMm == 200 and shorterSideMm == 120 and letterHeightMm == 40 and widestLetterWidthMm <= 35",
+  "examples": [
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 20,
+        "strokeWidthMm": 6
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 36,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 39,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 41,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 7
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 199,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 201,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 119,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 121,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": false,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": false,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": false,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": false,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": true,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": false,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isNewDriverLabel": false,
+        "textReadsNahagChadash": true,
+        "longerSideMm": 200,
+        "shorterSideMm": 120,
+        "hasWindowAttachment": true,
+        "lettersBlack": true,
+        "backgroundYellow": true,
+        "backgroundReflective": true,
+        "letterHeightMm": 40,
+        "widestLetterWidthMm": 35,
+        "strokeWidthMm": 6
+      },
+      "supports": false
+    }
+  ]
+}
