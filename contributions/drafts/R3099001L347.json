@@ -1,0 +1,247 @@
+{
+ "source": "R3099001L347:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+ "quote": "מס השבחת המטרו ישולם לא יאוחר מהמועד שהחייב בו מימש זכות במקרקעין שלגביהם חל המס",
+ "effect": "Tests whether the person liable for metro betterment tax is in default under section 21(a): the last day for paying the tax due on a right in the land that this person realised has passed without that sum being paid.",
+ "limits": "All facts concern one liable person, one realisation of a right in one property and the tax due for it. Dates are calendar dates written as YYYYMMDD; sums are whole new shekels. planDepositDate is the deposit date of the plan behind the tax; plans deposited before 1.1.2023 are not covered, including one that section 104(a) keeps in this subchapter because it was later enlarged. taxAppliesToThisRight takes in the rest of section 104 and every exclusion or exemption, including sections 19(c), 26, 27 and 63(1). liablePersonRealisedRight: this person realised the right (as the third schedule of the Planning and Building Law defines realisation) on realisationDate. taxDueShekels is the whole tax on a full realisation, or under section 21(b) the part proportional to the taxable extent realised, after any lawful reduction such as the section 29(g) deduction; it is computed outside the rule. paidShekels is what was paid toward that sum, advances included, by the end of lastPaymentDate. lastPaymentDate is the effective last day: the realisation date, or later where rest days or a lawful postponement move it (for example under section 22 or a provision applied by section 26). Only that floor is checked. If the betterment assessment was not determined by the realisation date the rule claims nothing; advances and guarantees then are not modelled. assessmentDetermined and assessmentDate say whether and on what day the betterment assessment for this land was determined; the date is read only when it was. Indexation, interest, collection, the section 24 bars and section 106 payments are not tested. A false result does not show that nothing is owed.",
+ "facts": {
+  "planDepositDate": "Nat",
+  "taxAppliesToThisRight": "Bool",
+  "liablePersonRealisedRight": "Bool",
+  "assessmentDetermined": "Bool",
+  "assessmentDate": "Nat",
+  "realisationDate": "Nat",
+  "lastPaymentDate": "Nat",
+  "observationDate": "Nat",
+  "taxDueShekels": "Nat",
+  "paidShekels": "Nat"
+ },
+ "when": "planDepositDate >= 20230101 and taxAppliesToThisRight and liablePersonRealisedRight and assessmentDetermined and assessmentDate <= realisationDate and lastPaymentDate >= realisationDate and observationDate > lastPaymentDate and paidShekels < taxDueShekels",
+ "requires": "observationDate > realisationDate and paidShekels < taxDueShekels",
+ "examples": [
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 99999
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 100000
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 40000,
+    "paidShekels": 40000
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300603,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20221231,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20230101,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": false,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": false,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": false,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300603,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300604,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300603,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300602,
+    "observationDate": 20300604,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300605,
+    "observationDate": 20300605,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "planDepositDate": 20240601,
+    "taxAppliesToThisRight": true,
+    "liablePersonRealisedRight": true,
+    "assessmentDetermined": true,
+    "assessmentDate": 20300101,
+    "realisationDate": 20300603,
+    "lastPaymentDate": 20300605,
+    "observationDate": 20300606,
+    "taxDueShekels": 100000,
+    "paidShekels": 0
+   },
+   "supports": true
+  }
+ ]
+}
