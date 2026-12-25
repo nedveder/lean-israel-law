@@ -1,0 +1,187 @@
+{
+  "source": "R3102746L6270:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "על אף האמור [[בפרטים 2ב עד 9ב]], בעד רישיון נהיגה או חידושו לכל תקופת תוקף, למי שאישר צה\"ל כי הוא חייל מילואים פעיל - 14 שקלים חדשים",
+  "effect": "Tests whether 14 new shekels is the fee that item 9ג of Part A of the First Schedule states, notwithstanding items 2ב to 9ב, for a driving licence or its renewal, for any validity period, of a person the IDF confirmed is an active reservist. The licence or renewal and the payment must both be dated from 1 April 2026 through 31 March 2027.",
+  "limits": "All facts are about one person, that person's licence or renewal and its fee; feeNis is the amount in whole new shekels put forward as that fee. licenceDate is the day the licence is given or renewed and paymentDate the day the fee is paid. idfConfirmedPersonIsActiveReservist means that the IDF has confirmed that this person is an active reservist at the time of the licence or renewal; the definition of an active reservist in item 11א of Part C of the First Schedule is limited to that item and is not applied. The validity period does not change the result. A duplicate, a reissue and a class addition under item 8א are not treated here as a licence or renewal, and the reissue surcharge of item 9ב is not tested. exemptFromDrivingLicenceFee covers an exemption from this fee under these regulations, for example under regulation 220 or a written permit under regulation 218; item 9ד deals with exempt persons. Item 2(a) of Part B of the First Schedule says its driving instruction licence fees replace those of items 2ב to 9ג; its exact reach, including its first-licence proviso, is not resolved, so nothing is claimed for a person within it. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only 1 April 2026 through 31 March 2027 is covered. The text does not say which day fixes the rate, so both dates must fall in that period. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. Entitlement to the licence and whether payment was received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "feeIsForDrivingLicenceOrRenewal": "Bool",
+    "idfConfirmedPersonIsActiveReservist": "Bool",
+    "exemptFromDrivingLicenceFee": "Bool",
+    "withinDrivingInstructionLicenceFees": "Bool",
+    "licenceDate": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "feeIsForDrivingLicenceOrRenewal and idfConfirmedPersonIsActiveReservist and not exemptFromDrivingLicenceFee and not withinDrivingInstructionLicenceFees and licenceDate >= 20260401 and licenceDate <= 20270331 and paymentDate >= 20260401 and paymentDate <= 20270331 and feeNis == 14",
+  "requires": "idfConfirmedPersonIsActiveReservist and feeNis == 14",
+  "examples": [
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 13
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": false,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": true,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": true,
+        "licenceDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260401,
+        "paymentDate": 20260401,
+        "feeNis": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20270331,
+        "paymentDate": 20270331,
+        "feeNis": 14
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260331,
+        "paymentDate": 20260401,
+        "feeNis": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20260401,
+        "paymentDate": 20260331,
+        "feeNis": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20270401,
+        "paymentDate": 20270331,
+        "feeNis": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeIsForDrivingLicenceOrRenewal": true,
+        "idfConfirmedPersonIsActiveReservist": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "licenceDate": 20270331,
+        "paymentDate": 20270401,
+        "feeNis": 14
+      },
+      "supports": false
+    }
+  ]
+}
