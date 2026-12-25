@@ -1,0 +1,364 @@
+{
+  "source": "R3098664L546:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הוכיח מי שאחראי למקום ציבורי או מי שעיסוקו במתן שירות ציבורי לפי הענין כי מתקיימת הוראה מהוראות [[סעיף 19יג(א), (ב) או (ג)]], [[19כט1(3)]], [[או 19לא(ג)]] או הוראות מכוח [[סעיפים 19ט(ב)(2)]], [[19ט(ד)]], [[19יב(ב)(2)]], [[19יב(ד)]], [[או 19יז(ב)]], יבצע התאמות נגישות חלופיות, ככל שנקבעו בתקנות או שנקבעו לענין פטור מסוים לפי [[סעיף 19יג]], לרבות מעבר למקום אחר, שהן סבירות בנסיבות הענין.",
+  "effect": "Tests whether section 19יד requires a person who proved one of the exemption provisions it lists to carry out a particular alternative accessibility adjustment. The alternative must have been set in regulations, or for a particular exemption under section 19יג, and be reasonable in the circumstances.",
+  "limits": "All facts concern one person, one original adjustment, the exemption ground proved for it and one alternative adjustment. responsibleOrProvider: the person is responsible for the public place concerned, or is in the business of giving the public service concerned. Each fact beginning with 'proved' means this person proved that the provision applies; how and before whom is not modelled. provedOtherGimelGround: section 19יג(א)(1), (3) or (4). provedBurdenGimelGround: section 19יג(א)(2), (ב) or (ג). provedPostSecondaryBurden: section 19כט1(3) only; the list does not name paragraphs (1) and (2). provedStudentInterim: section 19לא(ג), which exempts only until 1 October 2008. askedDayYmd: the calendar day, written YYYYMMDD, for which the alternative adjustment is asked about; it matters only for section 19לא(ג), where the rule claims days before 20081001 and leaves 1 October 2008 itself and later days unclaimed. provedRegulationExemption: an exemption provision in regulations made under section 19ט(ב)(2), 19ט(ד), 19יב(ב)(2), 19יב(ד) or 19יז(ב); their content is not in the source. burdenGroundDisapplied: the burden or collapse ground relied on, under section 19יג or regulations, is disapplied to this case, for example by section 19יג1(א), 19יח, 19ט(ה) or 19יב(ו). alternativeInRegulations: regulations set this alternative for the case. alternativeForThisExemption: it was set for this particular exemption under section 19יג; it counts only with a section 19יג ground. alternativeReasonable: it is reasonable in the circumstances, an external judgment; moving to another place is one example. The commencement of the amendments is not in the source, so currentWordingInForce is supplied. An exemption under section 19יג1(ב) is not on the list and is not claimed. A false result does not mean that the original adjustment or another duty does not apply.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "responsibleOrProvider": "Bool",
+    "provedOtherGimelGround": "Bool",
+    "provedBurdenGimelGround": "Bool",
+    "provedPostSecondaryBurden": "Bool",
+    "provedStudentInterim": "Bool",
+    "provedRegulationExemption": "Bool",
+    "burdenGroundDisapplied": "Bool",
+    "alternativeInRegulations": "Bool",
+    "alternativeForThisExemption": "Bool",
+    "alternativeReasonable": "Bool",
+    "askedDayYmd": "Nat"
+  },
+  "when": "currentWordingInForce and responsibleOrProvider and alternativeReasonable and (provedOtherGimelGround or (provedBurdenGimelGround or provedRegulationExemption) and not burdenGroundDisapplied or provedPostSecondaryBurden or provedStudentInterim and askedDayYmd < 20081001) and (alternativeInRegulations or alternativeForThisExemption and (provedOtherGimelGround or provedBurdenGimelGround and not burdenGroundDisapplied))",
+  "requires": "alternativeReasonable and (alternativeInRegulations or alternativeForThisExemption)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": true,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": true,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": true,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": true,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": true,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20080930
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": true,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20081001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": true,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": false,
+        "alternativeForThisExemption": true,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": true,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": false,
+        "alternativeForThisExemption": true,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": true,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": false,
+        "alternativeForThisExemption": true,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": true,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": false,
+        "alternativeForThisExemption": true,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": true,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": true,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": true,
+        "burdenGroundDisapplied": true,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": true,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": true,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": true,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": true,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": false,
+        "provedOtherGimelGround": true,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": true,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": true,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": false,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": true,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": false,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20240101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "responsibleOrProvider": true,
+        "provedOtherGimelGround": false,
+        "provedBurdenGimelGround": false,
+        "provedPostSecondaryBurden": false,
+        "provedStudentInterim": false,
+        "provedRegulationExemption": false,
+        "burdenGroundDisapplied": false,
+        "alternativeInRegulations": true,
+        "alternativeForThisExemption": false,
+        "alternativeReasonable": true,
+        "askedDayYmd": 20080930
+      },
+      "supports": false
+    }
+  ]
+}
