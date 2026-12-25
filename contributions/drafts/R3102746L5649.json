@@ -1,0 +1,127 @@
+{
+  "source": "R3102746L5649:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אחרי קבלת הבקשה לא יתקבלו כל מסמכים וראיות נוספים אלא בהסכמת ועדת המוניות או לפי דרישתה.",
+  "effect": "Tests whether regulation 523(ב) bars accepting this further document or piece of evidence for a taxi operating licence application that was already received. The bar does not apply if the Taxi Committee consented to the item or asked for it.",
+  "limits": "All facts concern one application, its applicant and one item. from1997Quota: the applicant is the מבקש of regulation 519, who asks for a taxi operating licence out of the licences allocated in the 1997 quota. disabledShareApplicant: the applicant is a מבקש נכה, a נכה as regulation 518 defines it who asks for a licence out of the part of the quota that the annual quota notice allocated to disabled persons. Chapter 7 reaches only these two; the chapter 8 route is not covered. furtherDocumentOrEvidence: the item is a document or evidence for this application that was not part of it when it was received. applicationReceivedDay is the day this application was received: for a Postal Bank filing the day of the bank's stamp, which regulation 521(ג) treats as the filing day, and for a filing with the Rehabilitation Department the day it got there. itemOfferedDay is the day the item is handed or sent in. Both are whole day numbers, in days counted from one and the same fixed starting date chosen by the user. Only an item offered on a later day is covered; for an item offered on the day of receipt the rule claims nothing, because day numbers do not show the order. committeeConsented: the Taxi Committee agreed to accept this item. committeeDemanded: the Taxi Committee asked for this item. The text says all further documents and evidence, so no exception is read in for a later reconsideration under regulation 525. Regulation 523(א), on which late or defective applications the committee will not discuss, is not tested; nor is who must turn the item away or what weight it would have. A false result does not mean that the item must be accepted.",
+  "facts": {
+    "from1997Quota": "Bool",
+    "disabledShareApplicant": "Bool",
+    "furtherDocumentOrEvidence": "Bool",
+    "applicationReceivedDay": "Nat",
+    "itemOfferedDay": "Nat",
+    "committeeConsented": "Bool",
+    "committeeDemanded": "Bool"
+  },
+  "when": "(from1997Quota or disabledShareApplicant) and furtherDocumentOrEvidence and itemOfferedDay > applicationReceivedDay and not committeeConsented and not committeeDemanded",
+  "requires": "itemOfferedDay > applicationReceivedDay and not committeeConsented and not committeeDemanded",
+  "examples": [
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 101,
+        "committeeConsented": false,
+        "committeeDemanded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 100,
+        "committeeConsented": false,
+        "committeeDemanded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 99,
+        "committeeConsented": false,
+        "committeeDemanded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 160,
+        "committeeConsented": false,
+        "committeeDemanded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 101,
+        "committeeConsented": true,
+        "committeeDemanded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 101,
+        "committeeConsented": false,
+        "committeeDemanded": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": false,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 101,
+        "committeeConsented": false,
+        "committeeDemanded": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": true,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 101,
+        "committeeConsented": false,
+        "committeeDemanded": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": false,
+        "furtherDocumentOrEvidence": true,
+        "applicationReceivedDay": 100,
+        "itemOfferedDay": 101,
+        "committeeConsented": false,
+        "committeeDemanded": false
+      },
+      "supports": false
+    }
+  ]
+}
