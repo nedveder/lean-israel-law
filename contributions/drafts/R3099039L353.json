@@ -1,0 +1,217 @@
+{
+  "source": "R3099039L353:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) מחיר נסיעה שיתופית שהוסכם עליו לפי [[סעיף 14כא(2)(א)]] יהיה נמוך מהמחיר המשוער לנסיעה מיוחדת בשיעור שלא יפחת מהשיעור שקבע השר בצו בהסכמת שר האוצר, ולא יהיה ניתן לשנותו במהלך הנסיעה.\n:: ((לפי צו התעבורה (שיעור ההפחתה מהמחיר המשוער לנסיעה מיוחדת לצורך קביעת מחיר מרבי לנסיעה שיתופית), התשע\"ז-2017 (ק\"ת תשע\"ז, 1134), שיעור ההפחתה מהמחיר המשוער לנסיעה מיוחדת, לצורך רביעת מחיר מרבי לנסיעה שיתופית, יהיה 20 אחוזים לפחות.))\n: (ב) בנסיעה שיתופית לא יופעל מונה.",
+  "effect": "Tests whether a passenger's shared-ride price and the ride comply with section 14כב. The agreed price is lower than the estimated special-ride price by at least 20 percent, it is not changed during the ride and no meter is operated.",
+  "limits": "All facts concern one passenger, one agreed price and one shared ride to the destination that passenger asked for. Both prices are whole agorot; the estimate is the one for that destination when the price was agreed (the timing is an assumption). The reduction is measured as a share of the estimate, and exactly 20 percent passes. The statute leaves the rate to an order of the Minister with the Finance Minister's consent; the 20 percent comes from the source's editorial note on the 2017 order (ק\"ת תשע\"ז, 1134), and the order itself was not read. The rule claims nothing for a booking when that rate was not in force. estimateFollowsMinistryPublishedRules means the estimate follows the calculation rules published on the Transport Ministry website, or another way notified there (section 14יט); those rules are outside the source. A change of price during the ride means any change, up or down. Charges other than the ride price, and changes after the ride, are not modelled. The other booking conditions of section 14כא are tested separately. A false result does not by itself establish an offence. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle, which leaves out a vehicle the Minister exempted by order from all or part of the Ordinance. The second exclusion input is true if, for this vehicle, regulations or the national supervisor under section 16M (autonomous vehicle) or section 78A (trial of a partly automated vehicle) disapplied or adapted a provision of this sign that bears on this test; the rule then claims nothing. Whether such relief was validly given, including the limit in section 16M(e) for autonomous taxis, is not tested. The source gives no commencement or transition date for this sign; current wording only.",
+  "facts": {
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "signC2ReliefForVehicleUnderSection16MOr78A": "Bool",
+    "rideIsASharedRide": "Bool",
+    "passengerAgreedToPriceAtBooking": "Bool",
+    "estimateFollowsMinistryPublishedRules": "Bool",
+    "twentyPercentOrderInForceAtBooking": "Bool",
+    "agreedPriceAgorot": "Nat",
+    "specialRideEstimateAgorot": "Nat",
+    "priceChangedDuringRide": "Bool",
+    "meterOperatedDuringRide": "Bool"
+  },
+  "when": "not vehicleExemptedByMinisterOrder and not signC2ReliefForVehicleUnderSection16MOr78A and rideIsASharedRide and passengerAgreedToPriceAtBooking and estimateFollowsMinistryPublishedRules and twentyPercentOrderInForceAtBooking and agreedPriceAgorot < specialRideEstimateAgorot and agreedPriceAgorot * 5 <= specialRideEstimateAgorot * 4 and not priceChangedDuringRide and not meterOperatedDuringRide",
+  "requires": "agreedPriceAgorot < specialRideEstimateAgorot and not meterOperatedDuringRide",
+  "examples": [
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 8000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 8001,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 10000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 0,
+        "specialRideEstimateAgorot": 0,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": false,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": false,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": false,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": false,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": true,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": true,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": true,
+        "rideIsASharedRide": true,
+        "passengerAgreedToPriceAtBooking": true,
+        "estimateFollowsMinistryPublishedRules": true,
+        "twentyPercentOrderInForceAtBooking": true,
+        "agreedPriceAgorot": 7000,
+        "specialRideEstimateAgorot": 10000,
+        "priceChangedDuringRide": false,
+        "meterOperatedDuringRide": false
+      },
+      "supports": false
+    }
+  ]
+}
