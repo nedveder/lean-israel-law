@@ -1,0 +1,79 @@
+{
+  "source": "R3098664L1294:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "על מעשה אחד המהווה הפרה של הוראה מההוראות לפי חוק זה, כאמור [[בסעיף 26ז]], ושל הוראה מההוראות לפי חוק אחר, לא יוטל יותר מעיצום כספי אחד.",
+  "effect": "Tests whether section 26כו bars a further monetary sanction on a person for one act that breaches both a provision under this law and a provision under another law, once one monetary sanction has been imposed for it.",
+  "limits": "All facts concern one person and one single act. actBreachesSection26ZayinProvision means the act breaches a provision under this law as referred to in section 26ז; sameActBreachesOtherLawProvision means that same act also breaches a provision under another law. sanctionsImposedForThisAct is the number (not the amount) of monetary sanctions already imposed on that person for that act under either law, counted up to when a further one is considered. A sanction on a different person for the same act, and an act that breaches only this law, are outside this rule. actYmd is the calendar day of the act (the first day if it continued), written YYYYMMDD; the rule claims nothing for a day before 20230810, when Chapter ט' took effect as noted in section 26יח(א)(3); transition provisions of the amending law are not in the source. Not modeled: which authority should impose the single sanction, additions under section 26יא, warnings, undertakings and criminal liability. A false result does not mean that a sanction may be imposed.",
+  "facts": {
+    "actYmd": "Nat",
+    "actBreachesSection26ZayinProvision": "Bool",
+    "sameActBreachesOtherLawProvision": "Bool",
+    "sanctionsImposedForThisAct": "Nat"
+  },
+  "when": "actYmd >= 20230810 and actBreachesSection26ZayinProvision and sameActBreachesOtherLawProvision and sanctionsImposedForThisAct >= 1",
+  "requires": "sanctionsImposedForThisAct >= 1",
+  "examples": [
+    {
+      "input": {
+        "actYmd": 20240301,
+        "actBreachesSection26ZayinProvision": true,
+        "sameActBreachesOtherLawProvision": true,
+        "sanctionsImposedForThisAct": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actYmd": 20240301,
+        "actBreachesSection26ZayinProvision": true,
+        "sameActBreachesOtherLawProvision": true,
+        "sanctionsImposedForThisAct": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actYmd": 20240301,
+        "actBreachesSection26ZayinProvision": true,
+        "sameActBreachesOtherLawProvision": true,
+        "sanctionsImposedForThisAct": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actYmd": 20240301,
+        "actBreachesSection26ZayinProvision": false,
+        "sameActBreachesOtherLawProvision": true,
+        "sanctionsImposedForThisAct": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actYmd": 20240301,
+        "actBreachesSection26ZayinProvision": true,
+        "sameActBreachesOtherLawProvision": false,
+        "sanctionsImposedForThisAct": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actYmd": 20230810,
+        "actBreachesSection26ZayinProvision": true,
+        "sameActBreachesOtherLawProvision": true,
+        "sanctionsImposedForThisAct": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actYmd": 20230809,
+        "actBreachesSection26ZayinProvision": true,
+        "sameActBreachesOtherLawProvision": true,
+        "sanctionsImposedForThisAct": 1
+      },
+      "supports": false
+    }
+  ]
+}
