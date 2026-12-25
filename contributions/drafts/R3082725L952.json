@@ -1,0 +1,77 @@
+{
+  "source": "R3082725L952:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "המנהל רשאי לאצול לעובד משרד התחבורה והבטיחות בדרכים שהוא בעל ניסיון ומומחיות מתאימים, את סמכויותיו",
+  "effect": "Tests whether §46כח(a) lets the Administrator delegate one of his powers under the local-train driving licence subchapter to a particular person: an employee of the Ministry of Transport and Road Safety with suitable experience and expertise.",
+  "limits": "All inputs concern one proposed delegation. Delegation of all or only some of those powers, for the whole country or part of it, is allowed, so neither extent nor territory is an input. Whether experience and expertise are suitable, and whether a power is the Administrator's own under that subchapter, are outside judgments. A court's power under §46כה and the Minister's powers are not the Administrator's. §46כח(b) requires notice of a delegation to be published in Reshumot; the test does not decide whether a delegation is in force or usable before publication. Chapter 3A separately applies §46כח to certain national-railway powers; that is not covered. The commencement of Amendment 6 (2011), which the section heading cites, was postponed by order, and the effective date is not determined here. A false result leaves any other source of delegation open.",
+  "facts": {
+    "delegatorIsLocalRailAdministrator": "Bool",
+    "delegateIsTransportMinistryEmployee": "Bool",
+    "delegateHasSuitableExperience": "Bool",
+    "delegateHasSuitableExpertise": "Bool",
+    "powerIsAdministratorsUnderLocalLicenceSubchapter": "Bool"
+  },
+  "when": "delegatorIsLocalRailAdministrator and delegateIsTransportMinistryEmployee and delegateHasSuitableExperience and delegateHasSuitableExpertise and powerIsAdministratorsUnderLocalLicenceSubchapter",
+  "requires": "delegateIsTransportMinistryEmployee and delegateHasSuitableExperience and delegateHasSuitableExpertise",
+  "examples": [
+    {
+      "input": {
+        "delegatorIsLocalRailAdministrator": true,
+        "delegateIsTransportMinistryEmployee": true,
+        "delegateHasSuitableExperience": true,
+        "delegateHasSuitableExpertise": true,
+        "powerIsAdministratorsUnderLocalLicenceSubchapter": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "delegatorIsLocalRailAdministrator": false,
+        "delegateIsTransportMinistryEmployee": true,
+        "delegateHasSuitableExperience": true,
+        "delegateHasSuitableExpertise": true,
+        "powerIsAdministratorsUnderLocalLicenceSubchapter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatorIsLocalRailAdministrator": true,
+        "delegateIsTransportMinistryEmployee": false,
+        "delegateHasSuitableExperience": true,
+        "delegateHasSuitableExpertise": true,
+        "powerIsAdministratorsUnderLocalLicenceSubchapter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatorIsLocalRailAdministrator": true,
+        "delegateIsTransportMinistryEmployee": true,
+        "delegateHasSuitableExperience": false,
+        "delegateHasSuitableExpertise": true,
+        "powerIsAdministratorsUnderLocalLicenceSubchapter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatorIsLocalRailAdministrator": true,
+        "delegateIsTransportMinistryEmployee": true,
+        "delegateHasSuitableExperience": true,
+        "delegateHasSuitableExpertise": false,
+        "powerIsAdministratorsUnderLocalLicenceSubchapter": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "delegatorIsLocalRailAdministrator": true,
+        "delegateIsTransportMinistryEmployee": true,
+        "delegateHasSuitableExperience": true,
+        "delegateHasSuitableExpertise": true,
+        "powerIsAdministratorsUnderLocalLicenceSubchapter": false
+      },
+      "supports": false
+    }
+  ]
+}
