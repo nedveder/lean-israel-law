@@ -1,0 +1,47 @@
+{
+  "source": "R3102746L5731:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "\"נקודות\" - נקודות שבעל רישיון חויב בהן לפי [[תקנה 544]].",
+  "effect": "Tests whether given points are נקודות in the sense regulation 543א gives that word for Part ז: points that a driving licence holder was charged with under regulation 544.",
+  "limits": "All facts concern one set of points and the one person charged with them. wordReadInPart7: the word נקודות being interpreted is used in Part ז of these regulations, on the points system for traffic offences and violations; the same word elsewhere, for example for anchorage points in a vehicle, is outside this definition. chargedPersonHeldLicence: the person charged is a driving licence holder (בעל רישיון נהיגה) for this charge; the moment at which the licence must be held is a matter for regulation 544 and is not decided here. chargedUnderRegulation544: these points were charged to that person under regulation 544, and points arising under any other provision are not covered. The definition speaks of charging, so whether the points were entered in the register (regulations 545 and 546) or are still valid (נקודות תקפות, regulation 547(a)) is not tested. The other two definitions in regulation 543א only refer to the Administrative Traffic Violations Law and are not modelled. This source does not state when amendment תשפ\"ו-14, which the regulation cites, took effect. A false result establishes nothing.",
+  "facts": {
+    "wordReadInPart7": "Bool",
+    "chargedPersonHeldLicence": "Bool",
+    "chargedUnderRegulation544": "Bool"
+  },
+  "when": "wordReadInPart7 and chargedPersonHeldLicence and chargedUnderRegulation544",
+  "requires": "chargedUnderRegulation544",
+  "examples": [
+    {
+      "input": {
+        "wordReadInPart7": true,
+        "chargedPersonHeldLicence": true,
+        "chargedUnderRegulation544": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordReadInPart7": false,
+        "chargedPersonHeldLicence": true,
+        "chargedUnderRegulation544": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordReadInPart7": true,
+        "chargedPersonHeldLicence": false,
+        "chargedUnderRegulation544": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordReadInPart7": true,
+        "chargedPersonHeldLicence": true,
+        "chargedUnderRegulation544": false
+      },
+      "supports": false
+    }
+  ]
+}
