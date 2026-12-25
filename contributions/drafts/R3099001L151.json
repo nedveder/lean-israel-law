@@ -1,0 +1,217 @@
+{
+  "source": "R3099001L151:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "כשיר להתמנות ליושב ראש המועצה המאסדרת מי שמתקיימים לגביו התנאים המנויים [[בסעיף 8(ב)]].",
+  "effect": "Tests whether a person is eligible to be appointed chair of the Regulatory Council: the person meets the degree and experience conditions of section 8(ב) and is not barred by section 8ד or section 8י(ב).",
+  "limits": "All facts concern one person and one proposed appointment as chair. recognisedAcademicDegree: the person holds an academic degree from an academic institution recognised by the Council for Higher Education. degreeInNamedField: that same degree is in engineering, law, accounting, transport planning, economics, urban planning, architecture, public policy or management. degreeInDeterminedField: that same degree is in another field related to the Metro Authority's areas of activity that the team referred to in section 8(ב)(1) determined; section 8(א), to which it points, names office holders and does not use the word team, and whether any field was determined is supplied from outside. seniorManagementYears: completed years, counted up to the appointment day, of experience in a senior management role. infrastructureOrRegulationYears: completed years, counted up to the appointment day, of experience in the fields of infrastructure or regulation related to the Metro Authority's areas of activity; experience not so related is left out, a narrow reading. Whether the same period may count in both numbers is not decided; the rule takes the two numbers as supplied. barredByOffence: section 8ד bars the person because of a conviction, or a pending indictment or complaint, for an offence that makes the person unfit. barredByFrequentConflict: because of serving, the person would frequently be in a conflict of interest that would prevent carrying out the main part of the council role (section 8י(ב)). Both bars are judgments supplied as inputs. appointmentDay and amendmentDay are calendar dates written as YYYYMMDD: the day of the appointment and the commencement day of the 5784 amendment (Amendment 4), which marks this section and whose date is not in the source. Not tested: the Government's decision, the list of candidates proposed under subsection (a), the term applied by subsection (c), publication under subsection (d), and conditions that other laws set for appointments. Eligibility gives no right to be appointed.",
+  "facts": {
+    "recognisedAcademicDegree": "Bool",
+    "degreeInNamedField": "Bool",
+    "degreeInDeterminedField": "Bool",
+    "seniorManagementYears": "Nat",
+    "infrastructureOrRegulationYears": "Nat",
+    "barredByOffence": "Bool",
+    "barredByFrequentConflict": "Bool",
+    "appointmentDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "recognisedAcademicDegree and (degreeInNamedField or degreeInDeterminedField) and (seniorManagementYears >= 8 and infrastructureOrRegulationYears >= 5 or infrastructureOrRegulationYears >= 8 and seniorManagementYears >= 5) and not barredByOffence and not barredByFrequentConflict and appointmentDay >= amendmentDay",
+  "requires": "recognisedAcademicDegree and seniorManagementYears >= 5 and infrastructureOrRegulationYears >= 5 and not barredByOffence and not barredByFrequentConflict",
+  "examples": [
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 5,
+        "infrastructureOrRegulationYears": 8,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": false,
+        "degreeInDeterminedField": true,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 7,
+        "infrastructureOrRegulationYears": 7,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 4,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 4,
+        "infrastructureOrRegulationYears": 8,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 7,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 5,
+        "infrastructureOrRegulationYears": 7,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": false,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 15,
+        "infrastructureOrRegulationYears": 15,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": false,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": true,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": false,
+        "barredByFrequentConflict": true,
+        "appointmentDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20240401,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "recognisedAcademicDegree": true,
+        "degreeInNamedField": true,
+        "degreeInDeterminedField": false,
+        "seniorManagementYears": 8,
+        "infrastructureOrRegulationYears": 5,
+        "barredByOffence": false,
+        "barredByFrequentConflict": false,
+        "appointmentDay": 20240331,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
