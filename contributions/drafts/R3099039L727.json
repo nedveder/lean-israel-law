@@ -1,0 +1,70 @@
+{
+  "source": "R3099039L727:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "אופניים ותלת-אופן שבעליהם אינם תושבי שטח עיריה או מועצה מקומית, פטורים מרשיון ומרישום.",
+  "effect": "Tests whether section 22 exempts a bicycle or tricycle from a licence and from registration because no owner of it is a resident of the area of a municipality or of a local council.",
+  "limits": "All facts concern one vehicle and its owners. A motorcycle or motor tricycle is not a bicycle or tricycle for this input. Who counts as an owner and who is a resident of an area are decided outside this rule. The text does not say whether a regional council counts as a local council, so the rule claims nothing when an owner is a resident of a regional council area; that is not a finding that the exemption is unavailable. A false result does not mean that a licence or registration is required, since another exemption may apply, including an order that takes a vehicle out of the Ordinance. Local bylaws are not tested. Current wording only; the source gives no commencement or transition provision for this section.",
+  "facts": {
+    "vehicleIsBicycleOrTricycle": "Bool",
+    "anOwnerResidesInMunicipalityArea": "Bool",
+    "anOwnerResidesInLocalCouncilArea": "Bool",
+    "anOwnerResidesInRegionalCouncilArea": "Bool"
+  },
+  "when": "vehicleIsBicycleOrTricycle and not anOwnerResidesInMunicipalityArea and not anOwnerResidesInLocalCouncilArea and not anOwnerResidesInRegionalCouncilArea",
+  "requires": "not anOwnerResidesInMunicipalityArea and not anOwnerResidesInLocalCouncilArea",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsBicycleOrTricycle": true,
+        "anOwnerResidesInMunicipalityArea": false,
+        "anOwnerResidesInLocalCouncilArea": false,
+        "anOwnerResidesInRegionalCouncilArea": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsBicycleOrTricycle": true,
+        "anOwnerResidesInMunicipalityArea": true,
+        "anOwnerResidesInLocalCouncilArea": false,
+        "anOwnerResidesInRegionalCouncilArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBicycleOrTricycle": true,
+        "anOwnerResidesInMunicipalityArea": false,
+        "anOwnerResidesInLocalCouncilArea": true,
+        "anOwnerResidesInRegionalCouncilArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBicycleOrTricycle": true,
+        "anOwnerResidesInMunicipalityArea": true,
+        "anOwnerResidesInLocalCouncilArea": true,
+        "anOwnerResidesInRegionalCouncilArea": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBicycleOrTricycle": true,
+        "anOwnerResidesInMunicipalityArea": false,
+        "anOwnerResidesInLocalCouncilArea": false,
+        "anOwnerResidesInRegionalCouncilArea": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsBicycleOrTricycle": false,
+        "anOwnerResidesInMunicipalityArea": false,
+        "anOwnerResidesInLocalCouncilArea": false,
+        "anOwnerResidesInRegionalCouncilArea": false
+      },
+      "supports": false
+    }
+  ]
+}
