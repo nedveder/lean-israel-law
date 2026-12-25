@@ -1,0 +1,189 @@
+{
+  "source": "R3102746L7460:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (ג) צבע הלוחית יהיה לבן, וצבע האותיות והספרות - אדום.\n: (ד) בצד שמאל של הלוחית ליד המלה \"במבחן\" תצויין שנת הרשיון בשתי הספרות האחרונות של השנה לפי הלוח הגריגוריאני.",
+  "effect": "Tests whether a trade-licence identification plate has the colours and the licence-year mark set by item 2(c) and (d): a white plate, red letters and digits, and the last two digits of the licence year on its left side beside the word \"במבחן\".",
+  "limits": "All facts concern one plate and the trade licence it shows. tradeLicencePlate: it is a plate for a holder of a trade licence under regulation 295. otherPlateDirection: the licensing authority set other plates for the vehicle carrying it by notice under regulation 304, or exempted that vehicle from the plate requirement under regulation 269(a). plateWhite, lettersRed and digitsRed: the colour of the plate, its letters and its digits. yearOnLeftByWord: the year mark is on the plate's left side next to the word \"במבחן\". shownYearDigits: the two-digit number shown there (0 to 99, so 05 is entered as 5); printing of a leading zero is not tested. licenceYear: the full Gregorian calendar year of the licence; the rule covers only 2000 to 2099. Which year applies to a licence that spans two calendar years is a question the item does not answer and is taken as an input. Not tested: the plate and character dimensions in item 2(b), the sample layout in item 2(a), the standards mark or other requirements of item 1, the validity or permitted purposes of the licence, or whether the plate is fitted. A false result establishes nothing.",
+  "facts": {
+    "tradeLicencePlate": "Bool",
+    "otherPlateDirection": "Bool",
+    "plateWhite": "Bool",
+    "lettersRed": "Bool",
+    "digitsRed": "Bool",
+    "yearOnLeftByWord": "Bool",
+    "shownYearDigits": "Nat",
+    "licenceYear": "Nat"
+  },
+  "when": "tradeLicencePlate and not otherPlateDirection and plateWhite and lettersRed and digitsRed and yearOnLeftByWord and shownYearDigits <= 99 and licenceYear == shownYearDigits + 2000",
+  "requires": "licenceYear >= 2000 and licenceYear <= 2099",
+  "examples": [
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 26,
+        "licenceYear": 2026
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 25,
+        "licenceYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 27,
+        "licenceYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 0,
+        "licenceYear": 2000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 99,
+        "licenceYear": 2099
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 100,
+        "licenceYear": 2100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 99,
+        "licenceYear": 1999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": false,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 26,
+        "licenceYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": false,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 26,
+        "licenceYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": false,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 26,
+        "licenceYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": false,
+        "shownYearDigits": 26,
+        "licenceYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": false,
+        "otherPlateDirection": false,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 26,
+        "licenceYear": 2026
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "tradeLicencePlate": true,
+        "otherPlateDirection": true,
+        "plateWhite": true,
+        "lettersRed": true,
+        "digitsRed": true,
+        "yearOnLeftByWord": true,
+        "shownYearDigits": 26,
+        "licenceYear": 2026
+      },
+      "supports": false
+    }
+  ]
+}
