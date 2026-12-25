@@ -1,0 +1,150 @@
+{
+  "source": "R3098664L1070:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "ואולם לא יהיה בקביעת תנאים נוספים כאמור כדי לשנות תנאים שנקבעו בפוליסת ביטוח חיים לאדם עם מוגבלות מקצרת חיים שנרכשה ערב קביעת התנאים הנוספים.",
+  "effect": "Tests whether a term of a life insurance policy for a person with a life-shortening disability stays unchanged by additional conditions set under section 19עג(ב)(2) for defining such a person: it does when the policy was purchased before those conditions were set.",
+  "limits": "All facts concern one term, one policy of one person and one setting of additional conditions. additionalConditionsSetUnderSubsectionB2: the Minister of Finance and the Minister of Construction and Housing set further conditions for defining a person as a person with a life-shortening disability, after the consultations named in subsection (ב), with the approval of the Knesset Finance Committee, and because experience in applying the chapter showed they were required; these are external judgments. The chapter was added by a תשע\"ח amendment whose commencement is not in the source file; that the power existed on the setting day is part of this fact. firstReportDayYyyymmdd: the day the first report under subsection (א)(2) was given, or 0 if it has not been given; the power is subject to that report. conditionsSetDayYyyymmdd: the day the additional conditions were set, not a later day of publication or commencement. policyPurchaseDayYyyymmdd: the day the policy was purchased, or 0 if it was not. Days are written as year, month, day. A report or a purchase on the same day as the setting is not claimed, because the source gives no order within a day. The words meaning 'on the eve of the setting' are read as any day before it. policyIsLifeInsuranceForLifeShorteningDisability: the policy is life insurance for a person with a life-shortening disability within section 19ע(ג); an ordinary life policy, including one received on ordinary terms under section 19ע(ב)(2), is not claimed. termIsSetInThatPolicy: the term is one set in that policy, not a term of the housing loan or of another contract. The rule does not decide whether the person still meets the definition for any other purpose, such as a new policy, a loan under section 19סט or monthly assistance under section 19עא, or whether the term may change on another ground. Orders changing the fifth schedule amounts under subsection (ב)(1) are not covered. Subsection (א), the reporting duties, is not modelled; its first date prints the Hebrew year התשס\"ט beside 3 March 2019, which do not match and need a reviewer. A false result does not mean the term does change.",
+  "facts": {
+    "additionalConditionsSetUnderSubsectionB2": "Bool",
+    "firstReportDayYyyymmdd": "Nat",
+    "conditionsSetDayYyyymmdd": "Nat",
+    "policyIsLifeInsuranceForLifeShorteningDisability": "Bool",
+    "policyPurchaseDayYyyymmdd": "Nat",
+    "termIsSetInThatPolicy": "Bool"
+  },
+  "when": "additionalConditionsSetUnderSubsectionB2 and firstReportDayYyyymmdd > 0 and firstReportDayYyyymmdd < conditionsSetDayYyyymmdd and policyIsLifeInsuranceForLifeShorteningDisability and policyPurchaseDayYyyymmdd > 0 and policyPurchaseDayYyyymmdd < conditionsSetDayYyyymmdd and termIsSetInThatPolicy",
+  "requires": "policyPurchaseDayYyyymmdd < conditionsSetDayYyyymmdd",
+  "examples": [
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20220531,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20220601,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20220602,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 0,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 0,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20220531,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20220601,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20230101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": false,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": false,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "additionalConditionsSetUnderSubsectionB2": true,
+        "firstReportDayYyyymmdd": 20200101,
+        "conditionsSetDayYyyymmdd": 20220601,
+        "policyIsLifeInsuranceForLifeShorteningDisability": true,
+        "policyPurchaseDayYyyymmdd": 20210310,
+        "termIsSetInThatPolicy": false
+      },
+      "supports": false
+    }
+  ]
+}
