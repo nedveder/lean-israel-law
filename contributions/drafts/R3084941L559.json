@@ -1,0 +1,215 @@
+{
+  "source": "R3084941L559:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ": חייב בהתאמות נגישות לפי [[סימן זה]] יספק לקהל הנוכחים בדיונים את אלה, אלא אם כן הדיון אינו פתוח לציבור:\n: (1) בדיון המתקיים באולם כאמור [[בתקנה 44]], שמותקנת בו מערכת עזר קבועה לשמיעה או מסופקת מערכת עזר ניידת לשמיעה, יסופק מקלט לשם שמיעת דברי היושבים בדין, בעלי הדין, באי כוחם והעדים; המקלט יסופק בידי מפעיל המערכת באולם;\n: (2) החייב יחזיק מושבים מותאמים בהתאם למספר מקומות הישיבה המיוחדים כמפורט [[בפרט 8.210 בתוספת השנייה לתקנות התכנון והבנייה]], או לפי [[#פרט 2.28 תוספת ראשונה|פרט משנה 28 שבפרט 2 בתוספת הראשונה לתקנות הנגישות למקום ציבורי קיים]], לפי העניין, ובתוספת שני מושבים מותאמים כאמור; לבקשת אדם עם מוגבלות בניידות, יציב החייב מושב כאמור במקום ישיבה מיוחד;\n: (3) בבית משפט ובית דין כאמור [[בתקנה 42(א)(1)]] יסופק תמלול על גבי מסך נייד, בתיאום מראש, לפי בקשה אשר הוגשה זמן סביר מראש, ואולם בבית המשפט העליון ובבית הדין הארצי לעבודה יסופק תמלול מעל גבי מסך קבוע בתיאום מראש, לפי בקשה שהוגשה בזמן סביר בנסיבות העניין; התמלול כאמור לא יהווה פרוטוקול הדיון, כמשמעותו [[בחוק בתי המשפט]] והוא לא יסופק לאדם עם מוגבלות בדפוס או בדרך אחרת זולת על גבי מסך כאמור;\n: (4) בבית משפט ובית דין כאמור [[בתקנה 42(א)(1)]] יסופק תרגום לשפת הסימנים, לבקשת קבוצה של אנשים עם מוגבלות המונה 10 אנשים לפחות שהוגשה זמן סביר מראש.",
+  "effect": "Tests whether reg 48(4) requires sign-language translation for the audience at a hearing, open to the public, of a court or tribunal listed in reg 42(a)(1), where a group of at least 10 people with disabilities asked for it a reasonable time in advance.",
+  "limits": "All facts concern one hearing and one group's request for it. courtUnderReg42a1: the hearing is before a court, a labour court, a religious court or a military court given judicial power under Basic Law: The Judiciary; item (4) does not reach the other bodies in reg 42(a). requestersWithDisabilities: the number of people with disabilities in the one group that asked for sign-language translation to follow this hearing as audience; a request by a guardian or escort under reg 7 counts for the person it is made for. requestDay, latestReasonableRequestDay, hearingDay and effectiveCompletionDay are dates as YYYYMMDD; requestDay is 0 if no request was made. latestReasonableRequestDay is the last day that is still a reasonable time before this hearing and falls before hearingDay; it is an outside judgment, since the text sets no number of days. effectiveCompletionDay is the last day for completing reg 48 adjustments: reg 98 states 1 November 2018, or later if something outside this text moves it; the rule claims nothing for a hearing on or before that day. exemptFromThisAdjustment covers any exemption from it under these regulations or the Law (the Law is not in this text); alternative accessibility under reg 86 is not tested. Who is liable (reg 42(b)), whether translation was in fact given, items (1)-(3) of reg 48 and translation for a party or counsel under reg 45 are not tested.",
+  "facts": {
+    "courtUnderReg42a1": "Bool",
+    "hearingOpenToPublic": "Bool",
+    "requestersWithDisabilities": "Nat",
+    "requestDay": "Nat",
+    "latestReasonableRequestDay": "Nat",
+    "hearingDay": "Nat",
+    "effectiveCompletionDay": "Nat",
+    "exemptFromThisAdjustment": "Bool"
+  },
+  "when": "courtUnderReg42a1 and hearingOpenToPublic and requestersWithDisabilities >= 10 and requestDay > 0 and requestDay <= latestReasonableRequestDay and latestReasonableRequestDay < hearingDay and effectiveCompletionDay >= 20181101 and hearingDay > effectiveCompletionDay and not exemptFromThisAdjustment",
+  "requires": "hearingOpenToPublic and requestersWithDisabilities >= 10 and hearingDay > 20181101",
+  "examples": [
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 9,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 25,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": false,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": false,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190215,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190216,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 0,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190301,
+        "latestReasonableRequestDay": 20190301,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20181001,
+        "latestReasonableRequestDay": 20181018,
+        "hearingDay": 20181101,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20181001,
+        "latestReasonableRequestDay": 20181019,
+        "hearingDay": 20181102,
+        "effectiveCompletionDay": 20181101,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20190301,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20190228,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtUnderReg42a1": true,
+        "hearingOpenToPublic": true,
+        "requestersWithDisabilities": 10,
+        "requestDay": 20190201,
+        "latestReasonableRequestDay": 20190215,
+        "hearingDay": 20190301,
+        "effectiveCompletionDay": 20181031,
+        "exemptFromThisAdjustment": false
+      },
+      "supports": false
+    }
+  ]
+}
