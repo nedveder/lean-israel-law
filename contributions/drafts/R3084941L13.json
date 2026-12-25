@@ -1,0 +1,32 @@
+{
+  "source": "R3084941L13:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "\"אירוע רב-פעמי\" – אירוע הנערך בפני קהל ושתוכנו מוצג באופן זהה לא פחות מ-15 פעמים, ארבע מהן לפחות בחודש אחד, כגון סרט או הצגה;",
+  "effect": "Tests whether an event is a recurring event (אירוע רב-פעמי) as reg 1 defines it: an event before an audience whose content has been presented identically at least 15 times, at least four of them within one month.",
+  "limits": "Covers only this one definition in reg 1. All facts concern one event and its identical presentations. eventBeforeUnspecifiedAudience: a lecture, conference, rally, game, sports display, ceremony or other event held before an unspecified audience, paid or free, as reg 1 defines 'אירוע'. trainingService and sportOrLeisureService: it is a training service under siman 13, or a sport or leisure service under siman 19, of chapter ה' of these regulations; the definition of 'אירוע' leaves both out. outsideTheseRegsUnderLaw: the service is one to which siman ו' (health), ז' (education) or י' (emergency services) of chapter ה'1 of the Law applies, which s.19יב(י) keeps out of regulations made under s.19יב, or a transport service whose accessibility item (7) of the Law's second schedule leaves to chapter ה' of the Law (car rental excepted). identicalPresentations: the number of times the same content has actually been presented identically before an audience; the text names no period, and presentations only planned are not counted. mostPresentationsInOneMonth: the largest number of those presentations that fell in any one calendar month; reading the month as a calendar month is a cautious choice. dayYmd is the day asked about, written YYYYMMDD; only days after 19 August 2013 are tested, since commencement (reg 108) is computed as about 18 August 2013. Whether the listed amendments to reg 1 changed this definition, and from when, was not checked. What duties follow for a recurring event is not tested. A false result only means this rule does not establish that the event is recurring.",
+  "facts": {
+    "eventBeforeUnspecifiedAudience": "Bool",
+    "trainingService": "Bool",
+    "sportOrLeisureService": "Bool",
+    "outsideTheseRegsUnderLaw": "Bool",
+    "identicalPresentations": "Nat",
+    "mostPresentationsInOneMonth": "Nat",
+    "dayYmd": "Nat"
+  },
+  "when": "eventBeforeUnspecifiedAudience and not trainingService and not sportOrLeisureService and not outsideTheseRegsUnderLaw and identicalPresentations >= 15 and mostPresentationsInOneMonth >= 4 and mostPresentationsInOneMonth <= identicalPresentations and dayYmd > 20130819",
+  "requires": "identicalPresentations >= 15 and mostPresentationsInOneMonth >= 4",
+  "examples": [
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 30, "mostPresentationsInOneMonth": 8, "dayYmd": 20200310}, "supports": true},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 15, "mostPresentationsInOneMonth": 4, "dayYmd": 20200310}, "supports": true},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 14, "mostPresentationsInOneMonth": 4, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 15, "mostPresentationsInOneMonth": 3, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 40, "mostPresentationsInOneMonth": 3, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 15, "mostPresentationsInOneMonth": 15, "dayYmd": 20200310}, "supports": true},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 15, "mostPresentationsInOneMonth": 16, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": false, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 30, "mostPresentationsInOneMonth": 8, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": true, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 30, "mostPresentationsInOneMonth": 8, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": true, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 30, "mostPresentationsInOneMonth": 8, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": true, "identicalPresentations": 30, "mostPresentationsInOneMonth": 8, "dayYmd": 20200310}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 30, "mostPresentationsInOneMonth": 8, "dayYmd": 20130819}, "supports": false},
+    {"input": {"eventBeforeUnspecifiedAudience": true, "trainingService": false, "sportOrLeisureService": false, "outsideTheseRegsUnderLaw": false, "identicalPresentations": 30, "mostPresentationsInOneMonth": 8, "dayYmd": 20130820}, "supports": true}
+  ]
+}
