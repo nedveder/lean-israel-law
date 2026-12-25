@@ -1,0 +1,191 @@
+{
+  "source": "R3102746L5543:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הוראות [[תקנות 447]], [[448]], [[449]], [[452]], [[453]], [[454]], [[455]], [[456]], [[458]], [[461]], [[462]], [[463]], [[464]] [[ו-466]] יחולו על נוסע במונית, בשינויים המחוייבים.",
+  "effect": "Tests whether regulation 508 applies a given regulation of the bus part, identified by its number, to a passenger in a taxi.",
+  "limits": "All facts concern one person and one cited regulation of these regulations. personIsTaxiPassenger: the person is, at the relevant time, a passenger in a taxi (נוסע under regulations 485 and 384, a person wanting to travel who pays or is willing to pay the fare). regulationNumber: the number of the regulation asked about. No regulation with a letter suffix appears from 447 to 466 in this text, so only plain numbers are meant. The list applied is 447 to 449, 452 to 456, 458, 461 to 464 and 466. A true result says only that the regulation applies with the necessary changes (בשינויים המחוייבים). What those changes are, how duties that regulations 461 to 464 and 466 put on a bus driver or conductor carry over to a taxi passenger, and each regulation's own conditions and exceptions (such as the guide dog in regulation 462(ב)) are not tested, so a true result is not a finding of breach. startNotDeferred: regulation 589(1) does not hold this regulation back in the case at hand. That clause of the original enactment makes regulations 504 to 514, and Part ו for inter-area travel or a service line, start on a day set by notice; the staged text shows no such notice and does not say how those numbers apply since Part ו was replaced. Answer false while this is in doubt. A false result does not mean that the passenger's conduct is permitted; other provisions or laws may apply.",
+  "facts": {
+    "startNotDeferred": "Bool",
+    "personIsTaxiPassenger": "Bool",
+    "regulationNumber": "Nat"
+  },
+  "when": "startNotDeferred and personIsTaxiPassenger and (regulationNumber == 447 or regulationNumber == 448 or regulationNumber == 449 or (regulationNumber >= 452 and regulationNumber <= 456) or regulationNumber == 458 or (regulationNumber >= 461 and regulationNumber <= 464) or regulationNumber == 466)",
+  "requires": "personIsTaxiPassenger and regulationNumber >= 447 and regulationNumber <= 466",
+  "examples": [
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 446
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 447
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 448
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 449
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 450
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 451
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 452
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 453
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 455
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 456
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 457
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 458
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 459
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 460
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 461
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 463
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 464
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 465
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 466
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 467
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "personIsTaxiPassenger": false,
+        "regulationNumber": 447
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": false,
+        "personIsTaxiPassenger": true,
+        "regulationNumber": 447
+      },
+      "supports": false
+    }
+  ]
+}
