@@ -1,0 +1,97 @@
+{
+  "source": "R3098664L79:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "ראה מעסיק כי בקרב עובדיו אין ביטוי הולם, בנסיבות העניין, לייצוגם של אנשים עם מוגבלות (להלן - ייצוג הולם), יפעל לקידום הייצוג ההולם, לרבות ביצוע התאמות.",
+  "effect": "Tests whether section 9(א) requires a given employer to act to promote adequate representation of people with disabilities among its employees, including by making adjustments.",
+  "limits": "All facts concern one employer on the day the question concerns. employeeCount: the number of employees (persons) this employer employs on that day; section 9(ד) requires more than 25, and names no other counting day, so how a changing workforce is counted is open. Soldiers in service are not counted as employees. excludedMinistryOrSupportUnit: the employer is a government ministry, or a support unit of one, to which section 15א of the Civil Service (Appointments) Law applies. employerSeesInadequateRepresentation: the employer itself sees that, in the circumstances, people with disabilities are not adequately represented among its own employees. The rule claims nothing where the employer has not so found, including where it arguably should have, and it does not treat the 5% standard of section 9ב(ב) for a large public employer as a substitute for that finding. releasedByRegulationQualification: a qualification set in regulations under section 9(ג)(3) releases this employer from this duty; the content of any such regulations is not in the source. currentWordingInForce: this wording was in force on that day; the commencement of the amendments is not in the source. Which steps and adjustments are enough, the undue-burden limit in section 8(ה), the optional preference programme in section 9(ב), supplementary and reporting provisions under section 9(ג)(1) and (2), and remedies are not tested. A false result does not mean that no other representation duty applies.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "employeeCount": "Nat",
+    "excludedMinistryOrSupportUnit": "Bool",
+    "employerSeesInadequateRepresentation": "Bool",
+    "releasedByRegulationQualification": "Bool"
+  },
+  "when": "currentWordingInForce and employeeCount > 25 and not excludedMinistryOrSupportUnit and employerSeesInadequateRepresentation and not releasedByRegulationQualification",
+  "requires": "employeeCount > 25 and employerSeesInadequateRepresentation",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "employeeCount": 26,
+        "excludedMinistryOrSupportUnit": false,
+        "employerSeesInadequateRepresentation": true,
+        "releasedByRegulationQualification": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "employeeCount": 25,
+        "excludedMinistryOrSupportUnit": false,
+        "employerSeesInadequateRepresentation": true,
+        "releasedByRegulationQualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "employeeCount": 400,
+        "excludedMinistryOrSupportUnit": false,
+        "employerSeesInadequateRepresentation": true,
+        "releasedByRegulationQualification": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "employeeCount": 0,
+        "excludedMinistryOrSupportUnit": false,
+        "employerSeesInadequateRepresentation": true,
+        "releasedByRegulationQualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "employeeCount": 400,
+        "excludedMinistryOrSupportUnit": true,
+        "employerSeesInadequateRepresentation": true,
+        "releasedByRegulationQualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "employeeCount": 400,
+        "excludedMinistryOrSupportUnit": false,
+        "employerSeesInadequateRepresentation": false,
+        "releasedByRegulationQualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "employeeCount": 400,
+        "excludedMinistryOrSupportUnit": false,
+        "employerSeesInadequateRepresentation": true,
+        "releasedByRegulationQualification": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "employeeCount": 400,
+        "excludedMinistryOrSupportUnit": false,
+        "employerSeesInadequateRepresentation": true,
+        "releasedByRegulationQualification": false
+      },
+      "supports": false
+    }
+  ]
+}
