@@ -1,0 +1,231 @@
+{
+  "source": "R3084941L816:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "מגדלת אלקטרונית (טלוויזיה במעגל סגור); ואולם ספרייה אשר מספר הביקורים הממוצע בה בשנה, ב-5 השנים שלפני יום התחילה, אינו עולה על 30,000 או ספרייה ביישוב שבו פחות מ-20,000 תושבים, תהיה פטורה מהספקת אמצעי עזר זה;",
+  "effect": "Tests whether a library that is not excused under reg 68(a)(4)(a) by its visit numbers or the size of its locality still keeps no electronic magnifier after its last day for this adjustment.",
+  "limits": "All facts concern one library. publicOrOpenLibrary: a public library under the Public Libraries Law or another library open to an unspecified public (reg 1). postSecondaryInstitutionLibrary: a library of a post-secondary institution, which reg 1 leaves out. operatedAllFiveYears: it received visitors through the whole five years before the day these regulations took effect; otherwise, including a later new library, the rule claims nothing because how the average is then taken is open. visitsFiveYears: visits to this library in those five years together, so an average of at most 30,000 a year is at most 150,000. localityResidents: residents of the locality where the library is; the text does not say on which day they are counted. Either ground alone excuses. exemptFromThisAdjustment: any other full or partial exemption under the regulations or the Law (not in this text); alternative accessibility under reg 86 is not tested. keepsMagnifier: on observationDay the library keeps an electronic magnifier (closed-circuit television); faults and maintenance (reg 27(a)) are not tested. Dates are YYYYMMDD numbers, assumed valid. effectiveLastDay is the last day this library had for this adjustment under reg 100(2) and chapter ח', at least 22 December 2014, the earliest fixed date reg 100(2) points to, and later for a public authority or where the law moves it. Which building falls in which stage of a staged timetable is decided outside the rule. A false result does not establish compliance.",
+  "facts": {
+    "publicOrOpenLibrary": "Bool",
+    "postSecondaryInstitutionLibrary": "Bool",
+    "operatedAllFiveYears": "Bool",
+    "visitsFiveYears": "Nat",
+    "localityResidents": "Nat",
+    "exemptFromThisAdjustment": "Bool",
+    "keepsMagnifier": "Bool",
+    "effectiveLastDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "publicOrOpenLibrary and not postSecondaryInstitutionLibrary and operatedAllFiveYears and visitsFiveYears > 150000 and localityResidents >= 20000 and not exemptFromThisAdjustment and effectiveLastDay >= 20141222 and observationDay > effectiveLastDay and not keepsMagnifier",
+  "requires": "visitsFiveYears > 150000 and localityResidents >= 20000",
+  "examples": [
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": true,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 150000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 150001,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 19999,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 20000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": true,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": false,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": false,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": true,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20141222
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141222,
+        "observationDay": 20141223
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20141221,
+        "observationDay": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20181101,
+        "observationDay": 20181101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "publicOrOpenLibrary": true,
+        "postSecondaryInstitutionLibrary": false,
+        "operatedAllFiveYears": true,
+        "visitsFiveYears": 200000,
+        "localityResidents": 50000,
+        "exemptFromThisAdjustment": false,
+        "keepsMagnifier": false,
+        "effectiveLastDay": 20181101,
+        "observationDay": 20181102
+      },
+      "supports": true
+    }
+  ]
+}
