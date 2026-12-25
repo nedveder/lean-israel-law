@@ -1,0 +1,117 @@
+{
+  "source": "R3099039L134:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "מי שניתן לו רישיון נהיגה ולא היה בידו קודם לכן רישיון נהיגה שאינו רישיון לנהוג באופנוע, בטרקטור או במכונה ניידת, יהיה נהג חדש למשך שנתיים מיום מתן הרישיון כאמור",
+  "effect": "Tests whether section 12א(a) makes a person a new driver on a given day because that day falls within the two years from the grant of a driving licence, where before that grant the person held no driving licence other than one for a motorcycle, tractor or mobile machine.",
+  "limits": "All facts concern one person and one licence grant. Days are counted from the day that licence was given (day 0). The last day of the two years from that day is an input of at least 730, computed outside this rule. A driving licence is one given under section 11, including a young new driver's permit, so a later licence that follows such a permit is not a new start for this rule. An earlier licence given under the Ordinance only for a motorcycle, tractor or mobile machine does not count against the person. If the person earlier held a foreign, military, police or other licence not given under the Ordinance, the rule claims nothing, because its effect is left open. A false result does not mean the person is not a new driver: extensions for an indictment, fine decision, unpaid fine or conviction under section 12א(b) to (d), including any temporary provision, are not tested. Licence validity, accompaniment and passenger limits for new drivers are not tested. The source gives no commencement or transition provision for subsection (a); current wording only.",
+  "facts": {
+    "wasGivenDrivingLicence": "Bool",
+    "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": "Bool",
+    "earlierHeldLicenceNotGivenUnderOrdinance": "Bool",
+    "daysFromThatGrant": "Nat",
+    "lastDayOfTwoYearsFromThatGrant": "Nat"
+  },
+  "when": "wasGivenDrivingLicence and not earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine and not earlierHeldLicenceNotGivenUnderOrdinance and lastDayOfTwoYearsFromThatGrant >= 730 and daysFromThatGrant <= lastDayOfTwoYearsFromThatGrant",
+  "requires": "wasGivenDrivingLicence and not earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine and daysFromThatGrant <= lastDayOfTwoYearsFromThatGrant",
+  "examples": [
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 100,
+        "lastDayOfTwoYearsFromThatGrant": 730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 0,
+        "lastDayOfTwoYearsFromThatGrant": 730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 730,
+        "lastDayOfTwoYearsFromThatGrant": 730
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 731,
+        "lastDayOfTwoYearsFromThatGrant": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 731,
+        "lastDayOfTwoYearsFromThatGrant": 731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 732,
+        "lastDayOfTwoYearsFromThatGrant": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 100,
+        "lastDayOfTwoYearsFromThatGrant": 729
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": false,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 100,
+        "lastDayOfTwoYearsFromThatGrant": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": true,
+        "earlierHeldLicenceNotGivenUnderOrdinance": false,
+        "daysFromThatGrant": 100,
+        "lastDayOfTwoYearsFromThatGrant": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wasGivenDrivingLicence": true,
+        "earlierHeldLicenceForOtherThanMotorcycleTractorOrMobileMachine": false,
+        "earlierHeldLicenceNotGivenUnderOrdinance": true,
+        "daysFromThatGrant": 100,
+        "lastDayOfTwoYearsFromThatGrant": 730
+      },
+      "supports": false
+    }
+  ]
+}
