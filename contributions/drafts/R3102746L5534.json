@@ -1,0 +1,124 @@
+{
+  "source": "R3102746L5534:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(א) לא יסיע אדם נוסע במונית ולא יפעילה אלא אם כן היא מסומנת בסימני היכר כמפורט [[בתוספת הרביעית]], או כפי שקבעה רשות הרישוי בהודעה ברשומות.",
+  "effect": "Tests whether regulation 507(א) forbids this person to carry a passenger in this taxi or to operate it, because it lacks the Fourth Schedule marks (a roof box and a sticker on each front door) and is not marked as the licensing authority set by notice in Reshumot.",
+  "limits": "All facts concern one person and one taxi at the time of carrying or operating. boxOnRoof and boxIntegratedInRoofRack are the two forms in item (1) of Part א of the Fourth Schedule; the sticker facts are the outer side of each of the two front doors, item (2). markedAsSetByReshumotNotice: the taxi carries the marks the licensing authority (רשות הרישוי) set in a notice in Reshumot, the alternative in the text; whether such a notice exists is for the caller. Regulation 507(ב) refers to a technical specification for the marks and their fitting; a mark that is present but departs from it is left open and the rule claims nothing. A passenger (נוסע) has the meaning in regulation 384, applied by regulation 485: one who wants to travel and pays or is ready to pay the fare. The owner's presumed permission under regulation 505, penalties and exemptions under other law are not modelled. Commencement and transition were not checked, including regulation 589(1), which names regulations 504 to 514 among provisions starting on a day set by notice in Reshumot. A false result does not show that the taxi may be used.",
+  "facts": {
+    "vehicleIsTaxi": "Bool",
+    "personCarriesPassengerInIt": "Bool",
+    "personOperatesIt": "Bool",
+    "boxOnRoof": "Bool",
+    "boxIntegratedInRoofRack": "Bool",
+    "stickerOutsideRightFrontDoor": "Bool",
+    "stickerOutsideLeftFrontDoor": "Bool",
+    "markedAsSetByReshumotNotice": "Bool"
+  },
+  "when": "vehicleIsTaxi and (personCarriesPassengerInIt or personOperatesIt) and not markedAsSetByReshumotNotice and (not (boxOnRoof or boxIntegratedInRoofRack) or not stickerOutsideRightFrontDoor or not stickerOutsideLeftFrontDoor)",
+  "requires": "(personCarriesPassengerInIt or personOperatesIt) and not markedAsSetByReshumotNotice",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "personCarriesPassengerInIt": true,
+        "personOperatesIt": false,
+        "boxOnRoof": false,
+        "boxIntegratedInRoofRack": false,
+        "stickerOutsideRightFrontDoor": true,
+        "stickerOutsideLeftFrontDoor": true,
+        "markedAsSetByReshumotNotice": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "personCarriesPassengerInIt": false,
+        "personOperatesIt": true,
+        "boxOnRoof": true,
+        "boxIntegratedInRoofRack": false,
+        "stickerOutsideRightFrontDoor": false,
+        "stickerOutsideLeftFrontDoor": true,
+        "markedAsSetByReshumotNotice": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "personCarriesPassengerInIt": true,
+        "personOperatesIt": false,
+        "boxOnRoof": true,
+        "boxIntegratedInRoofRack": false,
+        "stickerOutsideRightFrontDoor": true,
+        "stickerOutsideLeftFrontDoor": false,
+        "markedAsSetByReshumotNotice": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "personCarriesPassengerInIt": true,
+        "personOperatesIt": false,
+        "boxOnRoof": true,
+        "boxIntegratedInRoofRack": false,
+        "stickerOutsideRightFrontDoor": true,
+        "stickerOutsideLeftFrontDoor": true,
+        "markedAsSetByReshumotNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "personCarriesPassengerInIt": true,
+        "personOperatesIt": false,
+        "boxOnRoof": false,
+        "boxIntegratedInRoofRack": true,
+        "stickerOutsideRightFrontDoor": true,
+        "stickerOutsideLeftFrontDoor": true,
+        "markedAsSetByReshumotNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "personCarriesPassengerInIt": true,
+        "personOperatesIt": false,
+        "boxOnRoof": false,
+        "boxIntegratedInRoofRack": false,
+        "stickerOutsideRightFrontDoor": false,
+        "stickerOutsideLeftFrontDoor": false,
+        "markedAsSetByReshumotNotice": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "personCarriesPassengerInIt": false,
+        "personOperatesIt": false,
+        "boxOnRoof": false,
+        "boxIntegratedInRoofRack": false,
+        "stickerOutsideRightFrontDoor": true,
+        "stickerOutsideLeftFrontDoor": true,
+        "markedAsSetByReshumotNotice": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": false,
+        "personCarriesPassengerInIt": true,
+        "personOperatesIt": false,
+        "boxOnRoof": false,
+        "boxIntegratedInRoofRack": false,
+        "stickerOutsideRightFrontDoor": true,
+        "stickerOutsideLeftFrontDoor": true,
+        "markedAsSetByReshumotNotice": false
+      },
+      "supports": false
+    }
+  ]
+}
