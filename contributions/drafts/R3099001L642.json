@@ -1,0 +1,262 @@
+{
+  "source": "R3099001L642:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא יממשו בעל קרקע או קבוצה כמשמעותה [[בסעיף 62(א)(2)]], לפי העניין, את השטח המיועד לפיתוח, אלא אם כן התקיימו כל אלה:",
+  "effect": "Tests whether section 63 bars a landowner, or a section 62(a)(2) group, from realising the development area because one of its conditions is not met: the payment equal to the levy and metro betterment tax, the payment of State expenses, or the undertaking in the required agreement.",
+  "limits": "All facts concern one actor, one parcel of designated land and its development area as defined in section 58, as they stand when the realisation step is made. actorIsOwnerOrGroup means the actor is a landowner (section 58) of that land or a group of its owners as section 62(a)(2) defines it. realisesDevelopmentArea means the step in question is realisation of that development area. realisationDay and effectiveDay are day numbers on one calendar count; effectiveDay is the day the current wording of this section took effect (not stated in the source). Amounts are whole new shekels paid by this actor to the State. levyDueNis follows the chief government appraiser's assessment, or the sum settled after a dispute under paragraph (1)(b); while a dispute is pending, a shortfall in that payment alone is left open, since the text does not say what must be paid meanwhile. expensesDueNis is the sum set by the Finance Minister or a person he authorised. Both assessments are assumed to have been made. The agreement is one drawn up by the Finance Minister or on his behalf. agreementMatters counts which of the four matters in paragraph (3)(a) to (d) it includes, each once (0 to 4); matter (d) counts as included when no further conditions are needed. The section 62 conditions, the effects under paragraph (1)(a) and State realisation under section 66 are not tested. A false result does not show that realisation is permitted.",
+  "facts": {
+    "actorIsOwnerOrGroup": "Bool",
+    "realisesDevelopmentArea": "Bool",
+    "realisationDay": "Nat",
+    "effectiveDay": "Nat",
+    "levyDueNis": "Nat",
+    "levyPaidNis": "Nat",
+    "levyDisputePending": "Bool",
+    "expensesDueNis": "Nat",
+    "expensesPaidNis": "Nat",
+    "undertookInAgreement": "Bool",
+    "interiorMinisterConsulted": "Bool",
+    "agreementMatters": "Nat"
+  },
+  "when": "actorIsOwnerOrGroup and realisesDevelopmentArea and realisationDay >= effectiveDay and (not levyDisputePending and levyPaidNis < levyDueNis or expensesPaidNis < expensesDueNis or not undertookInAgreement or not interiorMinisterConsulted or agreementMatters < 4)",
+  "requires": "actorIsOwnerOrGroup and (levyPaidNis < levyDueNis or expensesPaidNis < expensesDueNis or not undertookInAgreement or not interiorMinisterConsulted or agreementMatters < 4)",
+  "examples": [
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 900000,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 899999,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 900000,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 399999,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 900000,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": false,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 900000,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": false,
+        "agreementMatters": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 900000,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": false,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 899999,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": false,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 899999,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 99,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 899999,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 100,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 899999,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 899999,
+        "levyDisputePending": true,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 900000,
+        "levyDisputePending": true,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 399999,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 900000,
+        "levyPaidNis": 900001,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400001,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsOwnerOrGroup": true,
+        "realisesDevelopmentArea": true,
+        "realisationDay": 500,
+        "effectiveDay": 100,
+        "levyDueNis": 0,
+        "levyPaidNis": 0,
+        "levyDisputePending": false,
+        "expensesDueNis": 400000,
+        "expensesPaidNis": 400000,
+        "undertookInAgreement": true,
+        "interiorMinisterConsulted": true,
+        "agreementMatters": 4
+      },
+      "supports": false
+    }
+  ]
+}
