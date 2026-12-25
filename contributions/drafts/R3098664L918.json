@@ -1,0 +1,231 @@
+{
+  "source": "R3098664L918:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הנציב ידווח לוועדה, אחת לשנה, על פעילותו לקידום הוראות [[פרק זה]], לרבות -\n: (1) מספר השאילתות שהוגשו לנציב ואופן הטיפול בהן;\n: (2) מספר התביעות שהגיש לפי [[סימן י\"ד]] ושלביהן;\n: (3) מספר צווי הנגישות שהוציא;\n: (4) מספר העיצומים הכספיים שהוטלו לפי [[פרק ט']] וסכומם;\n: (5) מספר ההתראות שניתנו לפי הוראות [[סעיף 26יח]];\n: (6) מספר התובענות שהגישה הנציבות בשם אדם מסוים לפי הוראות [[סעיף 19נג]].",
+  "effect": "Tests whether a Commissioner's report to the Committee on activity promoting Chapter ה'1 falls short of section 19מז because it omits at least one listed particular.",
+  "limits": "All facts concern one report. reportByCommissionerToCommittee: the Commissioner gave it to the Knesset Labour, Welfare and Health Committee (section 19א) as the report on activity promoting Chapter ה'1. periodStartYmd is the first calendar day of the activity the report covers, written YYYYMMDD. The rule claims nothing for a period starting before 20230810, when Chapter ט' took effect as noted in section 26יח(א)(3); the commencement of the amendment to section 19מז is not in the source. Each states fact means the report gives that particular: queries submitted to the Commissioner, their number and how they were handled; claims the Commissioner filed under Sign י\"ד, their number and stages; accessibility orders the Commissioner issued; monetary sanctions imposed under Chapter ט', their number and amount (total or itemised); warnings given under section 26יח; and suits the Commission filed under section 19נג in the name of a particular person. A report stating that a count is zero gives that count, and the handling, stages or amount tied to it is then treated as stated. Not tested: the yearly timing, whether the figures are correct, and other activity the report must cover, since the list is not exhaustive. A false result does not mean the report satisfies section 19מז.",
+  "facts": {
+    "reportByCommissionerToCommittee": "Bool",
+    "periodStartYmd": "Nat",
+    "statesQueryCount": "Bool",
+    "statesQueryHandling": "Bool",
+    "statesClaimCount": "Bool",
+    "statesClaimStages": "Bool",
+    "statesOrderCount": "Bool",
+    "statesSanctionCount": "Bool",
+    "statesSanctionAmount": "Bool",
+    "statesWarningCount": "Bool",
+    "statesNamedPersonSuitCount": "Bool"
+  },
+  "when": "reportByCommissionerToCommittee and periodStartYmd >= 20230810 and (not statesQueryCount or not statesQueryHandling or not statesClaimCount or not statesClaimStages or not statesOrderCount or not statesSanctionCount or not statesSanctionAmount or not statesWarningCount or not statesNamedPersonSuitCount)",
+  "requires": "not statesQueryCount or not statesQueryHandling or not statesClaimCount or not statesClaimStages or not statesOrderCount or not statesSanctionCount or not statesSanctionAmount or not statesWarningCount or not statesNamedPersonSuitCount",
+  "examples": [
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": false,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": false,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": false,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": false,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": false,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": false,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": false,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": false,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": true,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": false,
+        "periodStartYmd": 20240101,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": false,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20230810,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": false,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportByCommissionerToCommittee": true,
+        "periodStartYmd": 20230809,
+        "statesQueryCount": true,
+        "statesQueryHandling": true,
+        "statesClaimCount": true,
+        "statesClaimStages": true,
+        "statesOrderCount": false,
+        "statesSanctionCount": true,
+        "statesSanctionAmount": true,
+        "statesWarningCount": true,
+        "statesNamedPersonSuitCount": true
+      },
+      "supports": false
+    }
+  ]
+}
