@@ -1,0 +1,106 @@
+{
+  "source": "R3084941L391:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(ג) על אף האמור בתקנות משנה (א) ו-(ב), חייב יהיה פטור מביצוע התאמת נגישות בשירות הניתן ביישום (אפליקציה), אם הוא מפעיל שירות זהה באתר האינטרנט המותאם לשימוש במכשירים כאמור בתקנת משנה (א) והשירות האמור עומד בדרישות הנגישות בהתאם לתקן נגישות האינטרנט; חייב המפעיל יישום לא נגיש, בהתאם לפטור האמור, יפרסם ביישום קישור נגיש ככל האפשר המפנה לאתר העומד בדרישות הנגישות.",
+  "effect": "Tests whether reg. 35ג(ג) exempts a liable party from an accessibility adjustment in an app service because it runs the identical service on a website that is adapted to such devices and meets the internet accessibility standard.",
+  "limits": "All facts concern one liable party, one service given in its app, one adjustment to that app service and one day. appForMobileDevice: the app is meant for a device that is not a desktop or laptop computer, such as a smartphone or tablet (reg. 35ג(א)). liableRunsIdenticalServiceOnWebsite: the same liable party operates a website giving the identical service. websiteAdaptedToSuchDevices: that website is adapted for use on such devices. websiteServiceMeetsStandard: the service on the website meets the accessibility requirements under Israeli Standard 5568; how it meets them, and whether the services are identical, are outside judgments. serviceUnderHealthEducationOrEmergencySiman: siman ו', ז' or י' of chapter ה'1 of the Law applies to the service, which s.19יב(י) keeps out of regulations made under s.19יב, so the rule claims nothing. dayYmd is the day as YYYYMMDD. Only days after 1 November 2018 are tested: the pinned text does not state when the amendment took effect, so this is a cautious floor. The second sentence of reg. 35ג(ג), requiring a party that runs an inaccessible app under the exemption to publish in it a link, as accessible as possible, to the accessible website, is read as a duty that follows and not as a condition of the exemption; it is not tested. Other duties, such as the accessibility statement under reg. 35ה, are not affected by this test. A false result does not show that an adjustment is due, since another exemption may apply.",
+  "facts": {
+    "appForMobileDevice": "Bool",
+    "liableRunsIdenticalServiceOnWebsite": "Bool",
+    "websiteAdaptedToSuchDevices": "Bool",
+    "websiteServiceMeetsStandard": "Bool",
+    "serviceUnderHealthEducationOrEmergencySiman": "Bool",
+    "dayYmd": "Nat"
+  },
+  "when": "appForMobileDevice and liableRunsIdenticalServiceOnWebsite and websiteAdaptedToSuchDevices and websiteServiceMeetsStandard and not serviceUnderHealthEducationOrEmergencySiman and dayYmd > 20181101",
+  "requires": "liableRunsIdenticalServiceOnWebsite and websiteAdaptedToSuchDevices and websiteServiceMeetsStandard",
+  "examples": [
+    {
+      "input": {
+        "appForMobileDevice": true,
+        "liableRunsIdenticalServiceOnWebsite": true,
+        "websiteAdaptedToSuchDevices": true,
+        "websiteServiceMeetsStandard": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "appForMobileDevice": false,
+        "liableRunsIdenticalServiceOnWebsite": true,
+        "websiteAdaptedToSuchDevices": true,
+        "websiteServiceMeetsStandard": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appForMobileDevice": true,
+        "liableRunsIdenticalServiceOnWebsite": false,
+        "websiteAdaptedToSuchDevices": true,
+        "websiteServiceMeetsStandard": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appForMobileDevice": true,
+        "liableRunsIdenticalServiceOnWebsite": true,
+        "websiteAdaptedToSuchDevices": false,
+        "websiteServiceMeetsStandard": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appForMobileDevice": true,
+        "liableRunsIdenticalServiceOnWebsite": true,
+        "websiteAdaptedToSuchDevices": true,
+        "websiteServiceMeetsStandard": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appForMobileDevice": true,
+        "liableRunsIdenticalServiceOnWebsite": true,
+        "websiteAdaptedToSuchDevices": true,
+        "websiteServiceMeetsStandard": true,
+        "serviceUnderHealthEducationOrEmergencySiman": true,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appForMobileDevice": true,
+        "liableRunsIdenticalServiceOnWebsite": true,
+        "websiteAdaptedToSuchDevices": true,
+        "websiteServiceMeetsStandard": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20181101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "appForMobileDevice": true,
+        "liableRunsIdenticalServiceOnWebsite": true,
+        "websiteAdaptedToSuchDevices": true,
+        "websiteServiceMeetsStandard": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20181102
+      },
+      "supports": true
+    }
+  ]
+}
