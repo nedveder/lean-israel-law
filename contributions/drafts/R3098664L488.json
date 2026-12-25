@@ -1,0 +1,292 @@
+{
+  "source": "R3098664L488:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מי שעיסוקו בהשכרת רכב מנועי פרטי, שבבעלותו או בהחזקתו 100 כלי רכב לפחות, יחזיק לפחות שני כלי רכב, המותאמים לנהיגה בידי אדם עם מוגבלות, ולפחות שני כלי רכב נוספים, המותאמים להסעתו של אדם עם מוגבלות;",
+  "effect": "Tests whether a business renting out private motor vehicles, with at least 100 of them owned or held, falls short of section 19יב(ה)(1): at least two vehicles adapted for driving by a person with a disability and at least two additional vehicles adapted for carrying such a person.",
+  "limits": "All facts concern one rental business on one day, assessmentYmd (a calendar day written YYYYMMDD). The rule claims nothing before 1 November 2018 (20181101): subsection (ג) allows regulations under this section to apply gradually, and that is the later of the two dates it sets for full application where no gradual application was set; earlier duties are left open. currentWordingInForce: this wording was in force on that day; amendment commencement rules are not in the source. privateMotorVehiclesOwnedOrHeld counts vehicles, on that day, that are private motor vehicles the business owns or holds, each once. The text says 100 vehicles without repeating the word private, so a business that reaches 100 only with other vehicle types is left open. The other three counts are vehicles the business keeps on that day, each in exactly one: adapted for driving only, for carrying only, or for both. Reading the word additional, a dual-adapted vehicle may fill one of the four places only once, so at least four different vehicles are needed. What counts as adapted depends on Transport Minister regulations under subsection (ה)(3), which are not in the source. rentalIsPublicService: the rental is a public service as defined in section 19י; this reads the frame of Sign ד' into the paragraph, and rental to a closed group only is left open. serviceUnderSignVavZayinOrYod: Sign ו', ז' or י' applies to the service, so subsection (י) excludes section 19יב. exemptionReleasesFromDuty: an exemption under Sign ה' or regulations releases the business from any part of this minimum; the rule then claims nothing. The bus and other vehicle duty in paragraph (2), penalties and orders are not tested. A false result does not mean that the business meets every accessibility duty.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "assessmentYmd": "Nat",
+    "businessRentsPrivateMotorVehicles": "Bool",
+    "rentalIsPublicService": "Bool",
+    "serviceUnderSignVavZayinOrYod": "Bool",
+    "exemptionReleasesFromDuty": "Bool",
+    "privateMotorVehiclesOwnedOrHeld": "Nat",
+    "adaptedForDrivingOnly": "Nat",
+    "adaptedForCarryingOnly": "Nat",
+    "adaptedForBoth": "Nat"
+  },
+  "when": "currentWordingInForce and assessmentYmd >= 20181101 and businessRentsPrivateMotorVehicles and rentalIsPublicService and not serviceUnderSignVavZayinOrYod and not exemptionReleasesFromDuty and privateMotorVehiclesOwnedOrHeld >= 100 and (adaptedForDrivingOnly + adaptedForBoth < 2 or adaptedForCarryingOnly + adaptedForBoth < 2 or adaptedForDrivingOnly + adaptedForCarryingOnly + adaptedForBoth < 4)",
+  "requires": "privateMotorVehiclesOwnedOrHeld >= 100 and assessmentYmd >= 20181101",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 2,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 2,
+        "adaptedForCarryingOnly": 1,
+        "adaptedForBoth": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 0,
+        "adaptedForCarryingOnly": 0,
+        "adaptedForBoth": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 0,
+        "adaptedForCarryingOnly": 0,
+        "adaptedForBoth": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 1,
+        "adaptedForBoth": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 1,
+        "adaptedForBoth": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 3,
+        "adaptedForCarryingOnly": 0,
+        "adaptedForBoth": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 0,
+        "adaptedForCarryingOnly": 3,
+        "adaptedForBoth": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 99,
+        "adaptedForDrivingOnly": 0,
+        "adaptedForCarryingOnly": 0,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 101,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20181101,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20181031,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": false,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": false,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": true,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": true,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "assessmentYmd": 20200115,
+        "businessRentsPrivateMotorVehicles": true,
+        "rentalIsPublicService": true,
+        "serviceUnderSignVavZayinOrYod": false,
+        "exemptionReleasesFromDuty": false,
+        "privateMotorVehiclesOwnedOrHeld": 100,
+        "adaptedForDrivingOnly": 1,
+        "adaptedForCarryingOnly": 2,
+        "adaptedForBoth": 0
+      },
+      "supports": false
+    }
+  ]
+}
