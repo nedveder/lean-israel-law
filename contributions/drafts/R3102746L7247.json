@@ -1,0 +1,217 @@
+{
+  "source": "R3102746L7247:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מזגן האוויר יתאים למפמ\"כ 344.\n: מזגן מייצור מקומי - יסומן על פי סעיף 5 שבמפמ\"כ 344, בתו תקן או בסימן מ.ת.\n: מזגן מיובא - יירשם עליו שם היצרן ודגם המזגן.",
+  "effect": "The vehicle air conditioner meets item 24: it conforms to MPMK 344 and carries the marking the item sets for a locally made or an imported unit.",
+  "limits": "All facts are about one air conditioner unit; conformity to MPMK 344 is an external technical finding. If the unit is flagged neither locally made nor imported the rule claims nothing; if flagged as both it asks for both kinds of marking. For a local unit the rule asks for a standard mark or an MT mark applied as section 5 of MPMK 344 provides; the content of that section is not checked. Does not decide which vehicles need an air conditioner (reg 364ג, including its exclusions and permissions, or an exemption under reg 269(א)) or whether a vehicle licence may be renewed. A false result is not a finding of breach.",
+  "facts": {
+    "vehicleAirConditioner": "Bool",
+    "meetsSpec344": "Bool",
+    "madeLocally": "Bool",
+    "imported": "Bool",
+    "markedPerSection5": "Bool",
+    "standardMark": "Bool",
+    "mtMark": "Bool",
+    "makerNameOnUnit": "Bool",
+    "modelOnUnit": "Bool"
+  },
+  "when": "vehicleAirConditioner and meetsSpec344 and (madeLocally or imported) and (not madeLocally or (markedPerSection5 and (standardMark or mtMark))) and (not imported or (makerNameOnUnit and modelOnUnit))",
+  "requires": "meetsSpec344 and (madeLocally or imported)",
+  "examples": [
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": false,
+        "markedPerSection5": true,
+        "standardMark": true,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": false,
+        "markedPerSection5": true,
+        "standardMark": false,
+        "mtMark": true,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": false,
+        "markedPerSection5": true,
+        "standardMark": false,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": false,
+        "markedPerSection5": false,
+        "standardMark": true,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": false,
+        "madeLocally": true,
+        "imported": false,
+        "markedPerSection5": true,
+        "standardMark": true,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": false,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": false,
+        "markedPerSection5": true,
+        "standardMark": true,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": false,
+        "imported": false,
+        "markedPerSection5": true,
+        "standardMark": true,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": false,
+        "imported": true,
+        "markedPerSection5": false,
+        "standardMark": false,
+        "mtMark": false,
+        "makerNameOnUnit": true,
+        "modelOnUnit": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": false,
+        "imported": true,
+        "markedPerSection5": false,
+        "standardMark": false,
+        "mtMark": false,
+        "makerNameOnUnit": true,
+        "modelOnUnit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": false,
+        "imported": true,
+        "markedPerSection5": false,
+        "standardMark": false,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": false,
+        "madeLocally": false,
+        "imported": true,
+        "markedPerSection5": false,
+        "standardMark": false,
+        "mtMark": false,
+        "makerNameOnUnit": true,
+        "modelOnUnit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": true,
+        "markedPerSection5": false,
+        "standardMark": false,
+        "mtMark": false,
+        "makerNameOnUnit": true,
+        "modelOnUnit": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": true,
+        "markedPerSection5": true,
+        "standardMark": true,
+        "mtMark": false,
+        "makerNameOnUnit": false,
+        "modelOnUnit": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleAirConditioner": true,
+        "meetsSpec344": true,
+        "madeLocally": true,
+        "imported": true,
+        "markedPerSection5": true,
+        "standardMark": true,
+        "mtMark": false,
+        "makerNameOnUnit": true,
+        "modelOnUnit": true
+      },
+      "supports": true
+    }
+  ]
+}
