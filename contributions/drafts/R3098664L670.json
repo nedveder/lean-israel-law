@@ -1,0 +1,295 @@
+{
+  "source": "R3098664L670:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לענין מקומות ציבוריים קיימים שהם מוסדות חינוך למעט גני ילדים, יקבע שר החינוך הוראות בדבר התאמות נגישות אלה בלבד:\n: (1) בניית פיר מעלית בבנין מרכזי אחד;\n: (2) בניית תא שירותים נגיש אחד לנשים ואחד לגברים בקומת הכניסה בבנין המרכזי.",
+  "effect": "Tests whether what a provision under section 19לג1 prescribes for an existing education institution other than a kindergarten stays within the closed list: a lift shaft in one central building, and one accessible toilet cubicle for women and one for men on the entrance floor of the central building.",
+  "limits": "All inputs concern what one provision prescribes for one institution. provisionUnderSection19LamedGimel1: the Minister of Education sets it under this section. Individual adjustments for a pupil or parent under section 19לד are a different and wider track and are not limited by this list. existingPublicPlace: the institution is an existing public place; section 19ז defines that term for Signs C and E only, so using it here is a reading left to the user. educationInstitution: an education institution as defined in section 19לב. kindergarten: it is a kindergarten; how to treat a school that also houses a kindergarten is left open. liftShaftsPrescribed counts lift shafts, and liftShaftInCentralBuilding says the one shaft is in a central building. womenCubiclesPrescribed and menCubiclesPrescribed count accessible toilet cubicles for women and for men, and cubiclesOnEntranceFloorOfCentralBuilding says they are on that floor of that building. otherAdjustmentPrescribed: the provision prescribes anything beyond these two items. Item (2) is read as a pair, so a provision for only one of the two cubicles, or for a shared one, is left open and gets no support. Whether building a lift shaft (פיר מעלית) also covers installing the lift itself is not decided; the user decides that when filling otherAdjustmentPrescribed. currentWordingInForce: this wording was in force when the provision was set; the commencement of the 5765 (תשס\"ה) amendment is not in the source. A true result does not mean that the Minister prescribed everything the section requires, or that the provision is otherwise valid: consultation (section 19לג4) and the Finance Minister's consent or a government decision (section 19סז) are not tested, nor is the published regulation, which is not in the source. A false result does not say what other law may require.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "provisionUnderSection19LamedGimel1": "Bool",
+    "existingPublicPlace": "Bool",
+    "educationInstitution": "Bool",
+    "kindergarten": "Bool",
+    "liftShaftsPrescribed": "Nat",
+    "liftShaftInCentralBuilding": "Bool",
+    "womenCubiclesPrescribed": "Nat",
+    "menCubiclesPrescribed": "Nat",
+    "cubiclesOnEntranceFloorOfCentralBuilding": "Bool",
+    "otherAdjustmentPrescribed": "Bool"
+  },
+  "when": "currentWordingInForce and provisionUnderSection19LamedGimel1 and existingPublicPlace and educationInstitution and not kindergarten and not otherAdjustmentPrescribed and liftShaftsPrescribed <= 1 and womenCubiclesPrescribed <= 1 and womenCubiclesPrescribed == menCubiclesPrescribed and (liftShaftsPrescribed == 0 or liftShaftInCentralBuilding) and (womenCubiclesPrescribed == 0 or cubiclesOnEntranceFloorOfCentralBuilding) and (liftShaftsPrescribed > 0 or womenCubiclesPrescribed > 0)",
+  "requires": "not otherAdjustmentPrescribed and liftShaftsPrescribed <= 1 and womenCubiclesPrescribed <= 1 and menCubiclesPrescribed <= 1",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 0,
+        "menCubiclesPrescribed": 0,
+        "cubiclesOnEntranceFloorOfCentralBuilding": false,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 0,
+        "liftShaftInCentralBuilding": false,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 0,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 0,
+        "menCubiclesPrescribed": 0,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 2,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 2,
+        "menCubiclesPrescribed": 2,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 0,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 0,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 2,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": false,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": false,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": true,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": false,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": false,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "provisionUnderSection19LamedGimel1": false,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "provisionUnderSection19LamedGimel1": true,
+        "existingPublicPlace": true,
+        "educationInstitution": true,
+        "kindergarten": false,
+        "liftShaftsPrescribed": 1,
+        "liftShaftInCentralBuilding": true,
+        "womenCubiclesPrescribed": 1,
+        "menCubiclesPrescribed": 1,
+        "cubiclesOnEntranceFloorOfCentralBuilding": true,
+        "otherAdjustmentPrescribed": false
+      },
+      "supports": false
+    }
+  ]
+}
