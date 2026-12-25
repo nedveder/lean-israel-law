@@ -1,0 +1,295 @@
+{
+  "source": "R3102746L6269:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד הנפקה חוזרת של רישיון הנהיגה כאמור [[בפרטים 2ב עד 9]] [[ו־9ג]], באמצעות פקיד בסניף של רשות הרישוי, למעט אם ההנפקה כאמור היתה מותנית במבחני נהיגה או נדרשה עקב שינוי בדרגת הרישיון של הנהג תוספת של - 32 שקלים חדשים",
+  "effect": "Tests whether 32 new shekels is the surcharge that item 9ב of Part A of the First Schedule adds for a reissue, through a clerk at a licensing authority branch, of a driving licence of items 2ב to 9 or 9ג, where the reissue was not conditional on driving tests and not required by a change in the driver's licence class. The reissue and the payment must both be dated from 1 April 2026 through 31 March 2027.",
+  "limits": "All facts are about one reissue of one driver's licence and its surcharge; surchargeNis is the added amount alone, in whole new shekels, not the total paid. reissueDate is the day of the reissue and paymentDate the day the surcharge is paid. reissueOtherThanRenewal is true for a repeat issue that is not a renewal: whether a renewal is also a reissue is not decided, so nothing is claimed for renewals. Item 9ג applies notwithstanding items 2ב to 9ב to a licence or renewal, while item 9ב expressly includes licences of item 9ג; for a reissue the express reference is followed. exemptFromDrivingLicenceFee covers an exemption under these regulations; item 9ד sets a handling fee for exempt persons and does not say whether this surcharge is added, so nothing is claimed for them. Item 2(a) of Part B of the First Schedule says its driving instruction licence fees replace those of items 2ב to 9ג; its exact reach is not resolved, so nothing is claimed for a person within it. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only 1 April 2026 through 31 March 2027 is covered. The text does not say which day fixes the rate, so both dates must fall in that period. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. The base fee for the reissue, entitlement to it and whether payment was received are not tested. A false result does not mean that no surcharge or fee is due.",
+  "facts": {
+    "reissueOtherThanRenewal": "Bool",
+    "licenceOfItems2bTo9": "Bool",
+    "licenceOfItem9c": "Bool",
+    "throughClerkAtLicensingAuthorityBranch": "Bool",
+    "conditionalOnDrivingTests": "Bool",
+    "requiredByChangeOfLicenceClass": "Bool",
+    "exemptFromDrivingLicenceFee": "Bool",
+    "withinDrivingInstructionLicenceFees": "Bool",
+    "reissueDate": "Nat",
+    "paymentDate": "Nat",
+    "surchargeNis": "Nat"
+  },
+  "when": "reissueOtherThanRenewal and (licenceOfItems2bTo9 or licenceOfItem9c) and throughClerkAtLicensingAuthorityBranch and not conditionalOnDrivingTests and not requiredByChangeOfLicenceClass and not exemptFromDrivingLicenceFee and not withinDrivingInstructionLicenceFees and reissueDate >= 20260401 and reissueDate <= 20270331 and paymentDate >= 20260401 and paymentDate <= 20270331 and surchargeNis == 32",
+  "requires": "throughClerkAtLicensingAuthorityBranch and not conditionalOnDrivingTests and not requiredByChangeOfLicenceClass and surchargeNis == 32",
+  "examples": [
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": false,
+        "licenceOfItem9c": true,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": false,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 33
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": false,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": false,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": true,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": true,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": true,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": true,
+        "reissueDate": 20260915,
+        "paymentDate": 20260915,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260401,
+        "paymentDate": 20260401,
+        "surchargeNis": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20270331,
+        "paymentDate": 20270331,
+        "surchargeNis": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260331,
+        "paymentDate": 20260401,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20260401,
+        "paymentDate": 20260331,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20270401,
+        "paymentDate": 20270331,
+        "surchargeNis": 32
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reissueOtherThanRenewal": true,
+        "licenceOfItems2bTo9": true,
+        "licenceOfItem9c": false,
+        "throughClerkAtLicensingAuthorityBranch": true,
+        "conditionalOnDrivingTests": false,
+        "requiredByChangeOfLicenceClass": false,
+        "exemptFromDrivingLicenceFee": false,
+        "withinDrivingInstructionLicenceFees": false,
+        "reissueDate": 20270331,
+        "paymentDate": 20270401,
+        "surchargeNis": 32
+      },
+      "supports": false
+    }
+  ]
+}
