@@ -1,0 +1,175 @@
+{
+ "source": "R3082725L989:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+ "quote": ": לשם עריכת תחקיר -\n: (1) יהיו נתונות למנהל הסמכויות המנויות [[בסעיף 46מב]], ובלבד שעמד בתנאי הכשירות למינוי מפקח הקבועים [[בסעיף 46מא]], בשינויים המחויבים, והזדהה לפני הפעלת אותן סמכויות;\n: (2) רשאי המנהל לנקוט אמצעים לשמירה על המקום שבו אירע אירוע בטיחותי, לשמירה על הרכבת המקומית הנעה על מסילת הברזל שבה אירע אירוע בטיחותי או כל חלק ממנה, או לשמירה על כל דבר העשוי לשמש ראיה לנסיבות התרחשות האירוע, וכן רשאי המנהל להורות לבעל היתר הפעלה לנקוט אמצעים כאמור.",
+ "effect": "For investigating a local-rail safety event, the Administrator may take the guarding measure, or direct an operating permit holder to take it (§46לב(2)).",
+ "limits": "guardsEventPlace means the place where that event occurred, guardsThatTrain means the local train running on that railway or a part of it, and guardsPotentialEvidence means anything that may serve as evidence of how that event occurred. §60(1) asks that powers toward an existing franchisee take the franchise terms into account; that is not tested. Tests paragraph (2) only; the supervision powers lent by paragraph (1), with their qualification and identification conditions, are not tested. A safety event and a safety event with casualties are those defined in §46כט. For an event with casualties, §46לד(א) requires police approval and compliance with its conditions. A police direction or guidance under §46לד(ב) or (ג) is treated as barring a measure that goes against it. §46לה also tells the Administrator to have regard to reducing disruption to traffic and service; that weighing is not tested. §23יג applies this siman to national rail with changes, which are not tested. The source gives no commencement date for Amendment 6, so being in force is supplied. Proportionality and other law are not decided. A false result does not exclude a power from another source.",
+ "facts": {
+  "inForceAtMeasure": "Bool",
+  "safetyEventOccurred": "Bool",
+  "forInvestigation": "Bool",
+  "guardsEventPlace": "Bool",
+  "guardsThatTrain": "Bool",
+  "guardsPotentialEvidence": "Bool",
+  "casualtyEvent": "Bool",
+  "policeApprovedWithinConditions": "Bool",
+  "againstPoliceDirection": "Bool"
+ },
+ "when": "inForceAtMeasure and safetyEventOccurred and forInvestigation and (guardsEventPlace or guardsThatTrain or guardsPotentialEvidence) and (not casualtyEvent or policeApprovedWithinConditions) and not againstPoliceDirection",
+ "requires": "safetyEventOccurred and forInvestigation and (not casualtyEvent or policeApprovedWithinConditions)",
+ "examples": [
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": true,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": false,
+    "guardsThatTrain": true,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": false,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": true,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": false,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": true,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": true,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": true,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": true,
+    "policeApprovedWithinConditions": true,
+    "againstPoliceDirection": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": true,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": false,
+    "guardsThatTrain": true,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": true,
+    "policeApprovedWithinConditions": true,
+    "againstPoliceDirection": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": true,
+    "forInvestigation": false,
+    "guardsEventPlace": true,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtMeasure": true,
+    "safetyEventOccurred": false,
+    "forInvestigation": true,
+    "guardsEventPlace": true,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtMeasure": false,
+    "safetyEventOccurred": true,
+    "forInvestigation": true,
+    "guardsEventPlace": true,
+    "guardsThatTrain": false,
+    "guardsPotentialEvidence": false,
+    "casualtyEvent": false,
+    "policeApprovedWithinConditions": false,
+    "againstPoliceDirection": false
+   },
+   "supports": false
+  }
+ ]
+}
