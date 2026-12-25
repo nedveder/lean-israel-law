@@ -1,0 +1,70 @@
+{
+  "source": "R3098664L714:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הוראות לפי [[סימן משנה זה|חלק זה]] באות להוסיף ולא לגרוע מחובה שחלה לפי [[חוק התכנון והבניה]], טרם כניסתן לתוקף של התקנות לפי [[סעיף 158ו1 לחוק התכנון והבניה]].",
+  "effect": "Tests whether section 19לד3 keeps a duty under the Planning and Building Law from being removed or narrowed by a provision under Part B of Sign G (educational institutions and services). It does so for a duty that already applied before the day the regulations under section 158ו1 of that law came into force.",
+  "limits": "All facts concern one duty and one argument that a Part B provision removes or narrows it. dutyUnderPlanningAndBuildingLaw: the duty applies under the Planning and Building Law, 5725-1965. reliesOnPartBProvision: the argument rests on a provision under Part B (a section of the Part, or a regulation or order made under it). dutyFirstAppliedDay: the first day, written YYYYMMDD, on which this duty applied. regulationsInForceDay: the day, written YYYYMMDD, on which the relevant regulations under section 158ו1 came into force; the day is not in the source and is supplied, as is which regulations are relevant (section 158ו1 has several subsections). A duty first applying on that day or later is not one that applied before it, and the rule claims nothing about it. The words 'before the regulations came into force' are read as describing which duty is preserved, as in sections 19ט(ה)(2) and 19יג1(א)(3); reading them instead as limiting how long this saving clause lasts is not adopted. Where no such regulations have come into force, the rule is not tested. The content of the duty, any conflict between provisions, and the general saving in section 26א are not modeled. A false result does not mean that the duty may be removed or narrowed. The section is tagged as amended in 5765 (תשס\"ה); the amendment's commencement is not in the source.",
+  "facts": {
+    "dutyUnderPlanningAndBuildingLaw": "Bool",
+    "reliesOnPartBProvision": "Bool",
+    "dutyFirstAppliedDay": "Nat",
+    "regulationsInForceDay": "Nat"
+  },
+  "when": "dutyUnderPlanningAndBuildingLaw and reliesOnPartBProvision and dutyFirstAppliedDay < regulationsInForceDay",
+  "requires": "dutyUnderPlanningAndBuildingLaw and dutyFirstAppliedDay < regulationsInForceDay",
+  "examples": [
+    {
+      "input": {
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "reliesOnPartBProvision": true,
+        "dutyFirstAppliedDay": 20000101,
+        "regulationsInForceDay": 20090801
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "reliesOnPartBProvision": true,
+        "dutyFirstAppliedDay": 20090731,
+        "regulationsInForceDay": 20090801
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "reliesOnPartBProvision": true,
+        "dutyFirstAppliedDay": 20090801,
+        "regulationsInForceDay": 20090801
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "reliesOnPartBProvision": true,
+        "dutyFirstAppliedDay": 20100101,
+        "regulationsInForceDay": 20090801
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderPlanningAndBuildingLaw": false,
+        "reliesOnPartBProvision": true,
+        "dutyFirstAppliedDay": 20000101,
+        "regulationsInForceDay": 20090801
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "reliesOnPartBProvision": false,
+        "dutyFirstAppliedDay": 20000101,
+        "regulationsInForceDay": 20090801
+      },
+      "supports": false
+    }
+  ]
+}
