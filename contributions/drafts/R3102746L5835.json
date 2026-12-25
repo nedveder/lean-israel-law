@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L5835:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "\"תווית מסים\" - תעודה שניתנה -\n:: (1) על ידי מנהל המכס והבלו או מי שהוסמך על ידיו בדבר תשלום מכס או מס קניה, או פטור מהם;\n:: (2) על ידי רשות הרישוי - בדבר תשלום אגרות;",
+  "effect": "Tests whether this certificate is a tax label (תווית מסים) as regulation 562 defines it for Part ט. It must come from the Director of Customs and Excise or a person the director authorised and concern payment of, or exemption from, customs or purchase tax, or come from the licensing authority and concern payment of fees.",
+  "limits": "Only this one definition of regulation 562 is modelled, and it applies to Part ט only. All facts concern one certificate. fromCustomsDirectorOrDelegate: given by the Director of Customs and Excise or by someone the director authorised; which present office holds that role is not decided. fromLicensingAuthority: given by the licensing authority (רשות הרישוי). aboutCustomsOrPurchaseTaxPaid and aboutCustomsOrPurchaseTaxExemption: the certificate concerns payment of customs or purchase tax, or an exemption from them. aboutFeesPaid: it concerns payment of fees (אגרות). Paragraph (2) speaks of payment only, so a certificate of exemption from fees is not claimed. תעודה here is read in its ordinary sense, not as the vehicle registration certificate defined above it. Not tested: whether the certificate is genuine, in force or issued for the vehicle in question, or whether the vehicle may be driven under regulation 568. A false result establishes nothing about other documents or other parts of the regulations.",
+  "facts": {
+    "fromCustomsDirectorOrDelegate": "Bool",
+    "fromLicensingAuthority": "Bool",
+    "aboutCustomsOrPurchaseTaxPaid": "Bool",
+    "aboutCustomsOrPurchaseTaxExemption": "Bool",
+    "aboutFeesPaid": "Bool"
+  },
+  "when": "fromCustomsDirectorOrDelegate and (aboutCustomsOrPurchaseTaxPaid or aboutCustomsOrPurchaseTaxExemption) or fromLicensingAuthority and aboutFeesPaid",
+  "requires": "fromCustomsDirectorOrDelegate or fromLicensingAuthority",
+  "examples": [
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": true,
+        "fromLicensingAuthority": false,
+        "aboutCustomsOrPurchaseTaxPaid": true,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": true,
+        "fromLicensingAuthority": false,
+        "aboutCustomsOrPurchaseTaxPaid": false,
+        "aboutCustomsOrPurchaseTaxExemption": true,
+        "aboutFeesPaid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": false,
+        "fromLicensingAuthority": true,
+        "aboutCustomsOrPurchaseTaxPaid": false,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": true,
+        "fromLicensingAuthority": false,
+        "aboutCustomsOrPurchaseTaxPaid": false,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": false,
+        "fromLicensingAuthority": true,
+        "aboutCustomsOrPurchaseTaxPaid": true,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": false,
+        "fromLicensingAuthority": true,
+        "aboutCustomsOrPurchaseTaxPaid": false,
+        "aboutCustomsOrPurchaseTaxExemption": true,
+        "aboutFeesPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": false,
+        "fromLicensingAuthority": false,
+        "aboutCustomsOrPurchaseTaxPaid": true,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": false,
+        "fromLicensingAuthority": false,
+        "aboutCustomsOrPurchaseTaxPaid": false,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": true,
+        "fromLicensingAuthority": false,
+        "aboutCustomsOrPurchaseTaxPaid": false,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "fromCustomsDirectorOrDelegate": false,
+        "fromLicensingAuthority": true,
+        "aboutCustomsOrPurchaseTaxPaid": false,
+        "aboutCustomsOrPurchaseTaxExemption": false,
+        "aboutFeesPaid": false
+      },
+      "supports": false
+    }
+  ]
+}
