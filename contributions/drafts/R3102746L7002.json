@@ -1,0 +1,247 @@
+{
+  "source": "R3102746L7002:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "תקנים למניעת הפרעות קשר יהיו מתאימים לאחד מאלה:",
+  "effect": "Tests whether a vehicle covered by regulation 282ג (a spark-ignition motor vehicle of 1981 or later, not a tractor or mobile machine) meets the radio-interference requirement through a standard item 11a accepts. The accepted ones are 72/245/EEC, ECE 10 and Israeli Standards 81 and 87.",
+  "limits": "Manufacture year and road-entry year are calendar years. Where the vehicle licence shows a road-entry date under regulation 282(a)(4), its year replaces the manufacture year (regulation 270a); otherwise the road-entry year input is ignored. The vehicle-class input is false for a tractor, a mobile machine or a non-motor vehicle such as a trailer. Engine ignition type, vehicle class and conformity to a standard are external findings about this vehicle. Which edition or amendment of each standard applies is not stated in item 11a and is not decided. The exemption input means this vehicle was exempted from regulation 282ג under regulation 269(a); the regulation 32(d) input means a Shin Bet or Mossad vehicle on qualifying operational duty where complying would prevent the duty. The regulation 282א(ב) permission concerns pollution, fuel and noise conditions and is not applied to interference standards. Commencement and transition provisions of the amendments are not modelled. A false result for a vehicle outside regulation 282ג does not mean it fails a standard.",
+  "facts": {
+    "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": "Bool",
+    "engineHasElectricIgnition": "Bool",
+    "manufactureYear": "Nat",
+    "licenceShowsRoadEntryDate": "Bool",
+    "roadEntryYear": "Nat",
+    "vehicleMeetsDirective72245Eec": "Bool",
+    "vehicleMeetsEce10": "Bool",
+    "vehicleMeetsIsraeliStandard81": "Bool",
+    "vehicleMeetsIsraeliStandard87": "Bool",
+    "vehicleExemptedUnder269aFromInterferenceRule": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine and engineHasElectricIgnition and ((licenceShowsRoadEntryDate and roadEntryYear >= 1981) or (not licenceShowsRoadEntryDate and manufactureYear >= 1981)) and (vehicleMeetsDirective72245Eec or vehicleMeetsEce10 or vehicleMeetsIsraeliStandard81 or vehicleMeetsIsraeliStandard87) and not vehicleExemptedUnder269aFromInterferenceRule and not vehicleExcludedFromPartDUnder32d",
+  "requires": "engineHasElectricIgnition and (vehicleMeetsDirective72245Eec or vehicleMeetsEce10 or vehicleMeetsIsraeliStandard81 or vehicleMeetsIsraeliStandard87)",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": true,
+        "vehicleMeetsEce10": false,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": false,
+        "vehicleMeetsIsraeliStandard81": true,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": false,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": true,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": false,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1981,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1980,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1980,
+        "licenceShowsRoadEntryDate": true,
+        "roadEntryYear": 1981,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1980,
+        "licenceShowsRoadEntryDate": true,
+        "roadEntryYear": 1980,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1980,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 1981,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": false,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": false,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsMotorVehicleOtherThanTractorOrMobileMachine": true,
+        "engineHasElectricIgnition": true,
+        "manufactureYear": 1990,
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "vehicleMeetsDirective72245Eec": false,
+        "vehicleMeetsEce10": true,
+        "vehicleMeetsIsraeliStandard81": false,
+        "vehicleMeetsIsraeliStandard87": false,
+        "vehicleExemptedUnder269aFromInterferenceRule": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    }
+  ]
+}
