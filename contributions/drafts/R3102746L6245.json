@@ -1,0 +1,415 @@
+{
+  "source": "R3102746L6245:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד בחינה עיונית לפי [[תקנה 203]], בעת הגשת הבקשה לבחינה, או בעד בחינה עיונית נוספת לפי [[תקנה 210]], בעת קביעת המועד הנוסף - 57 שקלים חדשים",
+  "effect": "Tests whether 57 shekels is the fee that item 1 of Part A of the First Schedule sets for this applicant's theory driving exam under regulation 203, charged either at the application for the exam or, for an additional exam under regulation 210 after a missed or failed one, when the additional date is fixed.",
+  "limits": "All facts concern one applicant and one charge for a theory exam (בחינה עיונית). theoryExamUnder203 means the charge is for a theory exam under regulation 203, first or additional; which summoned or repeat exams under other regulations count as such is not decided. exemptFromTheoryUnder203b means regulation 203(ב) exempts this applicant from the theory exam. exemptFromFeeByPermit218 means a written permit under regulation 218 relieves this applicant of the fee duty; its conditions are not tested. additionalDate is true when the charge arises from fixing an additional date under regulation 210, and false when it arises at the application, in which case the facts about an earlier sitting are ignored. The earlier-sitting facts concern the date before the additional one. attendedEarlierSitting means the applicant turned up; false means he did not turn up for a date that still stood. earlierSittingHeld is false when the exam was not carried out, including for a vehicle fault found at the exam or a postponement or cancellation on the licensing authority's instructions (regulation 210(ג)). acceptedReasonForAbsence means he told the licensing authority he would not attend and gave a reasonable reason to its satisfaction. absenceNoticeDayYmd is the day he told it and earlierSittingDayYmd the day set for the earlier exam, both as YYYYMMDD. With an accepted reason, a notice on an earlier day excuses; a notice on the exam day may or may not have preceded the exam hour, so nothing is claimed; a notice on a later day does not excuse. The exam day may not be later than the day the additional date is fixed. feeDayYmd is the day, as YYYYMMDD, of the application or of fixing the additional date; chargedFeeShekels is in whole shekels. The amount is the one the staged text marks as updated to 1.4.2026; regulation 15א changes it each 1 April, so only 1.4.2026 to 31.3.2027 is claimed. Whether and when the fee was paid, refunds and exams for instructors are not tested. A false result does not say what fee is due.",
+  "facts": {
+    "theoryExamUnder203": "Bool",
+    "exemptFromTheoryUnder203b": "Bool",
+    "exemptFromFeeByPermit218": "Bool",
+    "additionalDate": "Bool",
+    "attendedEarlierSitting": "Bool",
+    "earlierSittingHeld": "Bool",
+    "failedEarlierSitting": "Bool",
+    "acceptedReasonForAbsence": "Bool",
+    "absenceNoticeDayYmd": "Nat",
+    "earlierSittingDayYmd": "Nat",
+    "feeDayYmd": "Nat",
+    "chargedFeeShekels": "Nat"
+  },
+  "when": "theoryExamUnder203 and not exemptFromTheoryUnder203b and not exemptFromFeeByPermit218 and (not additionalDate or (earlierSittingDayYmd <= feeDayYmd and ((not attendedEarlierSitting and not (acceptedReasonForAbsence and absenceNoticeDayYmd <= earlierSittingDayYmd)) or (attendedEarlierSitting and earlierSittingHeld and failedEarlierSitting)))) and feeDayYmd >= 20260401 and feeDayYmd <= 20270331 and chargedFeeShekels == 57",
+  "requires": "chargedFeeShekels == 57 and (not additionalDate or not attendedEarlierSitting or failedEarlierSitting)",
+  "examples": [
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 56
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 58
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": false,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": true,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": true,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260331,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20260401,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20270331,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 0,
+        "feeDayYmd": 20270401,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": false,
+        "attendedEarlierSitting": true,
+        "earlierSittingHeld": true,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20200510,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": true,
+        "earlierSittingHeld": true,
+        "failedEarlierSitting": true,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": true,
+        "earlierSittingHeld": true,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": true,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": true,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": true,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": true,
+        "absenceNoticeDayYmd": 20260531,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": true,
+        "absenceNoticeDayYmd": 20260601,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": true,
+        "absenceNoticeDayYmd": 20260602,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 20260531,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": true,
+        "earlierSittingHeld": true,
+        "failedEarlierSitting": true,
+        "acceptedReasonForAbsence": true,
+        "absenceNoticeDayYmd": 20260531,
+        "earlierSittingDayYmd": 20260601,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20260615,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "theoryExamUnder203": true,
+        "exemptFromTheoryUnder203b": false,
+        "exemptFromFeeByPermit218": false,
+        "additionalDate": true,
+        "attendedEarlierSitting": false,
+        "earlierSittingHeld": false,
+        "failedEarlierSitting": false,
+        "acceptedReasonForAbsence": false,
+        "absenceNoticeDayYmd": 0,
+        "earlierSittingDayYmd": 20260616,
+        "feeDayYmd": 20260615,
+        "chargedFeeShekels": 57
+      },
+      "supports": false
+    }
+  ]
+}
