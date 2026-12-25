@@ -1,0 +1,115 @@
+{
+  "source": "R3099039L383:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "סבר המפקח על התעבורה כי תפעולו התקין של קו שירות, קיומה של תחרות או טעמים של טובת הציבור מחייבים שימוש במיתקן תחבורתי, רשאי הוא לחייב את מחזיק או מפעיל המיתקן התחבורתי לאפשר שימוש במיתקן בידי כל בעל רשיון קו שירות",
+  "effect": "Tests whether section 16ב(א) lets the Supervisor of Traffic require the holder or operator of a transport facility to allow every holder of a service-line licence to use that facility.",
+  "limits": "All facts concern one official, one facility and one requirement. A transport facility is, as section 1 defines it, a public transport terminal or a central station. The Supervisor includes a delegate under section 1, and the actor input means one whose appointment covers this facility and matter. Each opinion input records that the Supervisor in fact held that this ground requires use of the facility; any one of the three grounds is enough. Whether the opinion was reasonable, any hearing or other duty under general administrative law, and whether the holder is licensed under section 16א are not examined. A requirement that does not extend to every service-line licence holder is not claimed. Whether holders of licences for demand-adapted lines count is not decided. The manner and scope of use, which the Supervisor may also set, and the price under subsection (ב) are not modelled. Commencement of the amendments is not stated in the pinned text. A false result does not show that no other power exists.",
+  "facts": {
+    "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": "Bool",
+    "facilityIsPublicTransportTerminalOrCentralStation": "Bool",
+    "requirementAddressedToHolderOrOperatorOfThisFacility": "Bool",
+    "requirementIsToAllowUseByEveryServiceLineLicenceHolder": "Bool",
+    "supervisorHeldProperOperationOfAServiceLineRequiresUse": "Bool",
+    "supervisorHeldExistenceOfCompetitionRequiresUse": "Bool",
+    "supervisorHeldPublicGoodReasonsRequireUse": "Bool"
+  },
+  "when": "actorIsSupervisorOfTrafficWithAuthorityForThisFacility and facilityIsPublicTransportTerminalOrCentralStation and requirementAddressedToHolderOrOperatorOfThisFacility and requirementIsToAllowUseByEveryServiceLineLicenceHolder and (supervisorHeldProperOperationOfAServiceLineRequiresUse or supervisorHeldExistenceOfCompetitionRequiresUse or supervisorHeldPublicGoodReasonsRequireUse)",
+  "requires": "supervisorHeldProperOperationOfAServiceLineRequiresUse or supervisorHeldExistenceOfCompetitionRequiresUse or supervisorHeldPublicGoodReasonsRequireUse",
+  "examples": [
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": true,
+        "facilityIsPublicTransportTerminalOrCentralStation": true,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": true,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": true,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": true,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": false,
+        "supervisorHeldPublicGoodReasonsRequireUse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": true,
+        "facilityIsPublicTransportTerminalOrCentralStation": true,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": true,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": true,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": false,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": true,
+        "supervisorHeldPublicGoodReasonsRequireUse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": true,
+        "facilityIsPublicTransportTerminalOrCentralStation": true,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": true,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": true,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": false,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": false,
+        "supervisorHeldPublicGoodReasonsRequireUse": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": true,
+        "facilityIsPublicTransportTerminalOrCentralStation": true,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": true,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": true,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": false,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": false,
+        "supervisorHeldPublicGoodReasonsRequireUse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": false,
+        "facilityIsPublicTransportTerminalOrCentralStation": true,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": true,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": true,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": false,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": false,
+        "supervisorHeldPublicGoodReasonsRequireUse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": true,
+        "facilityIsPublicTransportTerminalOrCentralStation": false,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": true,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": true,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": false,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": false,
+        "supervisorHeldPublicGoodReasonsRequireUse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": true,
+        "facilityIsPublicTransportTerminalOrCentralStation": true,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": false,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": true,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": false,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": true,
+        "supervisorHeldPublicGoodReasonsRequireUse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsSupervisorOfTrafficWithAuthorityForThisFacility": true,
+        "facilityIsPublicTransportTerminalOrCentralStation": true,
+        "requirementAddressedToHolderOrOperatorOfThisFacility": true,
+        "requirementIsToAllowUseByEveryServiceLineLicenceHolder": false,
+        "supervisorHeldProperOperationOfAServiceLineRequiresUse": true,
+        "supervisorHeldExistenceOfCompetitionRequiresUse": false,
+        "supervisorHeldPublicGoodReasonsRequireUse": false
+      },
+      "supports": false
+    }
+  ]
+}
