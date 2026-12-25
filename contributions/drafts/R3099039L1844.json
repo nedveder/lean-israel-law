@@ -1,0 +1,232 @@
+{
+  "source": "R3099039L1844:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "התאריך, היום בשבוע והשעה שבה אירעה התאונה.",
+  "effect": "Tests whether the police's time under section 83(a)(1) to make the date, weekday or hour of a fatal or real-injury accident available to the Road Safety Authority director or representative has run out.",
+  "limits": "Says the detail was due, not whether it was provided. The three hour inputs are clock hours counted from one common starting point: when the police first learned of this accident, when this detail reached them, and the observation. windowHours is the length in hours of each window: 24 unless a rule outside this passage lawfully extends it. A detail arriving after the first report is given a window from its arrival. At exactly windowHours after a start hour the window is treated as still open; fractions of an hour are not modelled. Current wording only; the Minister may change the schedule by order.",
+  "facts": {
+    "accidentKilledPerson": "Bool",
+    "accidentCausedRealInjury": "Bool",
+    "detailIsAccidentDate": "Bool",
+    "detailIsAccidentWeekday": "Bool",
+    "detailIsAccidentHour": "Bool",
+    "policeHoldDetail": "Bool",
+    "hourPoliceFirstLearnedOfAccident": "Nat",
+    "hourDetailReachedPolice": "Nat",
+    "windowHours": "Nat",
+    "observationHour": "Nat"
+  },
+  "when": "(accidentKilledPerson or accidentCausedRealInjury) and (detailIsAccidentDate or detailIsAccidentWeekday or detailIsAccidentHour) and policeHoldDetail and windowHours >= 24 and observationHour > hourPoliceFirstLearnedOfAccident + windowHours and observationHour > hourDetailReachedPolice + windowHours",
+  "requires": "observationHour > hourPoliceFirstLearnedOfAccident + 24",
+  "examples": [
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 34
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": false,
+        "accidentCausedRealInjury": true,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": false,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": false,
+        "detailIsAccidentWeekday": true,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": false,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": true,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 35
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": false,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": false,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 24,
+        "observationHour": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 30,
+        "windowHours": 24,
+        "observationHour": 54
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 30,
+        "windowHours": 24,
+        "observationHour": 55
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 5,
+        "windowHours": 24,
+        "observationHour": 34
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 48,
+        "observationHour": 35
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 48,
+        "observationHour": 59
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "accidentKilledPerson": true,
+        "accidentCausedRealInjury": false,
+        "detailIsAccidentDate": true,
+        "detailIsAccidentWeekday": false,
+        "detailIsAccidentHour": false,
+        "policeHoldDetail": true,
+        "hourPoliceFirstLearnedOfAccident": 10,
+        "hourDetailReachedPolice": 10,
+        "windowHours": 23,
+        "observationHour": 100
+      },
+      "supports": false
+    }
+  ]
+}
