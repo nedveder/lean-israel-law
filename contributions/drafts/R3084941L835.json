@@ -1,0 +1,231 @@
+{
+  "source": "R3084941L835:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "יסופק כיסא מתכוונן יציב שניתן לכוון את חזית מושבו וגובה מושבו, את עומקו של המושב ואת משענת הגב שבו, ושיש בו אפשרות חיבור ידיות; ואולם אם ניתנה ההדרכה או ההכשרה במקום שבו מושבים קבועים שאינם ניתנים לכיוונון, יהיה האחראי פטור מביצוע התאמה זו;",
+  "effect": "Tests whether reg 69(b)(9) calls for a stable adjustable chair for a person with a disability at a training programme open to the public, asked for a reasonable time ahead, where the place does not have fixed seats that cannot be adjusted.",
+  "limits": "Concerns one person and one training programme. trainsUnspecifiedPublic: the service giver provides training or instruction to an unspecified public (reg 69(b)). underEducationAccessRegs: accessibility regulations made under chapter ה'1 siman ז' of the Law apply to this training, which reg 69(b) leaves out. chairFitsNeed: the chair is called for by this person's disability and the type of training. requestDay: the day this person, or under reg 7 a guardian or escort, asked for adjustments for this training, 0 if not asked. noticeDaysNeeded: how many days ahead is a reasonable time here, judged under reg 69(b)(15); the request must in any case precede startDay, the first day of the training. Days are counted from 1 January 2010 (day 0). effectiveLastDay is the last day this provider had for this adjustment under chapter ח', at least day 1642 (1 July 2014), later where the law moves it. fixedNonAdjustableSeats: the training is given at a place with fixed seats that cannot be adjusted. exemptFromThisAdjustment: any other exemption, including substantial harm to the character of the training (reg 71(1)) and exemptions under the Law (not in this text); alternative accessibility under reg 86 is not tested. Exams and tasks (reg 69(c)) and whether a given chair meets the description are not tested. A false result does not establish that no seating adjustment is owed.",
+  "facts": {
+    "trainsUnspecifiedPublic": "Bool",
+    "underEducationAccessRegs": "Bool",
+    "chairFitsNeed": "Bool",
+    "fixedNonAdjustableSeats": "Bool",
+    "exemptFromThisAdjustment": "Bool",
+    "requestDay": "Nat",
+    "noticeDaysNeeded": "Nat",
+    "startDay": "Nat",
+    "effectiveLastDay": "Nat"
+  },
+  "when": "trainsUnspecifiedPublic and not underEducationAccessRegs and chairFitsNeed and not fixedNonAdjustableSeats and not exemptFromThisAdjustment and requestDay > 0 and requestDay < startDay and requestDay + noticeDaysNeeded <= startDay and effectiveLastDay >= 1642 and startDay > effectiveLastDay",
+  "requires": "requestDay > 0 and requestDay < startDay and startDay > 1642",
+  "examples": [
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2086,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2087,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 0,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2100,
+        "noticeDaysNeeded": 0,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2099,
+        "noticeDaysNeeded": 0,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": true,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": true,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": true,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": false,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": false,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1642
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 2100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 2099
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 2000,
+        "noticeDaysNeeded": 14,
+        "startDay": 2100,
+        "effectiveLastDay": 1641
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "trainsUnspecifiedPublic": true,
+        "underEducationAccessRegs": false,
+        "chairFitsNeed": true,
+        "fixedNonAdjustableSeats": false,
+        "exemptFromThisAdjustment": false,
+        "requestDay": 1600,
+        "noticeDaysNeeded": 14,
+        "startDay": 1643,
+        "effectiveLastDay": 1642
+      },
+      "supports": true
+    }
+  ]
+}
