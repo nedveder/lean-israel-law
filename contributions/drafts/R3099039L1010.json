@@ -1,0 +1,95 @@
+{
+  "source": "R3099039L1010:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "החלטת בית המשפט לפי [[סעיפים 46]], [[46ב]], [[47]], [[48]] [[או 50]] ניתנת לעיון חוזר ולערר בדרך הקבועה [[בחוק סדר הדין הפלילי, תשכ\"ה-1965]], לענין צו שניתן בבקשה לשחרור בערובה כאילו היתה צו כאמור; שופט המעיין בבקשה כאמור רשאי לקיים את ההחלטה הקודמת, לשנותה או לבטלה, או לתת במקומה החלטה אחרת אשר בית המשפט האמור היה מוסמך לתיתה, או להחזיר את הענין אל בית המשפט האמור, למתן החלטה אחרת על ידיו.",
+  "effect": "Tests whether section 49 opens a court decision under section 46, 46B, 47, 48 or 50 to reconsideration and appeal in the way the Criminal Procedure Law provides for an order on a bail-release application.",
+  "limits": "All facts concern one decision, and each section fact says whether that decision was given under that section. Only a court's decision counts: a police officer's decision under section 47 is not one, while a court's decision under section 47 (extending or cancelling such a disqualification) is. A decision under section 45 is open to reconsideration through section 45(c), which does not mention appeal, so it is not claimed here. A deferral decision under section 46A is not on the list and has its own appeal in section 46A(b). The text cites the Criminal Procedure Law of 1965; whether later bail legislation now supplies that procedure is not checked. Grounds for reconsideration, time limits, leave, the competent forum and the powers of the judge who reviews the decision are not tested. The commencement of past amendments, including the addition of section 46B to the list, is not checked. A false result means only that this rule does not establish both routes.",
+  "facts": {
+    "decisionWasGivenByACourt": "Bool",
+    "decisionUnderSection46": "Bool",
+    "decisionUnderSection46B": "Bool",
+    "decisionUnderSection47": "Bool",
+    "decisionUnderSection48": "Bool",
+    "decisionUnderSection50": "Bool"
+  },
+  "when": "decisionWasGivenByACourt and (decisionUnderSection46 or decisionUnderSection46B or decisionUnderSection47 or decisionUnderSection48 or decisionUnderSection50)",
+  "requires": "decisionWasGivenByACourt",
+  "examples": [
+    {
+      "input": {
+        "decisionWasGivenByACourt": true,
+        "decisionUnderSection46": true,
+        "decisionUnderSection46B": false,
+        "decisionUnderSection47": false,
+        "decisionUnderSection48": false,
+        "decisionUnderSection50": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionWasGivenByACourt": true,
+        "decisionUnderSection46": false,
+        "decisionUnderSection46B": true,
+        "decisionUnderSection47": false,
+        "decisionUnderSection48": false,
+        "decisionUnderSection50": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionWasGivenByACourt": true,
+        "decisionUnderSection46": false,
+        "decisionUnderSection46B": false,
+        "decisionUnderSection47": true,
+        "decisionUnderSection48": false,
+        "decisionUnderSection50": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionWasGivenByACourt": true,
+        "decisionUnderSection46": false,
+        "decisionUnderSection46B": false,
+        "decisionUnderSection47": false,
+        "decisionUnderSection48": true,
+        "decisionUnderSection50": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionWasGivenByACourt": true,
+        "decisionUnderSection46": false,
+        "decisionUnderSection46B": false,
+        "decisionUnderSection47": false,
+        "decisionUnderSection48": false,
+        "decisionUnderSection50": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionWasGivenByACourt": false,
+        "decisionUnderSection46": false,
+        "decisionUnderSection46B": false,
+        "decisionUnderSection47": true,
+        "decisionUnderSection48": false,
+        "decisionUnderSection50": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionWasGivenByACourt": true,
+        "decisionUnderSection46": false,
+        "decisionUnderSection46B": false,
+        "decisionUnderSection47": false,
+        "decisionUnderSection48": false,
+        "decisionUnderSection50": false
+      },
+      "supports": false
+    }
+  ]
+}
