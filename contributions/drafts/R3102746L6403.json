@@ -1,0 +1,432 @@
+{
+  "source": "R3102746L6403:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (א) אגרה בעד רישיון לאופנוע, לתלת-אופנוע, ואופנוע עם רכב צדי היא:\n:: {|\n! width=\"200px\" | כשתפוסת גלילי המנוע בסמ\"ק !! width=\"200px\" | בשקלים חדשים {{ש}} כשהרישיון ניתן לתקופה של שנה\n|-\n| עד 50 || 52\n|-\n| מ-51 עד 150 || 194\n|-\n| 151 ומעלה || 357\n|}",
+  "effect": "Tests whether the stated amount is the item 5(א) fee, by engine capacity, for a one-year licence renewal of a motorcycle, with or without a sidecar, or a three-wheeled motorcycle: 52, 194 or 357 new shekels. The renewal date must fall from 1 April 2026 through 31 March 2027, with payment by the old licence's last valid day.",
+  "limits": "All facts are about one vehicle, the renewal of its licence and the fee for it. isMotorcycle and isTricycle follow the regulation 1 definitions of אופנוע, with or without a sidecar, and תלת אופנוע. engineCc is the engine cylinder capacity in whole cubic centimetres; how a fraction of a cubic centimetre falls between the bands is not decided. electricMotor means an electric motor drives the vehicle. Item 5(ב), the separate 52 shekel amount for an electric motorcycle, is not tested, and nothing is claimed for an electric or hybrid vehicle. isCollector means a collector vehicle under regulation 1, which item 4 prices separately. exemptOrOtherFeeRule means that one of these applies to this renewal: any exemption from the licence fee (including section 17 of the Ordinance and regulations 272ב, 276ב and 290א), item 11 (disabled person's vehicle), item 11א (reservist reduction) or item 15 (listed institutions). licenceMonths is the period of the renewed licence in months; item 10א sets a different amount for under a year. renewalDate is the renewal date stated in the vehicle licence, which regulation 272(א) uses to fix the rate; lastValidDay is the last day on which the licence being renewed is valid; paymentDate is the day the fee is paid. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. A fee paid after expiry is left to regulation 272(ב). A first licence is not covered, because the text does not clearly say which day fixes its rate. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only renewal dates from 1 April 2026 through 31 March 2027 are covered. feeNis is the licence fee in whole new shekels put forward for the renewal, without the 32 shekel branch-clerk addition of item 15א or any other added charge. Eligibility for renewal and whether payment was received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "isRenewal": "Bool",
+    "isMotorcycle": "Bool",
+    "isTricycle": "Bool",
+    "electricMotor": "Bool",
+    "engineCc": "Nat",
+    "isCollector": "Bool",
+    "exemptOrOtherFeeRule": "Bool",
+    "licenceMonths": "Nat",
+    "renewalDate": "Nat",
+    "lastValidDay": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "isRenewal and (isMotorcycle or isTricycle) and not electricMotor and engineCc > 0 and (engineCc <= 50 and feeNis == 52 or engineCc > 50 and engineCc <= 150 and feeNis == 194 or engineCc > 150 and feeNis == 357) and not isCollector and not exemptOrOtherFeeRule and licenceMonths == 12 and renewalDate >= 20260401 and renewalDate <= 20270331 and paymentDate <= lastValidDay",
+  "requires": "(isMotorcycle or isTricycle) and not electricMotor and (feeNis == 52 or feeNis == 194 or feeNis == 357)",
+  "examples": [
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 50,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 52
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 50,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 150,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 357
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 51,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 52
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 51,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 150,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 151,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 357
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 151,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 0,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 52
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": true,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": false,
+        "isTricycle": true,
+        "electricMotor": false,
+        "engineCc": 600,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 357
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": false,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": true,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 6,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 13,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": false,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20260401,
+        "lastValidDay": 20260331,
+        "paymentDate": 20260320,
+        "feeNis": 194
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20260331,
+        "lastValidDay": 20260330,
+        "paymentDate": 20260320,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20270331,
+        "lastValidDay": 20270330,
+        "paymentDate": 20270301,
+        "feeNis": 194
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20270401,
+        "lastValidDay": 20270331,
+        "paymentDate": 20270301,
+        "feeNis": 194
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261031,
+        "feeNis": 194
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isMotorcycle": true,
+        "isTricycle": false,
+        "electricMotor": false,
+        "engineCc": 125,
+        "isCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261101,
+        "feeNis": 194
+      },
+      "supports": false
+    }
+  ]
+}
