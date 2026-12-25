@@ -1,0 +1,262 @@
+{
+  "source": "R3102746L5914:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": בעד כניסתו של רכב פרטי לישראל ושהותו בה כאמור [[בתקנה 572]] תשולם אגרה כלהלן:\n: (1) בעד התקופה הראשונה של שישה חדשים מיום כניסתו לישראל - פטור מתשלום אגרה;\n: (2) בעד כל תקופה של שלושה חדשים או חלק ממנה, שתבוא לאחר התקופה האמורה בפסקה (1), שבה נשאר הרכב בישראל, תשולם אגרה בשיעור של רבע מאגרת הרשיון השנתית הקבועה [[בתוספת הראשונה]] לרכב מאותו סוג.",
+  "effect": "Tests whether a sum is the fee regulation 575(2) sets for a private vehicle, held as regulation 572 describes, for the first three-month period or part of it after the six exempt months. That fee is a quarter of the annual licence fee for a vehicle of the same type.",
+  "limits": "All facts concern one vehicle and one stay begun by one entry into Israel. privateVehicle: a private passenger vehicle or a motorcycle (regulation 562). registeredInOriginCountry, temporarilyInIsrael and heldForForeignResident are the regulation 572 conditions: registered in its country of origin, temporarily in Israel, and at the disposal of a permanent resident abroad, which includes a person absent from Israel for a continuous year or more who is in Israel temporarily. areaVehicle578g: the vehicle is registered in the area and meets regulation 578ג; the rule claims nothing for it. licenceFeeExempt: the vehicle is exempt from the vehicle licence fee, for example under regulation 276ב; whether that reaches this entry fee is not decided, so the rule claims nothing then. Days are numbered from the entry day, which is day 1. sixMonthsLastDay is the last day of the first six months: at least 181, taking Gregorian months (an assumption), with the actual date and any shift of the last day decided outside. lastDayInIsrael is the latest day of this stay on which the vehicle was in Israel. annualLicenceFeeAgorot is the annual licence fee the First Schedule sets for a vehicle of the same type, in agorot; which indexed sum applies is decided outside. chargeAgorot is the sum examined for this one period, in agorot. Rounding is not decided, so only an exact quarter is supported. Later periods, the position after a year (regulation 576), collection and late payment are not tested. A false result does not show that no fee is owed.",
+  "facts": {
+    "privateVehicle": "Bool",
+    "registeredInOriginCountry": "Bool",
+    "temporarilyInIsrael": "Bool",
+    "heldForForeignResident": "Bool",
+    "areaVehicle578g": "Bool",
+    "licenceFeeExempt": "Bool",
+    "sixMonthsLastDay": "Nat",
+    "lastDayInIsrael": "Nat",
+    "annualLicenceFeeAgorot": "Nat",
+    "chargeAgorot": "Nat"
+  },
+  "when": "privateVehicle and registeredInOriginCountry and temporarilyInIsrael and heldForForeignResident and not areaVehicle578g and not licenceFeeExempt and sixMonthsLastDay >= 181 and lastDayInIsrael > sixMonthsLastDay and chargeAgorot * 4 == annualLicenceFeeAgorot",
+  "requires": "sixMonthsLastDay >= 181 and lastDayInIsrael > sixMonthsLastDay and chargeAgorot * 4 == annualLicenceFeeAgorot",
+  "examples": [
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 100,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 184,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 185,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 500,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 181,
+        "lastDayInIsrael": 182,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 180,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": false,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": false,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": false,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": false,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": true,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": true,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 49999
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 50001
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredInOriginCountry": true,
+        "temporarilyInIsrael": true,
+        "heldForForeignResident": true,
+        "areaVehicle578g": false,
+        "licenceFeeExempt": false,
+        "sixMonthsLastDay": 184,
+        "lastDayInIsrael": 250,
+        "annualLicenceFeeAgorot": 200000,
+        "chargeAgorot": 200000
+      },
+      "supports": false
+    }
+  ]
+}
