@@ -1,0 +1,70 @@
+{
+  "source": "R3098664L555:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "\"שירות בריאות ממלכתי\" - שירות בריאות הניתן לפי [[חוק ביטוח בריאות]].",
+  "effect": "Tests whether a service counts as a state health service (שירות בריאות ממלכתי) as section 19טו defines it: a health service that is given under the National Health Insurance Law, 5754-1994, read for a provision that uses this definition.",
+  "limits": "All facts concern one service and one provision being applied to it. readForProvisionUsingThisDefinition: the term is being read for a provision of Sign ו' of Chapter ה'1 (sections 19טו to 19כו), for paragraph (2) of the definition of public authority in section 19א, or for section 19יג1(ב)(3); the last two adopt this definition expressly. Other laws and other provisions are not tested. isHealthService: the service is a health service; the Sign does not define that term. givenUnderHealthInsuranceLaw: this service, as given to the recipient in question, is given under that law. This is an external judgment on a law that is not in the source; how supplementary or commercial insurance plans, or services funded partly under that law, are classified is left to it. currentWordingInForce: this wording was in force at the relevant time; the section is tagged 5765 (תשס\"ה), and that amendment's commencement is not in the source. The other definitions in the section (the Health Insurance Law, service providers, health fund) only point to other legislation and are not tested. A true result classifies the service and does not by itself create or remove any accessibility duty or exemption.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "readForProvisionUsingThisDefinition": "Bool",
+    "isHealthService": "Bool",
+    "givenUnderHealthInsuranceLaw": "Bool"
+  },
+  "when": "currentWordingInForce and readForProvisionUsingThisDefinition and isHealthService and givenUnderHealthInsuranceLaw",
+  "requires": "isHealthService and givenUnderHealthInsuranceLaw",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "readForProvisionUsingThisDefinition": true,
+        "isHealthService": true,
+        "givenUnderHealthInsuranceLaw": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "readForProvisionUsingThisDefinition": true,
+        "isHealthService": true,
+        "givenUnderHealthInsuranceLaw": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "readForProvisionUsingThisDefinition": true,
+        "isHealthService": false,
+        "givenUnderHealthInsuranceLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "readForProvisionUsingThisDefinition": false,
+        "isHealthService": true,
+        "givenUnderHealthInsuranceLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "readForProvisionUsingThisDefinition": true,
+        "isHealthService": true,
+        "givenUnderHealthInsuranceLaw": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "readForProvisionUsingThisDefinition": true,
+        "isHealthService": false,
+        "givenUnderHealthInsuranceLaw": false
+      },
+      "supports": false
+    }
+  ]
+}
