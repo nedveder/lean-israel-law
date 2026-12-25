@@ -1,0 +1,189 @@
+{
+  "source": "R3084941L496:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "מערכת עזר ניידת לשמיעה מסוג Infra Red, לבקשת אדם עם מוגבלות שהוגשה לפי [[תקנה 47]], אך באולם שיש בו יותר מ-40 מושבים או שתפוסתו עולה על 40 איש, תסופק מערכת קבועה לשמיעה, מסוג Infra Red;",
+  "effect": "Tests whether the liable party is short of reg 44(1)(א) for a courtroom with more than 40 seats or a capacity of more than 40 people: after the last day for this adjustment, no permanent Infra Red hearing aid system is supplied in it.",
+  "limits": "All facts concern one instance and one hall. reg42a1Instance: the instance is one listed in reg 42(a)(1) (court, labour court, religious court or military court as listed there). dedicatedHearingHall: the instance holds proceedings in this hall and the hall is set aside for its hearings. seats counts the seats in the hall; capacity is the number of people its occupancy allows, judged outside the rule. permanentInfraRedSupplied describes the hall on observationDay. exempt covers any exemption for this adjustment under the Law or these regulations; alternative accessibility under reg 86 is not tested. dueDay and observationDay are days counted from 1 January 2010 (day 0). dueDay is the effective last day for this system in this hall under regs 98 and 97, or the opening day of a new service (reg 105); it is never taken as earlier than 1 July 2014 (day 1642) and may be much later. Up to that day the rule claims nothing, including about the interim mobile system of reg 44(3). Halls with 40 seats or fewer and capacity of 40 or fewer (mobile system on request), receivers, coverage area, operation and signs are not tested. A false result is not a finding of compliance.",
+  "facts": {
+    "reg42a1Instance": "Bool",
+    "dedicatedHearingHall": "Bool",
+    "seats": "Nat",
+    "capacity": "Nat",
+    "exempt": "Bool",
+    "dueDay": "Nat",
+    "observationDay": "Nat",
+    "permanentInfraRedSupplied": "Bool"
+  },
+  "when": "reg42a1Instance and dedicatedHearingHall and (seats > 40 or capacity > 40) and not exempt and dueDay >= 1642 and observationDay > dueDay and not permanentInfraRedSupplied",
+  "requires": "seats > 40 or capacity > 40",
+  "examples": [
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 40,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 30,
+        "capacity": 41,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 100,
+        "capacity": 120,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 100,
+        "capacity": 120,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": false,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": false,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": true,
+        "dueDay": 1642,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 1642,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 1642,
+        "observationDay": 1643,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 1641,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 3000,
+        "observationDay": 2500,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reg42a1Instance": true,
+        "dedicatedHearingHall": true,
+        "seats": 41,
+        "capacity": 40,
+        "exempt": false,
+        "dueDay": 3000,
+        "observationDay": 3001,
+        "permanentInfraRedSupplied": false
+      },
+      "supports": true
+    }
+  ]
+}
