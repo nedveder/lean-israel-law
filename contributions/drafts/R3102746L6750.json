@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L6750:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "סימן D.G.M.‎ - ניתן על ידי משרד התחבורה של איטליה ומעיד על התאמת המוצר למפורט בתעודת D.G.M.‎ [---] הסימון: '''D.G.M.‎'''",
+  "effect": "Tests whether the D.G.M. sign on a product, given by the Italian Ministry of Transport, indicates under item 9 that the product conforms to what is specified in the D.G.M. certificate.",
+  "limits": "Both facts are about one product and the sign on it; whether the Italian Ministry of Transport gave the sign is an external finding. The result is only what the sign indicates. It does not establish that the product in fact conforms, that a D.G.M. certificate for it exists or is still in force, or that the product meets any requirement elsewhere in these regulations. The content of the certificate is not examined. A false result is not a finding of non-conformity.",
+  "facts": {
+    "dgmSignOnProduct": "Bool",
+    "signGivenByItalianTransportMinistry": "Bool"
+  },
+  "when": "dgmSignOnProduct and signGivenByItalianTransportMinistry",
+  "requires": "signGivenByItalianTransportMinistry",
+  "examples": [
+    {
+      "input": {
+        "dgmSignOnProduct": true,
+        "signGivenByItalianTransportMinistry": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "dgmSignOnProduct": true,
+        "signGivenByItalianTransportMinistry": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dgmSignOnProduct": false,
+        "signGivenByItalianTransportMinistry": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "dgmSignOnProduct": false,
+        "signGivenByItalianTransportMinistry": false
+      },
+      "supports": false
+    }
+  ]
+}
