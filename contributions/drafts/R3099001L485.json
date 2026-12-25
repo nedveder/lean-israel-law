@@ -1,0 +1,151 @@
+{
+ "source": "R3099001L485:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+ "quote": "חובת תשלום היטל מימון המטרו לפי [[סעיף 38]], לא תחול על נכסים אלה:\n:: (1) נכס שמשולמת בעדו ארנונה לפי תעריף של דירת מגורים;\n:: (2) נכס הפטור, באופן מלא או חלקי, מתשלום ארנונה לפי [[פקודת מסי העירייה ומסי הממשלה (פיטורין), 1938]], כפי שמופיע במרשמי הרשות המקומית;\n:: (3) נכס בבעלות של רשות מקומית, חברה עירונית או תאגיד עירוני כמשמעותו [[בסעיף 249א לפקודת העיריות]].\n: (ב) על אף האמור בסעיף קטן (א), שר האוצר, באישור ועדת הפנים והגנת הסביבה של הכנסת, רשאי לקבוע, בצו, סוגי נכסים שהפטור מחובת תשלום היטל מימון המטרו לא יחול לגביהם, ובלבד שאותם נכסים משמשים להפקת הכנסה מעסק כמשמעותו [[#2.1|בסעיף 2(1) לפקודת מס הכנסה]].",
+ "effect": "Tests whether §39 takes a particular asset out of the duty to pay the metro financing levy under §38. The asset must be in one of the three listed classes and must not be a business-income asset of a type that a §39(b) order removes from the exemption.",
+ "limits": "All facts concern one asset during one period in which they do not change; a change of designation or use during a tax year is split under §38(g)-(h) and is not tested. wholeAssetArnonaPaidAtResidentialRate: arnona for the whole asset is paid at the rate for a residential apartment. recordsShowFullArnonaExemption1938 and recordsShowPartialArnonaExemption1938: the local authority's records show the asset as fully or partly exempt from arnona under the Municipal Taxes and Government Taxes (Exemption) Ordinance, 1938; an exemption on another legal basis, or one the records do not show, is not counted. assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation: the whole asset is owned by a local authority, municipal company or municipal corporation in the sense of §249A of the Municipalities Ordinance, which is not in the source. Mixed residential and other arnona rates, and part ownership by such a body, are left open: the rule claims nothing for them unless another listed class fits. section39bOrderCoversAssetType: an order made by the Finance Minister with the approval of the Knesset Interior and Environmental Protection Committee, in force for the period, covers this asset's type; the source shows no such order. assetUsedToProduceBusinessIncome: this asset is used to produce income from a business under §2(1) of the Income Tax Ordinance; without that the order cannot remove its exemption. currentWordingInForce: the wording of §39 marked as amended in 5784 was in force for the period; its commencement day is not in the staged source. A false result does not show that a levy is owed: the area threshold (§38) and the levy period (§40) are separate.",
+ "facts": {
+  "currentWordingInForce": "Bool",
+  "wholeAssetArnonaPaidAtResidentialRate": "Bool",
+  "recordsShowFullArnonaExemption1938": "Bool",
+  "recordsShowPartialArnonaExemption1938": "Bool",
+  "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": "Bool",
+  "section39bOrderCoversAssetType": "Bool",
+  "assetUsedToProduceBusinessIncome": "Bool"
+ },
+ "when": "currentWordingInForce and (wholeAssetArnonaPaidAtResidentialRate or recordsShowFullArnonaExemption1938 or recordsShowPartialArnonaExemption1938 or assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation) and not (section39bOrderCoversAssetType and assetUsedToProduceBusinessIncome)",
+ "requires": "not (section39bOrderCoversAssetType and assetUsedToProduceBusinessIncome)",
+ "examples": [
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": true,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": false,
+    "assetUsedToProduceBusinessIncome": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": false,
+    "recordsShowFullArnonaExemption1938": true,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": false,
+    "assetUsedToProduceBusinessIncome": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": false,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": true,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": false,
+    "assetUsedToProduceBusinessIncome": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": false,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": true,
+    "section39bOrderCoversAssetType": false,
+    "assetUsedToProduceBusinessIncome": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": false,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": false,
+    "assetUsedToProduceBusinessIncome": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": true,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": true,
+    "assetUsedToProduceBusinessIncome": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": false,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": true,
+    "section39bOrderCoversAssetType": true,
+    "assetUsedToProduceBusinessIncome": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": true,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": true,
+    "assetUsedToProduceBusinessIncome": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": false,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": true,
+    "section39bOrderCoversAssetType": false,
+    "assetUsedToProduceBusinessIncome": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "currentWordingInForce": false,
+    "wholeAssetArnonaPaidAtResidentialRate": true,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": false,
+    "assetUsedToProduceBusinessIncome": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "currentWordingInForce": true,
+    "wholeAssetArnonaPaidAtResidentialRate": false,
+    "recordsShowFullArnonaExemption1938": false,
+    "recordsShowPartialArnonaExemption1938": false,
+    "assetWhollyOwnedByLocalAuthorityMunicipalCompanyOrCorporation": false,
+    "section39bOrderCoversAssetType": true,
+    "assetUsedToProduceBusinessIncome": true
+   },
+   "supports": false
+  }
+ ]
+}
