@@ -1,0 +1,139 @@
+{
+  "source": "R3098664L157:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא יגלה אדם מידע שהגיע אליו עקב ביצוע פעולות בהתאם להוראות [[סעיף 9ד]] ולא יעשה אדם כל שימוש במידע כאמור, אלא לשם ביצוע הוראות [[אותו סעיף]].",
+  "effect": "Tests whether section 9ז forbids a person's disclosure or use of information that reached that person through actions under section 9ד. The act is covered when it is not done to carry out section 9ד.",
+  "limits": "All facts concern one person, one piece of information and one act of that person with it. infoReachedActorThroughSection9dActions: the information reached this person because actions were performed under section 9ד; the same information obtained another way is outside this rule. actDisclosesInfo and actUsesInfo: the act discloses that information, or makes any use of it. actIsToCarryOutSection9d: the disclosure or use is made to carry out section 9ד, such as the transfers and notices it requires; the closing exception is read to cover both disclosure and use. The text states no consent exception, so consent of the person concerned is not an input. infoIsAlreadyPublishedComplianceLevel: the information is an employer's level of compliance that the Commission has already published under section 9ד(ה). The text states no exception for it, but the rule claims nothing about repeating it. otherLawRequiresOrEntitlesThisAct: another law imposes a duty, or gives a specific right, to make this very disclosure or use. Section 26א says this law adds to rights and duties under other law and does not take from them; whether that overrides section 9ז is open, so the rule claims nothing. currentWordingInForceOnActDay: this wording was in force on the day of the act; commencement of the amendment is not in the source. Not tested: the regulations under section 9ד(ז), which are not in the source, and any penalty or remedy. A false result only means this rule does not establish a breach; other secrecy duties may apply.",
+  "facts": {
+    "currentWordingInForceOnActDay": "Bool",
+    "infoReachedActorThroughSection9dActions": "Bool",
+    "actDisclosesInfo": "Bool",
+    "actUsesInfo": "Bool",
+    "actIsToCarryOutSection9d": "Bool",
+    "infoIsAlreadyPublishedComplianceLevel": "Bool",
+    "otherLawRequiresOrEntitlesThisAct": "Bool"
+  },
+  "when": "currentWordingInForceOnActDay and infoReachedActorThroughSection9dActions and (actDisclosesInfo or actUsesInfo) and not actIsToCarryOutSection9d and not infoIsAlreadyPublishedComplianceLevel and not otherLawRequiresOrEntitlesThisAct",
+  "requires": "infoReachedActorThroughSection9dActions and not actIsToCarryOutSection9d",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": true,
+        "actUsesInfo": false,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": false,
+        "actUsesInfo": true,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": true,
+        "actUsesInfo": true,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": false,
+        "actUsesInfo": false,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": true,
+        "actUsesInfo": false,
+        "actIsToCarryOutSection9d": true,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": false,
+        "actUsesInfo": true,
+        "actIsToCarryOutSection9d": true,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": false,
+        "actDisclosesInfo": true,
+        "actUsesInfo": false,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": true,
+        "actUsesInfo": false,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": true,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": true,
+        "actUsesInfo": false,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": false,
+        "infoReachedActorThroughSection9dActions": true,
+        "actDisclosesInfo": true,
+        "actUsesInfo": false,
+        "actIsToCarryOutSection9d": false,
+        "infoIsAlreadyPublishedComplianceLevel": false,
+        "otherLawRequiresOrEntitlesThisAct": false
+      },
+      "supports": false
+    }
+  ]
+}
