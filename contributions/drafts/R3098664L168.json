@@ -1,0 +1,296 @@
+{
+  "source": "R3098664L168:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "תובענות בשל הפרת הוראות [[פרק זה]], יכול שיוגשו בידי -\n: (1) עובד;\n: (2) ארגון העובדים היציג באותו מקום עבודה, ובאין ארגון עובדים כאמור, ארגון העובדים שהעובד חבר בו;\n: (3) ארגון העוסק בקידום זכויותיהם של אנשים עם מוגבלות, ובלבד שהעובד הסכים לכך;\n: (4) הנציבות, בין בשמה ובין בשם אדם מסוים, ובלבד שאם עילת התביעה היא הפליה או פגיעה בזכות של אדם מסוים - אותו אדם הסכים לכך.",
+  "effect": "Tests whether section 12 lets this particular claimant file a claim for breach of Chapter D. It covers the employee, the two kinds of employees' organisation, a disability rights organisation and the Commission, with the consents the section requires.",
+  "limits": "All facts concern one claim, one claimant, and the employee, workplace and employer it is about, as things stand at filing. wordingInForce: this wording was in force when the claim was filed; the section is tagged as amended in 5776 and that amendment's commencement and transition are not in the source. employeeCount: the number of persons the employer concerned employs, counting manpower contractor workers, assumed counted on the day of the alleged breach; section 13(a) imports section 21(c) of the Equal Employment Opportunities Law, which excludes an employer of fewer than six. forEmployersBusiness: the employment, or the job sought, is for the employer's business or occupation (imported section 21(b)). claimUnderChapterD: the claim is for breach of a provision of Chapter D; whether the breach is proved is not tested. claimantIsEmployee: the claimant is the employee whom the alleged breach concerns. Whether a job seeker counts as an employee under paragraph (1) is left open. workplaceHasRepOrg: that workplace has a representative employees' organisation. claimantIsRepOrg: the claimant is that organisation; claiming this without workplaceHasRepOrg is inconsistent and does not open this route. claimantIsOwnUnion: the claimant is an employees' organisation the employee is a member of; this route is open only where the workplace has no representative organisation. No consent is written for either organisation route, so none is required. claimantIsRightsOrg: an organisation that works to advance the rights of persons with disabilities. requiredPersonConsented: the person whose consent the claimant's own paragraph requires has consented; for that organisation this is the employee (paragraph (3)), and for the Commission it is the certain person (paragraph (4)). claimantIsCommission: the Commission, suing in its own name or in a certain person's name. causeConcernsCertainPerson: the cause of action is discrimination against, or harm to a right of, a certain person. Not tested: the five-year and three-year limitation periods imported from section 14 of that law, jurisdiction, merits, and any right to be heard without filing. A false result only means this rule does not give the claimant a route under section 12.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "claimUnderChapterD": "Bool",
+    "employeeCount": "Nat",
+    "forEmployersBusiness": "Bool",
+    "claimantIsEmployee": "Bool",
+    "workplaceHasRepOrg": "Bool",
+    "claimantIsRepOrg": "Bool",
+    "claimantIsOwnUnion": "Bool",
+    "claimantIsRightsOrg": "Bool",
+    "claimantIsCommission": "Bool",
+    "causeConcernsCertainPerson": "Bool",
+    "requiredPersonConsented": "Bool"
+  },
+  "when": "wordingInForce and claimUnderChapterD and employeeCount >= 6 and forEmployersBusiness and (claimantIsEmployee or (workplaceHasRepOrg and claimantIsRepOrg) or (not workplaceHasRepOrg and claimantIsOwnUnion) or (claimantIsRightsOrg and requiredPersonConsented) or (claimantIsCommission and (not causeConcernsCertainPerson or requiredPersonConsented)))",
+  "requires": "claimUnderChapterD and (claimantIsEmployee or claimantIsRepOrg or claimantIsOwnUnion or claimantIsRightsOrg or claimantIsCommission)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": true,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": true,
+        "claimantIsRepOrg": true,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": true,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": true,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": true,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": true,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": true,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": true,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": true,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": true,
+        "causeConcernsCertainPerson": true,
+        "requiredPersonConsented": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": false,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": true,
+        "causeConcernsCertainPerson": true,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 5,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": true,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": false,
+        "claimantIsEmployee": true,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "claimUnderChapterD": true,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": true,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "claimUnderChapterD": false,
+        "employeeCount": 6,
+        "forEmployersBusiness": true,
+        "claimantIsEmployee": true,
+        "workplaceHasRepOrg": false,
+        "claimantIsRepOrg": false,
+        "claimantIsOwnUnion": false,
+        "claimantIsRightsOrg": false,
+        "claimantIsCommission": false,
+        "causeConcernsCertainPerson": false,
+        "requiredPersonConsented": false
+      },
+      "supports": false
+    }
+  ]
+}
