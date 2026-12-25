@@ -1,0 +1,163 @@
+{
+  "source": "R3099039L281:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "רישיון קו שירות ורישיון לנסיעת שירות אינם ניתנים להעברה, לשעבוד או לעיקול, אלא לפי היתר מאת המפקח על התעבורה ובהתאם לתנאיו",
+  "effect": "Tests whether section 14יב(א) bars a transfer, charge or attachment of a line service licence or a service ride licence, because it is not done under a permit of the Supervisor of Traffic and according to the permit conditions.",
+  "limits": "All facts concern one licence and one act on it. Subsection (א) names the line service licence and the service ride licence. It does not name the demand-adapted line service licence, so the rule claims nothing for that licence, nor for a taxi operating licence. The permit fact means a permit of the Supervisor that covers this act and is in force when it is done; what its conditions require is judged outside the rule. Subsection (ב), on transfer of control in a licensed corporation, and the competition consideration in subsection (ג) are not modelled. Whether a barred act is void, and what follows from it, is not decided. The section 16M or 78A fact covers an exemption or adaptation of this provision set for this holder or vehicle by regulations or by the National Supervisor of Traffic for autonomous vehicles or for trials of partly automated vehicles; whether it was lawfully set is not tested. Current wording only: the pinned text states no commencement or transition provision for this section.",
+  "facts": {
+    "licenceIsALineServiceLicence": "Bool",
+    "licenceIsAServiceRideLicence": "Bool",
+    "actTransfersTheLicence": "Bool",
+    "actChargesTheLicence": "Bool",
+    "actAttachesTheLicence": "Bool",
+    "supervisorPermitForThatActOnThatLicence": "Bool",
+    "actAccordsWithThePermitConditions": "Bool",
+    "provisionExemptedOrAdaptedUnderSection16MOr78A": "Bool"
+  },
+  "when": "(licenceIsALineServiceLicence or licenceIsAServiceRideLicence) and (actTransfersTheLicence or actChargesTheLicence or actAttachesTheLicence) and not (supervisorPermitForThatActOnThatLicence and actAccordsWithThePermitConditions) and not provisionExemptedOrAdaptedUnderSection16MOr78A",
+  "requires": "(actTransfersTheLicence or actChargesTheLicence or actAttachesTheLicence) and not (supervisorPermitForThatActOnThatLicence and actAccordsWithThePermitConditions)",
+  "examples": [
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": false,
+        "licenceIsAServiceRideLicence": true,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": false,
+        "actChargesTheLicence": true,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": false,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": true,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": true,
+        "actAccordsWithThePermitConditions": true,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": false,
+        "licenceIsAServiceRideLicence": true,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": true,
+        "actAccordsWithThePermitConditions": true,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": true,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": true,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": false,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": false,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsALineServiceLicence": true,
+        "licenceIsAServiceRideLicence": false,
+        "actTransfersTheLicence": true,
+        "actChargesTheLicence": false,
+        "actAttachesTheLicence": false,
+        "supervisorPermitForThatActOnThatLicence": false,
+        "actAccordsWithThePermitConditions": false,
+        "provisionExemptedOrAdaptedUnderSection16MOr78A": true
+      },
+      "supports": false
+    }
+  ]
+}
