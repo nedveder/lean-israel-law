@@ -1,0 +1,202 @@
+{
+  "source": "R3102746L7398:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": מערכת התרעה על סטייה מנתיב תעמוד בתאימות אלקטרו-מגנטית; יצרן המערכת יתאים את המערכת לדגם הרכב; המערכת תעמוד בדרישות סעיפים 5.1 עד 5.4 (כולל) וסעיפים 6.2 עד 6.7 (כולל) לתקנת ECE 130 או בדרישות סעיפים 1.1 עד 1.4 (כולל) וסעיפים 2.2 עד 2.7 (כולל) לנספח 2 לתקנת נציבות האיחוד האירופי ‎(EU) No. 351/2012;\n: סימוני הנתיבים המשמשים לבדיקת התרעת המערכת על סטייה מנתיב לפי התקן האמור יהיו אלה שנקבעו במדינת ישראל;\n: הוכחת עמידת המערכת בדרישות המפורטות, תהיה באמצעות קבלת אישור מאחד מאלה:\n: (1) מעבדה מוסמכת;\n: (2) מעבדה לבדיקת רכב או חלקיו שהוסמכה ואושרה לפי דירקטיבה ‎2007/46/EC, על עדכוניה;\n: (3) יצרן הרכב, כי הוא מתקין את המערכת ברכבים שהוא מייצר בקו הייצור.",
+  "effect": "Tests whether a lane departure warning system, for the vehicle model concerned, meets the requirements listed in item 30 and has an approval from one of the three listed sources as proof.",
+  "limits": "Every fact is about the same system and the same vehicle model, and each technical finding is an external judgment. Item 30 names no electromagnetic compatibility standard. The ECE 130 route and the EU 351/2012 route are alternatives; both section groups of one route are needed and groups from different routes do not combine. The lane marking sentence refers to testing under 'the said standard' in the singular; it is applied here to either route, which is an open reading. The rule asks for both the listed requirements and an approval, and does not decide whether an approval alone settles them. The third source is the maker of the vehicle, approving that it installs the system on the production line in vehicles it makes. Which vehicles must have the system, the exclusions and proof of installation under regulation 364ו, and fee reductions that refer to item 30 are not tested. A false result does not show that the system is unlawful for another purpose.",
+  "facts": {
+    "emcCompatible": "Bool",
+    "systemMakerAdaptedToVehicleModel": "Bool",
+    "meetsEce130Sec5_1to5_4": "Bool",
+    "meetsEce130Sec6_2to6_7": "Bool",
+    "meetsEu351Annex2Sec1_1to1_4": "Bool",
+    "meetsEu351Annex2Sec2_2to2_7": "Bool",
+    "testedWithIsraeliLaneMarkings": "Bool",
+    "approvalFromAccreditedLab": "Bool",
+    "approvalFromLabUnderDirective2007_46": "Bool",
+    "approvalFromVehicleMakerOfLineInstallation": "Bool"
+  },
+  "when": "emcCompatible and systemMakerAdaptedToVehicleModel and testedWithIsraeliLaneMarkings and ((meetsEce130Sec5_1to5_4 and meetsEce130Sec6_2to6_7) or (meetsEu351Annex2Sec1_1to1_4 and meetsEu351Annex2Sec2_2to2_7)) and (approvalFromAccreditedLab or approvalFromLabUnderDirective2007_46 or approvalFromVehicleMakerOfLineInstallation)",
+  "requires": "approvalFromAccreditedLab or approvalFromLabUnderDirective2007_46 or approvalFromVehicleMakerOfLineInstallation",
+  "examples": [
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": true,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": false,
+        "meetsEce130Sec6_2to6_7": false,
+        "meetsEu351Annex2Sec1_1to1_4": true,
+        "meetsEu351Annex2Sec2_2to2_7": true,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": false,
+        "approvalFromLabUnderDirective2007_46": true,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": true,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": false,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": true,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": false,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": false,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": true,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": false,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": true,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": true,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": false,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": false,
+        "meetsEce130Sec6_2to6_7": true,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": false,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": false,
+        "meetsEce130Sec6_2to6_7": false,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": true,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": false,
+        "meetsEce130Sec6_2to6_7": false,
+        "meetsEu351Annex2Sec1_1to1_4": true,
+        "meetsEu351Annex2Sec2_2to2_7": false,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "emcCompatible": true,
+        "systemMakerAdaptedToVehicleModel": true,
+        "meetsEce130Sec5_1to5_4": true,
+        "meetsEce130Sec6_2to6_7": false,
+        "meetsEu351Annex2Sec1_1to1_4": false,
+        "meetsEu351Annex2Sec2_2to2_7": true,
+        "testedWithIsraeliLaneMarkings": true,
+        "approvalFromAccreditedLab": true,
+        "approvalFromLabUnderDirective2007_46": false,
+        "approvalFromVehicleMakerOfLineInstallation": false
+      },
+      "supports": false
+    }
+  ]
+}
