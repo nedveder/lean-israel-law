@@ -1,0 +1,203 @@
+{
+  "source": "R3084941L481:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "ואולם לגבי –\n:: (1) בית משפט ובית דין לעבודה – החייב יהיה הנהלת בתי המשפט;\n:: (2) ועדת שחרורים – החייב יהיה שירות בתי הסוהר;\n:: (3) ועדה פסיכיאטרית מחוזית כהגדרתה [[בחוק טיפול בחולי נפש, התשנ\"א-1991]], ועדת שיקום אזורית כהגדרתה [[בחוק שיקום נכי נפש בקהילה, התש\"ס-2000]] – החייב יהיה ראש שירותי בריאות הנפש במשרד הבריאות.",
+  "effect": "Tests whether a given party is the one that reg 42(b)(1)-(3) makes responsible for an accessibility adjustment under siman 5 of chapter 5 at a court or labour court, a parole board, or a district psychiatric or regional rehabilitation committee.",
+  "limits": "All facts concern one body, one party and one adjustment under siman 5. courtOrLabourCourt: the body is a court or a labour court. judicialPowerUnderBasicLaw: that court was given judicial power under Basic Law: The Judiciary, the qualifier in reg 42(a)(1). paroleBoard: a parole board (ועדת שחרורים); the special parole board that the second schedule lists beside it is not claimed. psychiatricOrRehabCommittee: a district psychiatric committee or a regional rehabilitation committee as the two laws named in item (3) define them; those definitions are not in this source. The three party facts say whether the party being tested is the Courts Administration, the Prison Service, or the head of mental health services in the Health Ministry. anotherPersonNamed: some other provision names a different person for this adjustment, which reg 42(b) allows with 'unless stated otherwise'; for example reg 49(a) puts adapted written information for a represented person on that person's lawyer. The general rule for other bodies (whoever appointed the body, or a person it authorised), including who answers for religious and military courts, is not tested. proceedingDay is the day of the proceeding the adjustment is for, written YYYYMMDD. The commencement date is not stated; it is computed from publication on 18 February 2013 as about 18 August 2013, so nothing is claimed up to 19 August 2013. Whether the adjustment is owed, already due under chapter 8 or exempted is not tested.",
+  "facts": {
+    "courtOrLabourCourt": "Bool",
+    "judicialPowerUnderBasicLaw": "Bool",
+    "paroleBoard": "Bool",
+    "psychiatricOrRehabCommittee": "Bool",
+    "partyIsCourtsAdministration": "Bool",
+    "partyIsPrisonService": "Bool",
+    "partyIsHeadOfMentalHealthServices": "Bool",
+    "anotherPersonNamed": "Bool",
+    "proceedingDay": "Nat"
+  },
+  "when": "proceedingDay > 20130819 and not anotherPersonNamed and ((courtOrLabourCourt and judicialPowerUnderBasicLaw and partyIsCourtsAdministration) or (paroleBoard and partyIsPrisonService) or (psychiatricOrRehabCommittee and partyIsHeadOfMentalHealthServices))",
+  "requires": "partyIsCourtsAdministration or partyIsPrisonService or partyIsHeadOfMentalHealthServices",
+  "examples": [
+    {
+      "input": {
+        "courtOrLabourCourt": true,
+        "judicialPowerUnderBasicLaw": true,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": true,
+        "partyIsPrisonService": false,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": true,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": true,
+        "partyIsPrisonService": false,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": true,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": true,
+        "partyIsPrisonService": false,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": true,
+        "judicialPowerUnderBasicLaw": true,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": true,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": true,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": true,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": true,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": true,
+        "partyIsPrisonService": false,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": true,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": false,
+        "partyIsHeadOfMentalHealthServices": true,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": true,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": true,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": true,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": false,
+        "partyIsHeadOfMentalHealthServices": true,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": true,
+        "judicialPowerUnderBasicLaw": true,
+        "paroleBoard": false,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": true,
+        "partyIsPrisonService": false,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": true,
+        "proceedingDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": true,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": true,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20130819
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtOrLabourCourt": false,
+        "judicialPowerUnderBasicLaw": false,
+        "paroleBoard": true,
+        "psychiatricOrRehabCommittee": false,
+        "partyIsCourtsAdministration": false,
+        "partyIsPrisonService": true,
+        "partyIsHeadOfMentalHealthServices": false,
+        "anotherPersonNamed": false,
+        "proceedingDay": 20130820
+      },
+      "supports": true
+    }
+  ]
+}
