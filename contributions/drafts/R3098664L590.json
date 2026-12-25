@@ -1,0 +1,127 @@
+{
+  "source": "R3098664L590:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "תקנות לפי [[סעיף 19יז]] וצו לפי [[סעיף 19כ]] ייקבעו בהתייעצות עם ספקי שירותים גדולים, ארגונים שמייצגים בעלי מקצועות רפואה, עם הנציבות ועם ארגונים העוסקים בקידום זכויותיהם של אנשים עם מוגבלות",
+  "effect": "Tests whether regulations under section 19יז, or an order under section 19כ, were made without a consultation that section 19כא(א) requires. It tests only whether one of the four listed groups was left unconsulted.",
+  "limits": "All facts concern one set of regulations or one order. Each consulted fact means that group was consulted about this instrument before it was made: large service providers (section 19יט); organizations representing medical professions; the Commission (נציבות) for equal rights of people with disabilities; and organizations that promote the rights of people with disabilities. How many providers or organizations must be heard, and what counts as consultation, are left to the reader. The words לפי הענין are read here as qualifying the regard to the Israeli standard, not the list of those consulted. Not tested: that regard, conformity with the law's principles and purposes, the Committee approval and dates in subsection (ב), other preconditions such as the Finance Minister's consent under section 19סז, and whether a missed consultation affects the instrument's validity. A false result does not mean the instrument was validly made. currentWordingInForce: this wording of section 19כא(א) was in force when the instrument was made; the commencement of the 5765 (תשס\"ה) amendment is not in the source.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "instrumentIsRegulationsUnderSection19YodZayin": "Bool",
+    "instrumentIsOrderUnderSection19Kaf": "Bool",
+    "consultedLargeServiceProviders": "Bool",
+    "consultedMedicalProfessionOrganizations": "Bool",
+    "consultedCommission": "Bool",
+    "consultedDisabilityRightsOrganizations": "Bool"
+  },
+  "when": "currentWordingInForce and (instrumentIsRegulationsUnderSection19YodZayin or instrumentIsOrderUnderSection19Kaf) and (not consultedLargeServiceProviders or not consultedMedicalProfessionOrganizations or not consultedCommission or not consultedDisabilityRightsOrganizations)",
+  "requires": "not consultedLargeServiceProviders or not consultedMedicalProfessionOrganizations or not consultedCommission or not consultedDisabilityRightsOrganizations",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": true,
+        "instrumentIsOrderUnderSection19Kaf": false,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": true,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": true,
+        "instrumentIsOrderUnderSection19Kaf": false,
+        "consultedLargeServiceProviders": false,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": true,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": true,
+        "instrumentIsOrderUnderSection19Kaf": false,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": false,
+        "consultedCommission": true,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": true,
+        "instrumentIsOrderUnderSection19Kaf": false,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": false,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": true,
+        "instrumentIsOrderUnderSection19Kaf": false,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": true,
+        "consultedDisabilityRightsOrganizations": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": false,
+        "instrumentIsOrderUnderSection19Kaf": true,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": false,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": false,
+        "instrumentIsOrderUnderSection19Kaf": true,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": true,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "instrumentIsRegulationsUnderSection19YodZayin": false,
+        "instrumentIsOrderUnderSection19Kaf": false,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": false,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "instrumentIsRegulationsUnderSection19YodZayin": true,
+        "instrumentIsOrderUnderSection19Kaf": false,
+        "consultedLargeServiceProviders": true,
+        "consultedMedicalProfessionOrganizations": true,
+        "consultedCommission": false,
+        "consultedDisabilityRightsOrganizations": true
+      },
+      "supports": false
+    }
+  ]
+}
