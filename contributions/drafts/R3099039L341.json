@@ -1,0 +1,245 @@
+{
+  "source": "R3099039L341:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "נהג מונית יסיע בנסיעה שיתופית רק נוסע שהזמין את נסיעתו מראש באמצעות שירות מקוון או טלפוני, ובלבד שבעת ההזמנה מתקיימים כל אלה:\n: (1) נמסרו למזמין הנסיעה פרטים אלה:\n:: (א) מחיר הנסיעה השיתופית בהתאם להוראות [[סעיף 14כב]];\n:: (ב) המחיר המשוער לנסיעה מיוחדת;\n:: (ג) הערכת זמן משוערת לנסיעה עד ליעד המבוקש;\n:: (ד) מספר העצירות המרבי לשם איסוף הנוסעים והורדתם עד להורדתם ביעד המבוקש;\n: (2) מזמין הנסיעה הסכים לכל אלה:\n:: (א) מחיר הנסיעה השיתופית, בהתאם להוראות [[סעיף 14כב]];\n:: (ב) מקום האיסוף וההורדה שלו;\n:: (ג) מועד האיסוף המשוער שלו.",
+  "effect": "Tests whether section 14כא's conditions are met for a taxi driver to carry a passenger in a shared ride. The passenger booked in advance by an online or telephone service, and at booking was given all four listed details and agreed to all three listed terms.",
+  "limits": "All facts concern one taxi driver, one passenger, one booking and one ride. The section forbids carrying anyone else in a shared ride; a true result does not by itself make the ride lawful (see section 14כ on the taxi's licence, the price and meter rules in 14כב and any regulations under 14כג). The passenger is read to be the person ordering the ride (מזמין הנסיעה); a booking made by one person for another is open, and the rule claims nothing there. The two price inputs mean a price that meets section 14כב, which is not computed here. The 'Told' inputs are what that passenger was given when booking: the shared-ride price, the estimated special-ride price, an estimate of the travel time to the requested destination, and the maximum number of pick-up and drop-off stops until he is dropped there. The 'Agreed' inputs are his consent at that time to the price, to his own pick-up and drop-off places and to his estimated pick-up time. How details are given, how consent is expressed and how they are proved are not modelled. A false result means the conditions are not shown for this passenger; it decides no offence, state of mind or penalty. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle, which leaves out a vehicle the Minister exempted by order from all or part of the Ordinance. The second exclusion input is true if, for this vehicle, regulations or the national supervisor under section 16M (autonomous vehicle) or section 78A (trial of a partly automated vehicle) disapplied or adapted a provision of this sign that bears on this test; the rule then claims nothing. Whether such relief was validly given, including the limit in section 16M(e) for autonomous taxis, is not tested. The source gives no commencement or transition date for this sign; current wording only.",
+  "facts": {
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "signC2ReliefForVehicleUnderSection16MOr78A": "Bool",
+    "taxiDriverCarriesPassengerShared": "Bool",
+    "passengerBookedOwnRideInAdvance": "Bool",
+    "bookedByOnlineOrPhoneService": "Bool",
+    "atBookingToldPriceUnder14KafBet": "Bool",
+    "atBookingToldSpecialRideEstimate": "Bool",
+    "atBookingToldTravelTimeEstimate": "Bool",
+    "atBookingToldMaximumStops": "Bool",
+    "atBookingAgreedPriceUnder14KafBet": "Bool",
+    "atBookingAgreedPickupAndDropOff": "Bool",
+    "atBookingAgreedPickupTime": "Bool"
+  },
+  "when": "not vehicleExemptedByMinisterOrder and not signC2ReliefForVehicleUnderSection16MOr78A and taxiDriverCarriesPassengerShared and passengerBookedOwnRideInAdvance and bookedByOnlineOrPhoneService and atBookingToldPriceUnder14KafBet and atBookingToldSpecialRideEstimate and atBookingToldTravelTimeEstimate and atBookingToldMaximumStops and atBookingAgreedPriceUnder14KafBet and atBookingAgreedPickupAndDropOff and atBookingAgreedPickupTime",
+  "requires": "passengerBookedOwnRideInAdvance and atBookingAgreedPriceUnder14KafBet and atBookingAgreedPickupAndDropOff and atBookingAgreedPickupTime",
+  "examples": [
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": false,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": false,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": false,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": false,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": false,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": false,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": false,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": false,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": false,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": true,
+        "signC2ReliefForVehicleUnderSection16MOr78A": false,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "signC2ReliefForVehicleUnderSection16MOr78A": true,
+        "taxiDriverCarriesPassengerShared": true,
+        "passengerBookedOwnRideInAdvance": true,
+        "bookedByOnlineOrPhoneService": true,
+        "atBookingToldPriceUnder14KafBet": true,
+        "atBookingToldSpecialRideEstimate": true,
+        "atBookingToldTravelTimeEstimate": true,
+        "atBookingToldMaximumStops": true,
+        "atBookingAgreedPriceUnder14KafBet": true,
+        "atBookingAgreedPickupAndDropOff": true,
+        "atBookingAgreedPickupTime": true
+      },
+      "supports": false
+    }
+  ]
+}
