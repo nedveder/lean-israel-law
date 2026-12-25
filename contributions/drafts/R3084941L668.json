@@ -1,0 +1,277 @@
+{
+  "source": "R3084941L668:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "סרט הדובר עברית או ערבית שמוקרן בהקרנה שאינה מסחרית, כגון בסינמטק או בפסטיבל קולנוע, חמש פעמים או יותר באותו מקום במהלך 6 חודשים, יוקרן פעם אחת לפחות בעותק המלווה בכתוביות בשפת הסרט.",
+  "effect": "Tests whether a Hebrew or Arabic film screened non-commercially five or more times at one place within six months had still not been screened there even once with subtitles in its language on the assessment day, after those six months.",
+  "limits": "All facts concern one film at one place and one six-month period. filmSpeaksHebrewOrArabic: the film is spoken in Hebrew or Arabic. screeningsAreNonCommercial: the screenings counted are non-commercial, for example at a cinematheque or a film festival. publicScreeningService: the screenings are a public service given by a party liable for its accessibility (reg 2), not a private showing. screeningsInPeriod counts the non-commercial screenings of this film at this place in the six months. subtitledScreeningsToDate counts every screening of it there with a copy subtitled in its language, from its first screening there through observationDay; the text is read as asking for one within the six months, but whether an earlier or later one counts is left open, so any such screening stops the claim. Days are counted from 1 January 2010 (day 0). periodFirstDay and periodLastDay are the first and last day of the six months, 181 to 184 days counting both; other lengths get no conclusion. dueDay is the last day the liable party had for this adjustment under chapter ח', at least day 1642 (1 July 2014), later for example for a service opened later; only periods starting after it are covered. observationDay is the day of assessment, after the period ended. exemptFromThisScreening: any exemption from this subtitled screening under these regulations or the Law (the Law is not in this text); alternative accessibility under reg 86 is not tested. Reg 55 is read as reaching only reg 54 adjustments. Commercial screenings (reg 56(ב)(1)-(2)), reg 56(א), who among several parties is liable, and the quality of the subtitles are not tested. A false result is not a finding of compliance.",
+  "facts": {
+    "filmSpeaksHebrewOrArabic": "Bool",
+    "screeningsAreNonCommercial": "Bool",
+    "publicScreeningService": "Bool",
+    "exemptFromThisScreening": "Bool",
+    "dueDay": "Nat",
+    "periodFirstDay": "Nat",
+    "periodLastDay": "Nat",
+    "observationDay": "Nat",
+    "screeningsInPeriod": "Nat",
+    "subtitledScreeningsToDate": "Nat"
+  },
+  "when": "filmSpeaksHebrewOrArabic and screeningsAreNonCommercial and publicScreeningService and not exemptFromThisScreening and dueDay >= 1642 and periodFirstDay > dueDay and periodFirstDay + 180 <= periodLastDay and periodLastDay <= periodFirstDay + 183 and observationDay > periodLastDay and screeningsInPeriod >= 5 and subtitledScreeningsToDate == 0",
+  "requires": "screeningsInPeriod >= 5 and observationDay > 1642",
+  "examples": [
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 4,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 12,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 12,
+        "subtitledScreeningsToDate": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": false,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": false,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": false,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": true,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2181,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2182,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 1642,
+        "periodLastDay": 1823,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 1643,
+        "periodLastDay": 1824,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1641,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2181,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2179,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2180,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2183,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "filmSpeaksHebrewOrArabic": true,
+        "screeningsAreNonCommercial": true,
+        "publicScreeningService": true,
+        "exemptFromThisScreening": false,
+        "dueDay": 1642,
+        "periodFirstDay": 2000,
+        "periodLastDay": 2184,
+        "observationDay": 2300,
+        "screeningsInPeriod": 5,
+        "subtitledScreeningsToDate": 0
+      },
+      "supports": false
+    }
+  ]
+}
