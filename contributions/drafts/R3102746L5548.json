@@ -1,0 +1,161 @@
+{
+  "source": "R3102746L5548:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יתקין אדם מונה, ולא יפעיל אדם מונית או יסיע בה נוסע, אלא אם כן המונה הותקן במרכז לוח השעונים של הרכב, באופן שלא יסתיר לנהג את שדה הראייה, וצג המונה יהיה גלוי לעיני הנוסעים במונית מכל מושביה במהלך כל הנסיעה.",
+  "effect": "Tests whether regulation 509(ב) forbids a person to operate a taxi, or to carry a passenger in it, because of where its meter is installed, what it hides from the driver, or whether passengers can see its display.",
+  "limits": "All facts concern one person, one taxi, its meter and one occasion. The meter is a מונה as regulation 485 defines it. operatesTaxi: the person operates the taxi. carriesPassengerInIt: the person carries a passenger (נוסע) in it. meterAtCentreOfInstrumentPanel: the meter is installed at the centre of the vehicle's instrument panel (לוח השעונים); answer false if no meter is installed. meterHidesDriversView: the way it is installed hides the driver's field of view. displayVisibleFromEverySeatWholeTrip: the passengers can see the meter's display from every seat of the taxi for the whole of the trip. The display condition is applied only when a passenger is carried, because it speaks of passengers during the trip; nothing is claimed from it for operating an empty taxi. Paragraph (ב) states no exception for a kind of trip, so none is modelled, including service trips, where regulation 510(ג) keeps the meter off. startNotDeferred: regulation 589(1) does not hold this regulation back in the case at hand. That clause of the original enactment makes regulations 504 to 514, and Part ו for inter-area travel or a service line, start on a day set by notice; the staged text shows no such notice and does not say how those numbers apply since Part ו was replaced. Answer false while this is in doubt. Not tested: the ban on installing a meter in another way, regulation 509(א) (a meter installed and operated under these regulations) and regulation 515(ב). A false result therefore does not mean the carriage is allowed.",
+  "facts": {
+    "startNotDeferred": "Bool",
+    "operatesTaxi": "Bool",
+    "carriesPassengerInIt": "Bool",
+    "meterAtCentreOfInstrumentPanel": "Bool",
+    "meterHidesDriversView": "Bool",
+    "displayVisibleFromEverySeatWholeTrip": "Bool"
+  },
+  "when": "startNotDeferred and (((operatesTaxi or carriesPassengerInIt) and (not meterAtCentreOfInstrumentPanel or meterHidesDriversView)) or (carriesPassengerInIt and not displayVisibleFromEverySeatWholeTrip))",
+  "requires": "carriesPassengerInIt or (operatesTaxi and (not meterAtCentreOfInstrumentPanel or meterHidesDriversView))",
+  "examples": [
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": false,
+        "carriesPassengerInIt": true,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": false,
+        "carriesPassengerInIt": true,
+        "meterAtCentreOfInstrumentPanel": false,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": false,
+        "carriesPassengerInIt": true,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": true,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": false,
+        "carriesPassengerInIt": true,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": true,
+        "carriesPassengerInIt": false,
+        "meterAtCentreOfInstrumentPanel": false,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": true,
+        "carriesPassengerInIt": false,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": true,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": true,
+        "carriesPassengerInIt": false,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": true,
+        "carriesPassengerInIt": false,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": true,
+        "carriesPassengerInIt": true,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": true,
+        "carriesPassengerInIt": true,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": true,
+        "operatesTaxi": false,
+        "carriesPassengerInIt": false,
+        "meterAtCentreOfInstrumentPanel": false,
+        "meterHidesDriversView": true,
+        "displayVisibleFromEverySeatWholeTrip": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": false,
+        "operatesTaxi": false,
+        "carriesPassengerInIt": true,
+        "meterAtCentreOfInstrumentPanel": false,
+        "meterHidesDriversView": false,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "startNotDeferred": false,
+        "operatesTaxi": true,
+        "carriesPassengerInIt": false,
+        "meterAtCentreOfInstrumentPanel": true,
+        "meterHidesDriversView": true,
+        "displayVisibleFromEverySeatWholeTrip": true
+      },
+      "supports": false
+    }
+  ]
+}
