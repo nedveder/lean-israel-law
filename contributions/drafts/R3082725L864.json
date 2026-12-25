@@ -1,0 +1,364 @@
+{
+  "source": "R3082725L864:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "רשאי השר וכן המבקש או מי מטעמו להיכנס למקרקעין ולתפוס בהם חזקה, במועד הקבוע בהחלטת השר או לאחריו, ובלבד שאם חלפו 60 ימים מהמועד שנקבע בהחלטת השר כאמור וטרם נתפסה החזקה, יודיע השר לרשות המקומית, בכתב, על המועד לתפיסת החזקה לפחות 30 ימים מראש",
+  "effect": "Tests whether §46טז4 lets the Minister, the applicant or a person acting for the applicant enter acquired local-authority railway land and take possession of it on a given day. Once the 60 days from the day set in the Minister's decision have run out, the test also requires the Minister's written notice to the local authority at least 30 days ahead.",
+  "limits": "All facts concern one §46טז3 decision, one parcel it covers and one entry to take possession. decisionAcquiresRightsInThisLand: the Minister decided under §46טז3 to acquire rights in this parcel, local-railway land owned by a local authority as §46טז1 defines it; the decision's validity is assumed. decisionSetsPossessionDay: the decision requires possession of this parcel and sets the day for it (§46טז3(ו)). The three actor facts describe who enters: the Minister, the applicant who filed that request, or a person acting for the applicant. A person acting only for the Minister is left open. possessionNotYetTaken: possession had not been taken before this entry; later entries are not tested. All day inputs are whole calendar days numbered from one day zero. decisionPossessionDay is the day set in the decision. sixtyDayPeriodLastDay is the last day of the 60 days counted from that day, which is not itself counted, including any move for rest days under general law; a value below decisionPossessionDay + 60 is not accepted. noticeDay is the day the Minister's written notice was given to the local authority, and noticedPossessionDay is the possession day it states, at least 30 days after noticeDay; these 30 are calendar days with no rest-day adjustment. The notice inputs do not matter for an entry within the 60-day period. After it, only a notice given after the period ended and an entry on the stated day are claimed; an earlier notice or a later entry is left open. Not tested: publication of the decision in Reshumot (not a condition stated in §46טז4), use of force, occupiers' rights, compensation, or Land Ordinance provisions applied by §46טז2(ב). There is no commencement input: a decision under Subchapter 7A cannot precede the amendment that added it.",
+  "facts": {
+    "decisionAcquiresRightsInThisLand": "Bool",
+    "decisionSetsPossessionDay": "Bool",
+    "actorIsMinister": "Bool",
+    "actorIsApplicant": "Bool",
+    "actorActsForApplicant": "Bool",
+    "possessionNotYetTaken": "Bool",
+    "decisionPossessionDay": "Nat",
+    "sixtyDayPeriodLastDay": "Nat",
+    "entryDay": "Nat",
+    "ministerNotifiedAuthorityInWriting": "Bool",
+    "noticeDay": "Nat",
+    "noticedPossessionDay": "Nat"
+  },
+  "when": "decisionAcquiresRightsInThisLand and decisionSetsPossessionDay and (actorIsMinister or actorIsApplicant or actorActsForApplicant) and possessionNotYetTaken and sixtyDayPeriodLastDay >= decisionPossessionDay + 60 and entryDay >= decisionPossessionDay and (entryDay <= sixtyDayPeriodLastDay or (ministerNotifiedAuthorityInWriting and noticeDay > sixtyDayPeriodLastDay and noticeDay + 30 <= noticedPossessionDay and entryDay == noticedPossessionDay))",
+  "requires": "entryDay >= decisionPossessionDay and (entryDay <= sixtyDayPeriodLastDay or (ministerNotifiedAuthorityInWriting and noticeDay + 30 <= entryDay))",
+  "examples": [
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 99,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 160,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 161,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 162,
+        "entryDay": 162,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 159,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 200,
+        "ministerNotifiedAuthorityInWriting": true,
+        "noticeDay": 165,
+        "noticedPossessionDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 200,
+        "ministerNotifiedAuthorityInWriting": true,
+        "noticeDay": 170,
+        "noticedPossessionDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 200,
+        "ministerNotifiedAuthorityInWriting": true,
+        "noticeDay": 171,
+        "noticedPossessionDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 200,
+        "ministerNotifiedAuthorityInWriting": true,
+        "noticeDay": 160,
+        "noticedPossessionDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 200,
+        "ministerNotifiedAuthorityInWriting": true,
+        "noticeDay": 161,
+        "noticedPossessionDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 199,
+        "ministerNotifiedAuthorityInWriting": true,
+        "noticeDay": 165,
+        "noticedPossessionDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 201,
+        "ministerNotifiedAuthorityInWriting": true,
+        "noticeDay": 165,
+        "noticedPossessionDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 200,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 165,
+        "noticedPossessionDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": true,
+        "actorIsApplicant": false,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": false,
+        "actorActsForApplicant": true,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": false,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": false,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": true,
+        "decisionSetsPossessionDay": false,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresRightsInThisLand": false,
+        "decisionSetsPossessionDay": true,
+        "actorIsMinister": false,
+        "actorIsApplicant": true,
+        "actorActsForApplicant": false,
+        "possessionNotYetTaken": true,
+        "decisionPossessionDay": 100,
+        "sixtyDayPeriodLastDay": 160,
+        "entryDay": 100,
+        "ministerNotifiedAuthorityInWriting": false,
+        "noticeDay": 0,
+        "noticedPossessionDay": 0
+      },
+      "supports": false
+    }
+  ]
+}
