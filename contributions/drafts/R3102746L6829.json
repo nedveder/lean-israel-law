@@ -1,0 +1,330 @@
+{
+  "source": "R3102746L6829:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (1) מידות השלט לגורר: 12.5×30 ס\"מ; לנגרר 40×50 ס\"מ.\n: (2) החומר: פח מצופה מחזיר אור לבן.\n: (3) כתובת בנוסח אחד מאלה:\n:: {{טורים שווים ממורכז | <div style{{=}}\"padding: 5px 30px; border: 1px solid black; display: inline-block; height: 3rem; align-content: center;\">גורר</div> |<div style{{=}}\"padding: 5px 30px; border: 1px solid black; display: inline-block; height: 3rem; align-content: center;\">נגרר על ידי {{ש}} 12-345-67</div> }}\n: (4) צבע האותיות יהיה שחור ומידותיהן:\n:: גובה - 70 מ\"מ;\n:: רוחב - עד 45 מ\"מ;\n:: רוחב - 15 מ\"מ.\n: (5) סימון: הסימון לפי ת\"י 341 סעיף 105.1 וסימון מ.ת. באותיות שגובהן לא יעלה על 3 מ\"מ; הסימון יהיה בפינה השמאלית התחתונה של השלט.",
+  "effect": "Tests whether a sign meets item 8 as the towing vehicle's sign: 12.5 by 30 cm, white reflective coated sheet, the word 'גורר' in black letters of the stated size, and the stated marking.",
+  "limits": "All facts are about one sign. Only the towing vehicle's sign is tested; the towed vehicle's sign (40 by 50 cm, 'נגרר על ידי' with a number) is left open. Sizes are in millimetres (sides 125 and 300, letter height 70, widest letter at most 45, marking letters at most 3), read as exact where no tolerance or upper bound is stated. The item allows 'one of these wordings'; 'גורר' is read as the towing sign's. A second width line, 'רוחב - 15 מ\"מ', conflicts with 'רוחב - עד 45' and may mean stroke thickness; thirdLetterLineSatisfied is a reader's finding on that line and is not decided here. The sheet (as defined in part A of the schedule), the Israeli Standard 341 section 105.1 marking and the MT mark are external findings. Fitting the sign (reg 90(ג)) and commencement of amendments are not tested. A false result is not a finding of breach.",
+  "facts": {
+    "signForTowingVehicle": "Bool",
+    "shortSideMm": "Nat",
+    "longSideMm": "Nat",
+    "whiteReflectiveCoatedSheet": "Bool",
+    "readsGorer": "Bool",
+    "lettersBlack": "Bool",
+    "letterHeightMm": "Nat",
+    "widestLetterWidthMm": "Nat",
+    "thirdLetterLineSatisfied": "Bool",
+    "ti341AndMtMarking": "Bool",
+    "markLetterHeightMm": "Nat",
+    "markAtLowerLeftCorner": "Bool"
+  },
+  "when": "signForTowingVehicle and shortSideMm == 125 and longSideMm == 300 and whiteReflectiveCoatedSheet and readsGorer and lettersBlack and letterHeightMm == 70 and widestLetterWidthMm <= 45 and thirdLetterLineSatisfied and ti341AndMtMarking and markLetterHeightMm <= 3 and markAtLowerLeftCorner",
+  "requires": "signForTowingVehicle and shortSideMm == 125 and longSideMm == 300",
+  "examples": [
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 40,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 2,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signForTowingVehicle": false,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 400,
+        "longSideMm": 500,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 124,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 126,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 299,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 301,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": false,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": false,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": false,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 69,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 71,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 46,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": false,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": false,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 4,
+        "markAtLowerLeftCorner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signForTowingVehicle": true,
+        "shortSideMm": 125,
+        "longSideMm": 300,
+        "whiteReflectiveCoatedSheet": true,
+        "readsGorer": true,
+        "lettersBlack": true,
+        "letterHeightMm": 70,
+        "widestLetterWidthMm": 45,
+        "thirdLetterLineSatisfied": true,
+        "ti341AndMtMarking": true,
+        "markLetterHeightMm": 3,
+        "markAtLowerLeftCorner": false
+      },
+      "supports": false
+    }
+  ]
+}
