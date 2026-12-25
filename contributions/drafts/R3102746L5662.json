@@ -1,0 +1,107 @@
+{
+  "source": "R3102746L5662:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד הגשת בקשה לרשיון להפעלת מונית לפי [[סעיף 14ג(ד) לפקודה]], אגרה בעד מתן רשיון להפעלת מונית ואגרה בעד מתן היתר להעברת רשיון להפעלת מונית לפי [[סעיף 14ה לפקודה]], תהיה כמפורט [[בחלק ד' בתוספת הראשונה]].",
+  "effect": "Tests whether regulation 526 sends the amount of this fee to Part ד of the First Schedule. It names three fees about a taxi operating licence: for filing an application, for granting the licence and for a permit to transfer it.",
+  "limits": "All facts are about one fee and the licence it concerns; at most one of the three kinds of fee is marked true. A grant is supported only where the licence is granted from a quota or law that item 1 of Part ד names: the 1989 quota, the 1990 or 1992 quotas, or the 1992 temporary-order law. Section 14ה(א)(1) of the Ordinance itself sets a fee for granting a taxi operating licence, so nothing is claimed for other grants, and how that section bears on the named quotas today is not decided. Regulation 526 cites section 14ג(ד) of the Ordinance for the application fee; the pinned Ordinance text has no such subsection and has that fee in section 14ב(ג), and the reference is read as that fee. Section 14ח(ה) of the Ordinance gives service-line licence holders taxi operating licences notwithstanding sections 14, 14ב and 14ה, so nothing is claimed for licences on that route. Fees for a ride licence (רישיון הסעה) or a service-line licence are not fees named in regulation 526, although other provisions may also send them to Part ד. The rule does not state or check any amount, its updating under regulation 15א, or whether the fee was paid. A false result does not mean that no fee is due.",
+  "facts": {
+    "feeForFilingApplicationForTaxiOperatingLicence": "Bool",
+    "feeForGrantOfTaxiOperatingLicence": "Bool",
+    "grantIsFromQuotaOrLawNamedInItem1": "Bool",
+    "feeForPermitToTransferTaxiOperatingLicence": "Bool",
+    "licenceOnServiceLineRouteOfSection14HetE": "Bool"
+  },
+  "when": "not licenceOnServiceLineRouteOfSection14HetE and (feeForFilingApplicationForTaxiOperatingLicence or feeForPermitToTransferTaxiOperatingLicence or (feeForGrantOfTaxiOperatingLicence and grantIsFromQuotaOrLawNamedInItem1))",
+  "requires": "not licenceOnServiceLineRouteOfSection14HetE and (feeForFilingApplicationForTaxiOperatingLicence or feeForGrantOfTaxiOperatingLicence or feeForPermitToTransferTaxiOperatingLicence)",
+  "examples": [
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": true,
+        "feeForGrantOfTaxiOperatingLicence": false,
+        "grantIsFromQuotaOrLawNamedInItem1": false,
+        "feeForPermitToTransferTaxiOperatingLicence": false,
+        "licenceOnServiceLineRouteOfSection14HetE": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": false,
+        "feeForGrantOfTaxiOperatingLicence": false,
+        "grantIsFromQuotaOrLawNamedInItem1": false,
+        "feeForPermitToTransferTaxiOperatingLicence": true,
+        "licenceOnServiceLineRouteOfSection14HetE": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": false,
+        "feeForGrantOfTaxiOperatingLicence": true,
+        "grantIsFromQuotaOrLawNamedInItem1": true,
+        "feeForPermitToTransferTaxiOperatingLicence": false,
+        "licenceOnServiceLineRouteOfSection14HetE": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": false,
+        "feeForGrantOfTaxiOperatingLicence": true,
+        "grantIsFromQuotaOrLawNamedInItem1": false,
+        "feeForPermitToTransferTaxiOperatingLicence": false,
+        "licenceOnServiceLineRouteOfSection14HetE": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": false,
+        "feeForGrantOfTaxiOperatingLicence": false,
+        "grantIsFromQuotaOrLawNamedInItem1": true,
+        "feeForPermitToTransferTaxiOperatingLicence": false,
+        "licenceOnServiceLineRouteOfSection14HetE": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": false,
+        "feeForGrantOfTaxiOperatingLicence": false,
+        "grantIsFromQuotaOrLawNamedInItem1": false,
+        "feeForPermitToTransferTaxiOperatingLicence": false,
+        "licenceOnServiceLineRouteOfSection14HetE": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": true,
+        "feeForGrantOfTaxiOperatingLicence": false,
+        "grantIsFromQuotaOrLawNamedInItem1": false,
+        "feeForPermitToTransferTaxiOperatingLicence": false,
+        "licenceOnServiceLineRouteOfSection14HetE": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": false,
+        "feeForGrantOfTaxiOperatingLicence": false,
+        "grantIsFromQuotaOrLawNamedInItem1": false,
+        "feeForPermitToTransferTaxiOperatingLicence": true,
+        "licenceOnServiceLineRouteOfSection14HetE": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "feeForFilingApplicationForTaxiOperatingLicence": false,
+        "feeForGrantOfTaxiOperatingLicence": true,
+        "grantIsFromQuotaOrLawNamedInItem1": true,
+        "feeForPermitToTransferTaxiOperatingLicence": false,
+        "licenceOnServiceLineRouteOfSection14HetE": true
+      },
+      "supports": false
+    }
+  ]
+}
