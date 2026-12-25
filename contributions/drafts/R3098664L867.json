@@ -1,0 +1,115 @@
+{
+  "source": "R3098664L867:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "החלטה של רשם, ועדת אתיקה או שר התעשיה המסחר והתעסוקה לפי [[סימן זה]] תימסר בכתב ובצירוף הנימוקים להחלטה.",
+  "effect": "Tests whether the delivery of a decision meets section 19מא4: a decision of a registrar, an ethics committee or the Minister of Industry, Trade and Employment under Subchapter י\"א is to be delivered in writing together with the reasons for it.",
+  "limits": "All facts concern one decision and its delivery. The three decider facts say who made it: a registrar as defined in section 19מא(ו), an ethics committee (section 19מא2(א)), or the Minister named in the text; a later transfer of that Minister's powers is not modeled. decisionUnderSubchapterYodAlef means the decision was made under Subchapter י\"א (accessibility licensees and coordinators). actIsMakingRegulations marks an act that makes regulations, for example under section 19מא5; whether that is a decision that must be delivered with reasons is open, so the rule claims nothing for it. deliveredInWriting and reasonsEnclosed describe what was delivered. Not modeled: to whom and by when the decision is delivered, whether the reasons are adequate, the effect of a defect on validity, review or appeal, and duties to give reasons under other law. No date is an input: the commencement of the amendment labelled תשס\"ה is not in the source. A false result does not mean that a delivery was defective or that a decision is void.",
+  "facts": {
+    "deciderIsRegistrar": "Bool",
+    "deciderIsEthicsCommittee": "Bool",
+    "deciderIsIndustryMinister": "Bool",
+    "decisionUnderSubchapterYodAlef": "Bool",
+    "actIsMakingRegulations": "Bool",
+    "deliveredInWriting": "Bool",
+    "reasonsEnclosed": "Bool"
+  },
+  "when": "(deciderIsRegistrar or deciderIsEthicsCommittee or deciderIsIndustryMinister) and decisionUnderSubchapterYodAlef and not actIsMakingRegulations and deliveredInWriting and reasonsEnclosed",
+  "requires": "deliveredInWriting and reasonsEnclosed",
+  "examples": [
+    {
+      "input": {
+        "deciderIsRegistrar": true,
+        "deciderIsEthicsCommittee": false,
+        "deciderIsIndustryMinister": false,
+        "decisionUnderSubchapterYodAlef": true,
+        "actIsMakingRegulations": false,
+        "deliveredInWriting": true,
+        "reasonsEnclosed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deciderIsRegistrar": false,
+        "deciderIsEthicsCommittee": true,
+        "deciderIsIndustryMinister": false,
+        "decisionUnderSubchapterYodAlef": true,
+        "actIsMakingRegulations": false,
+        "deliveredInWriting": true,
+        "reasonsEnclosed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deciderIsRegistrar": false,
+        "deciderIsEthicsCommittee": false,
+        "deciderIsIndustryMinister": true,
+        "decisionUnderSubchapterYodAlef": true,
+        "actIsMakingRegulations": false,
+        "deliveredInWriting": true,
+        "reasonsEnclosed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "deciderIsRegistrar": false,
+        "deciderIsEthicsCommittee": false,
+        "deciderIsIndustryMinister": false,
+        "decisionUnderSubchapterYodAlef": true,
+        "actIsMakingRegulations": false,
+        "deliveredInWriting": true,
+        "reasonsEnclosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deciderIsRegistrar": true,
+        "deciderIsEthicsCommittee": false,
+        "deciderIsIndustryMinister": false,
+        "decisionUnderSubchapterYodAlef": false,
+        "actIsMakingRegulations": false,
+        "deliveredInWriting": true,
+        "reasonsEnclosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deciderIsRegistrar": false,
+        "deciderIsEthicsCommittee": false,
+        "deciderIsIndustryMinister": true,
+        "decisionUnderSubchapterYodAlef": true,
+        "actIsMakingRegulations": true,
+        "deliveredInWriting": true,
+        "reasonsEnclosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deciderIsRegistrar": true,
+        "deciderIsEthicsCommittee": false,
+        "deciderIsIndustryMinister": false,
+        "decisionUnderSubchapterYodAlef": true,
+        "actIsMakingRegulations": false,
+        "deliveredInWriting": false,
+        "reasonsEnclosed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "deciderIsRegistrar": true,
+        "deciderIsEthicsCommittee": false,
+        "deciderIsIndustryMinister": false,
+        "decisionUnderSubchapterYodAlef": true,
+        "actIsMakingRegulations": false,
+        "deliveredInWriting": true,
+        "reasonsEnclosed": false
+      },
+      "supports": false
+    }
+  ]
+}
