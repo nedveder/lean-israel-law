@@ -1,0 +1,202 @@
+{
+  "source": "R3099001L864:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "הרשות הארצית לכבאות והצלה לא תקבע הנחיות והוראות לעניין ביצוע פעולות לקידום מיזם המטרו לגבי מבנים שחלים עליהם התקנים המפורטים בסעיף קטן (א), נוסף על דרישות הקבועות בתקנים כאמור בסעיף קטן (א), אלא לאחר קבלת אישור המועצה המאסדרת.",
+  "effect": "Tests whether section 93(b) bars the National Fire and Rescue Authority from setting an additional fire guideline or instruction for a metro building because the regulatory council had not approved it beforehand.",
+  "limits": "Subsection (b) only. The facts concern one guideline or instruction and the actions and buildings it is about. concernsMetroPromotionAction: it is about performing an action needed to promote the metro. excludedStructureAction: that action is within the section 1 carve-out (building non-transport structures above a metro station, integrated transport hub or depot from five years after its construction ended, or operating or maintaining such structures); the five years are not computed here. coveredByListedStandards: the subsection (a) standards, as worded on the day Amendment 4 was published, apply to the building. addsToStandards: it requires something beyond those standards. approvalDay is the day the council approved this guideline (read only when councilApproved is true), settingDay the day the Authority sets it, sectionEffectiveDay the day this Amendment 4 wording took effect (not stated in the staged source). All three are calendar day numbers on one common scale. Approval on the setting day leaves the result unsupported because order within a day is not modelled. Section 82 gives this chapter priority over any other law. The company's duty in (a), the council's duty to approve and its delay and budget test in (c), the special order in (d) and the legal consequence of a barred guideline are not modelled. No approval is read from silence. A false result does not mean the guideline is valid.",
+  "facts": {
+    "setterIsFireAuthority": "Bool",
+    "isGuidelineOrInstruction": "Bool",
+    "concernsMetroPromotionAction": "Bool",
+    "excludedStructureAction": "Bool",
+    "coveredByListedStandards": "Bool",
+    "addsToStandards": "Bool",
+    "councilApproved": "Bool",
+    "approvalDay": "Nat",
+    "settingDay": "Nat",
+    "sectionEffectiveDay": "Nat"
+  },
+  "when": "setterIsFireAuthority and isGuidelineOrInstruction and concernsMetroPromotionAction and not excludedStructureAction and coveredByListedStandards and addsToStandards and settingDay >= sectionEffectiveDay and (not councilApproved or approvalDay > settingDay)",
+  "requires": "not councilApproved or approvalDay > settingDay",
+  "examples": [
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": true,
+        "approvalDay": 199,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": true,
+        "approvalDay": 200,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": true,
+        "approvalDay": 201,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": false,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": false,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": false,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": true,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": false,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": false,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 100,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setterIsFireAuthority": true,
+        "isGuidelineOrInstruction": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "coveredByListedStandards": true,
+        "addsToStandards": true,
+        "councilApproved": false,
+        "approvalDay": 0,
+        "settingDay": 99,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    }
+  ]
+}
