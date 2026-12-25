@@ -1,0 +1,87 @@
+{
+  "source": "R3099039L165:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "רופא המטפל באדם שמלאו לו 16 שנים והוא מאבחן אצלו מחלה וסבור כי אותו אדם עלול בנהיגתו לסכן את עצמו או את זולתו מחמת אותה מחלה, ידווח על המחלה לרשות שקבע שר הבריאות (להלן בסעיף זה - הרשות הרפואית).",
+  "effect": "Tests whether section 12ב(א) obliges a physician to report a disease diagnosed in a person the physician treats to the medical authority set by the Minister of Health. The physician must think that, because of that disease, the person's driving may endanger that person or others.",
+  "limits": "All facts concern one physician, one treated person and one disease. personAgeAtDiagnosis is that person's age in completed years when the disease is diagnosed; whether a disease diagnosed before age 16 must be reported once the person turns 16 is not decided, and the rule claims nothing. The two danger inputs are what this physician actually thinks, and each includes that the danger arises from that disease; whether a physician ought to have thought so is not tested. The heading speaks of certain diseases and of drivers, but this subsection gives no list and does not require that the person already hold a driving licence; any list or rule found elsewhere is not modelled. Subsection (b) says that legal bans on disclosure do not apply to information given under this section, so confidentiality is not treated as an exception. How and when to report, which body is the authority, the offence in subsection (ה), and subsections (ב) to (ד) are not tested. A false result does not forbid a report on another basis. Commencement and transition of the amendments are not modelled.",
+  "facts": {
+    "physicianTreatsThePerson": "Bool",
+    "personAgeAtDiagnosis": "Nat",
+    "physicianDiagnosesDiseaseInPerson": "Bool",
+    "thinksDrivingMayEndangerThePersonFromDisease": "Bool",
+    "thinksDrivingMayEndangerOthersFromDisease": "Bool"
+  },
+  "when": "physicianTreatsThePerson and personAgeAtDiagnosis >= 16 and physicianDiagnosesDiseaseInPerson and (thinksDrivingMayEndangerThePersonFromDisease or thinksDrivingMayEndangerOthersFromDisease)",
+  "requires": "personAgeAtDiagnosis >= 16 and physicianDiagnosesDiseaseInPerson",
+  "examples": [
+    {
+      "input": {
+        "physicianTreatsThePerson": true,
+        "personAgeAtDiagnosis": 40,
+        "physicianDiagnosesDiseaseInPerson": true,
+        "thinksDrivingMayEndangerThePersonFromDisease": true,
+        "thinksDrivingMayEndangerOthersFromDisease": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "physicianTreatsThePerson": true,
+        "personAgeAtDiagnosis": 16,
+        "physicianDiagnosesDiseaseInPerson": true,
+        "thinksDrivingMayEndangerThePersonFromDisease": true,
+        "thinksDrivingMayEndangerOthersFromDisease": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "physicianTreatsThePerson": true,
+        "personAgeAtDiagnosis": 40,
+        "physicianDiagnosesDiseaseInPerson": true,
+        "thinksDrivingMayEndangerThePersonFromDisease": false,
+        "thinksDrivingMayEndangerOthersFromDisease": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "physicianTreatsThePerson": true,
+        "personAgeAtDiagnosis": 15,
+        "physicianDiagnosesDiseaseInPerson": true,
+        "thinksDrivingMayEndangerThePersonFromDisease": true,
+        "thinksDrivingMayEndangerOthersFromDisease": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "physicianTreatsThePerson": false,
+        "personAgeAtDiagnosis": 40,
+        "physicianDiagnosesDiseaseInPerson": true,
+        "thinksDrivingMayEndangerThePersonFromDisease": true,
+        "thinksDrivingMayEndangerOthersFromDisease": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "physicianTreatsThePerson": true,
+        "personAgeAtDiagnosis": 40,
+        "physicianDiagnosesDiseaseInPerson": false,
+        "thinksDrivingMayEndangerThePersonFromDisease": true,
+        "thinksDrivingMayEndangerOthersFromDisease": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "physicianTreatsThePerson": true,
+        "personAgeAtDiagnosis": 40,
+        "physicianDiagnosesDiseaseInPerson": true,
+        "thinksDrivingMayEndangerThePersonFromDisease": false,
+        "thinksDrivingMayEndangerOthersFromDisease": false
+      },
+      "supports": false
+    }
+  ]
+}
