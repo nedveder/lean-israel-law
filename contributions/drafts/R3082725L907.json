@@ -1,0 +1,127 @@
+{
+  "source": "R3082725L907:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "המנהל רשאי לקבוע ברישיון לנהיגת רכבת מקומית תנאים ומגבלות שיחולו על בעל הרישיון בתקופת תוקפו של הרישיון, כולה או חלקה",
+  "effect": "Tests whether §46כא lets the Administrator set a proposed condition or limitation in a local-train driving licence: it is to apply to that licence's holder for a period lying wholly within the licence's validity.",
+  "limits": "All inputs concern one proposed condition or limitation and one local-train driving licence. The four day inputs are whole calendar days numbered from the same day zero, and each first and last day is included in its period. The condition is taken to apply for one unbroken period. setterIsAdministratorOrDelegateUnderSection46kh includes an employee to whom the Administrator validly delegated this power under §46כח(a); whether a delegation is valid is not tested here. The listed kinds of condition (train model, licence type, lines, driving aids) are examples only, so the kind is not an input. Whether the condition is reasonable or proportionate, any hearing or notice, and the police and Licensing Authority notice under §46כז are not tested. The power is discretionary. A false result does not rule out a condition imposed under another provision. Chapter 3A separately applies §46כא to national-train licences; that is not covered. The commencement of Amendment 6 (2011), which the section heading cites, was postponed by order, and the effective date is not determined here.",
+  "facts": {
+    "setterIsAdministratorOrDelegateUnderSection46kh": "Bool",
+    "conditionIsSetInALocalTrainDrivingLicence": "Bool",
+    "conditionAppliesToTheHolderOfThatLicence": "Bool",
+    "licenceFirstValidDay": "Nat",
+    "licenceLastValidDay": "Nat",
+    "conditionFirstDay": "Nat",
+    "conditionLastDay": "Nat"
+  },
+  "when": "setterIsAdministratorOrDelegateUnderSection46kh and conditionIsSetInALocalTrainDrivingLicence and conditionAppliesToTheHolderOfThatLicence and conditionFirstDay >= licenceFirstValidDay and conditionFirstDay <= conditionLastDay and conditionLastDay <= licenceLastValidDay",
+  "requires": "conditionFirstDay >= licenceFirstValidDay and conditionLastDay <= licenceLastValidDay",
+  "examples": [
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 10,
+        "conditionLastDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 30,
+        "conditionLastDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 9,
+        "conditionLastDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 30,
+        "conditionLastDay": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 50,
+        "conditionLastDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 51,
+        "conditionLastDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": false,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 30,
+        "conditionLastDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": false,
+        "conditionAppliesToTheHolderOfThatLicence": true,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 30,
+        "conditionLastDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "setterIsAdministratorOrDelegateUnderSection46kh": true,
+        "conditionIsSetInALocalTrainDrivingLicence": true,
+        "conditionAppliesToTheHolderOfThatLicence": false,
+        "licenceFirstValidDay": 10,
+        "licenceLastValidDay": 100,
+        "conditionFirstDay": 30,
+        "conditionLastDay": 50
+      },
+      "supports": false
+    }
+  ]
+}
