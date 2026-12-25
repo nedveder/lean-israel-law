@@ -1,0 +1,279 @@
+{
+  "source": "R3099001L848:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "על אף האמור [[בסעיף 250 לפקודת העיריות]], [[בסעיף 22 לפקודת המועצות המקומיות]] [[ובסעיף 6 לחוק למניעת מפגעים]], חוקי עזר לפי הסעיפים האמורים לא יחולו על חברה מבצעת בכל הקשור לביצוע פעולות לקידום מיזם המטרו; ואולם חוקי עזר הקובעים היטלי פיתוח, כהגדרתם [[בסעיף 198א(ג) לפקודת העיריות]], יחולו על מבנים שאינם לצרכים תחבורתיים המוקמים מעל תחנות מטרו, מעל מרכזי תחבורה משולבים ומעל מתחמי דפו.",
+  "effect": "Tests whether, under section 91(a), a particular local bylaw provision does not apply to an executing company in carrying out a metro-promotion action.",
+  "limits": "Subsection (a), with an order under (b) as an exception. The facts concern one bylaw provision, one company and one action. The three bylaw facts say under which listed provision it was made: section 250 of the Municipalities Ordinance, section 22 of the Local Councils Ordinance or section 6 of the Nuisance Prevention Law. actorIsExecutingCompany: an executing company under section 4(b), or under section 110 until a development agreement; others acting for it are not addressed. concernsMetroPromotionAction: the matter relates to performing an action needed to promote the metro. excludedStructureAction: the action is within the section 1 carve-out (building non-transport structures above a metro station, integrated transport hub or depot from five years after its construction ended, or operating or maintaining such structures). developmentLevyBylaw: it sets development levies as defined in section 198A(c) of the Municipalities Ordinance. nonTransportStructureAbove: the matter concerns a non-transport structure built above a metro station, integrated hub or depot; the proviso needs both. reappliedByOrder: a Finance Minister order under (b) applies this provision to the company; orderEffectiveDay is the day it takes effect (read only when reappliedByOrder is true). Whether that order met the conditions of (b) and (c) is not tested, so any such order in effect blocks the conclusion. actionDay is the day of the action and sectionEffectiveDay the day this wording of section 91 took effect (not stated in the staged source); all day inputs are calendar day numbers on one common scale. Section 82 gives this chapter priority over any other law. A false result does not mean the bylaw applies or that a levy is due.",
+  "facts": {
+    "underMunicipalitiesSection250": "Bool",
+    "underLocalCouncilsSection22": "Bool",
+    "underNuisanceSection6": "Bool",
+    "actorIsExecutingCompany": "Bool",
+    "concernsMetroPromotionAction": "Bool",
+    "excludedStructureAction": "Bool",
+    "developmentLevyBylaw": "Bool",
+    "nonTransportStructureAbove": "Bool",
+    "reappliedByOrder": "Bool",
+    "orderEffectiveDay": "Nat",
+    "actionDay": "Nat",
+    "sectionEffectiveDay": "Nat"
+  },
+  "when": "(underMunicipalitiesSection250 or underLocalCouncilsSection22 or underNuisanceSection6) and actorIsExecutingCompany and concernsMetroPromotionAction and not excludedStructureAction and not (developmentLevyBylaw and nonTransportStructureAbove) and not (reappliedByOrder and actionDay >= orderEffectiveDay) and actionDay >= sectionEffectiveDay",
+  "requires": "not (developmentLevyBylaw and nonTransportStructureAbove)",
+  "examples": [
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": false,
+        "underLocalCouncilsSection22": true,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": false,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": true,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": false,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": false,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": false,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": true,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": true,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": true,
+        "nonTransportStructureAbove": true,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": true,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": true,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": true,
+        "orderEffectiveDay": 199,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": true,
+        "orderEffectiveDay": 200,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": true,
+        "orderEffectiveDay": 201,
+        "actionDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 100,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "underMunicipalitiesSection250": true,
+        "underLocalCouncilsSection22": false,
+        "underNuisanceSection6": false,
+        "actorIsExecutingCompany": true,
+        "concernsMetroPromotionAction": true,
+        "excludedStructureAction": false,
+        "developmentLevyBylaw": false,
+        "nonTransportStructureAbove": false,
+        "reappliedByOrder": false,
+        "orderEffectiveDay": 0,
+        "actionDay": 99,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    }
+  ]
+}
