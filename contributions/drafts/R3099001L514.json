@@ -1,0 +1,151 @@
+{
+  "source": "R3099001L514:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "החברה הממונה לפי [[סעיף 55]], ואם לא מונתה - רשות המטרו, תפעיל ותתחזק, באמצעות אתר אינטרנט, מערכת ממוחשבת המאפשרת למשתמש בה לבדוק אם חלה על הנכס חובת תשלום של היטל מימון המטרו וכן לחשב את סכום היטל מימון המטרו שעשוי לחול על הנכס, בהתאם לפרטים שיזין; על אף האמור, שר האוצר רשאי לקבוע, בצו, גורם אחר שיפעיל ויתחזק את המערכת האמורה.",
+  "effect": "Tests whether a given body is the one that §44 requires to operate and maintain the web-based system for checking liability for the metro financing levy and calculating the amount that may apply. An order of the Finance Minister naming another body displaces the default of the company appointed under §55 or, if none was appointed, the Metro Authority.",
+  "limits": "All facts concern one body on one day. day is the day in question and amendmentDay the commencement day of Amendment No. 4, which added this section; both are calendar day numbers counted from one fixed day, and the pinned source does not give the commencement date. orderInForce: an order of the Finance Minister under §44 naming another body to operate and maintain the system is in force on that day. bodyNamedInOrder: this body is the one that order names; it is read only when orderInForce is true. companyAppointed: a government company or government subsidiary has been appointed under §55 and the appointment holds on that day. Whether it takes effect before the notice under §55(b) is published is a supplied judgment. bodyIsAppointedCompany: this body is that company. bodyIsMetroAuthority: this body is the Metro Authority established under §3. The rule only identifies the responsible body. It does not test whether a system exists, is offered through a website or does what the section describes, the legal effect of a result it shows, or whether the order was validly made. A false result says nothing about whether another body may assist with the system.",
+  "facts": {
+    "day": "Nat",
+    "amendmentDay": "Nat",
+    "orderInForce": "Bool",
+    "bodyNamedInOrder": "Bool",
+    "companyAppointed": "Bool",
+    "bodyIsAppointedCompany": "Bool",
+    "bodyIsMetroAuthority": "Bool"
+  },
+  "when": "day >= amendmentDay and (orderInForce and bodyNamedInOrder or not orderInForce and companyAppointed and bodyIsAppointedCompany or not orderInForce and not companyAppointed and bodyIsMetroAuthority)",
+  "requires": "day >= amendmentDay and (not orderInForce or bodyNamedInOrder)",
+  "examples": [
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": false,
+        "companyAppointed": true,
+        "bodyIsAppointedCompany": true,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": false,
+        "companyAppointed": true,
+        "bodyIsAppointedCompany": false,
+        "bodyIsMetroAuthority": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": false,
+        "companyAppointed": false,
+        "bodyIsAppointedCompany": false,
+        "bodyIsMetroAuthority": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": false,
+        "companyAppointed": false,
+        "bodyIsAppointedCompany": false,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": true,
+        "bodyNamedInOrder": true,
+        "companyAppointed": true,
+        "bodyIsAppointedCompany": false,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": true,
+        "bodyNamedInOrder": false,
+        "companyAppointed": true,
+        "bodyIsAppointedCompany": true,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": true,
+        "bodyNamedInOrder": false,
+        "companyAppointed": false,
+        "bodyIsAppointedCompany": false,
+        "bodyIsMetroAuthority": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": true,
+        "companyAppointed": true,
+        "bodyIsAppointedCompany": false,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "day": 200,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": false,
+        "companyAppointed": false,
+        "bodyIsAppointedCompany": true,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "day": 100,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": false,
+        "companyAppointed": true,
+        "bodyIsAppointedCompany": true,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "day": 99,
+        "amendmentDay": 100,
+        "orderInForce": false,
+        "bodyNamedInOrder": false,
+        "companyAppointed": true,
+        "bodyIsAppointedCompany": true,
+        "bodyIsMetroAuthority": false
+      },
+      "supports": false
+    }
+  ]
+}
