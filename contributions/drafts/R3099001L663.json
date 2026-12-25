@@ -1,0 +1,311 @@
+{
+  "source": "R3099001L663:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "ולא עמד בעל הקרקע בהתחייבות, אחת או יותר, לפי ההסכם האמור [[בסעיף 63(3)]], רשאי שר האוצר לתת לו, בהודעה בכתב, ארכה של 90 ימים לתיקון ההפרה; חלפו 90 הימים כאמור ולא תיקן בעל הקרקע את ההפרה, רשאי שר האוצר, לאחר שנתן לבעל הקרקע הזדמנות להשמיע את טענותיו, להורות בצו על הקניית השטח המיועד לפיתוח למדינה",
+  "effect": "Tests whether, under section 66(b), the Finance Minister may order a development area vested in the landowner back to the State because a breach of the section 63(3) agreement stayed uncured after a written 90-day cure period and the owner had a chance to be heard.",
+  "limits": "All facts concern one development area, one landowner and one breach. vestedInOwnerUnderSection65 means the area vested in this landowner as section 65(3) describes, not by another route such as section 66(e); that vesting arises only under the current wording, so no commencement date is asked. breachedAgreementCommitment means he failed to meet at least one commitment in the section 63(3) agreement. writtenCureNoticeGiven means the Finance Minister gave him written notice on cureNoticeDay allowing 90 days to cure that breach. opportunityToBeHeardGiven and opportunityDay say whether and when he was given a chance to put his arguments about it. stateRealisationConditionsMet means both conditions in section 60(a)(1) and (2) hold; section 60(c) otherwise excludes the State-realisation provisions of this part of the chapter, and this rule cautiously treats an order returning the area to the State as one of them. Days are day numbers on one calendar count. cureLastDay is the effective last day of the cure period, at least cureNoticeDay + 90; only that floor is checked. breachCured and cureDay say whether and when this breach was cured; a cure after the 90 days but by the order day is left open, so the rule claims nothing. The text requires the hearing opportunity before the order; this rule counts only one on or after the cure notice day and before the order day, as order within a day is not modelled. orderDay is the day the order is made or considered. The power is discretionary and does not by itself vest anything. Additional compensation, enforcement of guarantees and subsections (a) and (d) to (g) are not modelled. A false result does not show that no other power exists.",
+  "facts": {
+    "vestedInOwnerUnderSection65": "Bool",
+    "stateRealisationConditionsMet": "Bool",
+    "breachedAgreementCommitment": "Bool",
+    "writtenCureNoticeGiven": "Bool",
+    "cureNoticeDay": "Nat",
+    "cureLastDay": "Nat",
+    "breachCured": "Bool",
+    "cureDay": "Nat",
+    "opportunityToBeHeardGiven": "Bool",
+    "opportunityDay": "Nat",
+    "orderDay": "Nat"
+  },
+  "when": "vestedInOwnerUnderSection65 and stateRealisationConditionsMet and breachedAgreementCommitment and writtenCureNoticeGiven and cureLastDay >= cureNoticeDay + 90 and orderDay > cureLastDay and (not breachCured or cureDay > orderDay) and opportunityToBeHeardGiven and opportunityDay >= cureNoticeDay and opportunityDay < orderDay",
+  "requires": "opportunityToBeHeardGiven and orderDay > cureNoticeDay + 90",
+  "examples": [
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 220,
+        "orderDay": 290
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 220,
+        "orderDay": 291
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": true,
+        "cureDay": 290,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": true,
+        "cureDay": 296,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": true,
+        "cureDay": 300,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": true,
+        "cureDay": 301,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": false,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": false,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 299,
+        "orderDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 300,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 200,
+        "orderDay": 300
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 199,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": false,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": false,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": false,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 290,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 292,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 220,
+        "orderDay": 292
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vestedInOwnerUnderSection65": true,
+        "stateRealisationConditionsMet": true,
+        "breachedAgreementCommitment": true,
+        "writtenCureNoticeGiven": true,
+        "cureNoticeDay": 200,
+        "cureLastDay": 289,
+        "breachCured": false,
+        "cureDay": 0,
+        "opportunityToBeHeardGiven": true,
+        "opportunityDay": 295,
+        "orderDay": 300
+      },
+      "supports": false
+    }
+  ]
+}
