@@ -1,0 +1,47 @@
+{
+  "source": "R3084941L114:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "אין בתקנות אלה כדי לגרוע מכל דין אחר.",
+  "effect": "A duty or right that applies to a case under another law is not removed or narrowed by these regulations.",
+  "limits": "All three facts concern one duty or right in one case. sourceIsOtherLaw: it arises from law (דין) other than these regulations, for example the Equal Rights Law itself or another set of regulations; a contract or a voluntary policy alone does not count. appliesUnderThatLaw: under that law, with its own conditions and exemptions, the duty or right applies to this case. narrowingSoughtFromTheseRegs: the ground offered for removing or narrowing it is something in these regulations, for example that they exempt the provider or ask for less. The section creates no duty or right of its own and no adjustment under these regulations. It does not settle what the other law means, how two other laws relate, or the effect of a later change to that law. There is no date condition: the regulations cannot narrow anything while they are not in force. A false result does not mean that the duty or right is removed.",
+  "facts": {
+    "sourceIsOtherLaw": "Bool",
+    "appliesUnderThatLaw": "Bool",
+    "narrowingSoughtFromTheseRegs": "Bool"
+  },
+  "when": "sourceIsOtherLaw and appliesUnderThatLaw and narrowingSoughtFromTheseRegs",
+  "requires": "sourceIsOtherLaw and appliesUnderThatLaw",
+  "examples": [
+    {
+      "input": {
+        "sourceIsOtherLaw": true,
+        "appliesUnderThatLaw": true,
+        "narrowingSoughtFromTheseRegs": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sourceIsOtherLaw": false,
+        "appliesUnderThatLaw": true,
+        "narrowingSoughtFromTheseRegs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sourceIsOtherLaw": true,
+        "appliesUnderThatLaw": false,
+        "narrowingSoughtFromTheseRegs": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sourceIsOtherLaw": true,
+        "appliesUnderThatLaw": true,
+        "narrowingSoughtFromTheseRegs": false
+      },
+      "supports": false
+    }
+  ]
+}
