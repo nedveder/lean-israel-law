@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L143:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "בקבלת החלטה, תביא המועצה המאסדרת בחשבון את האינטרס הלאומי בקידום מיזם המטרו כאמור [[בסעיף 2]], וכן את השיקולים שעל גוף ציבורי לשקול במילוי תפקידו ובהפעלת סמכותו על פי דין בתחום הפעילות שבעניינה דנה המועצה המאסדרת.",
+  "effect": "Tests whether a Regulatory Council decision fails section 8ב(ב) because, in taking it, the council left out either the national interest in promoting the metro project or the considerations a public body must weigh in the field under discussion.",
+  "limits": "All facts concern one decision. regulatoryCouncilDecision: the decision is one taken by the Regulatory Council established under section 8א, not by the Steering Committee, the manager or another body. consideredNationalMetroInterest: in taking that decision the council took into account the national interest in promoting the metro project as section 2 describes it, including its operation and maintenance, quickly and optimally. Section 2(a) also names the economic implications of a decision for the project; whether they are part of that national interest is not decided, so answer this fact without them. consideredFieldConsiderations: in taking that decision the council took into account the considerations that a public body must weigh by law in the field of activity of the matter, leaving none of them out; identifying them is a legal judgment made outside the rule. Weight given to each consideration, how the reasons record it (section 8ז(ג)), and the effect of a failure on the decision's validity are not tested, and neither is the separate duty in section 2(a). decisionDay and amendmentDay are calendar dates written as YYYYMMDD: the day of the decision and the commencement day of the 5784 amendment (Amendment 4), which marks this section and whose date is not in the source; nothing is claimed for earlier decisions. A false result does not show that the decision is lawful or reasonable.",
+  "facts": {
+    "regulatoryCouncilDecision": "Bool",
+    "consideredNationalMetroInterest": "Bool",
+    "consideredFieldConsiderations": "Bool",
+    "decisionDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "regulatoryCouncilDecision and (not consideredNationalMetroInterest or not consideredFieldConsiderations) and decisionDay >= amendmentDay",
+  "requires": "regulatoryCouncilDecision and not (consideredNationalMetroInterest and consideredFieldConsiderations)",
+  "examples": [
+    {
+      "input": {
+        "regulatoryCouncilDecision": true,
+        "consideredNationalMetroInterest": false,
+        "consideredFieldConsiderations": true,
+        "decisionDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulatoryCouncilDecision": true,
+        "consideredNationalMetroInterest": true,
+        "consideredFieldConsiderations": false,
+        "decisionDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulatoryCouncilDecision": true,
+        "consideredNationalMetroInterest": false,
+        "consideredFieldConsiderations": false,
+        "decisionDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulatoryCouncilDecision": true,
+        "consideredNationalMetroInterest": true,
+        "consideredFieldConsiderations": true,
+        "decisionDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulatoryCouncilDecision": false,
+        "consideredNationalMetroInterest": false,
+        "consideredFieldConsiderations": true,
+        "decisionDay": 20250610,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulatoryCouncilDecision": true,
+        "consideredNationalMetroInterest": false,
+        "consideredFieldConsiderations": true,
+        "decisionDay": 20240401,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulatoryCouncilDecision": true,
+        "consideredNationalMetroInterest": false,
+        "consideredFieldConsiderations": true,
+        "decisionDay": 20240331,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
