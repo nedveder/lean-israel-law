@@ -1,0 +1,77 @@
+{
+  "source": "R3102746L7474:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לעניין רכב לתחבורה קלה הרשום על שם חברה שפעילותה העסקית העיקרית היא בהעמדת רכב כאמור לשימוש אחרים בתמורה, צבע הלוחית יהיה לבן מחזיר אור",
+  "effect": "Tests whether Third Schedule item 3(ב) makes reflective white, in place of the yellow of item 1(ג)(1), the colour of the identification plate of this light transit vehicle.",
+  "limits": "All facts concern one vehicle, its registered owner and the day checked. A light transit vehicle is a motor-assisted bicycle or גלגינוע as defined in regulation 1. registeredInCompanyName asks for registration in the name of a company (חברה), not any other corporation or a person. companyMainlyHiresOutSuchVehicles means that company's principal business activity is making such vehicles available for others' use for payment. A notice under regulation 304 setting another identification colour, or an exemption under regulation 269(א) from regulation 300(ב) or the exclusion in regulation 32(ד), withholds the conclusion. The commencement and transition terms of the amendment that added item 3 are not in the staged text; the rule assumes item 3(ב) is in force on that day. It states the colour of a plate that is carried: it does not decide whether one must be carried (regulation 300(ג)(2)(ב) exempts riding off the road) or inspect the plate. Item 3(א) and the reflectivity and colour-coordinate values, described as recommended though listed as requirements, are not tested. A false result leaves the other colour rules open.",
+  "facts": {
+    "lightTransitVehicle": "Bool",
+    "registeredInCompanyName": "Bool",
+    "companyMainlyHiresOutSuchVehicles": "Bool",
+    "notice304SetsOtherColour": "Bool",
+    "releasedFromPlateRule": "Bool"
+  },
+  "when": "lightTransitVehicle and registeredInCompanyName and companyMainlyHiresOutSuchVehicles and not notice304SetsOtherColour and not releasedFromPlateRule",
+  "requires": "lightTransitVehicle and registeredInCompanyName",
+  "examples": [
+    {
+      "input": {
+        "lightTransitVehicle": true,
+        "registeredInCompanyName": true,
+        "companyMainlyHiresOutSuchVehicles": true,
+        "notice304SetsOtherColour": false,
+        "releasedFromPlateRule": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "lightTransitVehicle": false,
+        "registeredInCompanyName": true,
+        "companyMainlyHiresOutSuchVehicles": true,
+        "notice304SetsOtherColour": false,
+        "releasedFromPlateRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightTransitVehicle": true,
+        "registeredInCompanyName": false,
+        "companyMainlyHiresOutSuchVehicles": true,
+        "notice304SetsOtherColour": false,
+        "releasedFromPlateRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightTransitVehicle": true,
+        "registeredInCompanyName": true,
+        "companyMainlyHiresOutSuchVehicles": false,
+        "notice304SetsOtherColour": false,
+        "releasedFromPlateRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightTransitVehicle": true,
+        "registeredInCompanyName": true,
+        "companyMainlyHiresOutSuchVehicles": true,
+        "notice304SetsOtherColour": true,
+        "releasedFromPlateRule": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "lightTransitVehicle": true,
+        "registeredInCompanyName": true,
+        "companyMainlyHiresOutSuchVehicles": true,
+        "notice304SetsOtherColour": false,
+        "releasedFromPlateRule": true
+      },
+      "supports": false
+    }
+  ]
+}
