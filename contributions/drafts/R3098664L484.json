@@ -1,0 +1,95 @@
+{
+  "source": "R3098664L484:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מי שאחראי להספקת שירות ציבורי יבצע התאמות נגישות לאנשים עם מוגבלות לפי [[סימן זה]].",
+  "effect": "Tests whether section 19יא(ב) requires a given person, as the one responsible for providing a given public service, to make a given accessibility adjustment to it.",
+  "limits": "All facts concern one person, one service and one adjustment on one day. publicServiceUnderSection19Yod: the service is a public service as defined in section 19י. responsibleForProvidingService: this person is responsible for providing that service. requiredUnderSignDalet: the provisions under Sign ד', including regulations under section 19יב and any gradual application, require this adjustment for this service on that day; their content and dates are not in this rule. exemptionReleasesFromAdjustment: an exemption under Sign ה' (sections 19יג to 19יד1) or under regulations made by virtue of section 19יב(ב) or (ד) releases this person from this adjustment. Alternative adjustments that may then be due under section 19יד are not tested. transportServiceOtherThanRental: a transport service in item (7) of the second schedule other than vehicle rental, for whose accessibility that item applies Chapter ה'; the rule claims nothing for it. Health, post-secondary and school education services also have their own provisions under Signs ו' and ז', and section 19יב does not apply to services under Signs ו', ז' and י' (section 19יב(י)); adjustments due only under those Signs are not tested here. currentWordingInForce: this wording was in force on that day; the commencement of the 5765 (תשס\"ה) amendment is not in the source. Penalties, orders and civil claims are not modelled. A false result does not mean that no accessibility duty applies.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "publicServiceUnderSection19Yod": "Bool",
+    "transportServiceOtherThanRental": "Bool",
+    "responsibleForProvidingService": "Bool",
+    "requiredUnderSignDalet": "Bool",
+    "exemptionReleasesFromAdjustment": "Bool"
+  },
+  "when": "currentWordingInForce and publicServiceUnderSection19Yod and not transportServiceOtherThanRental and responsibleForProvidingService and requiredUnderSignDalet and not exemptionReleasesFromAdjustment",
+  "requires": "responsibleForProvidingService and requiredUnderSignDalet",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "publicServiceUnderSection19Yod": true,
+        "transportServiceOtherThanRental": false,
+        "responsibleForProvidingService": true,
+        "requiredUnderSignDalet": true,
+        "exemptionReleasesFromAdjustment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "publicServiceUnderSection19Yod": false,
+        "transportServiceOtherThanRental": false,
+        "responsibleForProvidingService": true,
+        "requiredUnderSignDalet": true,
+        "exemptionReleasesFromAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "publicServiceUnderSection19Yod": true,
+        "transportServiceOtherThanRental": false,
+        "responsibleForProvidingService": false,
+        "requiredUnderSignDalet": true,
+        "exemptionReleasesFromAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "publicServiceUnderSection19Yod": true,
+        "transportServiceOtherThanRental": false,
+        "responsibleForProvidingService": true,
+        "requiredUnderSignDalet": false,
+        "exemptionReleasesFromAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "publicServiceUnderSection19Yod": true,
+        "transportServiceOtherThanRental": false,
+        "responsibleForProvidingService": true,
+        "requiredUnderSignDalet": true,
+        "exemptionReleasesFromAdjustment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "publicServiceUnderSection19Yod": true,
+        "transportServiceOtherThanRental": true,
+        "responsibleForProvidingService": true,
+        "requiredUnderSignDalet": true,
+        "exemptionReleasesFromAdjustment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "publicServiceUnderSection19Yod": true,
+        "transportServiceOtherThanRental": false,
+        "responsibleForProvidingService": true,
+        "requiredUnderSignDalet": true,
+        "exemptionReleasesFromAdjustment": false
+      },
+      "supports": false
+    }
+  ]
+}
