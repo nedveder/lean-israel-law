@@ -1,0 +1,139 @@
+{
+  "source": "R3099039L1311:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "נוהג רכב המתקרב למפגש מסילת ברזל ואינו עוצר רכבו לפני המסילה באחת הנסיבות המפורטות להלן, או שהוא ממשיך בנסיעתו לאחר שעצר, כל עוד קיימות הנסיבות האמורות",
+  "effect": "Tests whether a driver's conduct at a railway crossing is the offence in section 65(a): while a listed circumstance exists, the driver either does not stop before the track or drives on after stopping.",
+  "limits": "All facts concern one driver, vehicle, crossing and occasion. The three circumstance facts describe the moment the driver goes past without stopping, or drives on after stopping; if the circumstances had ended by then, this rule claims nothing. They cover a warning of an approaching train by flag, flashing red lens or any other way; a barrier before the track that blocks all or part of the road or is moving toward closing or opening; and an approaching train that is seen, heard or sounding a warning. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle and covers an order exempting it from all or some of the Ordinance; whether an exemption from other provisions only should still leave section 65 in force is not decided, so the rule claims nothing there. The penalty is not tested, including the one month minimum, the court's power under section 65(b) to depart from it for reasons stated in the judgment, and the fine in old currency. Defences under the Penal Law, directions of a police officer, the owner presumption in section 27B, operation of an autonomous vehicle without a driver (including regulations under section 16M) and amendment dates are not modelled.",
+  "facts": {
+    "personDrivesVehicleApproachingRailwayCrossing": "Bool",
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "trainWarningSignalGiven": "Bool",
+    "barrierBlockingRoadOrMoving": "Bool",
+    "approachingTrainSeenHeardOrSignalling": "Bool",
+    "driverStoppedBeforeTrack": "Bool",
+    "driverDroveOnAfterStopping": "Bool"
+  },
+  "when": "personDrivesVehicleApproachingRailwayCrossing and not vehicleExemptedByMinisterOrder and (trainWarningSignalGiven or barrierBlockingRoadOrMoving or approachingTrainSeenHeardOrSignalling) and (not driverStoppedBeforeTrack or driverDroveOnAfterStopping)",
+  "requires": "(trainWarningSignalGiven or barrierBlockingRoadOrMoving or approachingTrainSeenHeardOrSignalling) and (not driverStoppedBeforeTrack or driverDroveOnAfterStopping)",
+  "examples": [
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": true,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": false,
+        "driverDroveOnAfterStopping": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": true,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": true,
+        "driverDroveOnAfterStopping": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": true,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": true,
+        "driverDroveOnAfterStopping": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": false,
+        "barrierBlockingRoadOrMoving": true,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": false,
+        "driverDroveOnAfterStopping": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": false,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": true,
+        "driverStoppedBeforeTrack": false,
+        "driverDroveOnAfterStopping": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": false,
+        "barrierBlockingRoadOrMoving": true,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": true,
+        "driverDroveOnAfterStopping": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": false,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": false,
+        "driverDroveOnAfterStopping": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": false,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": true,
+        "driverDroveOnAfterStopping": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": false,
+        "vehicleExemptedByMinisterOrder": false,
+        "trainWarningSignalGiven": true,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": false,
+        "driverDroveOnAfterStopping": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personDrivesVehicleApproachingRailwayCrossing": true,
+        "vehicleExemptedByMinisterOrder": true,
+        "trainWarningSignalGiven": true,
+        "barrierBlockingRoadOrMoving": false,
+        "approachingTrainSeenHeardOrSignalling": false,
+        "driverStoppedBeforeTrack": false,
+        "driverDroveOnAfterStopping": false
+      },
+      "supports": false
+    }
+  ]
+}
