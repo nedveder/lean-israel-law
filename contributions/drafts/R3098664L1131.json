@@ -1,0 +1,279 @@
+{
+  "source": "R3098664L1131:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "להיכנס בכל עת סבירה למקום ציבורי או למקום שניתן בו שירות ציבורי, ובלבד שלא ייכנס למקום כאמור המשמש למגורים אלא על פי צו של בית משפט; ואולם מפקח רשאי להיכנס למקום כאמור המשמש למגורים גם בלא צו של בית משפט, אם תיאם זאת עם מנהל המקום, ובהיעדר מנהל כאמור - בתיאום עם כל דיירי המקום, אם הם בגירים",
+  "effect": "An empowered and identified inspector may enter a public place or a place where a public service is given, at a reasonable time, for supervision, subject to the security-body limits. A residential place needs a court order or coordination with its manager or, if it has none, with all its residents, who must be adults.",
+  "limits": "All facts concern one inspector, one entry, one place and the time of entry. entryPowerConferred: appointed under section 26ג with this power. forSupervision: to supervise performance of provisions under this Act or of the accessibility provisions under the Planning and Building Law. section26eMet: the inspector is performing the role, openly wears a tag identifying them and the role, and holds a certificate signed by the Commissioner to show on demand (section 26ה). publicOrServicePlace uses the definitions in sections 19ז and 19י. towardSecurityBody: the power is used toward a security body listed in section 26ו(ד). securityConditionsMet: the inspector has the fitting security clearance and acts under that body's information-security rules and the Commissioner's procedure for it (section 26ו(ב)). residentialUse concerns the place entered. Where there is a manager, coordination with residents alone is not counted. With no manager, the rule reads the condition as requiring that every resident be an adult; a reading that coordinates only with the adult residents is not adopted. Whether coordination requires consent is not decided. Paragraphs (1), (2) and (4), the Commissioner's own entry, entry under other sections or laws and consequences of refusal are not modelled. The commencement date of the תשפ\"ב amendment that added this section is not in the source file.",
+  "facts": {
+    "entryPowerConferred": "Bool",
+    "forSupervision": "Bool",
+    "section26eMet": "Bool",
+    "publicOrServicePlace": "Bool",
+    "reasonableTime": "Bool",
+    "towardSecurityBody": "Bool",
+    "securityConditionsMet": "Bool",
+    "residentialUse": "Bool",
+    "courtOrder": "Bool",
+    "hasManager": "Bool",
+    "managerCoordinated": "Bool",
+    "allResidentsAdultAndCoordinated": "Bool"
+  },
+  "when": "entryPowerConferred and forSupervision and section26eMet and publicOrServicePlace and reasonableTime and (not towardSecurityBody or securityConditionsMet) and (not residentialUse or courtOrder or hasManager and managerCoordinated or not hasManager and allResidentsAdultAndCoordinated)",
+  "requires": "not residentialUse or courtOrder or managerCoordinated or allResidentsAdultAndCoordinated",
+  "examples": [
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryPowerConferred": false,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": false,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": false,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": false,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": false,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": true,
+        "securityConditionsMet": false,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": true,
+        "securityConditionsMet": true,
+        "residentialUse": false,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": true,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": true,
+        "courtOrder": true,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": true,
+        "courtOrder": false,
+        "hasManager": true,
+        "managerCoordinated": true,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": true,
+        "courtOrder": false,
+        "hasManager": true,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": true,
+        "courtOrder": false,
+        "hasManager": true,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": true,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": true,
+        "courtOrder": false,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "entryPowerConferred": true,
+        "forSupervision": true,
+        "section26eMet": true,
+        "publicOrServicePlace": true,
+        "reasonableTime": false,
+        "towardSecurityBody": false,
+        "securityConditionsMet": false,
+        "residentialUse": true,
+        "courtOrder": true,
+        "hasManager": false,
+        "managerCoordinated": false,
+        "allResidentsAdultAndCoordinated": false
+      },
+      "supports": false
+    }
+  ]
+}
