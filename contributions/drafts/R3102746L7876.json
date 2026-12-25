@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L7876:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "@ 2. : משא אשפה בתפזורת",
+  "effect": "Tests whether item 2 of the Tenth Schedule brings an Israeli-registered bulk-refuse goods vehicle (משא אשפה בתפזורת) within regulations 300(c)(1) and 301(c), so that an additional identification plate meeting the conditions of the Third Schedule must be fitted on it.",
+  "limits": "Whether this vehicle is a bulk-refuse goods vehicle (משא אשפה בתפזורת) is an external classification that is not decided here. Item 6 (lift-equipped refuse vehicle) is listed separately, and whether such vehicles also fall within item 2 is not resolved. Regulation 300(c) is read with 300(a), which speaks of vehicles registered in Israel, so nothing is claimed for other vehicles. The reg 269(a) input is true when the licensing authority exempted this vehicle from the additional-plate requirement. The reg 32(d) input is true only for a vehicle in Shin Bet or Mossad use, on qualifying official operational duty, where complying would prevent that duty. The plate's conditions and placement are not modelled. Third Schedule paragraph (ז) on mounting an additional plate refers to the Ninth Schedule, and that discrepancy is not resolved. Commencement and transition provisions of the amendments to these provisions are not modelled. A false result does not mean that no additional plate is required, since another item of the Tenth Schedule may cover the vehicle.",
+  "facts": {
+    "vehicleRegisteredInIsrael": "Bool",
+    "vehicleIsBulkRefuseGoodsVehicle": "Bool",
+    "vehicleExemptedFromAdditionalPlateUnderReg269a": "Bool",
+    "partDDisappliedToVehicleUnderReg32d": "Bool"
+  },
+  "when": "vehicleRegisteredInIsrael and vehicleIsBulkRefuseGoodsVehicle and not vehicleExemptedFromAdditionalPlateUnderReg269a and not partDDisappliedToVehicleUnderReg32d",
+  "requires": "vehicleRegisteredInIsrael and vehicleIsBulkRefuseGoodsVehicle",
+  "examples": [
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsBulkRefuseGoodsVehicle": true,
+        "vehicleExemptedFromAdditionalPlateUnderReg269a": false,
+        "partDDisappliedToVehicleUnderReg32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": false,
+        "vehicleIsBulkRefuseGoodsVehicle": true,
+        "vehicleExemptedFromAdditionalPlateUnderReg269a": false,
+        "partDDisappliedToVehicleUnderReg32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsBulkRefuseGoodsVehicle": false,
+        "vehicleExemptedFromAdditionalPlateUnderReg269a": false,
+        "partDDisappliedToVehicleUnderReg32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsBulkRefuseGoodsVehicle": true,
+        "vehicleExemptedFromAdditionalPlateUnderReg269a": true,
+        "partDDisappliedToVehicleUnderReg32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": true,
+        "vehicleIsBulkRefuseGoodsVehicle": true,
+        "vehicleExemptedFromAdditionalPlateUnderReg269a": false,
+        "partDDisappliedToVehicleUnderReg32d": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleRegisteredInIsrael": false,
+        "vehicleIsBulkRefuseGoodsVehicle": false,
+        "vehicleExemptedFromAdditionalPlateUnderReg269a": false,
+        "partDDisappliedToVehicleUnderReg32d": false
+      },
+      "supports": false
+    }
+  ]
+}
