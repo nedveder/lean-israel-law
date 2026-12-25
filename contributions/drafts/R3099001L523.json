@@ -1,0 +1,139 @@
+{
+  "source": "R3099001L523:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "פקיד השומה רשאי, לבקשת בעל הנכס או מיוזמתו, לתקן את השומה שנערכה לעניין היטל מימון המטרו אם הנתונים שנקבעו לשם הטלת ארנונה, שעל בסיסם נערכה שומת ההיטל, השתנו בעקבות השגה, ערר או ערעור שהוגשו לפי [[חוק הרשויות המקומיות (ערר על ארנונה)]]; החלטת פקיד השומה בדבר תיקון השומה כאמור תתקבל בתוך שנה מיום שההחלטה בהשגה, בערר או בערעור, לפי העניין, הפכה להחלטה חלוטה",
+  "effect": "Tests whether the assessing officer may amend a metro financing levy assessment under §46(c) because arnona data it was based on changed following an arnona objection or appeal. The amendment decision must be taken within one year from the day the decision in that proceeding became final.",
+  "limits": "Subsection (c) only. All facts concern one property owner, one levy assessment and one decision to amend it. byAssessingOfficer: the decision is taken by the assessing officer (פקיד השומה). assessmentBasedOnDatum: the assessment being amended was made for the metro financing levy on the basis of the arnona datum that changed. The text does not separate the owner's self-assessment from the officer's own assessment, and the rule accepts either. changedByArnonaProceeding: that datum changed following an objection (השגה), appeal (ערר) or further appeal (ערעור) filed under the Local Authorities (Arnona Appeals) Law, and not for another reason. The owner's request and the officer's own initiative both serve, so which one applies is not an input. finalDay is the day the decision in that objection, appeal or further appeal, as applicable, became final, meaning no right of appeal remains, or 0 if it has not; whether a possible application for leave to appeal counts is a supplied judgment. decisionDay is the day the officer takes the amendment decision. periodLastDay is the effective last day of the one-year period from finalDay, at least finalDay + 365, including any lawful extension or move of the last day. The three day inputs are calendar day numbers counted from one fixed day. A decision on the day of finality counts as inside the period. The rule claims nothing for a decision taken before finality. The power is permissive, so no duty to amend is claimed. Not tested: how the amount is changed, notice under §46(e), objection and appeal under §47, and the commencement of Amendment No. 4, which the pinned source does not date. A false result leaves open the officer's powers under §46(b) and Part 9 of the Income Tax Ordinance.",
+  "facts": {
+    "byAssessingOfficer": "Bool",
+    "assessmentBasedOnDatum": "Bool",
+    "changedByArnonaProceeding": "Bool",
+    "finalDay": "Nat",
+    "decisionDay": "Nat",
+    "periodLastDay": "Nat"
+  },
+  "when": "byAssessingOfficer and assessmentBasedOnDatum and changedByArnonaProceeding and finalDay > 0 and periodLastDay >= finalDay + 365 and decisionDay >= finalDay and decisionDay <= periodLastDay",
+  "requires": "finalDay > 0 and decisionDay >= finalDay and decisionDay <= periodLastDay",
+  "examples": [
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1200,
+        "periodLastDay": 1365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1365,
+        "periodLastDay": 1365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1366,
+        "periodLastDay": 1365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1367,
+        "periodLastDay": 1367
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1000,
+        "periodLastDay": 1365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 999,
+        "periodLastDay": 1365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 0,
+        "decisionDay": 200,
+        "periodLastDay": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1200,
+        "periodLastDay": 1364
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": false,
+        "finalDay": 1000,
+        "decisionDay": 1200,
+        "periodLastDay": 1365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAssessingOfficer": true,
+        "assessmentBasedOnDatum": false,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1200,
+        "periodLastDay": 1365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAssessingOfficer": false,
+        "assessmentBasedOnDatum": true,
+        "changedByArnonaProceeding": true,
+        "finalDay": 1000,
+        "decisionDay": 1200,
+        "periodLastDay": 1365
+      },
+      "supports": false
+    }
+  ]
+}
