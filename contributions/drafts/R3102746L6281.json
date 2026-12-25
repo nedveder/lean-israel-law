@@ -1,0 +1,199 @@
+{
+  "source": "R3102746L6281:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד מתן כתב הסמכה לקצין בטיחות או בעד חידושו ל-5 שנים - 541 שקלים חדשים",
+  "effect": "Tests whether 541 new shekels is the fee that item 12(1) of Part A of the First Schedule states for granting a safety officer authorisation certificate (כתב הסמכה לקצין בטיחות), or renewing it, for five years. The grant or renewal and the payment must both be dated from 1 April 2026 through 31 March 2027.",
+  "limits": "All facts are about one certificate, the person applying for or holding it, and the fee for it; feeNis is the amount in whole new shekels put forward as that fee. certificatePeriodYears is the number of years, counted from the grant or renewal, for which the certificate is given. grantOrRenewalDate is the day of the grant or renewal and paymentDate the day the fee is paid. The words for five years are read with regulation 583א(א) as covering both grant and renewal. A duplicate certificate (item 12(2)) and an approval to serve without a certificate under regulation 583 are not covered. Regulation 583א(ב) still refers to item 11 of Part A, which is marked deleted; item 12 is treated as the fee item for this certificate. Any exemption under regulation 587ד(א) that releases this person from the fee condition takes the case outside the rule; whether a particular exemption does so is decided by the caller. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only 1 April 2026 through 31 March 2027 is covered. The text does not say which day fixes the rate, so both dates must fall in that period. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. Eligibility under regulation 582, whether the certificate is in fact given and whether payment was received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "documentIsSafetyOfficerAuthorisationCertificate": "Bool",
+    "feeIsForGrantOrRenewal": "Bool",
+    "exemptedFromFeeConditionUnderReg587dA": "Bool",
+    "certificatePeriodYears": "Nat",
+    "grantOrRenewalDate": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "documentIsSafetyOfficerAuthorisationCertificate and feeIsForGrantOrRenewal and not exemptedFromFeeConditionUnderReg587dA and certificatePeriodYears == 5 and grantOrRenewalDate >= 20260401 and grantOrRenewalDate <= 20270331 and paymentDate >= 20260401 and paymentDate <= 20270331 and feeNis == 541",
+  "requires": "feeIsForGrantOrRenewal and certificatePeriodYears == 5 and feeNis == 541",
+  "examples": [
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 541
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 540
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 542
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": false,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 46
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": false,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": false,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": true,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 4,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 6,
+        "grantOrRenewalDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260401,
+        "paymentDate": 20260401,
+        "feeNis": 541
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20270331,
+        "paymentDate": 20270331,
+        "feeNis": 541
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260331,
+        "paymentDate": 20260401,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20260401,
+        "paymentDate": 20260331,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20270401,
+        "paymentDate": 20270331,
+        "feeNis": 541
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "documentIsSafetyOfficerAuthorisationCertificate": true,
+        "feeIsForGrantOrRenewal": true,
+        "exemptedFromFeeConditionUnderReg587dA": false,
+        "certificatePeriodYears": 5,
+        "grantOrRenewalDate": 20270331,
+        "paymentDate": 20270401,
+        "feeNis": 541
+      },
+      "supports": false
+    }
+  ]
+}
