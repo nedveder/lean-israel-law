@@ -1,0 +1,262 @@
+{
+  "source": "R3098664L1011:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "תקנות לפי [[סעיפים 19(ג1)]], [[19ט(א)]], [[19יב(א)]], [[19יז(א)]], [[19כט]], [[19לג1]], [[19לד]] [[19לט(ד)]], [[ו-19מ(ג) לחוק זה]], יותקנו בהסכמת שר האוצר, ואולם לא נתן שר האוצר את הסכמתו, יועבר הענין להכרעת הממשלה.",
+  "effect": "Tests whether the Minister of Finance step of section 19סז is met for regulations made under one of the nine provisions it lists: the Minister had consented by the time they were made or, without that consent, the Government had by then decided the matter in favour of making them.",
+  "limits": "All inputs concern one set of regulations and one act of making them. Each under... input means the regulations were made under that exact provision of this law: section 19(ג1), 19ט(א), 19יב(א), 19יז(א), 19כט, 19לג1, 19לד, 19לט(ד) or 19מ(ג) (under19MemC is 19מ(ג)). Other provisions, for example section 19ט(ד), are outside the list, so the rule claims nothing about them. An instrument resting on both listed and unlisted provisions is tested only for the listed part. financeConsentedByMaking: the Minister of Finance had given consent to these regulations when they were made. governmentDecidedForByMaking: the Minister of Finance did not give consent, the matter was therefore passed to the Government, and by the time of making the Government had decided that these regulations be made. The text says only that the matter passes to the Government for decision; reading a favourable decision as taking the place of consent is this draft's reading, and requiring consent or decision no later than the making is a narrowing: later approval is not decided here. currentWordingInForce: this wording of section 19סז was in force on the day of making; the section is tagged as added or amended in 5765 (תשס\"ה) and that amendment's commencement is not in the source, so this is supplied. Not tested: the competent minister, required consultations, approval by a Knesset committee or any other condition of the listed provisions. A true result is therefore not a finding that the regulations are valid, and the effect of a missing consent is not decided. Whether an amending or repealing instrument counts as regulations under a listed provision is left to the reader.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "under19C1": "Bool",
+    "under19TetA": "Bool",
+    "under19YudBetA": "Bool",
+    "under19YudZayinA": "Bool",
+    "under19KafTet": "Bool",
+    "under19LamedGimel1": "Bool",
+    "under19LamedDalet": "Bool",
+    "under19LamedTetD": "Bool",
+    "under19MemC": "Bool",
+    "financeConsentedByMaking": "Bool",
+    "governmentDecidedForByMaking": "Bool"
+  },
+  "when": "currentWordingInForce and (under19C1 or under19TetA or under19YudBetA or under19YudZayinA or under19KafTet or under19LamedGimel1 or under19LamedDalet or under19LamedTetD or under19MemC) and (financeConsentedByMaking or governmentDecidedForByMaking)",
+  "requires": "financeConsentedByMaking or governmentDecidedForByMaking",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": true,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": true,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": true,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": true,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": true,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": true,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": true,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": true,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": true,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": true,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": false,
+        "governmentDecidedForByMaking": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": true,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": false,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "under19C1": false,
+        "under19TetA": false,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": false,
+        "governmentDecidedForByMaking": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "under19C1": false,
+        "under19TetA": true,
+        "under19YudBetA": false,
+        "under19YudZayinA": false,
+        "under19KafTet": false,
+        "under19LamedGimel1": false,
+        "under19LamedDalet": false,
+        "under19LamedTetD": false,
+        "under19MemC": false,
+        "financeConsentedByMaking": true,
+        "governmentDecidedForByMaking": false
+      },
+      "supports": false
+    }
+  ]
+}
