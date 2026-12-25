@@ -1,0 +1,163 @@
+{
+  "source": "R3082725L941:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "רשאי בית המשפט לפסול את אותו אדם גם מלהחזיק ברישיון לנהיגת רכבת מקומית, בתקופת תוקפה של הפסילה מהחזקה ברישיון הנהיגה ברכב, כולה או חלקה",
+  "effect": "Tests whether §46כה lets the court that disqualified a person under the Traffic Ordinance from holding a driving licence also disqualify that person from holding a local-train driving licence, for a proposed period lying wholly within the vehicle-licence disqualification.",
+  "limits": "The four day inputs are whole calendar days numbered from the same day zero; each first and last day is included in its period. The vehicle days are the first and last days the court's vehicle-licence disqualification is in force, determined outside this rule. The train days are the proposed train-licence disqualification, taken as one unbroken period. A conditional (suspended) disqualification that has not taken effect does not count as a disqualification here. The power is discretionary: the test does not say the court must or should use it, or that procedural requirements were met. Holding a local-train licence is not required by the text and is not tested. \"The court\" is read as the court that imposed the vehicle disqualification; the test claims nothing for another court. Suspension or disqualification by the Administrator after police or Licensing Authority action falls under §46כב and is not covered. The commencement of Amendment 6 (2011), which the section heading cites, was postponed by order, and the effective date is not determined here.",
+  "facts": {
+    "courtDisqualifiedPersonFromHoldingDrivingLicence": "Bool",
+    "thatDisqualificationIsUnderTrafficOrdinance": "Bool",
+    "decidingCourtIsTheCourtThatDisqualified": "Bool",
+    "trainDisqualificationIsOfTheSamePerson": "Bool",
+    "vehicleDisqualificationFirstDay": "Nat",
+    "vehicleDisqualificationLastDay": "Nat",
+    "trainDisqualificationFirstDay": "Nat",
+    "trainDisqualificationLastDay": "Nat"
+  },
+  "when": "courtDisqualifiedPersonFromHoldingDrivingLicence and thatDisqualificationIsUnderTrafficOrdinance and decidingCourtIsTheCourtThatDisqualified and trainDisqualificationIsOfTheSamePerson and trainDisqualificationFirstDay >= vehicleDisqualificationFirstDay and trainDisqualificationFirstDay <= trainDisqualificationLastDay and trainDisqualificationLastDay <= vehicleDisqualificationLastDay",
+  "requires": "trainDisqualificationFirstDay >= vehicleDisqualificationFirstDay and trainDisqualificationLastDay <= vehicleDisqualificationLastDay",
+  "examples": [
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 100,
+        "trainDisqualificationLastDay": 200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 120,
+        "trainDisqualificationLastDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 99,
+        "trainDisqualificationLastDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 100,
+        "trainDisqualificationLastDay": 201
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 150,
+        "trainDisqualificationLastDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 151,
+        "trainDisqualificationLastDay": 150
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": false,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 100,
+        "trainDisqualificationLastDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": false,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 100,
+        "trainDisqualificationLastDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": false,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 100,
+        "trainDisqualificationLastDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": false,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 100,
+        "trainDisqualificationLastDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtDisqualifiedPersonFromHoldingDrivingLicence": true,
+        "thatDisqualificationIsUnderTrafficOrdinance": true,
+        "decidingCourtIsTheCourtThatDisqualified": true,
+        "trainDisqualificationIsOfTheSamePerson": true,
+        "vehicleDisqualificationFirstDay": 100,
+        "vehicleDisqualificationLastDay": 200,
+        "trainDisqualificationFirstDay": 201,
+        "trainDisqualificationLastDay": 250
+      },
+      "supports": false
+    }
+  ]
+}
