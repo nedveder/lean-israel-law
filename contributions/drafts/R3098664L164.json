@@ -1,0 +1,231 @@
+{
+  "source": "R3098664L164:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(א) מעסיק או הזקוק לעובד לא יפרסם מודעה בדבר הצעת עבודה או הפניה להכשרה מקצועית, שיש בה משום הפליה לפי הוראות [[סעיף 8]].\n: (ב) הוראות סעיף זה לא יחולו על פרסום מודעה בדבר הצעת עבודה או הפניה להכשרה מקצועית, [[שסעיף 8(ג)]] חל עליה.",
+  "effect": "Tests whether publishing a notice of a job offer or a referral to vocational training breaches section 11(א) because the notice discriminates under section 8. The modelled exclusions, including section 8(ג) and affirmative action, must not apply.",
+  "limits": "All facts concern one publisher and one notice. publisherIsEmployerOrNeedsWorker: the publisher is an employer or one who needs a worker, not for example the newspaper carrying another's notice. noticeHasSection8Discrimination: the notice contains discrimination under section 8 on account of disability against job seekers or employees qualified for the role, including by conditions irrelevant to it (section 8(ב)) and the persons added by section 8(ד) (past or perceived disability, caring family members); this is an outside legal judgment. section8cApplies: what the notice says is required by the essential demands of the role. affirmativeActionUnderSection3: the difference is meant to correct discrimination against persons with disabilities or to promote their equality, which section 3 says is not wrongful discrimination. Section 13(א) applies sections 21(א) to (ג) of the Equal Employment Opportunity Law to chapter D with necessary changes; their text was read in revision 3023928 of that law. onlyPrefersPublishersRelative: the sole difference is a preference for a relative of the employer, or of a corporation's controller, as section 21(א) defines them. positionForPublishersBusiness: the job or training is for the publisher's business or occupation, not for example household help. employeeCount is the number of persons the publisher employs on the publication day, including manpower contractor workers placed with it; the text names no counting day. Applying the six-employee floor to one who needs a worker is an open reading, so the rule claims nothing below six. currentWordingInForceOnPublicationDay: this wording was in force that day; the law commenced on 1 January 1999 and amendment commencement rules are not in the source. Not tested: civil remedies, the fine and who is criminally liable. A false result only means this rule does not establish a breach.",
+  "facts": {
+    "currentWordingInForceOnPublicationDay": "Bool",
+    "publisherIsEmployerOrNeedsWorker": "Bool",
+    "noticePublished": "Bool",
+    "noticeIsJobOffer": "Bool",
+    "noticeIsVocationalTrainingReferral": "Bool",
+    "employeeCount": "Nat",
+    "positionForPublishersBusiness": "Bool",
+    "noticeHasSection8Discrimination": "Bool",
+    "onlyPrefersPublishersRelative": "Bool",
+    "section8cApplies": "Bool",
+    "affirmativeActionUnderSection3": "Bool"
+  },
+  "when": "currentWordingInForceOnPublicationDay and publisherIsEmployerOrNeedsWorker and noticePublished and (noticeIsJobOffer or noticeIsVocationalTrainingReferral) and employeeCount >= 6 and positionForPublishersBusiness and noticeHasSection8Discrimination and not onlyPrefersPublishersRelative and not section8cApplies and not affirmativeActionUnderSection3",
+  "requires": "employeeCount >= 6 and noticeHasSection8Discrimination and not section8cApplies and not affirmativeActionUnderSection3",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": false,
+        "noticeIsVocationalTrainingReferral": true,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": false,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": true,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": true,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": false,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 5,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 40,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": false,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": false,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": true,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": false,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnPublicationDay": false,
+        "publisherIsEmployerOrNeedsWorker": true,
+        "noticePublished": true,
+        "noticeIsJobOffer": true,
+        "noticeIsVocationalTrainingReferral": false,
+        "employeeCount": 6,
+        "positionForPublishersBusiness": true,
+        "noticeHasSection8Discrimination": true,
+        "onlyPrefersPublishersRelative": false,
+        "section8cApplies": false,
+        "affirmativeActionUnderSection3": false
+      },
+      "supports": false
+    }
+  ]
+}
