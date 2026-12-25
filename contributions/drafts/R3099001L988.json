@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L988:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "על אף האמור [[בסעיף 55ג(א) לחוק משק הגז הטבעי, התשס\"ב-2002]], לעניין סכסוך שנדון בוועדה לתיאום תשתיות בעקבות פנייה של גוף תשתית שנערכה ערב תחילתו של [[25:4758425|החוק המתקן]], הרכב הוועדה לתיאום תשתיות יהיה בהתאם לקבוע [[בחוק משק הגז הטבעי]] או [[בחוק התוכנית הכלכלית לשנים 2017 ו-2018]], לפי העניין, כנוסחם ערב תחילתו של [[25:4758425|החוק המתקן]].",
+  "effect": "Tests whether §108 keeps, for a dispute before the infrastructure coordination committee, the composition set by the Natural Gas Market Law or the Economic Plan Law for 2017 and 2018, as the case may be, as worded before Amendment 4.",
+  "limits": "All facts concern one dispute and the application that brought it before the committee. Dates are calendar dates written as YYYYMMDD; the source gives no commencement date for Amendment 4, so the caller supplies it. 'ערב תחילתו' is read as any day before that commencement date, not only the day immediately before it. Only disputes concerning the Metro project are claimed; whether §108 also reaches other disputes is left open. applicantIsInfrastructureBody means the applicant operates or holds infrastructure (גוף תשתית, §1); the inclusion of an executing company for the purpose of §98(b) is not carried over. Which of the two laws applies, the members themselves, and the composition when the test is false (including under §97) are not decided.",
+  "facts": {
+    "disputeConcernsMetro": "Bool",
+    "heardFollowingThatApplication": "Bool",
+    "applicantIsInfrastructureBody": "Bool",
+    "applicationDate": "Nat",
+    "amendment4CommencementDate": "Nat"
+  },
+  "when": "disputeConcernsMetro and heardFollowingThatApplication and applicantIsInfrastructureBody and applicationDate < amendment4CommencementDate",
+  "requires": "applicationDate < amendment4CommencementDate",
+  "examples": [
+    {
+      "input": {
+        "disputeConcernsMetro": true,
+        "heardFollowingThatApplication": true,
+        "applicantIsInfrastructureBody": true,
+        "applicationDate": 20240115,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disputeConcernsMetro": true,
+        "heardFollowingThatApplication": true,
+        "applicantIsInfrastructureBody": true,
+        "applicationDate": 20240531,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disputeConcernsMetro": true,
+        "heardFollowingThatApplication": true,
+        "applicantIsInfrastructureBody": true,
+        "applicationDate": 20240601,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputeConcernsMetro": true,
+        "heardFollowingThatApplication": true,
+        "applicantIsInfrastructureBody": true,
+        "applicationDate": 20240701,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputeConcernsMetro": false,
+        "heardFollowingThatApplication": true,
+        "applicantIsInfrastructureBody": true,
+        "applicationDate": 20240115,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputeConcernsMetro": true,
+        "heardFollowingThatApplication": false,
+        "applicantIsInfrastructureBody": true,
+        "applicationDate": 20240115,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disputeConcernsMetro": true,
+        "heardFollowingThatApplication": true,
+        "applicantIsInfrastructureBody": false,
+        "applicationDate": 20240115,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    }
+  ]
+}
