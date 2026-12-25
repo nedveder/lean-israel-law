@@ -1,0 +1,97 @@
+{
+  "source": "R3099039L753:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "בבית משפט שלום, שיש בו יותר משופט תעבורה אחד, רשאי שר המשפטים, בהסכמת נשיא בית המשפט העליון, למנות שופט תעבורה להיות סגן נשיא בית משפט שלום לעניני תעבורה.",
+  "effect": "Tests whether section 26(c) gives the Justice Minister power to appoint a traffic judge as deputy president of a magistrates court for traffic matters. The court must have more than one traffic judge and the President of the Supreme Court must consent.",
+  "limits": "All facts concern one court and one proposed appointment. trafficJudgesInCourt counts the persons serving as traffic judges in that court, including the proposed appointee. The rule claims the power only for a traffic judge of that same court; whether a traffic judge of another court may be appointed is left open. The power is discretionary: the rule does not say that an appointment should or must be made. Section 26(d) also applies the Courts Law to the appointment and tenure, subject to this section; any further condition found there is not tested. Eligibility to be a traffic judge (subsection (a)) and the registrar provision (subsection (e)) are not modelled. Current wording only; the source gives no commencement or transition provision for this subsection.",
+  "facts": {
+    "courtIsMagistratesCourt": "Bool",
+    "trafficJudgesInCourt": "Nat",
+    "appointeeIsTrafficJudgeOfThatCourt": "Bool",
+    "appointmentIsByJusticeMinister": "Bool",
+    "supremeCourtPresidentConsents": "Bool"
+  },
+  "when": "courtIsMagistratesCourt and trafficJudgesInCourt > 1 and appointeeIsTrafficJudgeOfThatCourt and appointmentIsByJusticeMinister and supremeCourtPresidentConsents",
+  "requires": "trafficJudgesInCourt >= 2 and supremeCourtPresidentConsents",
+  "examples": [
+    {
+      "input": {
+        "courtIsMagistratesCourt": true,
+        "trafficJudgesInCourt": 2,
+        "appointeeIsTrafficJudgeOfThatCourt": true,
+        "appointmentIsByJusticeMinister": true,
+        "supremeCourtPresidentConsents": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtIsMagistratesCourt": true,
+        "trafficJudgesInCourt": 5,
+        "appointeeIsTrafficJudgeOfThatCourt": true,
+        "appointmentIsByJusticeMinister": true,
+        "supremeCourtPresidentConsents": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "courtIsMagistratesCourt": true,
+        "trafficJudgesInCourt": 1,
+        "appointeeIsTrafficJudgeOfThatCourt": true,
+        "appointmentIsByJusticeMinister": true,
+        "supremeCourtPresidentConsents": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtIsMagistratesCourt": true,
+        "trafficJudgesInCourt": 0,
+        "appointeeIsTrafficJudgeOfThatCourt": true,
+        "appointmentIsByJusticeMinister": true,
+        "supremeCourtPresidentConsents": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtIsMagistratesCourt": false,
+        "trafficJudgesInCourt": 2,
+        "appointeeIsTrafficJudgeOfThatCourt": true,
+        "appointmentIsByJusticeMinister": true,
+        "supremeCourtPresidentConsents": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtIsMagistratesCourt": true,
+        "trafficJudgesInCourt": 2,
+        "appointeeIsTrafficJudgeOfThatCourt": false,
+        "appointmentIsByJusticeMinister": true,
+        "supremeCourtPresidentConsents": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtIsMagistratesCourt": true,
+        "trafficJudgesInCourt": 2,
+        "appointeeIsTrafficJudgeOfThatCourt": true,
+        "appointmentIsByJusticeMinister": false,
+        "supremeCourtPresidentConsents": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "courtIsMagistratesCourt": true,
+        "trafficJudgesInCourt": 2,
+        "appointeeIsTrafficJudgeOfThatCourt": true,
+        "appointmentIsByJusticeMinister": true,
+        "supremeCourtPresidentConsents": false
+      },
+      "supports": false
+    }
+  ]
+}
