@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L354:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "יושב ראש הוועדה המקומית או מי שהסמיכו לכך יציין בתעודה החתומה בידו לפי [[חוק התכנון והבנייה|סעיף 10(א) לתוספת השלישית]] שתוצג לרשם המקרקעין לעניין תשלום היטל ההשבחה החל על מקרקעין, אם חלה חובת תשלום מס השבחת מטרו לגבי המקרקעין האמורים.",
+  "effect": "Tests whether section 23 requires a given signer to state, in a given certificate to the Land Registrar about betterment levy on land, that a duty to pay metro betterment tax applies to that land.",
+  "limits": "All facts concern one person, one certificate and the same land. signerIsCommitteeChair: the person is the chair of the local committee. signerAuthorizedByChair: the chair authorised this person for this. isSection10aCertificate: the certificate is one this person signs under section 10(a) of the Planning and Building Law's Third Schedule, to be presented to the Land Registrar about payment of the betterment levy on this land. metroTaxDutyApplies: a duty to pay metro betterment tax applies to this land; how that is determined, including section 27 and the exemptions applied by section 26, is an input. excludedBySection104: section 104 keeps Siman C of Chapter C, which includes section 23, from applying to the plan concerned (for example a plan deposited before 1.1.2023 and outside the enlargement exception, or a pinui-binui plan approved before TAMA 70 was approved); enter true where this is not settled. The wording \"אם חלה\" can also be read as requiring a statement whether or not the duty applies, so a false result does not mean the certificate may be silent. Not tested: the separate statement under section 106(e) for temporary influence zones, the certificate under section 24(a) signed by a person the Minister of Finance authorised, the rest of the certificate's content, and commencement of the section.",
+  "facts": {
+    "signerIsCommitteeChair": "Bool",
+    "signerAuthorizedByChair": "Bool",
+    "isSection10aCertificate": "Bool",
+    "metroTaxDutyApplies": "Bool",
+    "excludedBySection104": "Bool"
+  },
+  "when": "(signerIsCommitteeChair or signerAuthorizedByChair) and isSection10aCertificate and metroTaxDutyApplies and not excludedBySection104",
+  "requires": "isSection10aCertificate and metroTaxDutyApplies",
+  "examples": [
+    {
+      "input": {
+        "signerIsCommitteeChair": true,
+        "signerAuthorizedByChair": false,
+        "isSection10aCertificate": true,
+        "metroTaxDutyApplies": true,
+        "excludedBySection104": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signerIsCommitteeChair": false,
+        "signerAuthorizedByChair": true,
+        "isSection10aCertificate": true,
+        "metroTaxDutyApplies": true,
+        "excludedBySection104": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signerIsCommitteeChair": true,
+        "signerAuthorizedByChair": true,
+        "isSection10aCertificate": true,
+        "metroTaxDutyApplies": true,
+        "excludedBySection104": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "signerIsCommitteeChair": false,
+        "signerAuthorizedByChair": false,
+        "isSection10aCertificate": true,
+        "metroTaxDutyApplies": true,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signerIsCommitteeChair": true,
+        "signerAuthorizedByChair": false,
+        "isSection10aCertificate": false,
+        "metroTaxDutyApplies": true,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signerIsCommitteeChair": true,
+        "signerAuthorizedByChair": false,
+        "isSection10aCertificate": true,
+        "metroTaxDutyApplies": false,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "signerIsCommitteeChair": true,
+        "signerAuthorizedByChair": false,
+        "isSection10aCertificate": true,
+        "metroTaxDutyApplies": true,
+        "excludedBySection104": true
+      },
+      "supports": false
+    }
+  ]
+}
