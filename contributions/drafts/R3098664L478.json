@@ -1,0 +1,176 @@
+{
+  "source": "R3098664L478:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": ":: (1) שירות הניתן לציבור או לחלק בלתי מסוים ממנו בידי גוף ציבורי או במקום ציבורי כהגדרתו [[בסימן ג']];\n:: (2) שירות מהשירותים המפורטים [[בתוספת השניה]] המיועד לכלל הציבור או לחלק בלתי מסוים ממנו.",
+  "effect": "Tests whether a given service counts as a public service under the section 19י definition used in Signs D and E of Chapter E1.",
+  "limits": "All facts concern one service. There are two separate routes. First route: the service is in fact given to the public or an unspecified part of it (givenToPublicOrUnspecifiedPart), either by a public body as defined in section 5 (givenByPublicBody) or in a public place as defined in Sign C (givenInPublicPlace). Second route: it is one of the services listed in the second schedule (listedInSecondSchedule) and is intended for the general public or an unspecified part of it (intendedForPublicOrUnspecifiedPart). Section 19ז also calls a place public because a public service is given in it; to avoid circularity, set givenInPublicPlace only where the place is public apart from this service, and apply the exclusions written in the first schedule. schoolEducationOfSignZayinPartBet: an education service within the meaning of Part B of Sign ז', which item (3) of the second schedule leaves out for accessibility of public services; the rule claims nothing for it on either route, although whether the first route could still reach it is open. transportServiceOtherThanRental: a bus, train, air, ship, taxi or other transport service in item (7) of the second schedule, other than vehicle rental as referred to in section 19יב, for whose accessibility that item applies Chapter ה'; the rule claims nothing for it. currentWordingInForce: this wording was in force on the day the question concerns; the commencement of the 5765 (תשס\"ה) amendment is not in the source. A true result settles only the definition, not which adjustments are due, any exemption, or the separate definition in section 19ה used for the discrimination ban. A false result does not mean that the service falls outside other duties.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "givenToPublicOrUnspecifiedPart": "Bool",
+    "givenByPublicBody": "Bool",
+    "givenInPublicPlace": "Bool",
+    "listedInSecondSchedule": "Bool",
+    "intendedForPublicOrUnspecifiedPart": "Bool",
+    "schoolEducationOfSignZayinPartBet": "Bool",
+    "transportServiceOtherThanRental": "Bool"
+  },
+  "when": "currentWordingInForce and not schoolEducationOfSignZayinPartBet and not transportServiceOtherThanRental and ((givenToPublicOrUnspecifiedPart and (givenByPublicBody or givenInPublicPlace)) or (listedInSecondSchedule and intendedForPublicOrUnspecifiedPart))",
+  "requires": "givenToPublicOrUnspecifiedPart or intendedForPublicOrUnspecifiedPart",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": true,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": false,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": true,
+        "intendedForPublicOrUnspecifiedPart": true,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": false,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": false,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": true,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": true,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": true,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": true,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": true,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": true,
+        "intendedForPublicOrUnspecifiedPart": true,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "intendedForPublicOrUnspecifiedPart": false,
+        "schoolEducationOfSignZayinPartBet": false,
+        "transportServiceOtherThanRental": false
+      },
+      "supports": false
+    }
+  ]
+}
