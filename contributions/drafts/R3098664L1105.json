@@ -1,0 +1,63 @@
+{
+  "source": "R3098664L1105:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "תקציב הנציבות ייקבע בחוק התקציב בסעיף תקציב נפרד כמשמעותו [[בחוק יסודות התקציב, התשמ\"ה-1985]].",
+  "effect": "Tests whether the way the Commission's budget for a given year is set meets section 25: it is set in the Budget Law, in a separate budget section.",
+  "limits": "All inputs concern the budget of the Commission for Equal Rights of Persons with Disabilities for one budget year. budgetYear: the calendar year the budget is for, as a four-digit year; the law commenced on 1 January 1999 (section 29), and years before 1999 are not claimed. setInBudgetLaw: the Commission's budget for that year is set in the Budget Law, not only by a government or ministry decision. inSeparateBudgetSection: in that law the budget has its own budget section, not merely an item inside a ministry's or another body's section. The meaning of a budget section comes from the Foundations of the Budget Law, 1985, which is not in this source, so this is an external judgment. Not tested: the amount or its adequacy, later changes, transfers or spending, and what applies in a year or period without a passed budget law. Nothing here says whether any actual year's budget complied. A false result only means this rule does not establish compliance.",
+  "facts": {
+    "budgetYear": "Nat",
+    "setInBudgetLaw": "Bool",
+    "inSeparateBudgetSection": "Bool"
+  },
+  "when": "budgetYear >= 1999 and setInBudgetLaw and inSeparateBudgetSection",
+  "requires": "inSeparateBudgetSection",
+  "examples": [
+    {
+      "input": {
+        "budgetYear": 2024,
+        "setInBudgetLaw": true,
+        "inSeparateBudgetSection": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "budgetYear": 1999,
+        "setInBudgetLaw": true,
+        "inSeparateBudgetSection": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "budgetYear": 1998,
+        "setInBudgetLaw": true,
+        "inSeparateBudgetSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "budgetYear": 2024,
+        "setInBudgetLaw": true,
+        "inSeparateBudgetSection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "budgetYear": 2024,
+        "setInBudgetLaw": false,
+        "inSeparateBudgetSection": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "budgetYear": 2024,
+        "setInBudgetLaw": false,
+        "inSeparateBudgetSection": false
+      },
+      "supports": false
+    }
+  ]
+}
