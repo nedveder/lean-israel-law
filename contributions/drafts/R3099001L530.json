@@ -1,0 +1,175 @@
+{
+  "source": "R3099001L530:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "על הודעת השומה לפי [[סעיף 46(ה)]] ניתן להגיש השגה או ערעור לפי הוראות [[פרק שני בחלק ט' לפקודת מס הכנסה]], ובלבד שהשגה או ערעור כאמור יוגשו רק על יסוד טענה מהטענות האלה:",
+  "effect": "Tests whether §47(a) lets a particular claim serve as a ground of an objection or appeal against the assessing officer's metro levy assessment notice under §46(e). Only the listed kinds of claim qualify.",
+  "limits": "All facts concern one claim raised by one filer against one assessment notice and the property named in it. noticeIsSection46eAssessment: the challenged document is the assessing officer's notice under §46(e) of the metro levy amount owed; a §41 or §42 information notice and the owner's own report (self-assessment, §46(a)) are not such a notice. Each claim fact says what the claim alleges, not whether it is right. claimsOutsideImpactArea (ground 1): the building or land is not in an impact area. claimsPublicOwner (ground 2): the property is owned by a local authority, municipal company or municipal corporation as in §39(a)(3). claimsFilerNotOwner and claimsOwnPeriodDiffers (ground 3): the filer does not own the property, or the filer's ownership period differs from the one in the notice. claimsShareError (ground 4): the notice errs on the filer's share; it counts only if propertyJointlyOwned. claimsArithmeticError (ground 5): a calculation error in the notice. claimsDiffersFromArnonaBill (ground 6): a datum used to compute the levy differs from that datum as shown in the arnona payment notice. A claim that the arnona datum itself is wrong is not such a mismatch; §47(b) keeps the arnona objection law for proceedings about arnona data. Whether an exemption claim under §39(a)(1) or (2) can be framed as ground 6, and whether a claim about a temporary impact area is within ground 1, are left open: set a claim fact only if the claim clearly fits the listed wording. Time limits and procedure under the Income Tax Ordinance, the merits, correction under §46(c) and commencement of Amendment 4 are not tested. A false result does not exclude another remedy.",
+  "facts": {
+    "noticeIsSection46eAssessment": "Bool",
+    "claimsOutsideImpactArea": "Bool",
+    "claimsPublicOwner": "Bool",
+    "claimsFilerNotOwner": "Bool",
+    "claimsOwnPeriodDiffers": "Bool",
+    "propertyJointlyOwned": "Bool",
+    "claimsShareError": "Bool",
+    "claimsArithmeticError": "Bool",
+    "claimsDiffersFromArnonaBill": "Bool"
+  },
+  "when": "noticeIsSection46eAssessment and (claimsOutsideImpactArea or claimsPublicOwner or claimsFilerNotOwner or claimsOwnPeriodDiffers or (propertyJointlyOwned and claimsShareError) or claimsArithmeticError or claimsDiffersFromArnonaBill)",
+  "requires": "noticeIsSection46eAssessment",
+  "examples": [
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": true,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": true,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": true,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": true,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": true,
+        "claimsShareError": true,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": true,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": true,
+        "claimsShareError": false,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": true,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": true,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": false,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "noticeIsSection46eAssessment": false,
+        "claimsOutsideImpactArea": false,
+        "claimsPublicOwner": false,
+        "claimsFilerNotOwner": false,
+        "claimsOwnPeriodDiffers": false,
+        "propertyJointlyOwned": false,
+        "claimsShareError": false,
+        "claimsArithmeticError": true,
+        "claimsDiffersFromArnonaBill": false
+      },
+      "supports": false
+    }
+  ]
+}
