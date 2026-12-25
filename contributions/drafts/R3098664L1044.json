@@ -1,0 +1,217 @@
+{
+  "source": "R3098664L1044:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא הודיע מבטח לאדם עם מוגבלות על החלטתו בתוך 15 ימי עבודה, יהיה זכאי האדם עם המוגבלות לקבל ביטוח חיים מאותו מבטח בתנאים שהמבטח מציע לאדם בלא מוגבלות.",
+  "effect": "Tests whether section 19ע(ב)(2) entitles a person with a disability to life insurance from an insurer, on the terms it offers a person without a disability, because the insurer did not notify its decision in writing within 15 business days of receiving all the required data.",
+  "limits": "All facts concern one person, one insurer and one application to buy life insurance in order to take a housing loan under section 19סט. The three numbers are calendar days counted from the day the insurer received all the required data from that person (day 0): to the 15th business day after it, to the day of assessment, and to the day of the written notice, which is ignored when no notice was given. The reader decides which days are business days; the rule claims nothing if the entered 15th business day is below 15. An oral answer is not a written notice. A written consent or refusal given after the 15th business day does not remove the entitlement in this model, as the paragraph states no such effect. Under subsection (ב)(3) the Commissioner may direct a shorter decision period; whether silence past a shorter period but within 15 business days gives the same entitlement is open, and the rule claims nothing then. Which data are required is external. The paragraph speaks of any person with a disability, so an actuary's finding of a life-shortening disability is not tested. The terms, premium and coverage, remedies, and subsections (ג) and (ד) are not modelled. Commencement and transition provisions are not in the source, so chapterE2InForceForApplication is supplied. A false result does not mean that the person has no right to insurance.",
+  "facts": {
+    "chapterE2InForceForApplication": "Bool",
+    "insurerSellsHousingLoanLifeInsurance": "Bool",
+    "applicantIsPersonWithDisability": "Bool",
+    "appliedForLifeInsuranceForHousingLoan": "Bool",
+    "insurerReceivedAllRequiredData": "Bool",
+    "daysToFifteenthBusinessDay": "Nat",
+    "daysToAssessment": "Nat",
+    "writtenDecisionNoticeGiven": "Bool",
+    "daysToWrittenNotice": "Nat"
+  },
+  "when": "chapterE2InForceForApplication and insurerSellsHousingLoanLifeInsurance and applicantIsPersonWithDisability and appliedForLifeInsuranceForHousingLoan and insurerReceivedAllRequiredData and daysToFifteenthBusinessDay >= 15 and daysToAssessment > daysToFifteenthBusinessDay and (not writtenDecisionNoticeGiven or daysToWrittenNotice > daysToFifteenthBusinessDay)",
+  "requires": "daysToAssessment > daysToFifteenthBusinessDay",
+  "examples": [
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": true,
+        "daysToWrittenNotice": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": true,
+        "daysToWrittenNotice": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": true,
+        "daysToWrittenNotice": 22
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 21,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 22,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 12,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 15,
+        "daysToAssessment": 16,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 14,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": false,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": false,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": false,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": false,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": false,
+        "insurerSellsHousingLoanLifeInsurance": true,
+        "applicantIsPersonWithDisability": true,
+        "appliedForLifeInsuranceForHousingLoan": true,
+        "insurerReceivedAllRequiredData": true,
+        "daysToFifteenthBusinessDay": 21,
+        "daysToAssessment": 40,
+        "writtenDecisionNoticeGiven": false,
+        "daysToWrittenNotice": 0
+      },
+      "supports": false
+    }
+  ]
+}
