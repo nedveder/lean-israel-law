@@ -1,0 +1,241 @@
+{
+  "source": "R3099001L227:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "החלטות הוועדה המנהלת יתקבלו ברוב דעות החברים המשתתפים והמצביעים בישיבה, ובלבד שנוכחים בישיבה חבר הוועדה המנוי [[בסעיף 9(1) או (2)]] וחבר הוועדה המנוי [[בסעיף 9(3) או (4)]].",
+  "effect": "Tests whether the metro steering committee adopted a given proposal at a given meeting. At least one member under §9(1) or (2) and at least one under §9(3) or (4) must be present, and more members must vote for the proposal than against it.",
+  "limits": "All facts concern one meeting and one proposal voted on there. transportSidePresent counts the members present who hold the §9(1) and (2) seats (0 to 2), treasurySidePresent those holding the §9(3) and (4) seats (0 to 2), and councilChairPresent the §9(5) member (0 or 1); each is taken to be a member under §9. votesFor and votesAgainst count members present who voted for or against. Abstaining members are not counted as participating and voting, and a tie does not pass because §11 gives no casting vote. barredBySection12d: under §12(d) the Budget Commissioner notified that this decision may lead to a deviation from the budget plan and the plan has not since been updated, so the rule claims nothing. An adopted update of the budget plan still needs the Commissioner's approval under §12(c). Defective appointments, vacancies, remote attendance, the committee's own procedures under §11(c) and the reasons and minutes duty in §11(b) are not tested. meetingDate and amendment4CommencementDate are calendar dates written YYYYMMDD. §11(a) refers to the seats of §9 as worded by Amendment No. 4, whose commencement date the source does not give; the caller supplies it and the rule claims nothing for earlier meetings. A false result only means this rule does not establish that the proposal was adopted.",
+  "facts": {
+    "transportSidePresent": "Nat",
+    "treasurySidePresent": "Nat",
+    "councilChairPresent": "Nat",
+    "votesFor": "Nat",
+    "votesAgainst": "Nat",
+    "barredBySection12d": "Bool",
+    "meetingDate": "Nat",
+    "amendment4CommencementDate": "Nat"
+  },
+  "when": "meetingDate >= amendment4CommencementDate and transportSidePresent >= 1 and transportSidePresent <= 2 and treasurySidePresent >= 1 and treasurySidePresent <= 2 and councilChairPresent <= 1 and votesFor + votesAgainst <= transportSidePresent + treasurySidePresent + councilChairPresent and votesFor > votesAgainst and not barredBySection12d",
+  "requires": "transportSidePresent >= 1 and treasurySidePresent >= 1 and votesFor > votesAgainst",
+  "examples": [
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 0,
+        "votesFor": 2,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transportSidePresent": 2,
+        "treasurySidePresent": 0,
+        "councilChairPresent": 1,
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 0,
+        "treasurySidePresent": 2,
+        "councilChairPresent": 1,
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 1,
+        "votesFor": 2,
+        "votesAgainst": 1,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transportSidePresent": 2,
+        "treasurySidePresent": 2,
+        "councilChairPresent": 0,
+        "votesFor": 2,
+        "votesAgainst": 2,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 2,
+        "treasurySidePresent": 2,
+        "councilChairPresent": 1,
+        "votesFor": 2,
+        "votesAgainst": 1,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 1,
+        "votesFor": 1,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 1,
+        "votesFor": 1,
+        "votesAgainst": 2,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 0,
+        "votesFor": 0,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 0,
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 1,
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transportSidePresent": 3,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 0,
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 3,
+        "councilChairPresent": 0,
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 2,
+        "votesFor": 3,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 0,
+        "votesFor": 2,
+        "votesAgainst": 0,
+        "barredBySection12d": true,
+        "meetingDate": 20250301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 0,
+        "votesFor": 2,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20240531,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transportSidePresent": 1,
+        "treasurySidePresent": 1,
+        "councilChairPresent": 0,
+        "votesFor": 2,
+        "votesAgainst": 0,
+        "barredBySection12d": false,
+        "meetingDate": 20240601,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    }
+  ]
+}
