@@ -1,0 +1,176 @@
+{
+  "source": "R3099039L1777:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "עבירה לפי [[סעיף 10]] (למעט נהיגת רכב בידי מי שהיה בעל רשיון נהיגה ולא חידשו).",
+  "effect": "Tests whether section 38(1)'s minimum disqualification of three months from receiving or holding a civil driving licence applies to a person convicted of an offence under section 10, listed as item 1 of the First Schedule. Driving by a person who had a driving licence and did not renew it is excepted.",
+  "limits": "The category is an offence under section 10 (driving a motor vehicle without a valid licence for its type or against the licence conditions, or an owner or controller permitting it). Its elements, including any exemption from the licence duty, are decided by the conviction and are not tested. All facts concern the same person, this offence and the sentencing for it; the conviction and the accident findings are inputs. The former-holder input is about the driving the offence concerns: the offender's own or, under section 10(b), the driving the offender permitted. Two readings are open and the rule claims nothing for either: an offence under section 10(b) of permitting such a former holder to drive, and such a former holder driving a vehicle type the old licence did not cover. The three months are the shortest disqualification allowed, not the sentence. Under section 42 it starts on the day of sentencing unless the court orders otherwise, with cumulation and uncounted time that are not modelled. Section 39 replaces this floor with one year (with its own power to go shorter) where this offence caused a traffic accident with serious bodily injury and the person had already been convicted in the two years before it; that one-year floor is not claimed here. Whether the earlier offence must also have caused such an accident is open, so any earlier First or Second Schedule conviction in that window takes the case out of this rule. daysFromEarlierConvictionToThisOffence counts days from the most recent such conviction to the day of this offence and is read only when hadEarlierScheduleConvictionBeforeThisOffence is true. daysInTwoYearsBeforeThisOffence is the number of days in the two calendar years before the day of this offence: at least 730, and 731 when they include 29 February. The count by the Gregorian calendar is assumed. A military driving licence is outside this rule, although section 41A applies minimum periods to it in some cases. A shorter order without the required special circumstances detailed in the judgment does not count as the exception. Section 36(b) on suspended disqualification, section 36A on vehicle classes, other minimum periods (including section 36B for driving without the owner's permission), and other statutes (including any on minor defendants) are not modelled. Commencement and transition of amendments to section 38 and to the schedule are not stated for this item and are not modelled. A false result means only that this rule does not establish the floor.",
+  "facts": {
+    "convictedOfOffenceUnderSection10": "Bool",
+    "drivingByFormerHolderWhoDidNotRenew": "Bool",
+    "disqualificationIsFromCivilDrivingLicence": "Bool",
+    "thisOffenceCausedAccidentWithSeriousInjury": "Bool",
+    "hadEarlierScheduleConvictionBeforeThisOffence": "Bool",
+    "daysFromEarlierConvictionToThisOffence": "Nat",
+    "daysInTwoYearsBeforeThisOffence": "Nat",
+    "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": "Bool"
+  },
+  "when": "convictedOfOffenceUnderSection10 and not drivingByFormerHolderWhoDidNotRenew and disqualificationIsFromCivilDrivingLicence and daysInTwoYearsBeforeThisOffence >= 730 and not (thisOffenceCausedAccidentWithSeriousInjury and hadEarlierScheduleConvictionBeforeThisOffence and daysFromEarlierConvictionToThisOffence <= daysInTwoYearsBeforeThisOffence) and not courtOrderedShorterForSpecialCircumstancesDetailedInJudgment",
+  "requires": "convictedOfOffenceUnderSection10 and not drivingByFormerHolderWhoDidNotRenew and disqualificationIsFromCivilDrivingLicence and not courtOrderedShorterForSpecialCircumstancesDetailedInJudgment",
+  "examples": [
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": false,
+        "hadEarlierScheduleConvictionBeforeThisOffence": false,
+        "daysFromEarlierConvictionToThisOffence": 0,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": true,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": false,
+        "hadEarlierScheduleConvictionBeforeThisOffence": false,
+        "daysFromEarlierConvictionToThisOffence": 0,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": false,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": false,
+        "hadEarlierScheduleConvictionBeforeThisOffence": false,
+        "daysFromEarlierConvictionToThisOffence": 0,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": false,
+        "thisOffenceCausedAccidentWithSeriousInjury": false,
+        "hadEarlierScheduleConvictionBeforeThisOffence": false,
+        "daysFromEarlierConvictionToThisOffence": 0,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": false,
+        "hadEarlierScheduleConvictionBeforeThisOffence": false,
+        "daysFromEarlierConvictionToThisOffence": 0,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": true,
+        "hadEarlierScheduleConvictionBeforeThisOffence": false,
+        "daysFromEarlierConvictionToThisOffence": 0,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": false,
+        "hadEarlierScheduleConvictionBeforeThisOffence": true,
+        "daysFromEarlierConvictionToThisOffence": 100,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": true,
+        "hadEarlierScheduleConvictionBeforeThisOffence": true,
+        "daysFromEarlierConvictionToThisOffence": 100,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": true,
+        "hadEarlierScheduleConvictionBeforeThisOffence": true,
+        "daysFromEarlierConvictionToThisOffence": 730,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": true,
+        "hadEarlierScheduleConvictionBeforeThisOffence": true,
+        "daysFromEarlierConvictionToThisOffence": 731,
+        "daysInTwoYearsBeforeThisOffence": 730,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": true,
+        "hadEarlierScheduleConvictionBeforeThisOffence": true,
+        "daysFromEarlierConvictionToThisOffence": 731,
+        "daysInTwoYearsBeforeThisOffence": 731,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfOffenceUnderSection10": true,
+        "drivingByFormerHolderWhoDidNotRenew": false,
+        "disqualificationIsFromCivilDrivingLicence": true,
+        "thisOffenceCausedAccidentWithSeriousInjury": false,
+        "hadEarlierScheduleConvictionBeforeThisOffence": false,
+        "daysFromEarlierConvictionToThisOffence": 0,
+        "daysInTwoYearsBeforeThisOffence": 729,
+        "courtOrderedShorterForSpecialCircumstancesDetailedInJudgment": false
+      },
+      "supports": false
+    }
+  ]
+}
