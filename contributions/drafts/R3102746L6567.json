@@ -1,0 +1,150 @@
+{
+  "source": "R3102746L6567:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד הגשת בקשה לרישיון להפעלת מונית - 877 שקלים חדשים.",
+  "effect": "Tests whether 877 new shekels is the fee stated for filing an application for a taxi operating licence. The filing and the payment must both be dated from 1 April 2026 through 31 March 2027.",
+  "limits": "All facts are about one application and the fee for it; feeNis is the amount in whole new shekels put forward as that fee. filingDate is the day the application is filed and paymentDate the day the fee is paid. An application for a ride licence, a service-line licence or a transfer permit is not an application covered here. Regulation 526 and the heading of this part cite section 14ג(ד) of the Ordinance, which the pinned Ordinance text does not contain; the application fee appears there in section 14ב(ג), and item 4 is read as that fee. Section 14ח(ה) of the Ordinance gives service-line licence holders taxi operating licences notwithstanding sections 14ב and 14ה, so nothing is claimed for that route. Regulation 2 extends rules on applications to renewal applications; whether that carries this fee to a renewal is not decided, so renewals are outside the rule. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only 1 April 2026 through 31 March 2027 is covered. The text does not say which day fixes the rate, so both dates must fall in that period. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. Whether applications are being accepted, eligibility, the form and documents, and whether payment was actually received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "applicationForTaxiOperatingLicence": "Bool",
+    "applicationIsForRenewal": "Bool",
+    "licenceSoughtUnderServiceLineRouteOfSection14HetE": "Bool",
+    "filingDate": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "applicationForTaxiOperatingLicence and not applicationIsForRenewal and not licenceSoughtUnderServiceLineRouteOfSection14HetE and filingDate >= 20260401 and filingDate <= 20270331 and paymentDate >= 20260401 and paymentDate <= 20270331 and feeNis == 877",
+  "requires": "applicationForTaxiOperatingLicence and feeNis == 877",
+  "examples": [
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 877
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 876
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 878
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": false,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 877
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": true,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 877
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": true,
+        "filingDate": 20260915,
+        "paymentDate": 20260910,
+        "feeNis": 877
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260401,
+        "paymentDate": 20260401,
+        "feeNis": 877
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20270331,
+        "paymentDate": 20270331,
+        "feeNis": 877
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260331,
+        "paymentDate": 20260401,
+        "feeNis": 877
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20260401,
+        "paymentDate": 20260331,
+        "feeNis": 877
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20270401,
+        "paymentDate": 20270331,
+        "feeNis": 877
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationForTaxiOperatingLicence": true,
+        "applicationIsForRenewal": false,
+        "licenceSoughtUnderServiceLineRouteOfSection14HetE": false,
+        "filingDate": 20270331,
+        "paymentDate": 20270401,
+        "feeNis": 877
+      },
+      "supports": false
+    }
+  ]
+}
