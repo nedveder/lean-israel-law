@@ -1,0 +1,127 @@
+{
+  "source": "R3102746L5608:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יסיע אדם ולא ירשה לאחר להסיע מהנמל נוסעים במונית בנסיעת שירות או בנסיעח מיוחדת אלא לפי רשיון שנתנה לו הרשות ובהתאם לתנאיו וכן בהתאם [[-|לכללים]] ולתנאי ההיתר או האישור שניתנו לו לפי [[-|הכללים]].",
+  "effect": "Tests whether regulation 516(ב) forbids this person's carriage of passengers by taxi from Ben-Gurion airport on a service trip or a special trip. It does when the Authority's licence, the conditions of that licence, the airport Rules, or the conditions of a permit or approval given under the Rules are not met.",
+  "limits": "All facts concern one person and one carriage that the person makes. The two trip types take their meaning from the Rules (כללי רשות שדות התעופה on taxi carriage from the airport, 1983), not from regulation 485; the Rules are not part of this source, and their content and current force are decided outside. The Authority is read by regulation 485 as the Supervisor of Traffic or a delegate. holdsAuthorityLicenceForCarriage: a licence that the Authority gave this person, in force, covers this carriage. keepsRulesPermitConditions: the carriage breaks no condition of a permit or approval given to this person under the Rules; it is true if none was given, and whether the Rules require one belongs to accordsWithRules. The source spells the second trip type בנסיעח, read as בנסיעה. Permitting another to carry is not tested, because the text leaves open whose licence and permit then count; the regulation 505 presumption about the taxi owner is not applied. Regulation 589(1) names Part ו, as to interzonal travel or any service line, for a later start by notice; this appears to concern the Part ו that was replaced, which is not verified, and the present text is read as in force. The standing and parking ban in 516(ג), regulation 517 and penalties are not tested. A false result does not show that the carriage is lawful under regulation 498 or any other rule.",
+  "facts": {
+    "carriesPassengersByTaxiFromAirport": "Bool",
+    "serviceTripUnderRules": "Bool",
+    "specialTripUnderRules": "Bool",
+    "holdsAuthorityLicenceForCarriage": "Bool",
+    "keepsLicenceConditions": "Bool",
+    "accordsWithRules": "Bool",
+    "keepsRulesPermitConditions": "Bool"
+  },
+  "when": "carriesPassengersByTaxiFromAirport and (serviceTripUnderRules or specialTripUnderRules) and not (holdsAuthorityLicenceForCarriage and keepsLicenceConditions and accordsWithRules and keepsRulesPermitConditions)",
+  "requires": "carriesPassengersByTaxiFromAirport and (serviceTripUnderRules or specialTripUnderRules)",
+  "examples": [
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": false,
+        "specialTripUnderRules": true,
+        "holdsAuthorityLicenceForCarriage": true,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": true,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": false,
+        "specialTripUnderRules": true,
+        "holdsAuthorityLicenceForCarriage": false,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": true,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": true,
+        "specialTripUnderRules": false,
+        "holdsAuthorityLicenceForCarriage": false,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": true,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": false,
+        "specialTripUnderRules": true,
+        "holdsAuthorityLicenceForCarriage": true,
+        "keepsLicenceConditions": false,
+        "accordsWithRules": true,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": false,
+        "specialTripUnderRules": true,
+        "holdsAuthorityLicenceForCarriage": true,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": false,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": false,
+        "specialTripUnderRules": true,
+        "holdsAuthorityLicenceForCarriage": true,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": true,
+        "keepsRulesPermitConditions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": true,
+        "specialTripUnderRules": false,
+        "holdsAuthorityLicenceForCarriage": true,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": true,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": true,
+        "serviceTripUnderRules": false,
+        "specialTripUnderRules": false,
+        "holdsAuthorityLicenceForCarriage": false,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": false,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "carriesPassengersByTaxiFromAirport": false,
+        "serviceTripUnderRules": false,
+        "specialTripUnderRules": true,
+        "holdsAuthorityLicenceForCarriage": false,
+        "keepsLicenceConditions": true,
+        "accordsWithRules": true,
+        "keepsRulesPermitConditions": true
+      },
+      "supports": false
+    }
+  ]
+}
