@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L7196:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": הצופר ברכב יתאים לאחד מתקנים אלה:\n: (1) ECE REG. 28;\n: (2) ‎70/388/EEC.",
+  "effect": "A horn in a vehicle conforms to at least one of the two standards listed in item 20: ECE Regulation 28 or directive 70/388/EEC.",
+  "limits": "All facts concern the same horn; a bell or reversing buzzer is not a horn here. Conformity to each standard is decided outside the rule, and the item does not say which version of either applies. The markings (E.C.E., E.E.C.) are not tested, so a positive result does not show the horn is properly marked. Not tested: which vehicles must carry such a horn (regulation 359(a) leaves out slow vehicles, motorcycles up to 50 cc and tractors; 359(d) asks for an electric horn on those motorcycles), the rule for musical or air horns in 359(b) beyond the listed standards, and installation or working order. A positive result does not mean the horn may be fitted: regulation 359(c) allows only a warning bell on a non-motor vehicle. Commencement and transition are not checked. A negative result does not by itself prove a breach.",
+  "facts": {
+    "isVehicleHorn": "Bool",
+    "meetsEce28": "Bool",
+    "meetsEec70388": "Bool"
+  },
+  "when": "isVehicleHorn and (meetsEce28 or meetsEec70388)",
+  "requires": "meetsEce28 or meetsEec70388",
+  "examples": [
+    {
+      "input": {
+        "isVehicleHorn": true,
+        "meetsEce28": true,
+        "meetsEec70388": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleHorn": true,
+        "meetsEce28": false,
+        "meetsEec70388": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleHorn": true,
+        "meetsEce28": true,
+        "meetsEec70388": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleHorn": true,
+        "meetsEce28": false,
+        "meetsEec70388": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleHorn": false,
+        "meetsEce28": true,
+        "meetsEec70388": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleHorn": false,
+        "meetsEce28": false,
+        "meetsEec70388": true
+      },
+      "supports": false
+    }
+  ]
+}
