@@ -1,0 +1,163 @@
+{
+  "source": "R3102746L5919:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נשאר רכב פרטי בישראל לאחר שעברה שנה מיום כניסתו לישראל, יירשם הרכב בהתאם [[לפקודה]] אלא אם התירה רשות הרישוי הפעלתו ללא רישום כאמור בתנאים או ללא תנאים, ובלבד שתשולם לגביו האגרה כאמור [[בתקנה 575]].",
+  "effect": "Tests whether regulation 576 requires a private vehicle still in Israel after a year from its entry to be registered under the Ordinance. A Licensing Authority permit to run it unregistered lifts that requirement only if the regulation 575 fee is paid for it.",
+  "limits": "All facts concern one vehicle and one stay begun by one entry into Israel. privateVehicle: a private passenger vehicle or a motorcycle (regulation 562). registeredOutsideIsrael: it is registered outside Israel and not under the Ordinance. The section does not state this; it is read from the part's subject, international traffic, and the rule claims nothing for other vehicles. areaVehicle578g: the vehicle is registered in the area and meets every condition of regulation 578ג, which exempts it from registration. Days are numbered from the entry day, which is day 1. yearLastDay is the last day of the year from entry: at least 365, taking Gregorian years (an assumption), and higher where a leap day falls inside, the entry day is counted out or the last day moves, all decided outside. lastDayInIsrael is the latest day of this stay on which the vehicle was in Israel. authorityPermitsUnregistered: the Licensing Authority permitted running this vehicle without registration and the permit is in force on that day; whether its conditions are kept is not tested. fee575Paid: the regulation 575 fee due for this vehicle up to that day has been paid. The proviso about the fee is read as a condition of the permit. How regulation 575, which speaks of a stay under regulation 572 within a year, computes the fee after a year, the registration procedure and penalties are not tested. A false result does not show that no registration duty arises under other law.",
+  "facts": {
+    "privateVehicle": "Bool",
+    "registeredOutsideIsrael": "Bool",
+    "areaVehicle578g": "Bool",
+    "yearLastDay": "Nat",
+    "lastDayInIsrael": "Nat",
+    "authorityPermitsUnregistered": "Bool",
+    "fee575Paid": "Bool"
+  },
+  "when": "privateVehicle and registeredOutsideIsrael and not areaVehicle578g and yearLastDay >= 365 and lastDayInIsrael > yearLastDay and not (authorityPermitsUnregistered and fee575Paid)",
+  "requires": "yearLastDay >= 365 and lastDayInIsrael > yearLastDay",
+  "examples": [
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 100,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 365,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 366,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 367,
+        "lastDayInIsrael": 367,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 364,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": true,
+        "fee575Paid": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": true,
+        "fee575Paid": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "privateVehicle": false,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": false,
+        "areaVehicle578g": false,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "privateVehicle": true,
+        "registeredOutsideIsrael": true,
+        "areaVehicle578g": true,
+        "yearLastDay": 365,
+        "lastDayInIsrael": 400,
+        "authorityPermitsUnregistered": false,
+        "fee575Paid": false
+      },
+      "supports": false
+    }
+  ]
+}
