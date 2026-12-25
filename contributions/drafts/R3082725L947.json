@@ -1,0 +1,97 @@
+{
+  "source": "R3082725L947:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "בעל רישיון לנהיגת רכבת מקומית שהמנהל החליט לפסול את רישיונו, להתלותו או שלא לחדשו לפי הוראות [[סעיף 46כב]] או שהחליט לשנות בו תנאים או מגבלות לפי הוראות [[סעיף 46כא]]",
+  "effect": "Tests whether §46כז(2) requires the Administrator to notify both the Israel Police and the Licensing Authority about a local-train licence holder: the Administrator decided to disqualify, suspend or not renew the licence under §46כב, or to change its conditions or limitations under §46כא.",
+  "limits": "All inputs concern the same person and that person's local-train driving licence. The notice also covers the period the decision is in force. Its manner, timing and conditions may be set by regulations, which are not modelled. A decision to restrict a licence under §46כב is not named in paragraph (2); the test does not treat a restriction as enough unless it is also a change of conditions or limitations under §46כא, which is an outside judgment. A court disqualification under §46כה is not an Administrator decision. Paragraph (1) (grants and renewals) is a separate ground for notice, and the separate notice of a court's cancellation or change of a listed decision is not modelled. The lawfulness of the decision, including the hearing and cure steps of §46כב, is not tested. The opening purpose clause is read as the reason for the duty, not as a case-by-case condition. The commencement of Amendment 6 (2011), which the section heading cites, was postponed by order, and the effective date is not determined here. A false result does not rule out a duty to notify on another ground.",
+  "facts": {
+    "personHoldsLocalTrainLicence": "Bool",
+    "administratorDecidedToDisqualifyUnderSection46kb": "Bool",
+    "administratorDecidedToSuspendUnderSection46kb": "Bool",
+    "administratorDecidedNotToRenewUnderSection46kb": "Bool",
+    "administratorDecidedToChangeConditionsUnderSection46ka": "Bool"
+  },
+  "when": "personHoldsLocalTrainLicence and (administratorDecidedToDisqualifyUnderSection46kb or administratorDecidedToSuspendUnderSection46kb or administratorDecidedNotToRenewUnderSection46kb or administratorDecidedToChangeConditionsUnderSection46ka)",
+  "requires": "personHoldsLocalTrainLicence",
+  "examples": [
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": true,
+        "administratorDecidedToDisqualifyUnderSection46kb": true,
+        "administratorDecidedToSuspendUnderSection46kb": false,
+        "administratorDecidedNotToRenewUnderSection46kb": false,
+        "administratorDecidedToChangeConditionsUnderSection46ka": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": true,
+        "administratorDecidedToDisqualifyUnderSection46kb": false,
+        "administratorDecidedToSuspendUnderSection46kb": true,
+        "administratorDecidedNotToRenewUnderSection46kb": false,
+        "administratorDecidedToChangeConditionsUnderSection46ka": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": true,
+        "administratorDecidedToDisqualifyUnderSection46kb": false,
+        "administratorDecidedToSuspendUnderSection46kb": false,
+        "administratorDecidedNotToRenewUnderSection46kb": true,
+        "administratorDecidedToChangeConditionsUnderSection46ka": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": true,
+        "administratorDecidedToDisqualifyUnderSection46kb": false,
+        "administratorDecidedToSuspendUnderSection46kb": false,
+        "administratorDecidedNotToRenewUnderSection46kb": false,
+        "administratorDecidedToChangeConditionsUnderSection46ka": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": true,
+        "administratorDecidedToDisqualifyUnderSection46kb": false,
+        "administratorDecidedToSuspendUnderSection46kb": false,
+        "administratorDecidedNotToRenewUnderSection46kb": false,
+        "administratorDecidedToChangeConditionsUnderSection46ka": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": false,
+        "administratorDecidedToDisqualifyUnderSection46kb": true,
+        "administratorDecidedToSuspendUnderSection46kb": false,
+        "administratorDecidedNotToRenewUnderSection46kb": false,
+        "administratorDecidedToChangeConditionsUnderSection46ka": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": false,
+        "administratorDecidedToDisqualifyUnderSection46kb": false,
+        "administratorDecidedToSuspendUnderSection46kb": false,
+        "administratorDecidedNotToRenewUnderSection46kb": false,
+        "administratorDecidedToChangeConditionsUnderSection46ka": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "personHoldsLocalTrainLicence": true,
+        "administratorDecidedToDisqualifyUnderSection46kb": false,
+        "administratorDecidedToSuspendUnderSection46kb": true,
+        "administratorDecidedNotToRenewUnderSection46kb": false,
+        "administratorDecidedToChangeConditionsUnderSection46ka": true
+      },
+      "supports": true
+    }
+  ]
+}
