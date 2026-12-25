@@ -1,0 +1,18 @@
+{
+  "source": "R3099001L110:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "עובדי רשות המטרו יהיו עובדי המדינה.",
+  "effect": "Tests whether section 7 makes a person who is an employee of the Metro Authority a State employee.",
+  "limits": "Both facts concern one person on one day. metroAuthorityEmployee: on that day the person is an employee of the Metro Authority established by section 3. Who is its employee, for example where a person works for a contractor or is lent by another body, is decided outside the rule and is entered as true only when the person is the Authority's own employee. Working for an executing company does not by itself make a person the Authority's employee. askDayYmd is a calendar date written YYYYMMDD; nothing is claimed before the Law's commencement on 18.11.2021 (section 109(a)). The rule does not decide which civil service enactments, collective agreements or terms of employment apply. Section 8(c) separately says that the manager is a State employee. A false result does not mean the person is not a State employee under another provision or law.",
+  "facts": {
+    "metroAuthorityEmployee": "Bool",
+    "askDayYmd": "Nat"
+  },
+  "when": "metroAuthorityEmployee and askDayYmd >= 20211118",
+  "requires": "metroAuthorityEmployee",
+  "examples": [
+    {"input": {"metroAuthorityEmployee": true, "askDayYmd": 20250310}, "supports": true},
+    {"input": {"metroAuthorityEmployee": false, "askDayYmd": 20250310}, "supports": false},
+    {"input": {"metroAuthorityEmployee": true, "askDayYmd": 20211118}, "supports": true},
+    {"input": {"metroAuthorityEmployee": true, "askDayYmd": 20211117}, "supports": false}
+  ]
+}
