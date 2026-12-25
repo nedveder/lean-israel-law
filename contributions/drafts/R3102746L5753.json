@@ -1,0 +1,315 @@
+{
+ "source": "R3102746L5753:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+ "quote": "או שטרם בוצעו כל אמצעי התיקון שהטילה רשות הרישוי בשלהן, אם הטילה (להלן [[בחלק זה]] - נקודות תקפות).\n: (ב) נקודות יהיו תקפות במשך שנתיים מיום ביצוע העבירה.",
+ "effect": "Tests whether points recorded to a driver for one offence or violation are still valid points on a given day before 21 May 2027. They are if that day is before the second anniversary of the day it was committed, or if a corrective measure imposed for those points is still unperformed.",
+ "limits": "All facts concern one driver and the points recorded for one offence or violation. All days are calendar dates written YYYYMMDD and assumed real. committedYmd is the day it was committed; decisionYmd the day of the conviction or final decision; infoReceivedYmd the day the licensing authority received information about it; barYmd the effective date from which regulation 545(b) bars recording, which is 12 months after the decision (the last day of that month when there is no such date) or later if the law extends the period, as decided outside this rule; recordedYmd the day the points were recorded; askedYmd the day validity is asked about. As regulation 547(c1) says, the recording day does not move the two-year period. The second anniversary itself is left open. cancellationNotified is the police notice under 545(c) that the conviction or decision was cancelled; appealPending the notified appeal under 545(c1). measureUnperformed means that on askedYmd a measure the authority imposed for these points has not been performed, including one that regulation 551(a1) treats as not performed. The four-year period of 547(c) and the revival in 547(e) are not tested; both can only keep or restore validity. The new periods from 21 May 2027 and their transition are not modelled. Correct scoring under regulations 544 and 546 is assumed. A false result does not say the points have lapsed.",
+ "facts": {
+  "committedYmd": "Nat",
+  "decisionYmd": "Nat",
+  "infoReceivedYmd": "Nat",
+  "barYmd": "Nat",
+  "recordedYmd": "Nat",
+  "askedYmd": "Nat",
+  "cancellationNotified": "Bool",
+  "appealPending": "Bool",
+  "measureUnperformed": "Bool"
+ },
+ "when": "askedYmd < 20270521 and decisionYmd >= committedYmd and infoReceivedYmd >= decisionYmd and barYmd >= decisionYmd + 9999 and infoReceivedYmd < barYmd and recordedYmd >= infoReceivedYmd and askedYmd >= recordedYmd and not cancellationNotified and not appealPending and (askedYmd < committedYmd + 20000 or measureUnperformed)",
+ "requires": "askedYmd >= recordedYmd and (askedYmd < committedYmd + 20000 or measureUnperformed)",
+ "examples": [
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20270109,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250110,
+    "infoReceivedYmd": 20250115,
+    "barYmd": 20260110,
+    "recordedYmd": 20250120,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20240101,
+    "decisionYmd": 20240229,
+    "infoReceivedYmd": 20240315,
+    "barYmd": 20250228,
+    "recordedYmd": 20240320,
+    "askedYmd": 20250101,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20270110,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20270110,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20270520,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20270521,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20261225,
+    "cancellationNotified": true,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": true,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20260531,
+    "barYmd": 20260601,
+    "recordedYmd": 20260605,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20260601,
+    "barYmd": 20260601,
+    "recordedYmd": 20260605,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20260531,
+    "barYmd": 20260601,
+    "recordedYmd": 20260605,
+    "askedYmd": 20270110,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20250705,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20250704,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250701,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260601,
+    "recordedYmd": 20250615,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250601,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250501,
+    "barYmd": 20260601,
+    "recordedYmd": 20250705,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250101,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260101,
+    "recordedYmd": 20250705,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "committedYmd": 20250110,
+    "decisionYmd": 20250601,
+    "infoReceivedYmd": 20250701,
+    "barYmd": 20260101,
+    "recordedYmd": 20250705,
+    "askedYmd": 20261225,
+    "cancellationNotified": false,
+    "appealPending": false,
+    "measureUnperformed": false
+   },
+   "supports": false
+  }
+ ]
+}
