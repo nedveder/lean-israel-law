@@ -1,0 +1,128 @@
+{
+  "source": "R3082725L867:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "יוקנו זכויות הרשות המקומית במקרקעי מסילת הברזל המקומית, למדינה, נקיות מכל שיעבוד או חוב אחר",
+  "effect": "Tests whether, on a given day, §46טז5(א) has vested a local authority's right in local-railway land in the State, free of any charge or other debt, after publication in Reshumot of the Minister's acquisition decision.",
+  "limits": "All facts concern one right in one parcel, one §46טז3 decision and the notice about it. decisionAcquiresThisRight: the Minister decided under §46טז3 to acquire this right, in local-railway land owned by a local authority as §46טז1 defines it; the decision's validity is assumed. Only imposing a limitation on the right is not acquiring it here. rightBelongsToThatLocalAuthority: the right was that local authority's; other persons' rights are not covered. noticePublishedInReshumot: a notice about that decision was published in Reshumot. The three day inputs are whole calendar days numbered from one day zero: publicationDay is the day of that publication, acquisitionDaySetInDecision is the day the decision sets for acquiring the rights (§46טז3(ו)), and assessmentDay is the day for which vesting is asked. §46טז5(א) ties vesting to publication, but the decision also sets an acquisition day, so vesting is claimed only after the publication day and not before that set day. The publication day itself, and days before a later set day, are left open. Not tested: registration under §46טז5(ב), compensation (§46טז6), entry and possession (§46טז4), whether a right acquired for a limited period has since ended, or other law. There is no commencement input: a decision under Subchapter 7A cannot precede the amendment that added it.",
+  "facts": {
+    "decisionAcquiresThisRight": "Bool",
+    "rightBelongsToThatLocalAuthority": "Bool",
+    "noticePublishedInReshumot": "Bool",
+    "publicationDay": "Nat",
+    "acquisitionDaySetInDecision": "Nat",
+    "assessmentDay": "Nat"
+  },
+  "when": "decisionAcquiresThisRight and rightBelongsToThatLocalAuthority and noticePublishedInReshumot and publicationDay < assessmentDay and acquisitionDaySetInDecision <= assessmentDay",
+  "requires": "noticePublishedInReshumot and publicationDay < assessmentDay",
+  "examples": [
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 10,
+        "assessmentDay": 11
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 10,
+        "assessmentDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 10,
+        "assessmentDay": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 100,
+        "assessmentDay": 99
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 100,
+        "assessmentDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 50,
+        "acquisitionDaySetInDecision": 20,
+        "assessmentDay": 51
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 50,
+        "acquisitionDaySetInDecision": 20,
+        "assessmentDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": false,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 10,
+        "assessmentDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": false,
+        "rightBelongsToThatLocalAuthority": true,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 10,
+        "assessmentDay": 11
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionAcquiresThisRight": true,
+        "rightBelongsToThatLocalAuthority": false,
+        "noticePublishedInReshumot": true,
+        "publicationDay": 10,
+        "acquisitionDaySetInDecision": 10,
+        "assessmentDay": 11
+      },
+      "supports": false
+    }
+  ]
+}
