@@ -1,0 +1,375 @@
+{
+  "source": "R3099001L351:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "שר האוצר רשאי לקבוע הוראות בדבר מתן ערובות להבטחת תשלום מס השבחת המטרו כתנאי למימוש זכויות במקרקעין, אחרי אישור תכנית משביחה או תוכנית משביחה במתחם פינוי ובינוי ולפני שנקבעה שומת ההשבחה לגבי אותם מקרקעין",
+  "effect": "Tests whether section 22 empowers the Minister of Finance to make a guarantee for the metro betterment tax a condition for a given realisation of rights in land, made after the plan was approved and before the betterment assessment for that land was determined.",
+  "limits": "All facts concern one provision, one piece of land, one plan and one realisation of rights (מימוש זכויות as the Planning and Building Law's Third Schedule defines it). Dates are YYYYMMDD calendar dates assumed valid. byFinanceMinister: the provision is set by the Minister of Finance. guaranteeConditionsRealization: it requires a guarantee securing payment of the metro betterment tax as a condition for this realisation. isBettermentPlan and isPinuiBinuiPlan: the plan is a תכנית משביחה, or a תוכנית משביחה במתחם פינוי ובינוי, as section 15 defines them. planDepositYmd: the day the plan was deposited. depositPeriodLastYmd: the effective last day of the section 104(b) deposit period, at least 31.12.2045 and later if the Minister of Finance extended it. planApprovalYmd: the day the plan was approved, 0 if it was not. tama70ApprovalYmd: the day notice of the approval of TAMA 70 was published in Reshumot (the section 106(a) meaning, applied to section 104(a) by inference), 0 if it was not; read only for a pinui-binui plan, and a plan approved on that day is not approved before it. assessmentSetYmd: the day the betterment assessment (שומת ההשבחה) for this land was determined, 0 if it was not. realizationYmd: the day of the realisation. noMetroTaxOnLand: no metro betterment tax can be due for this realisation, for example under section 27 (small increase on a lot), an exemption applied by section 26, or because the holder is excluded by section 19(c). The rule claims nothing for a realisation on the day of approval or of the assessment, or for a plan deposited before 1.1.2023, including one later enlarged under the exception in section 104(a). Not tested: the second power in section 22 (deferring payment for a co-owner who has not yet realised rights), whether any such provision was made, and the commencement of the later amendment to the section. A false result does not mean that no guarantee can be required under another provision, such as section 106(c).",
+  "facts": {
+    "byFinanceMinister": "Bool",
+    "guaranteeConditionsRealization": "Bool",
+    "isBettermentPlan": "Bool",
+    "isPinuiBinuiPlan": "Bool",
+    "planDepositYmd": "Nat",
+    "depositPeriodLastYmd": "Nat",
+    "planApprovalYmd": "Nat",
+    "tama70ApprovalYmd": "Nat",
+    "assessmentSetYmd": "Nat",
+    "realizationYmd": "Nat",
+    "noMetroTaxOnLand": "Bool"
+  },
+  "when": "byFinanceMinister and guaranteeConditionsRealization and not noMetroTaxOnLand and (isBettermentPlan or isPinuiBinuiPlan) and planDepositYmd >= 20230101 and depositPeriodLastYmd >= 20451231 and planDepositYmd <= depositPeriodLastYmd and planApprovalYmd >= planDepositYmd and (not isPinuiBinuiPlan or tama70ApprovalYmd > 0 and planApprovalYmd >= tama70ApprovalYmd) and realizationYmd > planApprovalYmd and (assessmentSetYmd == 0 or realizationYmd < assessmentSetYmd)",
+  "requires": "realizationYmd > planApprovalYmd and (assessmentSetYmd == 0 or realizationYmd < assessmentSetYmd)",
+  "examples": [
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": false,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": false,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": false,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": false,
+        "isPinuiBinuiPlan": true,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 20240601,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": false,
+        "isPinuiBinuiPlan": true,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": false,
+        "isPinuiBinuiPlan": true,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 20250401,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": false,
+        "isPinuiBinuiPlan": true,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 20250310,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20221231,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20230101,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20451231,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20460301,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20460401,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20460101,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20470101,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20470201,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20460101,
+        "depositPeriodLastYmd": 20511231,
+        "planApprovalYmd": 20470101,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20470201,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20441231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 0,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20240115,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250310,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250301,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 20250701,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 20250601,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 20250501,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byFinanceMinister": true,
+        "guaranteeConditionsRealization": true,
+        "isBettermentPlan": true,
+        "isPinuiBinuiPlan": false,
+        "planDepositYmd": 20240115,
+        "depositPeriodLastYmd": 20451231,
+        "planApprovalYmd": 20250310,
+        "tama70ApprovalYmd": 0,
+        "assessmentSetYmd": 0,
+        "realizationYmd": 20250601,
+        "noMetroTaxOnLand": true
+      },
+      "supports": false
+    }
+  ]
+}
