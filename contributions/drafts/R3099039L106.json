@@ -1,0 +1,137 @@
+{
+  "source": "R3099039L106:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) על אף ההוראות לפי פקודה זו, רשות הרישוי רשאית לרשום רכב שמערכת הביטחון ייבאה לישראל לפי הוראות [[סעיף 224 לחוק הרישוי]], וכן לתת לו רישיון רכב לפי פקודה זו, אף אם הרכב אינו עומד בתנאים לרישום ורישוי לפי פקודה זו, ובלבד שמתקיימים כל אלה:\n:: (1) הרכב הוא בשימוש מערכת הביטחון;\n:: (2) מעבדה מוסמכת לרכב אישרה כי הרכב עומד בתנאים שהורתה רשות הרישוי למבקש הרישום והרישוי.",
+  "effect": "Tests whether section 9A(a) lets the Licensing Authority register one vehicle, or give it a vehicle licence, even if it does not meet the Ordinance's conditions for registration and licensing. This needs a defence-system import under section 224 of the Licensing Law, defence-system use and an authorised vehicle laboratory's confirmation that the vehicle meets the conditions the Authority gave the applicant.",
+  "limits": "All facts concern one vehicle at the time the Authority decides whether to register or license it. A true result means only that this power is open: the Authority may (רשאית), so no one is entitled to registration or a licence, and neither is made compulsory (section 20 exempts IDF and Israel Police vehicles from both). Whether the vehicle meets the ordinary conditions is not an input, because the power applies even if it does not. 'Licensing Authority' includes its delegates. 'Defence system' (מערכת הביטחון) and 'authorised vehicle laboratory' (מעבדה מוסמכת לרכב) have their Licensing Law meanings; such a laboratory is one approved under section 236 of that law, which is not the same as a laboratory approved by the Licensing Authority. Whether the import was under section 224 of the Licensing Law, which deals with that law's application to the defence system, is judged outside and its vehicle categories are not tested. The Ordinance states no start date for this section. Section 244(a) of the Licensing Law starts that law three months after publication and section 244(d) lets the Minister postpone it by order; the publication date and any postponement were not checked, so whether the start day had arrived is an input. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle, which leaves out a vehicle the Minister exempted by order from all or part of the Ordinance. The second exclusion input is true if, for this vehicle, regulations or the national supervisor under section 16M (autonomous vehicle) or section 78A (trial of a partly automated vehicle) disapplied or adapted this section. Licence conditions, fees and insurance are not tested. A false result does not mean the vehicle cannot be registered or licensed under the ordinary rules.",
+  "facts": {
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "section9AReliefForVehicleUnderSection16MOr78A": "Bool",
+    "decisionOnOrAfterSection9AStartDay": "Bool",
+    "vehicleImportedToIsraelByDefenceSystem": "Bool",
+    "thatImportWasUnderSection224OfLicensingLaw": "Bool",
+    "vehicleInDefenceSystemUseAtDecision": "Bool",
+    "confirmingLaboratoryIsAuthorisedVehicleLaboratory": "Bool",
+    "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": "Bool"
+  },
+  "when": "not vehicleExemptedByMinisterOrder and not section9AReliefForVehicleUnderSection16MOr78A and decisionOnOrAfterSection9AStartDay and vehicleImportedToIsraelByDefenceSystem and thatImportWasUnderSection224OfLicensingLaw and vehicleInDefenceSystemUseAtDecision and confirmingLaboratoryIsAuthorisedVehicleLaboratory and laboratoryConfirmedVehicleMeetsConditionsSetForApplicant",
+  "requires": "vehicleInDefenceSystemUseAtDecision and confirmingLaboratoryIsAuthorisedVehicleLaboratory and laboratoryConfirmedVehicleMeetsConditionsSetForApplicant",
+  "examples": [
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": true,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": true,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": false,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": false,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": false,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": false,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": false,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section9AReliefForVehicleUnderSection16MOr78A": false,
+        "decisionOnOrAfterSection9AStartDay": true,
+        "vehicleImportedToIsraelByDefenceSystem": true,
+        "thatImportWasUnderSection224OfLicensingLaw": true,
+        "vehicleInDefenceSystemUseAtDecision": true,
+        "confirmingLaboratoryIsAuthorisedVehicleLaboratory": true,
+        "laboratoryConfirmedVehicleMeetsConditionsSetForApplicant": false
+      },
+      "supports": false
+    }
+  ]
+}
