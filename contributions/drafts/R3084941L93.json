@@ -1,0 +1,30 @@
+{
+  "source": "R3084941L93:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "החייב בביצוע התאמות נגישות לשירות ציבורי הוא האחראי להספקת שירות כאמור [[בסעיף 19יא(ב) לחוק]], לרבות בעלי השירות, מחזיק או מפעיל שלו.",
+  "effect": "Tests whether reg 2 makes a given party one of those bound to carry out accessibility adjustments for a public service: the party is responsible for providing it, which includes its owner, holder or operator.",
+  "limits": "All facts concern one party, one service and one day. publicService: the service is a public service as s.19י of the Law defines it. outsideTheseRegsUnderLaw: the service is one to which siman ו' (health), ז' (education) or י' (emergency services) of chapter ה'1 of the Law applies, which s.19יב(י) keeps out of regulations made under s.19יב, or a transport service whose accessibility item (7) of the Law's second schedule leaves to chapter ה' of the Law (car rental excepted). responsibleForProvidingService: the party is responsible for providing this service (s.19יא(ב)). ownerOfService, holderOfService and operatorOfService are about the service itself, not the building or land where it is given. 'לרבות' is read as bringing in each of an owner, a holder and an operator on its own. More than one party may be bound; how the duty is shared is not tested. anotherProvisionNamesWhoIsBound: a specific provision of these regulations says who is bound for the adjustment in question, for example reg 42(b) for courts and tribunals or reg 53 for events; the rule then claims nothing. dayYmd is the day asked about, written YYYYMMDD. Only days after 1 July 2014, the last day reg 94(1) prints for chapter ב', are tested; this is a cautious floor, not the commencement day. Which adjustments are owed, when each is due, exemptions and alternative accessibility are not tested. A false result does not mean the party has no duty.",
+  "facts": {
+    "publicService": "Bool",
+    "outsideTheseRegsUnderLaw": "Bool",
+    "anotherProvisionNamesWhoIsBound": "Bool",
+    "dayYmd": "Nat",
+    "responsibleForProvidingService": "Bool",
+    "ownerOfService": "Bool",
+    "holderOfService": "Bool",
+    "operatorOfService": "Bool"
+  },
+  "when": "publicService and not outsideTheseRegsUnderLaw and not anotherProvisionNamesWhoIsBound and dayYmd > 20140701 and (responsibleForProvidingService or ownerOfService or holderOfService or operatorOfService)",
+  "requires": "publicService and dayYmd > 20140701 and (responsibleForProvidingService or ownerOfService or holderOfService or operatorOfService)",
+  "examples": [
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20200310, "responsibleForProvidingService": true, "ownerOfService": false, "holderOfService": false, "operatorOfService": false}, "supports": true},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20200310, "responsibleForProvidingService": false, "ownerOfService": true, "holderOfService": false, "operatorOfService": false}, "supports": true},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20200310, "responsibleForProvidingService": false, "ownerOfService": false, "holderOfService": true, "operatorOfService": false}, "supports": true},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20200310, "responsibleForProvidingService": false, "ownerOfService": false, "holderOfService": false, "operatorOfService": true}, "supports": true},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20200310, "responsibleForProvidingService": false, "ownerOfService": false, "holderOfService": false, "operatorOfService": false}, "supports": false},
+    {"input": {"publicService": false, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20200310, "responsibleForProvidingService": true, "ownerOfService": false, "holderOfService": false, "operatorOfService": false}, "supports": false},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": true, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20200310, "responsibleForProvidingService": true, "ownerOfService": false, "holderOfService": false, "operatorOfService": false}, "supports": false},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": true, "dayYmd": 20200310, "responsibleForProvidingService": true, "ownerOfService": false, "holderOfService": false, "operatorOfService": false}, "supports": false},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20140701, "responsibleForProvidingService": true, "ownerOfService": false, "holderOfService": false, "operatorOfService": false}, "supports": false},
+    {"input": {"publicService": true, "outsideTheseRegsUnderLaw": false, "anotherProvisionNamesWhoIsBound": false, "dayYmd": 20140702, "responsibleForProvidingService": true, "ownerOfService": false, "holderOfService": false, "operatorOfService": false}, "supports": true}
+  ]
+}
