@@ -1,0 +1,97 @@
+{
+  "source": "R3099039L479:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "העברת שליטה בבעל היתר הפעלה טעונה אישור מראש ובכתב מאת המפקח הארצי על התעבורה",
+  "effect": "Tests whether a transfer of control in an operation permit holder was made without the prior written approval of the national traffic supervisor that section 16י(b) requires.",
+  "limits": "All facts concern one company, its operation permit under section 16ו and one transfer of control in it. Control has the meaning section 16ד takes from the Communications Law; whether a step is a transfer of control is decided outside the rule. approvalDay and transferDay are days counted from the day the operation permit was granted to the company (day 0). approvalDay matters only where a written approval was given. An approval dated the day of the transfer is not treated as lacking, because the order of events within one day is not tested. Whether a document, for example a new permit issued because of this transfer, is a written approval of it is decided outside the rule. A false result does not establish that the transfer is allowed: the supervisor may also determine that it requires a new operation permit, and that requirement is not tested. Transfer of the permit itself under subsection (a), the 60-day period and the conditions for approval under subsection (c), and the consequences of a transfer without approval are not modelled.",
+  "facts": {
+    "holderHadOperationPermitWhenControlWasTransferred": "Bool",
+    "controlInThatHolderWasTransferred": "Bool",
+    "supervisorGaveWrittenApprovalForThisTransfer": "Bool",
+    "approvalDay": "Nat",
+    "transferDay": "Nat"
+  },
+  "when": "holderHadOperationPermitWhenControlWasTransferred and controlInThatHolderWasTransferred and (not supervisorGaveWrittenApprovalForThisTransfer or approvalDay > transferDay)",
+  "requires": "not supervisorGaveWrittenApprovalForThisTransfer or approvalDay > transferDay",
+  "examples": [
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": true,
+        "controlInThatHolderWasTransferred": true,
+        "supervisorGaveWrittenApprovalForThisTransfer": false,
+        "approvalDay": 0,
+        "transferDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": true,
+        "controlInThatHolderWasTransferred": true,
+        "supervisorGaveWrittenApprovalForThisTransfer": true,
+        "approvalDay": 10,
+        "transferDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": true,
+        "controlInThatHolderWasTransferred": true,
+        "supervisorGaveWrittenApprovalForThisTransfer": true,
+        "approvalDay": 39,
+        "transferDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": true,
+        "controlInThatHolderWasTransferred": true,
+        "supervisorGaveWrittenApprovalForThisTransfer": true,
+        "approvalDay": 40,
+        "transferDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": true,
+        "controlInThatHolderWasTransferred": true,
+        "supervisorGaveWrittenApprovalForThisTransfer": true,
+        "approvalDay": 41,
+        "transferDay": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": false,
+        "controlInThatHolderWasTransferred": true,
+        "supervisorGaveWrittenApprovalForThisTransfer": false,
+        "approvalDay": 0,
+        "transferDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": true,
+        "controlInThatHolderWasTransferred": false,
+        "supervisorGaveWrittenApprovalForThisTransfer": false,
+        "approvalDay": 0,
+        "transferDay": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHadOperationPermitWhenControlWasTransferred": false,
+        "controlInThatHolderWasTransferred": true,
+        "supervisorGaveWrittenApprovalForThisTransfer": true,
+        "approvalDay": 41,
+        "transferDay": 40
+      },
+      "supports": false
+    }
+  ]
+}
