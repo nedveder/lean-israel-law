@@ -1,0 +1,70 @@
+{
+  "source": "R3082725L876:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "לא יחולו על הרשאה שנתן השר לחברת נת\"ע - נתיבי תחבורה עירוניים להסעת המונים בע\"מ לגבי מקרקעי מסילת ברזל מקומית",
+  "effect": "Tests whether §46טז7 keeps the opening part of section 22(2B) of the Land Ordinance from applying to an authorisation that the Minister gave to the NTA company (נת\"ע) for local-railway land.",
+  "limits": "All facts concern one authorisation, as far as it relates to one piece of land. authorisationGivenByMinister: the Minister of Transport and Road Safety (the Minister under §1) gave it. authorisationGivenToNtaCompany: the grantee is נת\"ע - נתיבי תחבורה עירוניים להסעת המונים בע\"מ itself; other companies and persons acting for it are not claimed. authorisationConcernsLocalRailwayLand: that land is local-railway land (מקרקעי מסילת ברזל מקומית) as §46טז1 defines it by the plan applying to the land; it need not belong to a local authority. authorisationDateYmd is the day the authorisation was given, a valid Gregorian date written as YYYYMMDD. 20141116 is the commencement day of Amendment 8, as noted in §14יא(ו). Authorisations given earlier are not claimed and their position is left open. Section 22(2B) of the Land Ordinance is not in this source: nothing is said about what its opening part requires, about the rest of section 22, or about whether the authorisation is otherwise valid.",
+  "facts": {
+    "authorisationGivenByMinister": "Bool",
+    "authorisationGivenToNtaCompany": "Bool",
+    "authorisationConcernsLocalRailwayLand": "Bool",
+    "authorisationDateYmd": "Nat"
+  },
+  "when": "authorisationGivenByMinister and authorisationGivenToNtaCompany and authorisationConcernsLocalRailwayLand and authorisationDateYmd >= 20141116",
+  "requires": "authorisationGivenToNtaCompany and authorisationConcernsLocalRailwayLand",
+  "examples": [
+    {
+      "input": {
+        "authorisationGivenByMinister": true,
+        "authorisationGivenToNtaCompany": true,
+        "authorisationConcernsLocalRailwayLand": true,
+        "authorisationDateYmd": 20200301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisationGivenByMinister": true,
+        "authorisationGivenToNtaCompany": true,
+        "authorisationConcernsLocalRailwayLand": true,
+        "authorisationDateYmd": 20141116
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorisationGivenByMinister": true,
+        "authorisationGivenToNtaCompany": true,
+        "authorisationConcernsLocalRailwayLand": true,
+        "authorisationDateYmd": 20141115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisationGivenByMinister": false,
+        "authorisationGivenToNtaCompany": true,
+        "authorisationConcernsLocalRailwayLand": true,
+        "authorisationDateYmd": 20200301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisationGivenByMinister": true,
+        "authorisationGivenToNtaCompany": false,
+        "authorisationConcernsLocalRailwayLand": true,
+        "authorisationDateYmd": 20200301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorisationGivenByMinister": true,
+        "authorisationGivenToNtaCompany": true,
+        "authorisationConcernsLocalRailwayLand": false,
+        "authorisationDateYmd": 20200301
+      },
+      "supports": false
+    }
+  ]
+}
