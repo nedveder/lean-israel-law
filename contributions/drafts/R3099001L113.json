@@ -1,0 +1,29 @@
+{
+  "source": "R3099001L113:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "כשיר להתמנות למנהל מי שמתקיימים לגביו כל אלה:\n:: (1) הוא בעל תואר אקדמי ממוסד אקדמי המוכר על ידי המועצה להשכלה גבוהה, באחד מהתחומים הבאים: הנדסה, משפטים, ראיית חשבון, תכנון תחבורה, כלכלה, תכנון עירוני, אדריכלות, מדיניות ציבורית, ניהול או בתחום אחר הנוגע לתחומי פעילותה של רשות המטרו כפי שיקבע הצוות כאמור בסעיף קטן (א);\n:: (2) מתקיים לגביו אחד מאלה:\n::: (א) הוא בעל ניסיון של שמונה שנים לפחות בתפקיד ניהולי בכיר וכן בעל ניסיון של חמש שנים לפחות בתחומי התשתיות או האסדרה הקשורה לתחומי פעילותה של רשות המטרו;\n::: (ב) הוא בעל ניסיון של שמונה שנים לפחות בתחום התשתיות או האסדרה הקשורה לתחומי פעילותה של רשות המטרו וכן בעל ניסיון של חמש שנים לפחות בתפקיד ניהולי בכיר.",
+  "effect": "Tests whether a candidate meets the qualification conditions of section 8(b) for appointment as manager of the Metro Authority. These are a recognized academic degree in a qualifying field and one of two combinations of senior management experience and infrastructure or regulation experience.",
+  "limits": "All facts concern one candidate and one appointment. recognizedDegree: the candidate holds an academic degree from an academic institution recognized by the Council for Higher Education. The next two facts are about that same degree. degreeInListedField: it is in engineering, law, accounting, transportation planning, economics, urban planning, architecture, public policy or management. degreeInFieldSetByTeam: it is in another field concerning the Authority's areas of activity that the team of section 8(a), read as the office-holders of section 9(1) to (4), has determined. seniorManagementYears: whole completed years of experience in a senior management position. infraRegulationYears: whole completed years of experience in infrastructure or regulation fields related to the Authority's areas of activity. What counts as senior or related is a supplied judgment. The text sets two minimums and does not require separate periods, so each total is counted on its own. It does not name the day by which the years must be complete; the rule takes the totals as of appointmentDayYmd, a calendar date written YYYYMMDD. Nothing is claimed before the Law's commencement on 18.11.2021 (section 109(a)). Meeting these conditions is not an appointment: the government appoints on the proposal described in section 8(a), and civil service, conflict of interest and other suitability requirements are not tested. Section 8C(b) applies the same conditions to the chair of the regulatory council, which this rule does not claim. A false result does not decide anything about an appointment already made.",
+  "facts": {
+    "recognizedDegree": "Bool",
+    "degreeInListedField": "Bool",
+    "degreeInFieldSetByTeam": "Bool",
+    "seniorManagementYears": "Nat",
+    "infraRegulationYears": "Nat",
+    "appointmentDayYmd": "Nat"
+  },
+  "when": "recognizedDegree and (degreeInListedField or degreeInFieldSetByTeam) and (seniorManagementYears >= 8 and infraRegulationYears >= 5 or infraRegulationYears >= 8 and seniorManagementYears >= 5) and appointmentDayYmd >= 20211118",
+  "requires": "recognizedDegree and seniorManagementYears >= 5 and infraRegulationYears >= 5",
+  "examples": [
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 8, "infraRegulationYears": 5, "appointmentDayYmd": 20250310}, "supports": true},
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 5, "infraRegulationYears": 8, "appointmentDayYmd": 20250310}, "supports": true},
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 7, "infraRegulationYears": 7, "appointmentDayYmd": 20250310}, "supports": false},
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 8, "infraRegulationYears": 4, "appointmentDayYmd": 20250310}, "supports": false},
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 4, "infraRegulationYears": 8, "appointmentDayYmd": 20250310}, "supports": false},
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 20, "infraRegulationYears": 0, "appointmentDayYmd": 20250310}, "supports": false},
+    {"input": {"recognizedDegree": true, "degreeInListedField": false, "degreeInFieldSetByTeam": true, "seniorManagementYears": 10, "infraRegulationYears": 10, "appointmentDayYmd": 20250310}, "supports": true},
+    {"input": {"recognizedDegree": true, "degreeInListedField": false, "degreeInFieldSetByTeam": false, "seniorManagementYears": 10, "infraRegulationYears": 10, "appointmentDayYmd": 20250310}, "supports": false},
+    {"input": {"recognizedDegree": false, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 10, "infraRegulationYears": 10, "appointmentDayYmd": 20250310}, "supports": false},
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 8, "infraRegulationYears": 8, "appointmentDayYmd": 20211118}, "supports": true},
+    {"input": {"recognizedDegree": true, "degreeInListedField": true, "degreeInFieldSetByTeam": false, "seniorManagementYears": 8, "infraRegulationYears": 8, "appointmentDayYmd": 20211117}, "supports": false}
+  ]
+}
