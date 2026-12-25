@@ -1,0 +1,97 @@
+{
+  "source": "R3102746L5517:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נהג מונית יעזור לנוסע, במידת הצורך, בהכנסו למונית ובצאתו ממנה, בהטענת מטענו ובפריקתו",
+  "effect": "Tests whether regulation 504(א) requires this taxi driver to help this passenger with getting into or out of the taxi, or with loading or unloading the passenger's baggage.",
+  "limits": "All facts concern one driver, one passenger, one taxi and one occasion. isDriverOfThatTaxi: the person is the נהג מונית of the taxi concerned; regulation 504(א) names only the driver, not the other service workers named in 504(ב). isPassengerOfThatTaxi: the person helped is a נוסע of that taxi as regulations 485 and 384 define it, someone who wants to travel and pays or is willing to pay the fare. enteringOrLeaving: that passenger is getting into or out of that taxi. loadingOrUnloadingOwnBaggage: that passenger's own baggage is being loaded into or unloaded from it. helpNeeded: help with that very act is needed (במידת הצורך); this, and what help is enough, are judged outside. Whether the help was in fact given, excuses the regulation does not write, penalties and the rules that 504(ב) applies to taxi drivers are not tested. Regulation 589 was last amended in תשכ\"ז, before Part 6 was replaced in תשמ\"ה, so its item (1), which left the start of regulations 504 to 514 to a Licensing Authority notice, is read as speaking of the replaced text; that reading is open to review. The file gives no commencement day for the current wording, which is read as in force on the day of the ride. A false result does not show that no duty to help arises under other law.",
+  "facts": {
+    "isDriverOfThatTaxi": "Bool",
+    "isPassengerOfThatTaxi": "Bool",
+    "helpNeeded": "Bool",
+    "enteringOrLeaving": "Bool",
+    "loadingOrUnloadingOwnBaggage": "Bool"
+  },
+  "when": "isDriverOfThatTaxi and isPassengerOfThatTaxi and helpNeeded and (enteringOrLeaving or loadingOrUnloadingOwnBaggage)",
+  "requires": "helpNeeded and (enteringOrLeaving or loadingOrUnloadingOwnBaggage)",
+  "examples": [
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "isPassengerOfThatTaxi": true,
+        "helpNeeded": true,
+        "enteringOrLeaving": true,
+        "loadingOrUnloadingOwnBaggage": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "isPassengerOfThatTaxi": true,
+        "helpNeeded": true,
+        "enteringOrLeaving": false,
+        "loadingOrUnloadingOwnBaggage": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "isPassengerOfThatTaxi": true,
+        "helpNeeded": false,
+        "enteringOrLeaving": true,
+        "loadingOrUnloadingOwnBaggage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "isPassengerOfThatTaxi": true,
+        "helpNeeded": false,
+        "enteringOrLeaving": false,
+        "loadingOrUnloadingOwnBaggage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "isPassengerOfThatTaxi": true,
+        "helpNeeded": true,
+        "enteringOrLeaving": false,
+        "loadingOrUnloadingOwnBaggage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": false,
+        "isPassengerOfThatTaxi": true,
+        "helpNeeded": true,
+        "enteringOrLeaving": true,
+        "loadingOrUnloadingOwnBaggage": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "isPassengerOfThatTaxi": false,
+        "helpNeeded": true,
+        "enteringOrLeaving": false,
+        "loadingOrUnloadingOwnBaggage": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "isPassengerOfThatTaxi": true,
+        "helpNeeded": true,
+        "enteringOrLeaving": true,
+        "loadingOrUnloadingOwnBaggage": true
+      },
+      "supports": true
+    }
+  ]
+}
