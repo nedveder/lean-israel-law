@@ -1,0 +1,296 @@
+{
+  "source": "R3098664L636:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "בעל מוסד על-תיכוני יגיש לשר החינוך ולשר התעשיה המסחר והתעסוקה, לפי הענין, תכנית המפרטת את דרכי הנגשתו והתאמתו של המוסד העל-תיכוני ושירותי ההשכלה הניתנים על ידו, עד תום שישה חודשים מיום פרסום תקנות לפי [[סעיף 19כט]] החלות על אותו מוסד; התכנית תיערך בהתייעצות עם מורשה לנגישות מבנים, תשתיות וסביבה ומורשה לנגישות השירות, ובאישורם.",
+  "effect": "Tests whether a submitted plan meets section 19ל: the institution's owner files it with the competent minister within six months of publication of the applicable section 19כט regulations, it covers the institution and its education services, and both accessibility licensees were consulted and approved it.",
+  "limits": "All facts concern one owner, one institution, one plan and one set of regulations. Both day numbers are calendar days counted from the day the section 19כט regulations applying to this institution were published (day 0). lastDayOfSixMonthsAfterPublication is the legally effective last day of the six months, including any postponement for a rest day or lawful extension, worked out outside the rule; a value under 180 is rejected. A submission made before publication cannot be entered. If several sets of regulations apply, which publication starts the period is open. submittedToCompetentMinister means the Minister of Education or the Minister of Industry, Trade and Employment, as the matter requires; which one, and later transfers of powers, are decided outside. The two licensees are those meant in Sign י\"א, and their qualification is assumed. Whether the plan's content is adequate, its use in the phasing order under section 19לא, and the results of a late or missing plan are not modelled. Commencement and transition of the amendments are not in the source. A false result does not release the owner from the duty to file.",
+  "facts": {
+    "submitterIsOwnerOfInstitution": "Bool",
+    "institutionIsPostSecondaryUnder19Kz": "Bool",
+    "regulationsUnder19KtApplyToInstitution": "Bool",
+    "planDetailsInstitutionAccessibility": "Bool",
+    "planDetailsEducationServiceAccessibility": "Bool",
+    "submittedToCompetentMinister": "Bool",
+    "preparedConsultingStructuresLicensee": "Bool",
+    "preparedConsultingServiceLicensee": "Bool",
+    "approvedByStructuresLicensee": "Bool",
+    "approvedByServiceLicensee": "Bool",
+    "daysFromPublicationToSubmission": "Nat",
+    "lastDayOfSixMonthsAfterPublication": "Nat"
+  },
+  "when": "submitterIsOwnerOfInstitution and institutionIsPostSecondaryUnder19Kz and regulationsUnder19KtApplyToInstitution and planDetailsInstitutionAccessibility and planDetailsEducationServiceAccessibility and submittedToCompetentMinister and preparedConsultingStructuresLicensee and preparedConsultingServiceLicensee and approvedByStructuresLicensee and approvedByServiceLicensee and lastDayOfSixMonthsAfterPublication >= 180 and daysFromPublicationToSubmission <= lastDayOfSixMonthsAfterPublication",
+  "requires": "approvedByStructuresLicensee and approvedByServiceLicensee and daysFromPublicationToSubmission <= lastDayOfSixMonthsAfterPublication",
+  "examples": [
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": false,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": false,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": false,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": false,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": false,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": false,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": false,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": false,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": false,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": false,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 181,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 182,
+        "lastDayOfSixMonthsAfterPublication": 181
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 184,
+        "lastDayOfSixMonthsAfterPublication": 184
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 180,
+        "lastDayOfSixMonthsAfterPublication": 180
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "submitterIsOwnerOfInstitution": true,
+        "institutionIsPostSecondaryUnder19Kz": true,
+        "regulationsUnder19KtApplyToInstitution": true,
+        "planDetailsInstitutionAccessibility": true,
+        "planDetailsEducationServiceAccessibility": true,
+        "submittedToCompetentMinister": true,
+        "preparedConsultingStructuresLicensee": true,
+        "preparedConsultingServiceLicensee": true,
+        "approvedByStructuresLicensee": true,
+        "approvedByServiceLicensee": true,
+        "daysFromPublicationToSubmission": 100,
+        "lastDayOfSixMonthsAfterPublication": 179
+      },
+      "supports": false
+    }
+  ]
+}
