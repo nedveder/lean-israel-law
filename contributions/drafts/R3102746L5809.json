@@ -1,0 +1,189 @@
+{
+  "source": "R3102746L5809:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "קצין משטרה יחזיר את רשיון הנהיגה שנפסל כאמור לבעלו לאחר תום התקופה שנקבעה בצו או במועד שקבע בית המשפט אם בוטלה הפסילה",
+  "effect": "Tests whether a police officer must give back a driving licence handed in under a police officer's disqualification order, either because the period set in that order has ended or because a court cancelled the disqualification and the date it set for return has come.",
+  "limits": "All facts and days concern one holder, one licence and one section 47 order; observationDay is the day on which the position is tested. Days are whole calendar days counted from the day the licence was handed in under regulation 555(a) (day 0), because section 47(h) of the Ordinance leaves the earlier time out of the period. orderPeriodDays is the number of days set in the order; orderPeriodLastDay is the last day of the period, worked out outside this rule, and must be at least that number. courtCancelled means a cancellation under section 48 or 49 that is in effect, with any condition on its taking effect met. courtReturnDay is read only when courtCancelled and courtSetReturnDay are true. extendedOrOtherBar means that on the observation day a court has extended or changed this disqualification (for example under section 47(i) or 49), or another disqualification or suspension applies to this licence; the rule then claims nothing. licenceHandedInForOrder means the holder handed that licence to the signing officer or the delivering police officer and it has not yet been returned. A cancellation with no date set is not supported before the order period ends. Return on other grounds, such as section 47(k) (no indictment expected) or lapse under section 50, is not tested, so a false result does not show that the officer may keep the licence. The officer's notice duty in 555(b) and the time allowed for the physical return are not modelled.",
+  "facts": {
+    "disqualifiedByPoliceOrderS47": "Bool",
+    "licenceHandedInForOrder": "Bool",
+    "extendedOrOtherBar": "Bool",
+    "orderPeriodDays": "Nat",
+    "orderPeriodLastDay": "Nat",
+    "courtCancelled": "Bool",
+    "courtSetReturnDay": "Bool",
+    "courtReturnDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "disqualifiedByPoliceOrderS47 and licenceHandedInForOrder and not extendedOrOtherBar and ((orderPeriodLastDay >= orderPeriodDays and observationDay > orderPeriodLastDay) or (courtCancelled and courtSetReturnDay and observationDay >= courtReturnDay))",
+  "requires": "observationDay > orderPeriodLastDay or (courtCancelled and observationDay >= courtReturnDay)",
+  "examples": [
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": false,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 31
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": false,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 29,
+        "courtCancelled": false,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 32,
+        "courtCancelled": false,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": true,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": false,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": true,
+        "courtSetReturnDay": true,
+        "courtReturnDay": 10,
+        "observationDay": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": true,
+        "courtSetReturnDay": true,
+        "courtReturnDay": 10,
+        "observationDay": 9
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": true,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": false,
+        "courtSetReturnDay": true,
+        "courtReturnDay": 10,
+        "observationDay": 15
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": true,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": true,
+        "courtSetReturnDay": true,
+        "courtReturnDay": 10,
+        "observationDay": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": true,
+        "licenceHandedInForOrder": false,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": false,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByPoliceOrderS47": false,
+        "licenceHandedInForOrder": true,
+        "extendedOrOtherBar": false,
+        "orderPeriodDays": 30,
+        "orderPeriodLastDay": 30,
+        "courtCancelled": false,
+        "courtSetReturnDay": false,
+        "courtReturnDay": 0,
+        "observationDay": 31
+      },
+      "supports": false
+    }
+  ]
+}
