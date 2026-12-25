@@ -1,0 +1,189 @@
+{
+  "source": "R3098664L622:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מוסדות על-תיכוניים ושירותי השכלה הניתנים בידי מוסדות אלה יהיו נגישים בהתאם להוראות [[סעיפים 19ח]] [[ו-19יא]] ובהתאם להוראות לפי [[סימן משנה זה|חלק זה]].",
+  "effect": "Tests whether, on a given day, section 19כח requires a particular accessibility adjustment in a post-secondary institution, or in an education service it gives, once the latest day for full application has arrived.",
+  "limits": "All facts concern one institution, one adjustment and one day. institutionIsPostSecondaryUnder19KafZayin: it falls within the definition in section 19כז. adjustmentRequiredBy19Het19YudAlefOrPartA: sections 19ח or 19יא, or provisions under Part א', require this adjustment; their content, including regulations outside the source, is not decided here. adjustmentExempted: an exemption applies to this adjustment, for example under section 19כט1, Sign ה' or regulations; alternative adjustments are not tested. institutionIsPublicAuthority uses the definition in section 19א, and the two dates are read as turning on whether the institution itself is one. assessmentYmd is a calendar day written YYYYMMDD. The dates follow section 19לא: 20181101 for a public authority and 20171101 for others are the latest days for full application. extensionOrderCoversInstitution: the Minister of Education extended by order under section 19לא(ה) the day for the public place of this public authority; the order is not in the source and may run no later than 20211101, so for the place the rule claims nothing before that day, even if the order set an earlier one. The extension is not applied to education services or to a body that is not a public authority. Earlier application under a phasing order, the individual adjustments for a student during the interim period under section 19לא(ב), the plan under section 19ל and commencement of the amendment labelled תשס\"ה are not modelled, and it is read conservatively that the phasing dates cover duties under sections 19ח and 19יא too. Who must carry out the adjustment is not tested. A false result does not mean that no accessibility duty applies.",
+  "facts": {
+    "institutionIsPostSecondaryUnder19KafZayin": "Bool",
+    "adjustmentConcernsInstitutionAsPlace": "Bool",
+    "adjustmentConcernsEducationServiceByInstitution": "Bool",
+    "adjustmentRequiredBy19Het19YudAlefOrPartA": "Bool",
+    "adjustmentExempted": "Bool",
+    "institutionIsPublicAuthority": "Bool",
+    "extensionOrderCoversInstitution": "Bool",
+    "assessmentYmd": "Nat"
+  },
+  "when": "institutionIsPostSecondaryUnder19KafZayin and (adjustmentConcernsInstitutionAsPlace or adjustmentConcernsEducationServiceByInstitution) and adjustmentRequiredBy19Het19YudAlefOrPartA and not adjustmentExempted and ((not institutionIsPublicAuthority and assessmentYmd >= 20171101) or (institutionIsPublicAuthority and assessmentYmd >= 20181101 and (not adjustmentConcernsInstitutionAsPlace or not extensionOrderCoversInstitution or assessmentYmd >= 20211101)))",
+  "requires": "institutionIsPostSecondaryUnder19KafZayin and assessmentYmd >= 20171101",
+  "examples": [
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20171101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20171031
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": true,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20181101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": true,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20181031
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": true,
+        "extensionOrderCoversInstitution": true,
+        "assessmentYmd": 20211031
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": true,
+        "extensionOrderCoversInstitution": true,
+        "assessmentYmd": 20211101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": false,
+        "adjustmentConcernsEducationServiceByInstitution": true,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": true,
+        "extensionOrderCoversInstitution": true,
+        "assessmentYmd": 20181101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": true,
+        "assessmentYmd": 20180101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": false,
+        "adjustmentConcernsEducationServiceByInstitution": true,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": false,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": false,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": false,
+        "adjustmentExempted": false,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "institutionIsPostSecondaryUnder19KafZayin": true,
+        "adjustmentConcernsInstitutionAsPlace": true,
+        "adjustmentConcernsEducationServiceByInstitution": false,
+        "adjustmentRequiredBy19Het19YudAlefOrPartA": true,
+        "adjustmentExempted": true,
+        "institutionIsPublicAuthority": false,
+        "extensionOrderCoversInstitution": false,
+        "assessmentYmd": 20200101
+      },
+      "supports": false
+    }
+  ]
+}
