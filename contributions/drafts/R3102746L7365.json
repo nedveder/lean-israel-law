@@ -1,0 +1,217 @@
+{
+  "source": "R3102746L7365:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (ג) מחזיר האור לפי [[תקנה 383ג(ב)]] יהיה -\n::: באורך - 37.5 ס\"מ\n::: ברוחב - 5 ס\"מ\n::: גובה ורוחב האותיות - 30 מ\"מ\n::: צבע האותיות לבן על רקע אדום\n::: חומר המדבקה גמיש לפי סעיף 103.1 בת\"י 341\n: סימון: סימון לכל סוגי מחזירי האור יהיה כמפורט בסעיף 105.1 בת\"י 341 ובתוספת סימון מ.ת..",
+  "effect": "Tests whether a 'keep distance' reflective strip of the kind in regulation 383ג(ב) has the size, lettering, colours, material and marking that item 28 gives for it.",
+  "limits": "Every fact is about the same strip. Sizes are in millimetres (length 375, width 50, letter height and width 30) and are read as exact, since the text states no tolerance. The inscription comes from regulation 383ג(ב). The material and marking findings are external judgments. Regulation 383ח also allows a reflective material approved by the director of the vehicle department or a type in part ג of the second schedule, so a false result does not show that a strip is unlawful. Which vehicles may use the strip and by what year, where it is attached, and keeping it clean and visible are not tested. Items 28(א) and 28(ב) are outside this rule.",
+  "facts": {
+    "bearsKeepDistanceInscription": "Bool",
+    "lengthMm": "Nat",
+    "widthMm": "Nat",
+    "letterHeightMm": "Nat",
+    "letterWidthMm": "Nat",
+    "whiteLettersOnRed": "Bool",
+    "flexibleMaterialSi341Sec103_1": "Bool",
+    "markedPerSi341Sec105_1": "Bool",
+    "hasMtMark": "Bool"
+  },
+  "when": "bearsKeepDistanceInscription and lengthMm == 375 and widthMm == 50 and letterHeightMm == 30 and letterWidthMm == 30 and whiteLettersOnRed and flexibleMaterialSi341Sec103_1 and markedPerSi341Sec105_1 and hasMtMark",
+  "requires": "lengthMm == 375 and widthMm == 50",
+  "examples": [
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 374,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 376,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 49,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 51,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 29,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 31,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 29,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 31,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": false,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": false,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": false,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": false,
+        "hasMtMark": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bearsKeepDistanceInscription": true,
+        "lengthMm": 375,
+        "widthMm": 50,
+        "letterHeightMm": 30,
+        "letterWidthMm": 30,
+        "whiteLettersOnRed": true,
+        "flexibleMaterialSi341Sec103_1": true,
+        "markedPerSi341Sec105_1": true,
+        "hasMtMark": false
+      },
+      "supports": false
+    }
+  ]
+}
