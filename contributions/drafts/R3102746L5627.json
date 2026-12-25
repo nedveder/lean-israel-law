@@ -1,0 +1,187 @@
+{
+  "source": "R3102746L5627:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "המבקש לקבל רשיון להפעלת מונית מהרשיונות שהוקצו במכסה לשנת 1997 ([[בפרק זה]] - המבקש) או נכה המבקש לקבל רשיון להפעלת מונית מתוך חלק המכסה שהוקצה לנכים בהודעה בדבר קביעת מכסה שנתית של רשיונות ([[בפרק זה]] - מבקש נכה), רשאי להגיש בקשה על כך ([[בפרק זה]] - בקשה) החל ביום י\"ד באלול התשנ\"ז (16 בספטמבר 1997) ולא יאוחר מהמועד הקובע.",
+  "effect": "Tests whether regulation 519, with the age and single-application conditions of regulation 520, let this person file this application for a 1997-quota taxi operating licence on the day it was filed.",
+  "limits": "All facts concern one person and one application. seeksLicenceFromUnreservedPartOf1997Quota: a licence allotted in the 1997 quota outside the part reserved for נכים. seeksLicenceFromNakheShareOf1997Quota: a licence from the part the quota notice reserved for נכים; the share is read as part of the 1997 quota, and a share set for another year is left open. applicantIsNakheUnderReg518 applies that regulation's definition. filingDateYmd (yyyymmdd) is the calendar day the application counts as filed; for a postal bank filing, regulation 521(ג) makes that the date of the bank's stamp. The first day, 16 September 1997, and the last, 8 October 1997 (המועד הקובע, a Wednesday), are both included; no extension is modelled. applicantFullYearsOfAgeOn8Oct1997 is in completed years on that date; how age is counted is not decided. earlierApplicationsByApplicant counts applications the same person filed under this chapter before this one. The office, form and manner of filing in regulation 521, the fee, the licensing conditions in section 14 of the Traffic Ordinance and the committee's decision are not tested. Regulation 523(א), on what the committee will not consider after that date, is unclearly worded and is not modelled. A false result does not speak to the separate application route in chapter 8.",
+  "facts": {
+    "seeksLicenceFromUnreservedPartOf1997Quota": "Bool",
+    "seeksLicenceFromNakheShareOf1997Quota": "Bool",
+    "applicantIsNakheUnderReg518": "Bool",
+    "filingDateYmd": "Nat",
+    "applicantFullYearsOfAgeOn8Oct1997": "Nat",
+    "applicationInApplicantsOwnNameOnly": "Bool",
+    "earlierApplicationsByApplicant": "Nat"
+  },
+  "when": "(seeksLicenceFromUnreservedPartOf1997Quota or seeksLicenceFromNakheShareOf1997Quota and applicantIsNakheUnderReg518) and filingDateYmd >= 19970916 and filingDateYmd <= 19971008 and applicantFullYearsOfAgeOn8Oct1997 >= 18 and applicationInApplicantsOwnNameOnly and earlierApplicationsByApplicant == 0",
+  "requires": "filingDateYmd >= 19970916 and filingDateYmd <= 19971008 and applicantFullYearsOfAgeOn8Oct1997 >= 18",
+  "examples": [
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970916,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970915,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19971008,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19971009,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 20261201,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 18,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 17,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": false,
+        "seeksLicenceFromNakheShareOf1997Quota": true,
+        "applicantIsNakheUnderReg518": true,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": false,
+        "seeksLicenceFromNakheShareOf1997Quota": true,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": false,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": true,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": true,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": false,
+        "earlierApplicationsByApplicant": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "seeksLicenceFromUnreservedPartOf1997Quota": true,
+        "seeksLicenceFromNakheShareOf1997Quota": false,
+        "applicantIsNakheUnderReg518": false,
+        "filingDateYmd": 19970922,
+        "applicantFullYearsOfAgeOn8Oct1997": 35,
+        "applicationInApplicantsOwnNameOnly": true,
+        "earlierApplicationsByApplicant": 1
+      },
+      "supports": false
+    }
+  ]
+}
