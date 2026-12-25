@@ -1,0 +1,115 @@
+{
+  "source": "R3102746L7168:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "חומרי הריפוד והציפויים למושבים יתאימו לאחד מתקנים אלה",
+  "effect": "Tests whether an upholstery or covering material of a motor vehicle's seats fails item 18(ב) of Part C of the Second Schedule. It fails if it conforms to neither FMVSS 302 nor מפמ\"כ 373, or if an ISO 3795 test shows it burning faster than 100 mm per minute.",
+  "limits": "Only paragraph (ב) of item 18 is covered, read with regulation 355(ד), which states no year of manufacture; the seat standards in (א) and head restraints in (ג) are not. All facts concern one material on the seats of one motor vehicle; add-on child safety and booster seats (item 4) are not addressed. burnRateMmPerMinute is the burning rate found in that ISO 3795 test, in millimetres per minute rounded up to a whole number, so exactly 100 is within the ceiling; it is ignored when testedUnderIso3795 is false. The ceiling appears in the paragraph's note on testing and is read as binding. Whether a material with no ISO 3795 test meets the ceiling is not decided: the rule then looks only at the two standards. CMVSS 302 is not listed here (item 17א lists it), so conformity to it alone does not count. A false result does not establish compliance. Which edition of a standard applies and what proves conformity are not decided. An exemption of this vehicle from regulation 355(ד) under regulation 269(א), or the security service and Mossad exclusion of Part D in regulation 32(ד), withholds the conclusion; other exclusions are not modelled. Commencement and transition of amendments are not modelled.",
+  "facts": {
+    "materialIsSeatUpholsteryOrCovering": "Bool",
+    "conformsToFmvss302": "Bool",
+    "conformsToMapmach373": "Bool",
+    "testedUnderIso3795": "Bool",
+    "burnRateMmPerMinute": "Nat",
+    "vehicleExemptedUnder269aFrom355d": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "materialIsSeatUpholsteryOrCovering and (not (conformsToFmvss302 or conformsToMapmach373) or (testedUnderIso3795 and burnRateMmPerMinute > 100)) and not vehicleExemptedUnder269aFrom355d and not vehicleExcludedFromPartDUnder32d",
+  "requires": "materialIsSeatUpholsteryOrCovering and not vehicleExemptedUnder269aFrom355d",
+  "examples": [
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": true,
+        "conformsToFmvss302": true,
+        "conformsToMapmach373": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 100,
+        "vehicleExemptedUnder269aFrom355d": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": true,
+        "conformsToFmvss302": true,
+        "conformsToMapmach373": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 101,
+        "vehicleExemptedUnder269aFrom355d": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": true,
+        "conformsToFmvss302": false,
+        "conformsToMapmach373": false,
+        "testedUnderIso3795": false,
+        "burnRateMmPerMinute": 0,
+        "vehicleExemptedUnder269aFrom355d": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": true,
+        "conformsToFmvss302": false,
+        "conformsToMapmach373": true,
+        "testedUnderIso3795": false,
+        "burnRateMmPerMinute": 0,
+        "vehicleExemptedUnder269aFrom355d": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": true,
+        "conformsToFmvss302": true,
+        "conformsToMapmach373": false,
+        "testedUnderIso3795": false,
+        "burnRateMmPerMinute": 200,
+        "vehicleExemptedUnder269aFrom355d": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": false,
+        "conformsToFmvss302": false,
+        "conformsToMapmach373": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 200,
+        "vehicleExemptedUnder269aFrom355d": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": true,
+        "conformsToFmvss302": false,
+        "conformsToMapmach373": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 200,
+        "vehicleExemptedUnder269aFrom355d": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialIsSeatUpholsteryOrCovering": true,
+        "conformsToFmvss302": false,
+        "conformsToMapmach373": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 200,
+        "vehicleExemptedUnder269aFrom355d": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    }
+  ]
+}
