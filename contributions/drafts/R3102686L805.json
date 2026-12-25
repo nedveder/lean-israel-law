@@ -1,0 +1,189 @@
+{
+  "source": "R3102686L805:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "במרפאה עצמאית ותיקה יתקיים [[$ תוספת שלישית|חלק א']] בכפוף [[לפרט 2 שלהלן]].",
+  "effect": "Tests whether one requirement of Part A of the third schedule belongs, as written, to the Part B standard for a veteran independent clinic. A relief of item 2 that the clinic relies on, with all its conditions met, takes the requirement's place.",
+  "limits": "All facts concern one clinic, one Part A requirement (items 2-4) and one day. observedDay is that day as YYYYMMDD; nothing is claimed before 20290101, because veteran status turns on operating on 31.12.2028, the eve of the third binding date. existingIndependentClinic: the clinic is an 'existing independent clinic' as reg 1 defines it (health service without lodging, building permit request before 1.8.2009, neither an existing hospital nor an existing clinic). operatedOnEveOfThirdDate: that clinic operated on 31.12.2028. partAImposesRequirement: Part A, with its own exceptions and the existing-building regulations it applies, imposes this requirement on this clinic; those regulations are not in this file. item2ReliefReliedOn: the clinic relies on an item 2 relief in place of this requirement; reliefConditionsMet: every condition of that relief is met. exempted: an exemption from this requirement was granted; the permanent alternative adaptation then due is not modelled. deviationApproved: an approval under reg 7י to deviate from this requirement is in force that day. nonHealthPublicService: the part of the institution concerned serves a public service that is not a health service, which reg 15(e) takes out of these regulations. Not decided: from which day the clinic must actually meet the standard (reg 7ד, the two texts numbered 7ג, the temporary alternative routes and the later date for complex services), or whether the clinic as a whole is accessible. A false result does not show that the requirement does not bind.",
+  "facts": {
+    "observedDay": "Nat",
+    "existingIndependentClinic": "Bool",
+    "operatedOnEveOfThirdDate": "Bool",
+    "partAImposesRequirement": "Bool",
+    "item2ReliefReliedOn": "Bool",
+    "reliefConditionsMet": "Bool",
+    "exempted": "Bool",
+    "deviationApproved": "Bool",
+    "nonHealthPublicService": "Bool"
+  },
+  "when": "observedDay >= 20290101 and existingIndependentClinic and operatedOnEveOfThirdDate and partAImposesRequirement and not (item2ReliefReliedOn and reliefConditionsMet) and not exempted and not deviationApproved and not nonHealthPublicService",
+  "requires": "observedDay >= 20290101 and existingIndependentClinic and operatedOnEveOfThirdDate and partAImposesRequirement",
+  "examples": [
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "observedDay": 20281231,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20350301,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": false,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": false,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": false,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": true,
+        "reliefConditionsMet": true,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": true,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": true,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": true,
+        "deviationApproved": false,
+        "nonHealthPublicService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": true,
+        "nonHealthPublicService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partAImposesRequirement": true,
+        "item2ReliefReliedOn": false,
+        "reliefConditionsMet": false,
+        "exempted": false,
+        "deviationApproved": false,
+        "nonHealthPublicService": true
+      },
+      "supports": false
+    }
+  ]
+}
