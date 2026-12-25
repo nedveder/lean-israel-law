@@ -1,0 +1,124 @@
+{
+  "source": "R3102746L5524:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הרשות רשאית להזמין בעל רשיון או מי שהמונית בשליטתו להתייצב לפניה, במקום ובמועד הנקובים בהזמנה לשם בירור כל ענין הנוגע להפעלתה של המונית ולנסיבות הפעלתה.",
+  "effect": "Tests whether regulation 505א lets the Authority send this summons: to a licence holder or a person who has the taxi under their control, to appear before it at the place and time the summons states, to clarify a matter about that taxi's operation.",
+  "limits": "All facts concern one summons, the person it is addressed to and one taxi. Under regulation 485 the Authority (הרשות) is the Supervisor of Traffic, including a person to whom the Supervisor delegated all or some of the powers as Authority; issuerHoldsDelegatedAuthorityToSummon means the delegation covers this power. inviteeHoldsLicenceForThisTaxi: a licence in the regulation 485 sense, under Part ו or to operate a taxi, that relates to this taxi; a holder of a licence unconnected with it is left open. Control of the taxi is an outside judgment that the text does not define. The purpose fact follows the wording, a matter concerning the taxi's operation and the circumstances of its operation; whether one of the two alone is enough is left to the caller. Delivery of the summons, how much notice it gives, hearing rights, reasonableness and the duty to appear (regulation 505ב) are not tested. Commencement and transition were not checked, including regulation 589(1), which names regulations 504 to 514 among provisions starting on a day set by notice in Reshumot. A false result does not show that no other power to summon exists.",
+  "facts": {
+    "issuerIsSupervisorOfTraffic": "Bool",
+    "issuerHoldsDelegatedAuthorityToSummon": "Bool",
+    "inviteeHoldsLicenceForThisTaxi": "Bool",
+    "inviteeHasThisTaxiUnderControl": "Bool",
+    "summonsIsToAppearBeforeAuthority": "Bool",
+    "summonsStatesPlace": "Bool",
+    "summonsStatesTime": "Bool",
+    "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": "Bool"
+  },
+  "when": "(issuerIsSupervisorOfTraffic or issuerHoldsDelegatedAuthorityToSummon) and (inviteeHoldsLicenceForThisTaxi or inviteeHasThisTaxiUnderControl) and summonsIsToAppearBeforeAuthority and summonsStatesPlace and summonsStatesTime and purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances",
+  "requires": "(inviteeHoldsLicenceForThisTaxi or inviteeHasThisTaxiUnderControl) and summonsStatesPlace and summonsStatesTime",
+  "examples": [
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": true,
+        "issuerHoldsDelegatedAuthorityToSummon": false,
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonsIsToAppearBeforeAuthority": true,
+        "summonsStatesPlace": true,
+        "summonsStatesTime": true,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": false,
+        "issuerHoldsDelegatedAuthorityToSummon": true,
+        "inviteeHoldsLicenceForThisTaxi": false,
+        "inviteeHasThisTaxiUnderControl": true,
+        "summonsIsToAppearBeforeAuthority": true,
+        "summonsStatesPlace": true,
+        "summonsStatesTime": true,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": false,
+        "issuerHoldsDelegatedAuthorityToSummon": false,
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonsIsToAppearBeforeAuthority": true,
+        "summonsStatesPlace": true,
+        "summonsStatesTime": true,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": true,
+        "issuerHoldsDelegatedAuthorityToSummon": false,
+        "inviteeHoldsLicenceForThisTaxi": false,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonsIsToAppearBeforeAuthority": true,
+        "summonsStatesPlace": true,
+        "summonsStatesTime": true,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": true,
+        "issuerHoldsDelegatedAuthorityToSummon": false,
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonsIsToAppearBeforeAuthority": false,
+        "summonsStatesPlace": true,
+        "summonsStatesTime": true,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": true,
+        "issuerHoldsDelegatedAuthorityToSummon": false,
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonsIsToAppearBeforeAuthority": true,
+        "summonsStatesPlace": false,
+        "summonsStatesTime": true,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": true,
+        "issuerHoldsDelegatedAuthorityToSummon": false,
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonsIsToAppearBeforeAuthority": true,
+        "summonsStatesPlace": true,
+        "summonsStatesTime": false,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "issuerIsSupervisorOfTraffic": true,
+        "issuerHoldsDelegatedAuthorityToSummon": false,
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonsIsToAppearBeforeAuthority": true,
+        "summonsStatesPlace": true,
+        "summonsStatesTime": true,
+        "purposeIsClarifyingMatterOfThisTaxisOperationAndItsCircumstances": false
+      },
+      "supports": false
+    }
+  ]
+}
