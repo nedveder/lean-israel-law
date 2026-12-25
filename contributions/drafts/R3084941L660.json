@@ -1,0 +1,277 @@
+{
+  "source": "R3084941L660:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ": (א) על אף האמור [[בתקנה 54]], יהיה החייב פטור מביצוע התאמת נגישות מן ההתאמות המנויות [[בתקנה האמורה]], אם ביצוע ההתאמה מהווה אחד מאלה:\n:: (1) פגיעה מהותית באופיו של מוקד עניין או אתר, כהגדרתה [[בתקנה 4 לתקנות הנגישות לאתר]];\n:: (2) פגיעה מהותית באופיו של מרכז העניין או המקום הציבורי, כהגדרתה [[תקנות נגישות למקום שאינו בניין=|בתקנה 4 לתקנות הנגישות למקום ציבורי שאינו בניין]];\n:: (3) שינוי מהותי באופיו של האירוע;\n:: (4) היא אינה ניתנת לביצוע בשל מגבלות הנדסיות, אמור [[בתקנה 4 לתקנות הנגישות לאתר]] או [[תקנה 4 לתקנות הנגישות למקום ציבורי שאינו בניין]], לפי העניין.",
+  "effect": "Tests whether regulation 55 exempts the liable party from performing one regulation 54 adjustment at an event: performing it falls under one of the four grounds in 55(a), and 55(b) does not bring the duty back through an alternative adjustment made at a site or non-building place.",
+  "limits": "All facts concern one liable party, one event, the place where it is held and one adjustment. eventForUnspecifiedPublic: an event as reg 1 defines it, held before an unspecified public. trainingOrSportLeisureService: a guidance or training service (siman י\"ג) or a sport or leisure service (siman י\"ט), which reg 1 excludes from אירוע. listedInReg54: the adjustment is one that reg 54 lists. harmsSiteCharacter: performing it is a substantial harm to the character of a focal point of interest or a site, as reg 4 of the site accessibility regulations defines it. harmsPlaceCharacter: performing it is a substantial harm to the character of the centre of interest or public place, as reg 4 of the regulations for public places that are not buildings defines it. changesEventCharacter: performing it is a substantial change in the character of the event. engineeringBarrier: it cannot be performed because of engineering limitations as provided in reg 4 of one of those two sets of regulations, as relevant. Neither set is in this text, and each ground is a professional judgment. Grounds (1), (2) and (4) rest on those regulations, so the rule relies on them only at a site or a non-building place; whether the words on a public place in ground (2), or any of these grounds, reach a building is open and the rule claims nothing there. siteOrNonBuildingPlace: the event is at a site or a place that is not a building. alternativeMade: an alternative accessibility adjustment under those regulations was actually made there. alternativeEnables: such an alternative adjustment makes, or would make, performing this adjustment possible, wholly or in part; reg 55(b) revives the duty only to that extent, so the rule claims no exemption at all in a partial case. Applying 55(b) to all four grounds, including a change to the event, is a reading. A false result does not establish a duty: reg 54(3), other provisions or the Law may still exempt. An exempt party may still owe alternative accessibility under reg 86, which is not tested. Chapter ח' dates are not tested.",
+  "facts": {
+    "eventForUnspecifiedPublic": "Bool",
+    "trainingOrSportLeisureService": "Bool",
+    "listedInReg54": "Bool",
+    "harmsSiteCharacter": "Bool",
+    "harmsPlaceCharacter": "Bool",
+    "changesEventCharacter": "Bool",
+    "engineeringBarrier": "Bool",
+    "siteOrNonBuildingPlace": "Bool",
+    "alternativeMade": "Bool",
+    "alternativeEnables": "Bool"
+  },
+  "when": "eventForUnspecifiedPublic and not trainingOrSportLeisureService and listedInReg54 and (changesEventCharacter or (siteOrNonBuildingPlace and (harmsSiteCharacter or harmsPlaceCharacter or engineeringBarrier))) and not (siteOrNonBuildingPlace and alternativeMade and alternativeEnables)",
+  "requires": "listedInReg54 and (changesEventCharacter or siteOrNonBuildingPlace)",
+  "examples": [
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": true,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": false,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": true,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": false,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": true,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": true,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": true,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": true,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": true,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": true,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": true,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": true,
+        "alternativeEnables": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": true,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": true,
+        "alternativeEnables": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": true,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": true,
+        "alternativeEnables": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": true,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": false,
+        "alternativeEnables": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": true,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": true,
+        "alternativeEnables": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": true,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": true,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": true,
+        "siteOrNonBuildingPlace": false,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eventForUnspecifiedPublic": true,
+        "trainingOrSportLeisureService": false,
+        "listedInReg54": true,
+        "harmsSiteCharacter": false,
+        "harmsPlaceCharacter": false,
+        "changesEventCharacter": false,
+        "engineeringBarrier": false,
+        "siteOrNonBuildingPlace": true,
+        "alternativeMade": false,
+        "alternativeEnables": false
+      },
+      "supports": false
+    }
+  ]
+}
