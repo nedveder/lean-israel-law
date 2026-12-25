@@ -1,0 +1,279 @@
+{
+  "source": "R3084941L1079:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(1) במקום שהפרש הגובה בו אינו עולה על 50 סנטימטרים – כבש נייד, יציב, שמתקיימים בו אלה:\n::: (א) שיפועו לא יעלה על 12 אחוזים;\n::: (ב) רוחבו 90 סנטימטרים לפחות;",
+  "effect": "Tests whether a portable ramp may serve as alternative accessibility for a height difference in a public place under regulation 86(f)(1), where an exemption has brought regulation 86 into play.",
+  "limits": "Inputs concern one liable party, one height difference in one public place and one ramp. exemptionGranted: a full or partial exemption from an accessibility adjustment for this height difference. Grounds: burdenGround, undue burden (86(b)(1)(a)); changeGround, fundamental change to the service or material harm to the place's special archaeological, architectural or natural character (86(b)(1)(b)); engineeringGround, impossible for engineering reasons per a licensed buildings accessibility expert (86(b)(2)); collapseGround, Commissioner's exemption for fear of economic collapse (86(b)(3)). excludedService: simanim ו', ז' or י' of chapter ה'1 of the Law apply to the service. meetsStandard: the ramp is no undue burden (where that exemption applies) or fundamental change, and serves as safely, comfortably, respectfully and independently as possible (86(a)). chosenPerE: chosen as suiting most recipients with the disability addressed, after a licensed expert's opinion (86(e)); treating a ramp as an aid under 86(e) is an open reading, required here out of caution. portableStable: portable and stable. heightCm and slopePercent: the height difference and the ramp's slope, whole cm and percent rounded up; widthCm: its width in whole cm rounded down. Not tested: the interim routes of 86(c)-(d), the lift of 86(f)(2), publication under 86(g), other law. A false result does not mean the ramp is forbidden.",
+  "facts": {
+    "excludedService": "Bool",
+    "exemptionGranted": "Bool",
+    "burdenGround": "Bool",
+    "changeGround": "Bool",
+    "engineeringGround": "Bool",
+    "collapseGround": "Bool",
+    "meetsStandard": "Bool",
+    "chosenPerE": "Bool",
+    "portableStable": "Bool",
+    "heightCm": "Nat",
+    "slopePercent": "Nat",
+    "widthCm": "Nat"
+  },
+  "when": "not excludedService and exemptionGranted and (burdenGround or changeGround or engineeringGround or collapseGround) and meetsStandard and chosenPerE and portableStable and heightCm > 0 and heightCm <= 50 and slopePercent <= 12 and widthCm >= 90",
+  "requires": "not excludedService and exemptionGranted and heightCm <= 50",
+  "examples": [
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": true,
+        "changeGround": false,
+        "engineeringGround": false,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": true,
+        "engineeringGround": false,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": false,
+        "collapseGround": true,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": false,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": false,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": true,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": false,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": false,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": false,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 51,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 0,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 1,
+        "slopePercent": 12,
+        "widthCm": 90
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 13,
+        "widthCm": 90
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "excludedService": false,
+        "exemptionGranted": true,
+        "burdenGround": false,
+        "changeGround": false,
+        "engineeringGround": true,
+        "collapseGround": false,
+        "meetsStandard": true,
+        "chosenPerE": true,
+        "portableStable": true,
+        "heightCm": 50,
+        "slopePercent": 12,
+        "widthCm": 89
+      },
+      "supports": false
+    }
+  ]
+}
