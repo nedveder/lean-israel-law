@@ -1,0 +1,107 @@
+{
+  "source": "R3102746L6232:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "תקנות התעבורה (תיקון מס' 4), התשפ\"ד-2024 - בתום 10 שנים מיום תחילתן.",
+  "effect": "Tests whether the ten years that regulation 589א counts from the commencement of תקנות התעבורה (תיקון מס' 4), התשפ\"ד-2024 have ended before a given day. If so, the time it sets for their first review under section 24 of the Regulatory Principles Law has arrived.",
+  "limits": "All facts concern one set of regulations and one review of them. regulationsAreAmendmentNo4Of2024 asks whether they are exactly the amendment named in item (1), the only item listed; other regulations, including an amendment numbered 4 from another year, are not covered. reviewIsFirstUnderSection24 asks whether the review is the first one under section 24 of the Regulatory Principles Law, 5782-2021; later reviews are not covered. commencementDate is the day that amendment commenced, which the staged text does not give. lastDayOfTenYears is the last day of the ten years counted from that day, as the caller determines it, including any move because of a rest day. checkDate is the day asked about. All three are real Gregorian dates written YYYYMMDD. Nothing is claimed on or before the last day, or when the last day supplied is earlier than the same calendar date ten years after commencement; for a commencement on 29 February this errs late, not early. The rule does not decide whether the review was carried out, is overdue or may be held earlier, by when after the ten years it must be finished, what section 24 requires, or whether that law or this regulation was later changed.",
+  "facts": {
+    "regulationsAreAmendmentNo4Of2024": "Bool",
+    "reviewIsFirstUnderSection24": "Bool",
+    "commencementDate": "Nat",
+    "lastDayOfTenYears": "Nat",
+    "checkDate": "Nat"
+  },
+  "when": "regulationsAreAmendmentNo4Of2024 and reviewIsFirstUnderSection24 and lastDayOfTenYears >= commencementDate + 100000 and checkDate > lastDayOfTenYears",
+  "requires": "checkDate > commencementDate + 100000",
+  "examples": [
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340601,
+        "checkDate": 20340602
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340601,
+        "checkDate": 20340601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340601,
+        "checkDate": 20340531
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": false,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340601,
+        "checkDate": 20340602
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": false,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340601,
+        "checkDate": 20340602
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340604,
+        "checkDate": 20340602
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340604,
+        "checkDate": 20340605
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340531,
+        "checkDate": 20340602
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "regulationsAreAmendmentNo4Of2024": true,
+        "reviewIsFirstUnderSection24": true,
+        "commencementDate": 20240601,
+        "lastDayOfTenYears": 20340601,
+        "checkDate": 20260101
+      },
+      "supports": false
+    }
+  ]
+}
