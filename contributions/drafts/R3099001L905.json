@@ -1,0 +1,163 @@
+{
+  "source": "R3099001L905:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "הכרעה סופית של הוועדה לתיאום תשתיות ניתנת לערעור, בשאלה משפטית בלבד, לפני בית המשפט לעניינים מינהליים; ערעור לפי סעיף זה יוגש בתוך 30 ימים ממועד המצאת הכרעת הוועדה.",
+  "effect": "Tests whether an appeal from the Infrastructure Coordination Committee's decision in a metro dispute meets the finality, question-of-law, court and time conditions of §98(ה).",
+  "limits": "Covers only subsection (ה). lastDayAfterService and filingDayAfterService count calendar days after the day the committee's decision was served, which is day 0. lastDayAfterService is the effective last day to file: at least the statutory 30, and later where rest days, a court recess or a lawful extension move it. The draft does not compute it or decide whether any of those apply; a value under 30 is not supported. Service is read as service of the decision on the appellant, while the text says only that it runs from service of the committee's decision. A filing before service cannot be expressed. section96Decision means the decision appealed was given by the committee in a dispute it is competent to decide under §96. onlyQuestionsOfLaw means every ground raised is a legal question; a mixed appeal is not supported, without deciding what happens to its legal grounds. inAdministrativeCourt means the appeal was filed with the Court for Administrative Affairs. preAmendmentRequest means the dispute reached the committee on an infrastructure body's request made before Amendment No. 4 took effect; §108 keeps the earlier committee composition for those and does not say how their decisions are appealed, so the rule claims nothing for them. The amendment's commencement date is not in the pinned source. Who may appeal, court procedure and fees, the merits, provisions applied by §99, exclusive jurisdiction and the other subsections are not modelled. A failed test leaves other routes of review open.",
+  "facts": {
+    "section96Decision": "Bool",
+    "decisionIsFinal": "Bool",
+    "onlyQuestionsOfLaw": "Bool",
+    "inAdministrativeCourt": "Bool",
+    "preAmendmentRequest": "Bool",
+    "lastDayAfterService": "Nat",
+    "filingDayAfterService": "Nat"
+  },
+  "when": "section96Decision and decisionIsFinal and onlyQuestionsOfLaw and inAdministrativeCourt and not preAmendmentRequest and lastDayAfterService >= 30 and filingDayAfterService <= lastDayAfterService",
+  "requires": "onlyQuestionsOfLaw and filingDayAfterService <= lastDayAfterService",
+  "examples": [
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 32,
+        "filingDayAfterService": 32
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 32,
+        "filingDayAfterService": 33
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 29,
+        "filingDayAfterService": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 45,
+        "filingDayAfterService": 40
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "section96Decision": false,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": false,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": false,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": false,
+        "preAmendmentRequest": false,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "section96Decision": true,
+        "decisionIsFinal": true,
+        "onlyQuestionsOfLaw": true,
+        "inAdministrativeCourt": true,
+        "preAmendmentRequest": true,
+        "lastDayAfterService": 30,
+        "filingDayAfterService": 30
+      },
+      "supports": false
+    }
+  ]
+}
