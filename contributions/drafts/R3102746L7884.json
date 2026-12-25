@@ -1,0 +1,61 @@
+{
+  "source": "R3102746L7884:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "רכב מסוג O4",
+  "effect": "A vehicle registered in Israel whose licence records type O4 (Tenth Schedule item 10) must be fitted with an additional identification plate, unless one of the listed exemptions applies to it.",
+  "limits": "Read with regulations 300(c)(1) and 301(c). The type is the one recorded in the licence under regulation 271A(c); a heavy trailer or semi-trailer with no recorded O4 type is not addressed. The exemption inputs concern the same vehicle: exemptedUnder269a means the licensing authority exempted it from this plate requirement under regulation 269(a); partDDisappliedUnder32d means regulation 32(d) removes Part D for it (Security Service or Mossad operational activity where compliance would prevent the role). Registration in Israel is taken from regulation 300(a); whether foreign-registered vehicles also need the extra plate is left open. The plate's specification and position under the Third Schedule are not tested (its position item names the Ninth Schedule, apparently an old number), nor is who bears the duty. The pinned text gives no commencement or transition rule for the amendment that added this item, so earlier periods and older vehicles are not examined. A false result means only that this item does not require the plate; item 8 (trailers over 4 tonnes total weight) or another item may.",
+  "facts": {
+    "registeredInIsrael": "Bool",
+    "licenceRecordsO4": "Bool",
+    "exemptedUnder269a": "Bool",
+    "partDDisappliedUnder32d": "Bool"
+  },
+  "when": "registeredInIsrael and licenceRecordsO4 and not exemptedUnder269a and not partDDisappliedUnder32d",
+  "requires": "not exemptedUnder269a and not partDDisappliedUnder32d",
+  "examples": [
+    {
+      "input": {
+        "registeredInIsrael": true,
+        "licenceRecordsO4": true,
+        "exemptedUnder269a": false,
+        "partDDisappliedUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "registeredInIsrael": true,
+        "licenceRecordsO4": false,
+        "exemptedUnder269a": false,
+        "partDDisappliedUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInIsrael": false,
+        "licenceRecordsO4": true,
+        "exemptedUnder269a": false,
+        "partDDisappliedUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInIsrael": true,
+        "licenceRecordsO4": true,
+        "exemptedUnder269a": true,
+        "partDDisappliedUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "registeredInIsrael": true,
+        "licenceRecordsO4": true,
+        "exemptedUnder269a": false,
+        "partDDisappliedUnder32d": true
+      },
+      "supports": false
+    }
+  ]
+}
