@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L5705:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "החליטה ועדת המוניות כי מתקיימים במבקש כל תנאי הכשירות לקבלת רשיון להפעלת מונית, יוציא המפקח על התעבורה רשיון להפעלת מונית לאחר שהמבקש המציא אישור על תשלום האגרה לפי [[סעיף 14ה(א) לפקודה]].",
+  "effect": "Tests whether regulation 533 requires the Supervisor of Traffic to issue this applicant a taxi operating licence. The Taxi Committee must have decided that the applicant meets every eligibility condition, and the applicant must have furnished confirmation of paying the fee under section 14ה(a) of the Ordinance.",
+  "limits": "All facts concern one applicant and one application for a taxi operating licence. applicationUnderChapter8: it is an application under regulation 528, in chapter 8 of Part ו; a 1997 quota application under chapter 7 has its own regulation 524 and is not covered. filedAsRegs530And531Require: it was filed as regulations 530 and 531 require, so that regulation 532(a) does not bar the committee from discussing it. committeeFoundAllConditionsMet: the Taxi Committee (section 14א of the Ordinance) decided that this applicant meets all the eligibility conditions; a finding on only some of them does not count, and the conditions themselves are not tested. feeConfirmationFurnished: this applicant has handed in the confirmation; payment without the confirmation does not count. groundUnderReg15bApplies: one of the grounds in regulation 15ב(1) to (7), which let an authority decline to give a certificate, holds for this applicant. refusedUnderReg486: the Supervisor decided to refuse this licence under regulation 486. Whether either power can override the duty to issue is left open, so the rule claims nothing in those cases. The rule reads the mandatory wording of regulation 533 as displacing the general discretion in regulation 4(a). Not tested: further limits in the Ordinance, licence conditions, quotas, the date by which the licence must be issued, and whether applications under this chapter can still be made today. A false result establishes nothing.",
+  "facts": {
+    "applicationUnderChapter8": "Bool",
+    "filedAsRegs530And531Require": "Bool",
+    "committeeFoundAllConditionsMet": "Bool",
+    "feeConfirmationFurnished": "Bool",
+    "groundUnderReg15bApplies": "Bool",
+    "refusedUnderReg486": "Bool"
+  },
+  "when": "applicationUnderChapter8 and filedAsRegs530And531Require and committeeFoundAllConditionsMet and feeConfirmationFurnished and not groundUnderReg15bApplies and not refusedUnderReg486",
+  "requires": "committeeFoundAllConditionsMet and feeConfirmationFurnished",
+  "examples": [
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "filedAsRegs530And531Require": true,
+        "committeeFoundAllConditionsMet": true,
+        "feeConfirmationFurnished": true,
+        "groundUnderReg15bApplies": false,
+        "refusedUnderReg486": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "filedAsRegs530And531Require": true,
+        "committeeFoundAllConditionsMet": false,
+        "feeConfirmationFurnished": true,
+        "groundUnderReg15bApplies": false,
+        "refusedUnderReg486": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "filedAsRegs530And531Require": true,
+        "committeeFoundAllConditionsMet": true,
+        "feeConfirmationFurnished": false,
+        "groundUnderReg15bApplies": false,
+        "refusedUnderReg486": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": false,
+        "filedAsRegs530And531Require": true,
+        "committeeFoundAllConditionsMet": true,
+        "feeConfirmationFurnished": true,
+        "groundUnderReg15bApplies": false,
+        "refusedUnderReg486": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "filedAsRegs530And531Require": false,
+        "committeeFoundAllConditionsMet": true,
+        "feeConfirmationFurnished": true,
+        "groundUnderReg15bApplies": false,
+        "refusedUnderReg486": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "filedAsRegs530And531Require": true,
+        "committeeFoundAllConditionsMet": true,
+        "feeConfirmationFurnished": true,
+        "groundUnderReg15bApplies": true,
+        "refusedUnderReg486": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderChapter8": true,
+        "filedAsRegs530And531Require": true,
+        "committeeFoundAllConditionsMet": true,
+        "feeConfirmationFurnished": true,
+        "groundUnderReg15bApplies": false,
+        "refusedUnderReg486": true
+      },
+      "supports": false
+    }
+  ]
+}
