@@ -1,0 +1,279 @@
+{
+  "source": "R3098664L969:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "נעשתה עוולה כאמור [[בסעיף 19נא]] על ידי תאגיד, יהיה אדם אחראי גם הוא לעוולה, אם היה אותה שעה מנהל פעיל ראשי בתאגיד, מנהל פעיל בתאגיד הקשור לנושא העוולה, שותף, למעט שותף מוגבל, או עובד בכיר האחראי לתחום שבו נעשתה העוולה, אלא אם כן הוכיח שניים אלה:\n: (1) העוולה נעשתה שלא בידיעתו;\n: (2) הוא נקט אמצעים סבירים בנסיבות הענין כדי למנוע את העוולה.",
+  "effect": "Tests whether section 19נב makes a particular person also liable for a section 19נא tort committed by a corporation: the person held one of the listed positions at the time and has not proved both lack of knowledge and reasonable preventive measures.",
+  "limits": "All facts concern one tort, the corporation that committed it and one person. corporationCommittedSection19naTort: the corporation committed a tort under section 19נא(א), an act or omission contrary to a provision under Chapter ה'1, Chapter ה' or the accessibility provisions under the Planning and Building Law; whether it did, including any exception in those provisions, is decided outside this rule. The role facts describe the person at the time of the tort. chiefActiveManager needs no link to the subject of the tort. connectedToTortSubject is read as describing the active manager, not the corporation. partner means a partner in the corporation; partnerIsLimited removes only the partner route, so a limited partner may still qualify in another listed position. A senior employee must also be responsible for the field in which the tort was committed. The two proved facts mean this person proved that the tort was committed without their knowledge, and that they took measures reasonable in the circumstances to prevent it. wordingInForceAtTortTime: this wording was in force when the tort was committed; the section is tagged as amended in 5765 (תשס\"ה) and that amendment's commencement and transition are not in the source, so it is supplied. Not tested: damages, whether the person may use the section 19נא(ג) defences against damages without proof of harm, Torts Ordinance defences such as limitation, and liability on other grounds, including as a direct wrongdoer. A false result only means this section does not establish the liability.",
+  "facts": {
+    "wordingInForceAtTortTime": "Bool",
+    "corporationCommittedSection19naTort": "Bool",
+    "chiefActiveManager": "Bool",
+    "activeManager": "Bool",
+    "connectedToTortSubject": "Bool",
+    "partner": "Bool",
+    "partnerIsLimited": "Bool",
+    "seniorEmployee": "Bool",
+    "responsibleForTortField": "Bool",
+    "provedNoKnowledge": "Bool",
+    "provedReasonableMeasures": "Bool"
+  },
+  "when": "wordingInForceAtTortTime and corporationCommittedSection19naTort and (chiefActiveManager or (activeManager and connectedToTortSubject) or (partner and not partnerIsLimited) or (seniorEmployee and responsibleForTortField)) and not (provedNoKnowledge and provedReasonableMeasures)",
+  "requires": "corporationCommittedSection19naTort and not (provedNoKnowledge and provedReasonableMeasures)",
+  "examples": [
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": true,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": true,
+        "connectedToTortSubject": true,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": true,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": true,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": true,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": true,
+        "partnerIsLimited": true,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": true,
+        "responsibleForTortField": true,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": true,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": true,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": true,
+        "partnerIsLimited": true,
+        "seniorEmployee": true,
+        "responsibleForTortField": true,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": false,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": true,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": true,
+        "provedReasonableMeasures": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": true,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": true,
+        "provedReasonableMeasures": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": true,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": true,
+        "corporationCommittedSection19naTort": false,
+        "chiefActiveManager": true,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForceAtTortTime": false,
+        "corporationCommittedSection19naTort": true,
+        "chiefActiveManager": true,
+        "activeManager": false,
+        "connectedToTortSubject": false,
+        "partner": false,
+        "partnerIsLimited": false,
+        "seniorEmployee": false,
+        "responsibleForTortField": false,
+        "provedNoKnowledge": false,
+        "provedReasonableMeasures": false
+      },
+      "supports": false
+    }
+  ]
+}
