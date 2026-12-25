@@ -1,0 +1,364 @@
+{
+  "source": "R3084941L751:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "קצהו התחתון של המידע העיקרי בשלט שמוצב אנכית (כגון: שם היצירה ושם האמן), יהיה בגובה של 125 סנטימטרים לפחות מן הרצפה וקצהו העליון בגובה של לא יותר מ-170 סנטימטרים ממנה",
+  "effect": "Tests whether, after the last day for compliance, a vertically placed sign describing exhibits in a museum or gallery misses the height band of regulation 62(1)(c): the lower edge of its main information is under 125 cm from the floor, or the upper edge is over 170 cm.",
+  "limits": "All facts concern one sign in one museum or gallery as reg 60 defines them. describesExhibits: the sign describes exhibits shown there. placedVertically: it is placed vertically; nothing is claimed about other signs. lowerEdgeCm and upperEdgeCm: height above the floor, in centimetres, of the lower and upper edges of the sign's main information (such as the name of the work and of the artist), the lower rounded down and the upper rounded up; a lower value above the upper one is invalid input. rotatingExhibition: the sign belongs to a rotating, temporary exhibition. runMonths (read only for a rotating one): how long that exhibition is presented, in calendar months from its opening day, a part month counted as a whole one. groupAtoCMuseum: a recognised museum of groups A to C in the Education Ministry support tests; statutoryMuseum: a museum established by law; reg 63(c) keeps this duty for both in short rotating exhibitions. exemptFromSignHeight: a full or partial exemption from this adjustment (reg 86(b) or other law); alternative accessibility is not tested. dueDay and observationDay are days counted from 1 January 2010 (day 0). dueDay is the last day this obligor had for this adjustment at this place, at least day 2861 (1 November 2017, reg 102(1a)); where it was earlier, as it may be for some public authorities (reg 97(c)) or new services (reg 105), the rule claims nothing. Not tested: reg 16 and the other items of reg 62. A false result is not a finding of compliance.",
+  "facts": {
+    "museumOrGallery": "Bool",
+    "describesExhibits": "Bool",
+    "placedVertically": "Bool",
+    "lowerEdgeCm": "Nat",
+    "upperEdgeCm": "Nat",
+    "rotatingExhibition": "Bool",
+    "runMonths": "Nat",
+    "groupAtoCMuseum": "Bool",
+    "statutoryMuseum": "Bool",
+    "exemptFromSignHeight": "Bool",
+    "dueDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "museumOrGallery and describesExhibits and placedVertically and lowerEdgeCm <= upperEdgeCm and (lowerEdgeCm < 125 or upperEdgeCm > 170) and not (rotatingExhibition and runMonths <= 6 and not (groupAtoCMuseum or statutoryMuseum)) and not exemptFromSignHeight and dueDay >= 2861 and observationDay > dueDay",
+  "requires": "observationDay > 2861 and (lowerEdgeCm < 125 or upperEdgeCm > 170)",
+  "examples": [
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 125,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 125,
+        "upperEdgeCm": 171,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 140,
+        "upperEdgeCm": 140,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 100,
+        "upperEdgeCm": 100,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 180,
+        "upperEdgeCm": 180,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 100,
+        "upperEdgeCm": 90,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": false,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": false,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": false,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": true,
+        "runMonths": 6,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": true,
+        "runMonths": 7,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": true,
+        "runMonths": 6,
+        "groupAtoCMuseum": true,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": true,
+        "runMonths": 6,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": true,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 3,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": true,
+        "dueDay": 2861,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2860,
+        "observationDay": 3000
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 2861
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 2861,
+        "observationDay": 2862
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "museumOrGallery": true,
+        "describesExhibits": true,
+        "placedVertically": true,
+        "lowerEdgeCm": 124,
+        "upperEdgeCm": 170,
+        "rotatingExhibition": false,
+        "runMonths": 0,
+        "groupAtoCMuseum": false,
+        "statutoryMuseum": false,
+        "exemptFromSignHeight": false,
+        "dueDay": 3100,
+        "observationDay": 3000
+      },
+      "supports": false
+    }
+  ]
+}
