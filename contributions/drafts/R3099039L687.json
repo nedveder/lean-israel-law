@@ -1,0 +1,217 @@
+{
+  "source": "R3099039L687:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(ג) על אף האמור בסעיף קטן (ב), ביקש השר לשנות את [[התוספת הארבע עשרה]] שלא כאמור באותו סעיף קטן, רשאי הוא לעשות כן בתקנות, באישור ועדת הכלכלה של הכנסת; שינוי [[$ תוספת 14|סעיפים 1(א)(1)]], [[$ תוספת 14|2(ב)(1)]] [[ו-3(ו) לתוספת הארבע עשרה]] טעון התייעצות עם השר לביטחון הפנים; לא מסר השר לביטחון הפנים לשר את עמדתו בתוך 45 ימים מיום שהשר פנה אליו בעניין, יראו, בתום אותה תקופה, כאילו קוימה חובת ההתייעצות עימו לפי סעיף קטן זה.",
+  "effect": "Tests whether, for a change to section 1(a)(1), 2(b)(1) or 3(f) of the Fourteenth Schedule under section 16לג(c), the duty to consult the Minister of Public Security is deemed fulfilled because that Minister gave no position within 45 days of being approached.",
+  "limits": "All facts concern one change to the Fourteenth Schedule and one approach about it by the Minister, as defined in section 1, to the Minister of Public Security. changeIsNotFullRemovalUnderSubsectionB means the change is not the full removal of one or more sections or of the whole Schedule, which subsection (b) governs. Days are day numbers on one calendar count. approachDay is the day of the approach. lastDayOfResponsePeriod is the effective last day of the 45-day period, at least approachDay + 45 and later where calendar rules move it; only that floor is checked. observationDay is the day the question is asked, after the period ended. positionGiven says whether the Minister of Public Security gave the Minister a position on this change, and positionDay is that day, read only if one was given. The rule claims nothing about a position given before the approach, and does not test whether consultation that did take place fulfils the duty. The office is named as in the text; later renaming or transfer of functions is not modelled. A true result does not show that the change may be made: regulations, Knesset Economics Committee approval and the conditions of subsection (d) are not tested, nor is the effect of earlier replacement regulations under subsection (e). Current wording only; the source gives no commencement or transition provision for the amendment that added the section.",
+  "facts": {
+    "changeIsNotFullRemovalUnderSubsectionB": "Bool",
+    "changesScheduleSection1a1": "Bool",
+    "changesScheduleSection2b1": "Bool",
+    "changesScheduleSection3f": "Bool",
+    "ministerApproachedPublicSecurityMinisterOnChange": "Bool",
+    "approachDay": "Nat",
+    "lastDayOfResponsePeriod": "Nat",
+    "positionGiven": "Bool",
+    "positionDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "changeIsNotFullRemovalUnderSubsectionB and (changesScheduleSection1a1 or changesScheduleSection2b1 or changesScheduleSection3f) and ministerApproachedPublicSecurityMinisterOnChange and lastDayOfResponsePeriod >= approachDay + 45 and observationDay > lastDayOfResponsePeriod and (not positionGiven or positionDay > lastDayOfResponsePeriod)",
+  "requires": "observationDay > approachDay + 45",
+  "examples": [
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": true,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 146
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": true,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 145
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": true,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 144,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 146
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": false,
+        "changesScheduleSection2b1": true,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 147,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 147
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": false,
+        "changesScheduleSection2b1": true,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 147,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 148
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": false,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": true,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 146
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": false,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 146
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": true,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": true,
+        "positionDay": 145,
+        "observationDay": 146
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": true,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": true,
+        "positionDay": 120,
+        "observationDay": 200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": true,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": true,
+        "positionDay": 146,
+        "observationDay": 150
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": true,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": true,
+        "positionDay": 90,
+        "observationDay": 146
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": true,
+        "changesScheduleSection1a1": false,
+        "changesScheduleSection2b1": false,
+        "changesScheduleSection3f": true,
+        "ministerApproachedPublicSecurityMinisterOnChange": false,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 146
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "changeIsNotFullRemovalUnderSubsectionB": false,
+        "changesScheduleSection1a1": false,
+        "changesScheduleSection2b1": true,
+        "changesScheduleSection3f": false,
+        "ministerApproachedPublicSecurityMinisterOnChange": true,
+        "approachDay": 100,
+        "lastDayOfResponsePeriod": 145,
+        "positionGiven": false,
+        "positionDay": 0,
+        "observationDay": 146
+      },
+      "supports": false
+    }
+  ]
+}
