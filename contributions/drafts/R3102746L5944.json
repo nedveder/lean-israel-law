@@ -1,0 +1,187 @@
+{
+  "source": "R3102746L5944:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הוראות [[תקנה 569]] יחולו, בשינויים המחויבים, גם על נהיגת רכב לפי [[חלק זה]].",
+  "effect": "Tests whether regulation 578ד, by applying regulation 569 with the necessary changes, requires this area resident, who is driving under Part ט'1, to present the driving licence to the person now demanding it.",
+  "limits": "All facts concern one driver, one vehicle and one demand made during the driving. drivingInIsrael: the drafter claims nothing about driving outside Israel. residentOfArea and registeredInPopulationRegistry give the defined term area resident (regulation 578). Driving under this part is read as an area resident's driving that rests on at least one of: the licence deemed valid by regulation 578א (drivesOnLicenceDeemedByReg578a), the vehicle's exemption from registration and licensing under regulation 578ג (vehicleExemptByReg578c), or a permit under regulation 578ב (drivesWithPermitUnderReg578b). Whether it also covers a driver who is not an area resident in an Area-registered vehicle is open and not claimed. Only the driving licence is claimed: regulation 569 also names the certificate and the tax label, and how these adapt to a vehicle from the Area is left open. demandedByPoliceOfficer and demandedByPersonAuthorisedByTrafficSupervisor: who demands; the second must be authorised for this by the Supervisor of Traffic. Requiring a demand for the authorised person too is a reading. Regulation 9(ב), a separate duty that allows later presentation within five days, and how it fits with this duty, are not tested; nor are penalties. The file states no commencement date for the 2002 amendment; the pinned wording is read as in force. A false result does not say that no document must be shown.",
+  "facts": {
+    "drivingInIsrael": "Bool",
+    "personIsDrivingTheVehicle": "Bool",
+    "residentOfArea": "Bool",
+    "registeredInPopulationRegistry": "Bool",
+    "drivesOnLicenceDeemedByReg578a": "Bool",
+    "vehicleExemptByReg578c": "Bool",
+    "drivesWithPermitUnderReg578b": "Bool",
+    "demandedByPoliceOfficer": "Bool",
+    "demandedByPersonAuthorisedByTrafficSupervisor": "Bool",
+    "documentDemandedIsDrivingLicence": "Bool"
+  },
+  "when": "drivingInIsrael and personIsDrivingTheVehicle and residentOfArea and not registeredInPopulationRegistry and (drivesOnLicenceDeemedByReg578a or vehicleExemptByReg578c or drivesWithPermitUnderReg578b) and (demandedByPoliceOfficer or demandedByPersonAuthorisedByTrafficSupervisor) and documentDemandedIsDrivingLicence",
+  "requires": "personIsDrivingTheVehicle and (demandedByPoliceOfficer or demandedByPersonAuthorisedByTrafficSupervisor)",
+  "examples": [
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": false,
+        "demandedByPersonAuthorisedByTrafficSupervisor": true,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": false,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": false,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": false,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": true,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": false,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": false,
+        "vehicleExemptByReg578c": true,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": false,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": true,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": false,
+        "personIsDrivingTheVehicle": true,
+        "residentOfArea": true,
+        "registeredInPopulationRegistry": false,
+        "drivesOnLicenceDeemedByReg578a": true,
+        "vehicleExemptByReg578c": false,
+        "drivesWithPermitUnderReg578b": false,
+        "demandedByPoliceOfficer": true,
+        "demandedByPersonAuthorisedByTrafficSupervisor": false,
+        "documentDemandedIsDrivingLicence": true
+      },
+      "supports": false
+    }
+  ]
+}
