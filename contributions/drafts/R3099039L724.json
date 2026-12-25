@@ -1,0 +1,139 @@
+{
+  "source": "R3099039L724:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "מי שנוהג רכב מנועי שעה שהוא לומד נהיגה בהתאם לכללים שנקבעו בתקנות ומלווה מורה או מדריך, או שעה שהוא נבחן בחינת נהיגה ומלווה בוחן שנתמנה על ידי רשות הרישוי, אינו זקוק לרשיון נהיגה.",
+  "effect": "Tests whether section 21 removes the need for a driving licence while a person drives a motor vehicle either as a learner or in a driving test. A learner must be learning under the rules set in regulations with a teacher or instructor, and a test taker must be accompanied by an examiner appointed by the licensing authority.",
+  "limits": "All facts concern one person at one moment of driving. The content of the rules set in regulations, and who counts as a teacher or instructor (including any licence that person needs), are decided outside this rule. The rule says only that no driving licence is needed under this section. It does not say the person may drive: disqualification, age, fitness and other requirements are not tested, and neither are the duties of the accompanying person. A false result does not mean a licence is required, since another exemption may apply. Current wording only; the source gives no commencement or transition provision for this section.",
+  "facts": {
+    "drivesMotorVehicle": "Bool",
+    "isLearningToDriveThen": "Bool",
+    "learningFollowsRulesSetInRegulations": "Bool",
+    "accompaniedByTeacherOrInstructor": "Bool",
+    "isTakingDrivingTestThen": "Bool",
+    "accompaniedByExaminerAppointedByLicensingAuthority": "Bool"
+  },
+  "when": "drivesMotorVehicle and ((isLearningToDriveThen and learningFollowsRulesSetInRegulations and accompaniedByTeacherOrInstructor) or (isTakingDrivingTestThen and accompaniedByExaminerAppointedByLicensingAuthority))",
+  "requires": "drivesMotorVehicle and (accompaniedByTeacherOrInstructor or accompaniedByExaminerAppointedByLicensingAuthority)",
+  "examples": [
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": true,
+        "learningFollowsRulesSetInRegulations": true,
+        "accompaniedByTeacherOrInstructor": true,
+        "isTakingDrivingTestThen": false,
+        "accompaniedByExaminerAppointedByLicensingAuthority": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": false,
+        "learningFollowsRulesSetInRegulations": false,
+        "accompaniedByTeacherOrInstructor": false,
+        "isTakingDrivingTestThen": true,
+        "accompaniedByExaminerAppointedByLicensingAuthority": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": true,
+        "learningFollowsRulesSetInRegulations": false,
+        "accompaniedByTeacherOrInstructor": true,
+        "isTakingDrivingTestThen": false,
+        "accompaniedByExaminerAppointedByLicensingAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": true,
+        "learningFollowsRulesSetInRegulations": true,
+        "accompaniedByTeacherOrInstructor": false,
+        "isTakingDrivingTestThen": false,
+        "accompaniedByExaminerAppointedByLicensingAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": false,
+        "learningFollowsRulesSetInRegulations": true,
+        "accompaniedByTeacherOrInstructor": true,
+        "isTakingDrivingTestThen": false,
+        "accompaniedByExaminerAppointedByLicensingAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": true,
+        "learningFollowsRulesSetInRegulations": true,
+        "accompaniedByTeacherOrInstructor": false,
+        "isTakingDrivingTestThen": false,
+        "accompaniedByExaminerAppointedByLicensingAuthority": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": false,
+        "learningFollowsRulesSetInRegulations": false,
+        "accompaniedByTeacherOrInstructor": false,
+        "isTakingDrivingTestThen": true,
+        "accompaniedByExaminerAppointedByLicensingAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": false,
+        "learningFollowsRulesSetInRegulations": false,
+        "accompaniedByTeacherOrInstructor": true,
+        "isTakingDrivingTestThen": true,
+        "accompaniedByExaminerAppointedByLicensingAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": true,
+        "isLearningToDriveThen": false,
+        "learningFollowsRulesSetInRegulations": false,
+        "accompaniedByTeacherOrInstructor": false,
+        "isTakingDrivingTestThen": false,
+        "accompaniedByExaminerAppointedByLicensingAuthority": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": false,
+        "isLearningToDriveThen": true,
+        "learningFollowsRulesSetInRegulations": true,
+        "accompaniedByTeacherOrInstructor": true,
+        "isTakingDrivingTestThen": false,
+        "accompaniedByExaminerAppointedByLicensingAuthority": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesMotorVehicle": false,
+        "isLearningToDriveThen": false,
+        "learningFollowsRulesSetInRegulations": false,
+        "accompaniedByTeacherOrInstructor": false,
+        "isTakingDrivingTestThen": true,
+        "accompaniedByExaminerAppointedByLicensingAuthority": true
+      },
+      "supports": false
+    }
+  ]
+}
