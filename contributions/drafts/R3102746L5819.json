@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L5819:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ומירוץ תקופת הפסילה הנוספת לא יתחיל לפני שהמציא את האישור כאמור",
+  "effect": "Tests whether, on a given day, the period of a further disqualification has not yet started to run because the holder has not yet submitted the confirmation that he already handed his licence to an authority for an earlier disqualification.",
+  "limits": "All facts concern one holder and one licence. handedInForEarlierDisqualification means he handed the licence to an authority under Part Eight for a disqualification; an earlier hand-in for a suspension or for entering conditions is not covered. dutyToHandInAgain means a different disqualification, not a mere suspension, requires him to hand it in again under Part Eight. confirmationSubmitted means he gave the authority for the further disqualification the confirmation of the earlier hand-in, issued to him by the authority that received the licence. Both days are whole calendar days counted from the day the further disqualification was imposed (day 0); confirmationDay is read only when confirmationSubmitted is true. The rule claims nothing once the licence was returned to him after the earlier hand-in; that narrowing is a reading of the words requiring a hand-in once again. A false result does not show that the period is running: other rules, such as section 42 of the Ordinance on cumulative disqualifications and excluded time, may delay it. The lost-licence rule in 557(b) and earlier versions of the regulation are not modelled. Whether a court direction on the start date could displace this rule is left open.",
+  "facts": {
+    "handedInForEarlierDisqualification": "Bool",
+    "licenceReturnedSince": "Bool",
+    "dutyToHandInAgain": "Bool",
+    "confirmationSubmitted": "Bool",
+    "confirmationDay": "Nat",
+    "testedDay": "Nat"
+  },
+  "when": "handedInForEarlierDisqualification and not licenceReturnedSince and dutyToHandInAgain and (not confirmationSubmitted or testedDay < confirmationDay)",
+  "requires": "not confirmationSubmitted or testedDay < confirmationDay",
+  "examples": [
+    {
+      "input": {
+        "handedInForEarlierDisqualification": true,
+        "licenceReturnedSince": false,
+        "dutyToHandInAgain": true,
+        "confirmationSubmitted": false,
+        "confirmationDay": 0,
+        "testedDay": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "handedInForEarlierDisqualification": true,
+        "licenceReturnedSince": false,
+        "dutyToHandInAgain": true,
+        "confirmationSubmitted": true,
+        "confirmationDay": 6,
+        "testedDay": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "handedInForEarlierDisqualification": true,
+        "licenceReturnedSince": false,
+        "dutyToHandInAgain": true,
+        "confirmationSubmitted": true,
+        "confirmationDay": 5,
+        "testedDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "handedInForEarlierDisqualification": true,
+        "licenceReturnedSince": false,
+        "dutyToHandInAgain": true,
+        "confirmationSubmitted": true,
+        "confirmationDay": 2,
+        "testedDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "handedInForEarlierDisqualification": false,
+        "licenceReturnedSince": false,
+        "dutyToHandInAgain": true,
+        "confirmationSubmitted": false,
+        "confirmationDay": 0,
+        "testedDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "handedInForEarlierDisqualification": true,
+        "licenceReturnedSince": true,
+        "dutyToHandInAgain": true,
+        "confirmationSubmitted": false,
+        "confirmationDay": 0,
+        "testedDay": 5
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "handedInForEarlierDisqualification": true,
+        "licenceReturnedSince": false,
+        "dutyToHandInAgain": false,
+        "confirmationSubmitted": false,
+        "confirmationDay": 0,
+        "testedDay": 5
+      },
+      "supports": false
+    }
+  ]
+}
