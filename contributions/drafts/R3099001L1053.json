@@ -1,0 +1,189 @@
+{
+  "source": "R3099001L1053:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "יהיה עליה להקים בתום העבודות מיגון אקוסטי חלופי שווה ערך למיגון האקוסטי שהרסה.",
+  "effect": "Tests whether, after the works have ended, an executing company still has to erect replacement acoustic protection equivalent to existing protection it needed to demolish during a metro action.",
+  "limits": "All facts concern one demolition, its works and the protection demolished. Days are counted from 18.11.2021 (day 0): demolitionDay, criteriaDay (Reshumot publication of the section 101 criteria, when the schedule starts, section 109(b)), worksEndDay (end of those works) and checkDay (the day the question is asked). byExecutingCompany includes NTA until a development agreement (section 110). excludedBuildingWork is the section 1 exclusion of non-transport buildings above a station, hub or depot (building from five years after construction ends, and their operation and upkeep). Acoustic protection means any means meant to reduce noise. neededInMetroAction: the company needed to demolish it while carrying out an action advancing the metro. wasAcousticProtection: what was demolished was acoustic protection already in place. equivalentErected: by checkDay the company has erected replacement protection equivalent to it. Equivalence is a supplied judgment; a replacement that is not equivalent counts as false. The text says at the end of the works and gives no period in days, so nothing here decides lateness, breach or sanctions. Demolition before the schedule started, demolition that was not needed, contractors and permits under planning law are not decided.",
+  "facts": {
+    "demolitionDay": "Nat",
+    "criteriaDay": "Nat",
+    "worksEndDay": "Nat",
+    "checkDay": "Nat",
+    "byExecutingCompany": "Bool",
+    "neededInMetroAction": "Bool",
+    "excludedBuildingWork": "Bool",
+    "wasAcousticProtection": "Bool",
+    "equivalentErected": "Bool"
+  },
+  "when": "demolitionDay >= criteriaDay and byExecutingCompany and neededInMetroAction and not excludedBuildingWork and wasAcousticProtection and worksEndDay >= demolitionDay and checkDay > worksEndDay and not equivalentErected",
+  "requires": "byExecutingCompany and wasAcousticProtection and checkDay > demolitionDay",
+  "examples": [
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1900,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1901,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demolitionDay": 1600,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demolitionDay": 1599,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1700,
+        "checkDay": 1701,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1699,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": false,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": false,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": true,
+        "wasAcousticProtection": true,
+        "equivalentErected": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "demolitionDay": 1700,
+        "criteriaDay": 1600,
+        "worksEndDay": 1900,
+        "checkDay": 1950,
+        "byExecutingCompany": true,
+        "neededInMetroAction": true,
+        "excludedBuildingWork": false,
+        "wasAcousticProtection": false,
+        "equivalentErected": false
+      },
+      "supports": false
+    }
+  ]
+}
