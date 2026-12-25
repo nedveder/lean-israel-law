@@ -1,0 +1,127 @@
+{
+  "source": "R3098664L762:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "בתביעה או תלונה לפי [[סימן זה]], נטל ההוכחה כי הסירוב או מתן היחס השונה מבוסס על מידע כאמור [[בסעיף 19לה(א)]], יחול על המבטח.",
+  "effect": "Tests whether section 19לז places on a given party the burden of proving that a refusal to insure or a different treatment is based on information as referred to in section 19לה(א). It places that burden on the insurer in a claim or complaint under Sign H (insurance contract).",
+  "limits": "All facts concern one proceeding, one refusal or different treatment by one insurer, one point to be proved and one party. currentWordingInForce: this wording of section 19לז was in force for the proceeding and applies to that refusal or treatment; the section is tagged as amended in 5765 (תשס\"ה), and the amendment's commencement and transition rules are not in the source, so this is supplied. civilClaimUnderSignH and complaintUnderSignH: the proceeding is a claim or a complaint under Sign H; a criminal prosecution under section 19מח is neither, and whether a tort claim under section 19נא for a breach of section 19לה counts as a claim under this Sign is left to whoever supplies the input. refusalToInsure and differentTreatment include, by section 19לח and with the necessary changes, a refusal to extend an existing insurance contract (a larger sum or added cover) and different treatment of such a request. pointIsBasisInSubsectionAInformation: the point to be proved is that this refusal or treatment is based on actuarial data, statistical data, medical information or other information that is reliable and relevant to assessing the specific insurance risk. Whether the burden also covers the separate condition in section 19לה(א) that the treatment be reasonable in the circumstances is an open reading and is not claimed. partyIsInsurerWhoActed: the party tested is the insurer whose refusal or treatment is at issue. Not modeled: the standard of proof, what the claimant or complainant must first show, the presumption in section 19לו, and whether the insurer has met the burden. A false result does not mean that the burden lies on the claimant or complainant.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "civilClaimUnderSignH": "Bool",
+    "complaintUnderSignH": "Bool",
+    "refusalToInsure": "Bool",
+    "differentTreatment": "Bool",
+    "pointIsBasisInSubsectionAInformation": "Bool",
+    "partyIsInsurerWhoActed": "Bool"
+  },
+  "when": "currentWordingInForce and (civilClaimUnderSignH or complaintUnderSignH) and (refusalToInsure or differentTreatment) and pointIsBasisInSubsectionAInformation and partyIsInsurerWhoActed",
+  "requires": "partyIsInsurerWhoActed",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "refusalToInsure": true,
+        "differentTreatment": false,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": false,
+        "complaintUnderSignH": true,
+        "refusalToInsure": false,
+        "differentTreatment": true,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "refusalToInsure": false,
+        "differentTreatment": true,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": false,
+        "complaintUnderSignH": true,
+        "refusalToInsure": true,
+        "differentTreatment": false,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "refusalToInsure": true,
+        "differentTreatment": false,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": false,
+        "complaintUnderSignH": false,
+        "refusalToInsure": true,
+        "differentTreatment": false,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "refusalToInsure": false,
+        "differentTreatment": false,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "refusalToInsure": true,
+        "differentTreatment": false,
+        "pointIsBasisInSubsectionAInformation": false,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "refusalToInsure": true,
+        "differentTreatment": false,
+        "pointIsBasisInSubsectionAInformation": true,
+        "partyIsInsurerWhoActed": true
+      },
+      "supports": false
+    }
+  ]
+}
