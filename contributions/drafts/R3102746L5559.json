@@ -1,0 +1,150 @@
+{
+  "source": "R3102746L5559:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "נוהג במונית שהותקן בה מונה, יפעיל עם תחילת עבודתו בהסעת נוסעים את המונה במפתח שתוכנתו בו שמו ומספר זהותו, ובסיומה ינעל את המונה במפתח ויוציאו מהמונה.",
+  "effect": "Tests whether the driver of this metered taxi falls short of regulation 509ב in one period of passenger work. That is so if at its start he did not operate the meter with a key programmed with his name and identity number, or if after it ended he did not lock the meter with the key and take the key out.",
+  "limits": "All facts concern one driver, one taxi and one period of the driver's work carrying passengers. When that work starts and ends, including around breaks, and what delay still counts as at the start or end, are judged outside this rule. operatedMeterWithKeyAtStart and keyHasHisNameAndIdNumber describe the key used at the start. lockedMeterWithKeyAtEnd and removedKeyAtEnd are read only once the work has ended. allWorkIsServiceRides: all the work in this period is service rides; the rule then claims nothing, because regulation 510(ג) bars operating the meter in a service ride and how that fits with this step is left open. The owner's or licence holder's position, passing keys or using another driver's key under regulation 509ג, key software under 509א, faults, defences and penalties are not examined. The commencement of amendment תשס\"ו-4 is not stated in this section, and earlier periods are not assessed. A false result does not show that other meter duties were met.",
+  "facts": {
+    "drivesTaxiWithInstalledMeter": "Bool",
+    "startedPassengerWork": "Bool",
+    "allWorkIsServiceRides": "Bool",
+    "operatedMeterWithKeyAtStart": "Bool",
+    "keyHasHisNameAndIdNumber": "Bool",
+    "passengerWorkEnded": "Bool",
+    "lockedMeterWithKeyAtEnd": "Bool",
+    "removedKeyAtEnd": "Bool"
+  },
+  "when": "drivesTaxiWithInstalledMeter and startedPassengerWork and not allWorkIsServiceRides and (not operatedMeterWithKeyAtStart or not keyHasHisNameAndIdNumber or (passengerWorkEnded and (not lockedMeterWithKeyAtEnd or not removedKeyAtEnd)))",
+  "requires": "drivesTaxiWithInstalledMeter and startedPassengerWork",
+  "examples": [
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": true,
+        "keyHasHisNameAndIdNumber": true,
+        "passengerWorkEnded": true,
+        "lockedMeterWithKeyAtEnd": true,
+        "removedKeyAtEnd": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": false,
+        "keyHasHisNameAndIdNumber": true,
+        "passengerWorkEnded": false,
+        "lockedMeterWithKeyAtEnd": false,
+        "removedKeyAtEnd": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": true,
+        "keyHasHisNameAndIdNumber": false,
+        "passengerWorkEnded": false,
+        "lockedMeterWithKeyAtEnd": false,
+        "removedKeyAtEnd": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": true,
+        "keyHasHisNameAndIdNumber": true,
+        "passengerWorkEnded": false,
+        "lockedMeterWithKeyAtEnd": false,
+        "removedKeyAtEnd": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": true,
+        "keyHasHisNameAndIdNumber": true,
+        "passengerWorkEnded": true,
+        "lockedMeterWithKeyAtEnd": false,
+        "removedKeyAtEnd": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": true,
+        "keyHasHisNameAndIdNumber": true,
+        "passengerWorkEnded": true,
+        "lockedMeterWithKeyAtEnd": true,
+        "removedKeyAtEnd": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": false,
+        "keyHasHisNameAndIdNumber": true,
+        "passengerWorkEnded": true,
+        "lockedMeterWithKeyAtEnd": true,
+        "removedKeyAtEnd": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": false,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": false,
+        "keyHasHisNameAndIdNumber": false,
+        "passengerWorkEnded": true,
+        "lockedMeterWithKeyAtEnd": false,
+        "removedKeyAtEnd": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": false,
+        "allWorkIsServiceRides": false,
+        "operatedMeterWithKeyAtStart": false,
+        "keyHasHisNameAndIdNumber": false,
+        "passengerWorkEnded": false,
+        "lockedMeterWithKeyAtEnd": false,
+        "removedKeyAtEnd": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivesTaxiWithInstalledMeter": true,
+        "startedPassengerWork": true,
+        "allWorkIsServiceRides": true,
+        "operatedMeterWithKeyAtStart": false,
+        "keyHasHisNameAndIdNumber": false,
+        "passengerWorkEnded": true,
+        "lockedMeterWithKeyAtEnd": false,
+        "removedKeyAtEnd": false
+      },
+      "supports": false
+    }
+  ]
+}
