@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L5927:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "\"תושב אזור\" - מי שהוא תושב האזור ואינו רשום במרשם האוכלוסין לפי [[חוק מרשם האוכלוסין, התשכ\"ה-1965]].",
+  "effect": "Tests whether a person is a תושב אזור (area resident) as regulation 578 defines it: a resident of Judea and Samaria or of the Gaza Strip who is not registered in the population registry.",
+  "limits": "All facts concern one person at the one time examined. Whether the person is a resident of Judea and Samaria, or of the Gaza Strip, is decided outside this rule; the section does not define residence or draw the borders of those places. registeredInPopulationRegistry: the person is registered in the population registry under the Population Registry Law, 1965. The definition is given for part ט'1, and regulations 175 and 567 use it by reference. No right or duty that turns on it, such as a driving licence or a vehicle permit, is tested, and other laws may define a resident differently. A false result means only that this definition is not met.",
+  "facts": {
+    "residentOfJudeaAndSamaria": "Bool",
+    "residentOfGazaStrip": "Bool",
+    "registeredInPopulationRegistry": "Bool"
+  },
+  "when": "(residentOfJudeaAndSamaria or residentOfGazaStrip) and not registeredInPopulationRegistry",
+  "requires": "not registeredInPopulationRegistry",
+  "examples": [
+    {
+      "input": {
+        "residentOfJudeaAndSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfJudeaAndSamaria": false,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "residentOfJudeaAndSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfJudeaAndSamaria": false,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfJudeaAndSamaria": false,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "residentOfJudeaAndSamaria": false,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": true
+      },
+      "supports": false
+    }
+  ]
+}
