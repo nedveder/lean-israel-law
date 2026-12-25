@@ -1,0 +1,150 @@
+{
+  "source": "R3099039L96:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(ב) תו הרישום יודבק אל הרכב, או אל כל רכב אחר הנגרר על ידיו, או אל זה ואל זה, הכל כפי שנקבע.",
+  "effect": "Tests whether a registered vehicle's registration plate is affixed as section 7(b) requires: to that vehicle, to a vehicle it tows, or to both, in the way that was set.",
+  "limits": "All facts concern one vehicle, its registration plate (תו הרישום) and any vehicle it tows, at one time. Only subsection (b) is tested, not the Licensing Authority's duty under subsection (a) to assign a number and plate to each vehicle registered with it. What was set (הכל כפי שנקבע), including whether the plate goes on the vehicle, on the towed vehicle or on both, and where and how, was not read, so conformity is an input. A true result says nothing about legibility, other identification marks or the vehicle licence, and a false result is not by itself a finding of an offence. A vehicle not registered with the Authority, for example one exempt from registration, is outside this rule. The trade-plate input is true while the vehicle is used with a general trade plate under section 9, which is given notwithstanding section 7(a); whether the registration plate must then also be affixed is open, so the rule claims nothing. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle, which leaves out a vehicle the Minister exempted by order from all or part of the Ordinance. The other exclusion input is true if, for this vehicle, regulations or the national supervisor under section 16M or 78A disapplied or adapted this section. Current wording only; the source gives no commencement or transition date for the amendment noted on the section.",
+  "facts": {
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": "Bool",
+    "vehicleUsedWithGeneralTradePlateUnderSection9": "Bool",
+    "vehicleIsRegisteredWithLicensingAuthority": "Bool",
+    "plateIsTheRegistrationPlateAssignedToThatVehicle": "Bool",
+    "plateAffixedToThatVehicle": "Bool",
+    "plateAffixedToVehicleTowedByIt": "Bool",
+    "affixingFollowsWhatWasSet": "Bool"
+  },
+  "when": "not vehicleExemptedByMinisterOrder and not section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A and not vehicleUsedWithGeneralTradePlateUnderSection9 and vehicleIsRegisteredWithLicensingAuthority and plateIsTheRegistrationPlateAssignedToThatVehicle and (plateAffixedToThatVehicle or plateAffixedToVehicleTowedByIt) and affixingFollowsWhatWasSet",
+  "requires": "vehicleIsRegisteredWithLicensingAuthority and (plateAffixedToThatVehicle or plateAffixedToVehicleTowedByIt)",
+  "examples": [
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": false,
+        "plateAffixedToVehicleTowedByIt": true,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": true,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": false,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": false,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": false,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": true,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": true,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": false,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleExemptedByMinisterOrder": false,
+        "section7DisappliedOrAdaptedForVehicleUnderSection16MOr78A": true,
+        "vehicleUsedWithGeneralTradePlateUnderSection9": false,
+        "vehicleIsRegisteredWithLicensingAuthority": true,
+        "plateIsTheRegistrationPlateAssignedToThatVehicle": true,
+        "plateAffixedToThatVehicle": true,
+        "plateAffixedToVehicleTowedByIt": false,
+        "affixingFollowsWhatWasSet": true
+      },
+      "supports": false
+    }
+  ]
+}
