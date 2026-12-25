@@ -1,0 +1,33 @@
+{
+  "source": "R3099039L1831:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "עורך דין המייצג לקוח | שם בעל הרכב, מספר זהותו ומענו, שלדברי עורך הדין נחוצים להליך משפטי",
+  "effect": "Section 82 and item 4 of the Fifth Schedule allow, but do not require, the licensing authority to give a lawyer representing a client, from a database it manages, the vehicle owner's name, identity number or address. The lawyer must say the particular is needed for a legal proceeding.",
+  "limits": "A false result does not decide that disclosure is barred. recipientIsLawyer, lawyerRepresentsClient and the two proceeding facts concern the same lawyer, client and request; the detail facts concern the owner of one vehicle, and vehicleUnderOrdinance means the Minister has not exempted it by order from all or part of the Ordinance. The text tests what the lawyer says, so objective need is not asked. statedProceedingIsInThatRepresentation is a narrow reading: the text does not say in terms that the proceeding must be one in which the lawyer acts for that client. Whether the proceeding must already be pending, the form of the statement, proof of representation, the broad section 1 meaning of owner, privacy law and the commencement of amendments are not modelled.",
+  "facts": {
+    "byLicensingAuthority": "Bool",
+    "fromAuthorityDatabase": "Bool",
+    "vehicleUnderOrdinance": "Bool",
+    "recipientIsLawyer": "Bool",
+    "lawyerRepresentsClient": "Bool",
+    "lawyerSaysDetailNeededForProceeding": "Bool",
+    "statedProceedingIsInThatRepresentation": "Bool",
+    "detailIsOwnerName": "Bool",
+    "detailIsOwnerIdNumber": "Bool",
+    "detailIsOwnerAddress": "Bool"
+  },
+  "when": "byLicensingAuthority and fromAuthorityDatabase and vehicleUnderOrdinance and recipientIsLawyer and lawyerRepresentsClient and lawyerSaysDetailNeededForProceeding and statedProceedingIsInThatRepresentation and (detailIsOwnerName or detailIsOwnerIdNumber or detailIsOwnerAddress)",
+  "requires": "recipientIsLawyer and lawyerRepresentsClient and lawyerSaysDetailNeededForProceeding",
+  "examples": [
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": true, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": false}, "supports": true},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": true, "detailIsOwnerAddress": false}, "supports": true},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": true},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": false}, "supports": false},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": false, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": false},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": false, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": false},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": false, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": false},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": false, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": false},
+    {"input": {"byLicensingAuthority": false, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": false},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": false, "vehicleUnderOrdinance": true, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": false},
+    {"input": {"byLicensingAuthority": true, "fromAuthorityDatabase": true, "vehicleUnderOrdinance": false, "recipientIsLawyer": true, "lawyerRepresentsClient": true, "lawyerSaysDetailNeededForProceeding": true, "statedProceedingIsInThatRepresentation": true, "detailIsOwnerName": false, "detailIsOwnerIdNumber": false, "detailIsOwnerAddress": true}, "supports": false}
+  ]
+}
