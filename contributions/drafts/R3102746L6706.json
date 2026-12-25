@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L6706:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "\"תקן EN\" - תקן טכני, שפורסם על ידי אחד מהמוסדות האירופיים האלה:\n:: (1) CEN - European Committee for Standardization;\n:: (2) Cenelec - European Committee for Electrotechnical Standardization;\n:: (3) ETSI - European Telecommunications Standards Institute;",
+  "effect": "Tests whether a document counts as a \"תקן EN\" where the Second Schedule uses that term. It must be a technical standard published by at least one of CEN, Cenelec or ETSI.",
+  "limits": "Only the definition of תקן EN is modelled; the other definitions in item א are not. All facts are about one document. Whether it is a technical standard and which body published it are external findings. Joint publication by two or three of the listed bodies is read as publication by one of them. The rule claims nothing for a standard published only by another body, including a national or successor body that adopts or republishes European standards. It does not decide which edition applies, whether any product conforms to the standard or what any item of the schedule requires. Item א has been amended several times, and the text read here states no commencement or transition for this definition.",
+  "facts": {
+    "usedForSecondSchedule": "Bool",
+    "isTechnicalStandard": "Bool",
+    "publishedByCen": "Bool",
+    "publishedByCenelec": "Bool",
+    "publishedByEtsi": "Bool"
+  },
+  "when": "usedForSecondSchedule and isTechnicalStandard and (publishedByCen or publishedByCenelec or publishedByEtsi)",
+  "requires": "publishedByCen or publishedByCenelec or publishedByEtsi",
+  "examples": [
+    {
+      "input": {
+        "usedForSecondSchedule": true,
+        "isTechnicalStandard": true,
+        "publishedByCen": true,
+        "publishedByCenelec": false,
+        "publishedByEtsi": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForSecondSchedule": true,
+        "isTechnicalStandard": true,
+        "publishedByCen": false,
+        "publishedByCenelec": true,
+        "publishedByEtsi": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForSecondSchedule": true,
+        "isTechnicalStandard": true,
+        "publishedByCen": false,
+        "publishedByCenelec": false,
+        "publishedByEtsi": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForSecondSchedule": true,
+        "isTechnicalStandard": true,
+        "publishedByCen": true,
+        "publishedByCenelec": true,
+        "publishedByEtsi": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "usedForSecondSchedule": true,
+        "isTechnicalStandard": true,
+        "publishedByCen": false,
+        "publishedByCenelec": false,
+        "publishedByEtsi": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForSecondSchedule": true,
+        "isTechnicalStandard": false,
+        "publishedByCen": true,
+        "publishedByCenelec": false,
+        "publishedByEtsi": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "usedForSecondSchedule": false,
+        "isTechnicalStandard": true,
+        "publishedByCen": true,
+        "publishedByCenelec": false,
+        "publishedByEtsi": false
+      },
+      "supports": false
+    }
+  ]
+}
