@@ -1,0 +1,189 @@
+{
+ "source": "R3082725L977:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+ "quote": ": (ד) המנהל יעמיד לעיון הציבור, לרבות באתר האינטרנט של משרד התחבורה והבטיחות בדרכים, את דוח התחקיר שערך לגבי תאונה או תאונה עם נפגעים, ובלבד שהדוח לא יכלול פרטים אלה:\n:: (1) פרטים שיש בהם כדי לפגוע בביטחון המדינה;\n:: (2) פרטים שיש בהם כדי לשבש הליכי חקירה פלילית או לפגוע בה;\n:: (3) שמות המעורבים בתאונה או בתאונה עם נפגעים;\n:: (4) פרטים המזהים את המעורבים בתאונה או בתאונה עם נפגעים שאינם פרטים כאמור בפסקה (1), ופרטים המהווים פגיעה בפרטיות כמשמעותה [[בחוק הגנת הפרטיות, התשמ\"א-1981]], למעט פרט שהכללתו הכרחית לצורך ניתוח התאונה או התאונה עם נפגעים או הסקת מסקנות בעניינן.",
+ "effect": "The tested detail must be left out of the investigation report on a local-rail accident that the Administrator makes available to the public (§46לא(ד)).",
+ "limits": "Covers only the public report on an accident or an accident with casualties as defined in §46כט, not reports on incidents, the draft or final report given to the permit holder, or the report to the Minister. §23יג applies this siman to national rail with changes, which are not tested. The rule does not decide that or when a report must be published; police approval or directions under §46לד are not tested. Each fact about the detail concerns one detail in that report and is a supplied finding: identifiesInvolved means it identifies a person involved in that accident, and privacyInfringement means it infringes privacy within the Privacy Protection Law 1981. Paragraph (4) refers to details in paragraph (1) where paragraph (3) might be expected; names are excluded under paragraph (3) either way. The necessity exception is read as able to reach both identifying and privacy details in paragraph (4); where it applies the rule claims nothing, although a narrower reading would reach privacy details only. It never lifts paragraphs (1) to (3). The source gives no commencement date for this wording, so being in force is supplied. A false result does not mean the detail may be published.",
+ "facts": {
+  "inForceAtPublication": "Bool",
+  "publicAccidentReport": "Bool",
+  "couldHarmStateSecurity": "Bool",
+  "couldHarmCriminalInquiry": "Bool",
+  "nameOfInvolved": "Bool",
+  "identifiesInvolved": "Bool",
+  "privacyInfringement": "Bool",
+  "essentialForAnalysis": "Bool"
+ },
+ "when": "inForceAtPublication and publicAccidentReport and (couldHarmStateSecurity or couldHarmCriminalInquiry or nameOfInvolved or ((identifiesInvolved or privacyInfringement) and not essentialForAnalysis))",
+ "requires": "publicAccidentReport and (couldHarmStateSecurity or couldHarmCriminalInquiry or nameOfInvolved or identifiesInvolved or privacyInfringement)",
+ "examples": [
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": true,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": false,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": true,
+    "nameOfInvolved": false,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": true,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": false,
+    "identifiesInvolved": true,
+    "privacyInfringement": false,
+    "essentialForAnalysis": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": false,
+    "identifiesInvolved": false,
+    "privacyInfringement": true,
+    "essentialForAnalysis": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": false,
+    "identifiesInvolved": true,
+    "privacyInfringement": false,
+    "essentialForAnalysis": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": false,
+    "identifiesInvolved": false,
+    "privacyInfringement": true,
+    "essentialForAnalysis": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": true,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": true,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": false,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": true,
+    "nameOfInvolved": false,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": false,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtPublication": true,
+    "publicAccidentReport": false,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": true,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceAtPublication": false,
+    "publicAccidentReport": true,
+    "couldHarmStateSecurity": false,
+    "couldHarmCriminalInquiry": false,
+    "nameOfInvolved": true,
+    "identifiesInvolved": false,
+    "privacyInfringement": false,
+    "essentialForAnalysis": false
+   },
+   "supports": false
+  }
+ ]
+}
