@@ -1,0 +1,106 @@
+{
+  "source": "R3082725L928:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "לעניין החלטה על פסילה מלהחזיק ברישיון או על התלייתו - הרישיון לא יוחזר לבעליו אלא לאחר תום התקופה שנקבעה בהחלטה ובתנאים שקבע המנהל",
+  "effect": "Tests whether §46כג(a)(2) bars returning a surrendered local-train driving licence to its holder on a proposed day, after a suspension or disqualification decision: the period set in the decision has not ended, or the Administrator's conditions for return are not met.",
+  "limits": "All inputs concern one holder, that holder's local-train driving licence and one decision of the Administrator under §46כב. proposedReturnDay and lastDayOfDecisionPeriod are whole calendar days numbered from the same day zero. lastDayOfDecisionPeriod is the effective last day of the suspension or disqualification set in the decision, worked out outside this rule, including the effect of §46כד(b) on a disqualification count; return on that day is still barred. conditionsSetForReturnAreMet is true when the Administrator set no conditions. A suspension that lasts only until conditions are met, with no period, is not covered. A restriction decision is not covered: §46כג(a)(1) has the licence returned after the restriction is recorded. The duty to surrender within the time in the decision, the substitute documents in §46כג(b)(1) and the handing in of a found licence under (b)(2) are not tested. A decision later cancelled or changed is not modelled. A false result does not say that the licence must be returned, since another ground may bar it. Chapter 3A separately applies §46כג to national-train licences; that is not covered. The commencement of Amendment 6 (2011), which the section heading cites, was postponed by order, and the effective date is not determined here.",
+  "facts": {
+    "decisionUnderSection46kbWasDeliveredToHolder": "Bool",
+    "decisionSuspendsOrDisqualifiesForAPeriod": "Bool",
+    "administratorHoldsThatHoldersLicence": "Bool",
+    "conditionsSetForReturnAreMet": "Bool",
+    "lastDayOfDecisionPeriod": "Nat",
+    "proposedReturnDay": "Nat"
+  },
+  "when": "decisionUnderSection46kbWasDeliveredToHolder and decisionSuspendsOrDisqualifiesForAPeriod and administratorHoldsThatHoldersLicence and (proposedReturnDay <= lastDayOfDecisionPeriod or not conditionsSetForReturnAreMet)",
+  "requires": "decisionSuspendsOrDisqualifiesForAPeriod and administratorHoldsThatHoldersLicence",
+  "examples": [
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": true,
+        "decisionSuspendsOrDisqualifiesForAPeriod": true,
+        "administratorHoldsThatHoldersLicence": true,
+        "conditionsSetForReturnAreMet": true,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": true,
+        "decisionSuspendsOrDisqualifiesForAPeriod": true,
+        "administratorHoldsThatHoldersLicence": true,
+        "conditionsSetForReturnAreMet": true,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": true,
+        "decisionSuspendsOrDisqualifiesForAPeriod": true,
+        "administratorHoldsThatHoldersLicence": true,
+        "conditionsSetForReturnAreMet": true,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": true,
+        "decisionSuspendsOrDisqualifiesForAPeriod": true,
+        "administratorHoldsThatHoldersLicence": true,
+        "conditionsSetForReturnAreMet": false,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": true,
+        "decisionSuspendsOrDisqualifiesForAPeriod": true,
+        "administratorHoldsThatHoldersLicence": true,
+        "conditionsSetForReturnAreMet": false,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": false,
+        "decisionSuspendsOrDisqualifiesForAPeriod": true,
+        "administratorHoldsThatHoldersLicence": true,
+        "conditionsSetForReturnAreMet": true,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": true,
+        "decisionSuspendsOrDisqualifiesForAPeriod": false,
+        "administratorHoldsThatHoldersLicence": true,
+        "conditionsSetForReturnAreMet": true,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionUnderSection46kbWasDeliveredToHolder": true,
+        "decisionSuspendsOrDisqualifiesForAPeriod": true,
+        "administratorHoldsThatHoldersLicence": false,
+        "conditionsSetForReturnAreMet": true,
+        "lastDayOfDecisionPeriod": 100,
+        "proposedReturnDay": 50
+      },
+      "supports": false
+    }
+  ]
+}
