@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L7820:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "@ ה. (תיקון: תשנ\"א, תשנ\"א-11) : ערכת חילוץ מסוג שאישר מפקח כבאות ראשי במשרד הפנים.",
+  "effect": "Tests whether a particular rescue kit is of the kind item E of the Seventh Schedule describes: its type must have been approved by the chief fire commissioner at the Ministry of the Interior.",
+  "limits": "This classifies the kit only. The duty to carry it comes from regulations 369a(a) (a tiyulit) and 408(a)(4) (a bus while carrying passengers, not one on an urban service line); those duties, their exclusion and any exemption from them are not modelled because they do not change what the kit is. Whether a body that later took over the commissioner's role can give the approval is not resolved, so only an approval by the officer named in the text is counted. Proof of approval, the kit's contents and condition, and commencement provisions of the amendments are not modelled. A false result does not say that carrying the kit is prohibited.",
+  "facts": {
+    "itemIsRescueKit": "Bool",
+    "kitTypeApprovedByInteriorMinistryChiefFireCommissioner": "Bool"
+  },
+  "when": "itemIsRescueKit and kitTypeApprovedByInteriorMinistryChiefFireCommissioner",
+  "requires": "kitTypeApprovedByInteriorMinistryChiefFireCommissioner",
+  "examples": [
+    {
+      "input": {
+        "itemIsRescueKit": true,
+        "kitTypeApprovedByInteriorMinistryChiefFireCommissioner": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemIsRescueKit": true,
+        "kitTypeApprovedByInteriorMinistryChiefFireCommissioner": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsRescueKit": false,
+        "kitTypeApprovedByInteriorMinistryChiefFireCommissioner": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemIsRescueKit": false,
+        "kitTypeApprovedByInteriorMinistryChiefFireCommissioner": false
+      },
+      "supports": false
+    }
+  ]
+}
