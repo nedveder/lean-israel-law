@@ -1,0 +1,295 @@
+{
+  "source": "R3102746L6524:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "האגרה בעד רישיון רכב מסוג נ\"נ או חידושו היא 30 שקלים חדשים לשנה אם נתקיימו ברכב כל אלה:",
+  "effect": "Tests whether 30 new shekels is the fee item 19 sets for a one-year licence, or its renewal, of a נ\"נ vehicle that meets all three of the item's conditions.",
+  "limits": "All facts concern one vehicle and one licence charge. typeNN: the vehicle is of the type the item calls נ\"נ, a term the passages read do not define. registeredToFrontierFarmOnIdfRecommendation: it was registered on an IDF recommendation in the name of a frontier farm (משק ספר); stillSoRegistered: that registration still stands on the day the fee is charged. armouredAntiMineSystemFitted: the system item 19(2) names (מערכת ספגות משוריינות כנגד מיקוש), a technical finding made outside. restrictedToFarmFieldDirtRoads: its movement has been restricted to dirt roads within the fields of the frontier farm it is registered to, and nowhere else; actual driving is not tested, and a restriction to another frontier farm's fields is left open and claims nothing. exemptFromLicenceFee: the vehicle or owner is exempt for this period, for example under regulation 290א or section 17 of the Traffic Ordinance. licenceMonths is the length of this licence in months from its start; only 12 is covered, and the item 10א monthly share, which names items 2 to 10, is not applied. chargeDayYmd is the calendar day the fee is charged, as YYYYMMDD. Regulation 15א changes schedule amounts every 1 April; 30 is read under the editor's note that the part is updated to 1.4.2026, not checked against an official notice, so only 20260401 to 20270331 is covered. feeShekels is the licence fee in whole new shekels, without any clerk-service or other charge. A false result does not show that another amount, or no fee, is lawful.",
+  "facts": {
+    "typeNN": "Bool",
+    "chargeIsForLicenceOrRenewal": "Bool",
+    "registeredToFrontierFarmOnIdfRecommendation": "Bool",
+    "stillSoRegistered": "Bool",
+    "dieselEngineFitted": "Bool",
+    "armouredAntiMineSystemFitted": "Bool",
+    "restrictedToFarmFieldDirtRoads": "Bool",
+    "exemptFromLicenceFee": "Bool",
+    "licenceMonths": "Nat",
+    "chargeDayYmd": "Nat",
+    "feeShekels": "Nat"
+  },
+  "when": "typeNN and chargeIsForLicenceOrRenewal and registeredToFrontierFarmOnIdfRecommendation and stillSoRegistered and dieselEngineFitted and armouredAntiMineSystemFitted and restrictedToFarmFieldDirtRoads and not exemptFromLicenceFee and licenceMonths == 12 and chargeDayYmd >= 20260401 and chargeDayYmd <= 20270331 and feeShekels == 30",
+  "requires": "registeredToFrontierFarmOnIdfRecommendation and stillSoRegistered and restrictedToFarmFieldDirtRoads and feeShekels == 30",
+  "examples": [
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "typeNN": false,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": false,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": false,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": false,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": false,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": false,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": false,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": true,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 11,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 13,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 29
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20261225,
+        "feeShekels": 31
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20260331,
+        "feeShekels": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20260401,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20270331,
+        "feeShekels": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "typeNN": true,
+        "chargeIsForLicenceOrRenewal": true,
+        "registeredToFrontierFarmOnIdfRecommendation": true,
+        "stillSoRegistered": true,
+        "dieselEngineFitted": true,
+        "armouredAntiMineSystemFitted": true,
+        "restrictedToFarmFieldDirtRoads": true,
+        "exemptFromLicenceFee": false,
+        "licenceMonths": 12,
+        "chargeDayYmd": 20270401,
+        "feeShekels": 30
+      },
+      "supports": false
+    }
+  ]
+}
