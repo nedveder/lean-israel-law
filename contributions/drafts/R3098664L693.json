@@ -1,0 +1,262 @@
+{
+  "source": "R3098664L693:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מוסד חינוך וגן ילדים יבצעו את התאמות הנגישות בעבור תלמיד הלומד במוסד החינוך, בעבור ילד הרשום במוסד החינוך והעתיד ללמוד בו ובעבור הורה כאמור בסעיף קטן (ג), מיד לאחר המועד שבו נודע לראשונה למוסד החינוך, או לגן הילדים, לפי הענין, על רישומו של התלמיד במקום.",
+  "effect": "Tests whether the §19לד(ד) duty to carry out a particular accessibility adjustment for a particular person has arisen for a school or kindergarten. The person must have a disability and be a pupil there, a registered child due to study there, or a parent or guardian of a pupil there, and the institution must have learned of the pupil's registration.",
+  "limits": "All facts concern one institution, one adjustment and one beneficiary; the registration is that of the beneficiary, or of the beneficiary's child when the beneficiary is the parent. A school is an education institution as defined in §19לב. A kindergarten counts only if it meets the §19לד(א) definition: an official education institution, owned by a local education authority, or subject to the Special Education Law. §19לד(ד) names pupils and registered children of the education institution; applying both to kindergartens is a reading. Disability is as defined in §5. §19לד(ג) is read to mean that the parent or guardian is the person with a disability. Whether a parent of a child who is registered but not yet studying there is covered is open ((ג) speaks of where the pupil studies, (ה)(2) of work finished before studies start), so the rule does not claim it. The adjustment must be one required for this beneficiary by the Minister of Education's regulations under §19לד(ב); their content, and the duty if none were made, are outside this rule. exempt means an exemption under Chapter ה'1, such as under §19יג as limited by §19יג1, covers it. The text requires performance immediately after first learning of the registration; no number of days is set here, and lateness or breach is not tested, nor are dates set under §19לד(ה). The pupil's own entitlement under (א) and planning-law duties are not decided. Assumes this wording was in force. A false result does not show that no accessibility duty exists.",
+  "facts": {
+    "isKindergarten": "Bool",
+    "isSchool19LB": "Bool",
+    "kgOfficial": "Bool",
+    "kgLocalAuthorityOwned": "Bool",
+    "kgSpecialEdLaw": "Bool",
+    "hasDisability": "Bool",
+    "pupilThere": "Bool",
+    "registeredChildDue": "Bool",
+    "parentOfPupilThere": "Bool",
+    "registrationKnown": "Bool",
+    "adjustmentRequired": "Bool",
+    "exempt": "Bool"
+  },
+  "when": "((not isKindergarten and isSchool19LB) or (isKindergarten and (kgOfficial or kgLocalAuthorityOwned or kgSpecialEdLaw))) and hasDisability and (pupilThere or registeredChildDue or parentOfPupilThere) and registrationKnown and adjustmentRequired and not exempt",
+  "requires": "hasDisability and registrationKnown",
+  "examples": [
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": false,
+        "registeredChildDue": true,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": false,
+        "registeredChildDue": false,
+        "parentOfPupilThere": true,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": false,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": false,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": false,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": false,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": false,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isKindergarten": true,
+        "isSchool19LB": false,
+        "kgOfficial": true,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isKindergarten": true,
+        "isSchool19LB": false,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": true,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isKindergarten": true,
+        "isSchool19LB": false,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": true,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isKindergarten": true,
+        "isSchool19LB": true,
+        "kgOfficial": false,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isKindergarten": false,
+        "isSchool19LB": false,
+        "kgOfficial": true,
+        "kgLocalAuthorityOwned": false,
+        "kgSpecialEdLaw": false,
+        "hasDisability": true,
+        "pupilThere": true,
+        "registeredChildDue": false,
+        "parentOfPupilThere": false,
+        "registrationKnown": true,
+        "adjustmentRequired": true,
+        "exempt": false
+      },
+      "supports": false
+    }
+  ]
+}
