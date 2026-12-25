@@ -1,0 +1,217 @@
+{
+  "source": "R3099039L866:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "היה לשוטר יסוד להניח כי אדם עבר עבירת קנס וכי התקיימו נסיבות מחמירות הקשורות באותו אדם או בביצוע העבירה, יודיע לו כי יוגש נגדו אישום ותימסר לו הזמנה למשפט",
+  "effect": "Tests whether section 29 requires a police officer to tell a person that he will be charged by indictment, for a fine offence committed in aggravating circumstances. It does when the officer has ground to believe both that the person committed a fine offence and that a duly made and published aggravating circumstance tied to that person or to how the offence was committed exists.",
+  "limits": "All facts concern one police officer, one person, one offence and the instructions containing the circumstance. A fine offence is a traffic offence declared as one under section 30(א). The circumstance must be one set in instructions of the head of the Israel Police traffic department, made with the consent of the Minister of Justice and the Minister of Transport (the Minister of section 1), and published in Reshumot, in three daily newspapers, one of them published in Arabic, and on the police website. The count is of daily newspapers that published these instructions, including the Arabic one; three or more are accepted. The rule requires every channel in the text as it now reads; whether older instructions stand without one of them is not decided, so it claims nothing there. The content of the published instructions is not reproduced or checked. The same sentence also speaks of a summons to trial under the Criminal Procedure Law; serving it and filing the indictment are not tested. Section 76 refers to public employees authorised under section 29(א), but this text of section 29 speaks only of a police officer, so the rule claims nothing for other officials. Proof of the offence, the result of a failure to tell the person, and commencement or transition dates are not modelled.",
+  "facts": {
+    "officerHasGroundToBelievePersonCommittedAFineOffence": "Bool",
+    "officerHasGroundToBelieveACircumstanceTiedToThatPerson": "Bool",
+    "officerHasGroundToBelieveACircumstanceTiedToTheCommission": "Bool",
+    "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": "Bool",
+    "ministerOfJusticeConsentedToInstructions": "Bool",
+    "ministerOfTransportConsentedToInstructions": "Bool",
+    "instructionsPublishedInReshumot": "Bool",
+    "dailyNewspapersThatPublishedInstructions": "Nat",
+    "oneOfThoseNewspapersIsPublishedInArabic": "Bool",
+    "instructionsPublishedOnPoliceWebsite": "Bool"
+  },
+  "when": "officerHasGroundToBelievePersonCommittedAFineOffence and (officerHasGroundToBelieveACircumstanceTiedToThatPerson or officerHasGroundToBelieveACircumstanceTiedToTheCommission) and thatCircumstanceIsSetInTrafficDepartmentHeadInstructions and ministerOfJusticeConsentedToInstructions and ministerOfTransportConsentedToInstructions and instructionsPublishedInReshumot and dailyNewspapersThatPublishedInstructions >= 3 and oneOfThoseNewspapersIsPublishedInArabic and instructionsPublishedOnPoliceWebsite",
+  "requires": "officerHasGroundToBelievePersonCommittedAFineOffence and instructionsPublishedInReshumot and dailyNewspapersThatPublishedInstructions >= 3",
+  "examples": [
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": false,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": true,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": true,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": false,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": false,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": false,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": false,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": false,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": false,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 2,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 4,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": false,
+        "instructionsPublishedOnPoliceWebsite": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasGroundToBelievePersonCommittedAFineOffence": true,
+        "officerHasGroundToBelieveACircumstanceTiedToThatPerson": true,
+        "officerHasGroundToBelieveACircumstanceTiedToTheCommission": false,
+        "thatCircumstanceIsSetInTrafficDepartmentHeadInstructions": true,
+        "ministerOfJusticeConsentedToInstructions": true,
+        "ministerOfTransportConsentedToInstructions": true,
+        "instructionsPublishedInReshumot": true,
+        "dailyNewspapersThatPublishedInstructions": 3,
+        "oneOfThoseNewspapersIsPublishedInArabic": true,
+        "instructionsPublishedOnPoliceWebsite": false
+      },
+      "supports": false
+    }
+  ]
+}
