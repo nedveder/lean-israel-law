@@ -1,0 +1,215 @@
+{
+  "source": "R3102686L808:29cdd61df78f9cc791153e70a7117191d2791a74c58c52371aa0e57ee25b5b92",
+  "quote": "אפשר שחלל אחר בדירה שיש אליו דרך נגישה מפתח הדירה, ובתוכו, ישמש לצורך בדיקה או טיפול באדם עם מוגבלות ויחולו הוראות אלה",
+  "effect": "Tests whether the residential-flat relief of Part B item 2(1) lets a veteran independent clinic use another space in the same flat to examine or treat a person with a disability.",
+  "limits": "All facts concern one clinic, one flat, one other space and one use of it for one person. observedDay is the day of that use as YYYYMMDD; nothing is claimed before 20290101, because veteran status turns on operating on 31.12.2028, the eve of the third binding date. existingIndependentClinic: an 'existing independent clinic' as reg 1 defines it. operatedOnEveOfThirdDate: it operated on 31.12.2028. partOfResidentialFlat: the clinic is part of a residential flat. routeToRegularSpace: an accessible route leads from the flat's entrance to the space permanently used as the clinic. otherSpaceAccessible: the other space is in the same flat, an accessible route leads from the flat's entrance to it, and the route continues within it. examinationOrTreatment: the space is used to examine or treat the person with a disability; such use is a health service, so the reg 15(e) exclusion of other public services does not arise. dignifiedAndPrivate: the service there is given with dignity and ensures the person's privacy in the same way as in the room permanently used. staffPersons: number of people in the staff operating the clinic; from two, the clinic must have made a procedure for this sub-item (procedureMade) and the provider must have published it in the accessibility declaration (procedurePublished). The portable-element relief of item 2(2), the technical content of an accessible route and the mobile-clinic version in Part C are not tested. A false result does not show that no other relief or approval allows the use; a true result does not show that the clinic meets Part B as a whole.",
+  "facts": {
+    "observedDay": "Nat",
+    "existingIndependentClinic": "Bool",
+    "operatedOnEveOfThirdDate": "Bool",
+    "partOfResidentialFlat": "Bool",
+    "routeToRegularSpace": "Bool",
+    "otherSpaceAccessible": "Bool",
+    "examinationOrTreatment": "Bool",
+    "dignifiedAndPrivate": "Bool",
+    "staffPersons": "Nat",
+    "procedureMade": "Bool",
+    "procedurePublished": "Bool"
+  },
+  "when": "observedDay >= 20290101 and existingIndependentClinic and operatedOnEveOfThirdDate and partOfResidentialFlat and not routeToRegularSpace and otherSpaceAccessible and examinationOrTreatment and dignifiedAndPrivate and (staffPersons < 2 or (procedureMade and procedurePublished))",
+  "requires": "partOfResidentialFlat and not routeToRegularSpace and otherSpaceAccessible",
+  "examples": [
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "observedDay": 20281231,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": false,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": false,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": false,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": true,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": false,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": false,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": false,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": false,
+        "procedurePublished": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 2,
+        "procedureMade": true,
+        "procedurePublished": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "observedDay": 20290101,
+        "existingIndependentClinic": true,
+        "operatedOnEveOfThirdDate": true,
+        "partOfResidentialFlat": true,
+        "routeToRegularSpace": false,
+        "otherSpaceAccessible": true,
+        "examinationOrTreatment": true,
+        "dignifiedAndPrivate": true,
+        "staffPersons": 1,
+        "procedureMade": false,
+        "procedurePublished": false
+      },
+      "supports": true
+    }
+  ]
+}
