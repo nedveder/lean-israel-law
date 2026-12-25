@@ -1,0 +1,217 @@
+{
+  "source": "R3084941L1253:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "היו ביום התחילה יחידות אכסון מיוחדות במקום שבו מסופק שירות מעצר או שירות מאסר, יבוצעו ההתאמות לפי [[תקנה 41(3)]] לא יאוחר מיום ה' בתמוז התשע\"ה (22 ביוני 2015)",
+  "effect": "Tests whether the reg 99(1) date for a reg 41(3) special-unit adjustment was missed at a detention or imprisonment place that had special lodging units on commencement day: by the observation day the effective last day (22 June 2015 or later) had passed and the adjustment was not completed by it.",
+  "limits": "Dates are YYYYMMDD numbers, assumed to be valid dates. effectiveLastDay is the last day that applies in law: the stated date, or a later one if something outside this text moves it. observationDay is the day on which the position is assessed. completionDay is the day this adjustment was completed at this place, 0 if not completed by the observation day. All facts concern the same place where the detention or imprisonment service is given. Commencement day is that of reg 108; special lodging units are as defined in the new public place regulations, which are not in this text. owedUnderReg41item3 means reg 41(3), read with reg 80(a), requires this adjustment. How a unit first created after commencement is timed is left open, so the rule claims nothing for it. exemptFromThisAdjustment covers any exemption for it under these regulations or the Law (the Law is not in this text); alternative accessibility under reg 86 is not tested. A new service as defined in reg 105(a) must be accessible from its opening; the rule claims nothing about it. Where there were no such units on commencement day, the reg 97(c) rates and periods apply instead and are not modeled. Reg 95(b), reg 41(1), (2), (4)-(7) adjustments are not modeled.",
+  "facts": {
+    "detentionOrImprisonmentPlace": "Bool",
+    "hadSpecialUnitsAtCommencement": "Bool",
+    "owedUnderReg41item3": "Bool",
+    "unitFirstCreatedAfterCommencement": "Bool",
+    "newService": "Bool",
+    "exemptFromThisAdjustment": "Bool",
+    "completionDay": "Nat",
+    "effectiveLastDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "detentionOrImprisonmentPlace and hadSpecialUnitsAtCommencement and owedUnderReg41item3 and not unitFirstCreatedAfterCommencement and not newService and not exemptFromThisAdjustment and effectiveLastDay >= 20150622 and observationDay > effectiveLastDay and (completionDay == 0 or completionDay > effectiveLastDay)",
+  "requires": "observationDay > 20150622",
+  "examples": [
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 20150622,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 20150623,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20160101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 20140901,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20160101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": false,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": false,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": false,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": true,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": true,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": true,
+        "completionDay": 0,
+        "effectiveLastDay": 20150622,
+        "observationDay": 20150623
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150621,
+        "observationDay": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150624,
+        "observationDay": 20150624
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "detentionOrImprisonmentPlace": true,
+        "hadSpecialUnitsAtCommencement": true,
+        "owedUnderReg41item3": true,
+        "unitFirstCreatedAfterCommencement": false,
+        "newService": false,
+        "exemptFromThisAdjustment": false,
+        "completionDay": 0,
+        "effectiveLastDay": 20150624,
+        "observationDay": 20150625
+      },
+      "supports": true
+    }
+  ]
+}
