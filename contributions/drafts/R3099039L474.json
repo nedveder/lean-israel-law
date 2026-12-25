@@ -1,0 +1,279 @@
+{
+  "source": "R3099039L474:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "בכפוף להוראות [[סעיף 16יא]], המפקח הארצי על התעבורה, לאחר התייעצות עם ראש אגף התנועה במשטרת ישראל, רשאי לחדש את תקופת תוקפו של היתר הפעלה לתקופות נוספות לפי בקשת בעל ההיתר, ובלבד שסך תקופות תוקפו של ההיתר לא יעלה על תשע שנים; לא נמסרה עמדת ראש אגף התנועה כאמור בתוך 14 ימים מיום שהמפקח הארצי על התעבורה פנה אליו בעניין, יראו, בתום אותה תקופה, כאילו קוימה חובת ההתייעצות עימו לפי סעיף קטן זה.\n: (ג) המפקח הארצי על התעבורה רשאי לחדש את תקופת תוקפו של היתר הפעלה כאמור בסעיף קטן (ב), אם סבר כי המשך ההפעלה הניסיונית של הרכב העצמאי שלגביו ניתן ההיתר נדרש לשם השגת מטרות הניסוי, ובלבד שממשיכים להתקיים התנאים למתן ההיתר כאמור [[בסעיף 16ו]] והתנאים בהיתר כאמור [[בסעיף 16ח]], ובעל ההיתר מילא את החובות החלות עליו לפי הפקודה",
+  "effect": "Tests whether the national traffic supervisor may renew an operation permit for a further period under section 16ט(b) and (c).",
+  "limits": "All facts concern one operation permit granted under section 16ו, its holder and one proposed renewal. totalValidityMonths is the sum, in months, of all validity periods of this permit counted from the first day of its first period, the proposed renewal included; any part of a month counts as a whole month, and nine years is 108 months. decisionDay and lastAnswerDay are days counted from the day the supervisor approached the head of the Police Traffic Division about this renewal (day 0). The last day is the effective last day of the 14-day period, at least 14 and later where the calendar rules move it. trafficHeadPositionReceived means the position arrived by the time of the decision, even if after that period. Where a ground listed in section 16יא(a) exists the rule claims nothing: renewal is subject to that section, which gives a discretion to refuse, and whether renewal remains open then is left to a human reader. The findings about the experiment's goals, the conditions and the duties are decided outside the rule. Renewal is discretionary, so the rule does not say it must be granted. The 90-day period for giving the decision, the effect of a late decision, whether the request must be made before the permit expires, and the length of the first permit under subsection (a) are not tested.",
+  "facts": {
+    "holderRequestedRenewal": "Bool",
+    "totalValidityMonths": "Nat",
+    "trafficHeadApproached": "Bool",
+    "trafficHeadPositionReceived": "Bool",
+    "decisionDay": "Nat",
+    "lastAnswerDay": "Nat",
+    "continuationNeededForGoals": "Bool",
+    "grantConditionsStillMet": "Bool",
+    "permitConditionsStillMet": "Bool",
+    "holderFulfilledDuties": "Bool",
+    "section16yaGroundExists": "Bool"
+  },
+  "when": "holderRequestedRenewal and totalValidityMonths <= 108 and trafficHeadApproached and (trafficHeadPositionReceived or (lastAnswerDay >= 14 and decisionDay > lastAnswerDay)) and continuationNeededForGoals and grantConditionsStillMet and permitConditionsStillMet and holderFulfilledDuties and not section16yaGroundExists",
+  "requires": "totalValidityMonths <= 108 and trafficHeadApproached",
+  "examples": [
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 108,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 109,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": false,
+        "decisionDay": 14,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": false,
+        "decisionDay": 15,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": false,
+        "decisionDay": 16,
+        "lastAnswerDay": 16,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": false,
+        "decisionDay": 17,
+        "lastAnswerDay": 16,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": false,
+        "decisionDay": 20,
+        "lastAnswerDay": 13,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 20,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": false,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": false,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": false,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": false,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": false,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": false,
+        "section16yaGroundExists": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderRequestedRenewal": true,
+        "totalValidityMonths": 72,
+        "trafficHeadApproached": true,
+        "trafficHeadPositionReceived": true,
+        "decisionDay": 10,
+        "lastAnswerDay": 14,
+        "continuationNeededForGoals": true,
+        "grantConditionsStillMet": true,
+        "permitConditionsStillMet": true,
+        "holderFulfilledDuties": true,
+        "section16yaGroundExists": true
+      },
+      "supports": false
+    }
+  ]
+}
