@@ -1,0 +1,263 @@
+{
+  "source": "R3084941L679:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "לא יספק למי שאינו אדם עם מוגבלות בניידות, בתשלום או שלא בתשלום, כרטיסים למקומות ישיבה מיוחדים, או למושבים מותאמים ולא יאפשר לאדם כאמור להשתמש במקום ישיבה מיוחד או במושב מותאם –\n:: (א) בהצגות ומופעים, עד שבוע ימים לפחות לפני מועד ההצגה או המופע;\n:: (ב) בסרט, עד עשרים דקות לפחות לפני מועד ההקרנה;",
+  "effect": "Tests whether a ticket supplier was barred from supplying a ticket for a special seating place or adapted seat to a person without a mobility disability, because it did so more than 20 minutes before a film screening or more than seven days before a play or performance.",
+  "limits": "All facts concern one ticket, supplied for one event before an audience. suppliesEventTickets: the supplier is one that supplies tickets for such events (reg 58). recipientHasMobilityDisability concerns the person whose seat the ticket is for, not an agent buying for that person. specialOrAdaptedSeat: a special seating place (wheelchair place) or an adapted seat as reg 1 defines them; an accessible seating area as such is not named in para (4) and is not covered. supplyDay and startDay are days counted from 1 January 2010 (day 0); supplyMinute and startMinute are clock minutes of those days, 0 to 1439; the start is the scheduled time. Film: the gap must exceed 20 minutes. Play or performance: startDay must be more than 7 days after supplyDay. What applies at exactly 20 minutes or 7 days, or later, is not claimed, and the supplier may hold the seats longer. Other events, held until a reasonable time (para (4)(ג)), are not tested. dueDay is the last day this supplier had for reg 58 under chapter ח', at least day 1642 (1 July 2014), later for example for a service opened later. exemptFromThisRestriction: any exemption from it under these regulations or the Law (the Law is not in this text). The further ban on letting such a person use the seat, and paras (1)-(3), are not tested. A false result does not permit the sale.",
+  "facts": {
+    "suppliesEventTickets": "Bool",
+    "recipientHasMobilityDisability": "Bool",
+    "specialOrAdaptedSeat": "Bool",
+    "exemptFromThisRestriction": "Bool",
+    "isFilm": "Bool",
+    "isPlayOrPerformance": "Bool",
+    "dueDay": "Nat",
+    "supplyDay": "Nat",
+    "supplyMinute": "Nat",
+    "startDay": "Nat",
+    "startMinute": "Nat"
+  },
+  "when": "suppliesEventTickets and not recipientHasMobilityDisability and specialOrAdaptedSeat and not exemptFromThisRestriction and dueDay >= 1642 and supplyDay > dueDay and ((isFilm and startDay * 1440 + startMinute > supplyDay * 1440 + supplyMinute + 20) or (isPlayOrPerformance and startDay > supplyDay + 7))",
+  "requires": "supplyDay > 1642 and not recipientHasMobilityDisability",
+  "examples": [
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 2000,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 2000,
+        "supplyMinute": 1180,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 1999,
+        "supplyMinute": 1400,
+        "startDay": 2000,
+        "startMinute": 10
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 1999,
+        "supplyMinute": 1435,
+        "startDay": 2000,
+        "startMinute": 10
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": false,
+        "isPlayOrPerformance": true,
+        "dueDay": 1642,
+        "supplyDay": 1992,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": false,
+        "isPlayOrPerformance": true,
+        "dueDay": 1642,
+        "supplyDay": 1993,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": false,
+        "isPlayOrPerformance": true,
+        "dueDay": 1642,
+        "supplyDay": 2000,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": false,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 1970,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": true,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 2000,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": false,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 2000,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": false,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 2000,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": true,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 2000,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 1642,
+        "supplyMinute": 1179,
+        "startDay": 1642,
+        "startMinute": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1642,
+        "supplyDay": 1643,
+        "supplyMinute": 1179,
+        "startDay": 1643,
+        "startMinute": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "suppliesEventTickets": true,
+        "recipientHasMobilityDisability": false,
+        "specialOrAdaptedSeat": true,
+        "exemptFromThisRestriction": false,
+        "isFilm": true,
+        "isPlayOrPerformance": false,
+        "dueDay": 1641,
+        "supplyDay": 2000,
+        "supplyMinute": 1179,
+        "startDay": 2000,
+        "startMinute": 1200
+      },
+      "supports": false
+    }
+  ]
+}
