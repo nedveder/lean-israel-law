@@ -1,0 +1,106 @@
+{
+  "source": "R3098664L719:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מתן יחס שונה בחוזה ביטוח ([[בסימן זה]] - יחס שונה) לא יהווה הפליה לפי [[פרק זה]], אם הוא מבוסס על נתונים אקטואריים, נתונים סטטיסטיים, מידע רפואי, או מידע אחר, שהם אמינים ורלוונטים להערכת הסיכון הביטוחי המסוים, ומתן יחס זה סביר בנסיבות הענין.",
+  "effect": "Tests whether a different treatment in an insurance contract is not discrimination under Chapter ה'1, as section 19לה(א) provides: it must be based on listed data or information that is reliable and relevant to assessing the specific insurance risk, and be reasonable in the circumstances.",
+  "limits": "Only subsection (א) is covered. All facts concern one different treatment of one person and the data or information on which that treatment is in fact based. currentWordingInForce: this wording of section 19לה(א) was in force on the day of the treatment; the section is tagged as amended in 5765, 5776 and 5784 (תשס\"ה, תשע\"ו, תשפ\"ד), and the amendments' commencement and transition rules are not in the source, so this is supplied. differentTreatmentInInsuranceContract: includes, by section 19לח, different treatment in connection with a request to extend an existing contract. Whether subsection (א) also justifies an outright refusal to insure, as sections 19לז and 19לה(ח) suggest, is not claimed here. basedOnDataOrInformation: actuarial data, statistical data, medical information or other information. Reading 'reliable and relevant' as applying to every kind listed, not only to 'other information', is the reading adopted here. Reliability, relevance and reasonableness are external judgments. The burden of proof (section 19לז), the insurer's notice duties (subsection (ז)) and the remedies in subsections (ב)-(ה) are not modeled. The result is only about discrimination under Chapter ה'1, not under other law. A false result does not by itself establish discrimination.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "differentTreatmentInInsuranceContract": "Bool",
+    "basedOnDataOrInformation": "Bool",
+    "thatInformationReliable": "Bool",
+    "thatInformationRelevantToSpecificRisk": "Bool",
+    "treatmentReasonableInCircumstances": "Bool"
+  },
+  "when": "currentWordingInForce and differentTreatmentInInsuranceContract and basedOnDataOrInformation and thatInformationReliable and thatInformationRelevantToSpecificRisk and treatmentReasonableInCircumstances",
+  "requires": "thatInformationReliable and thatInformationRelevantToSpecificRisk and treatmentReasonableInCircumstances",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "differentTreatmentInInsuranceContract": true,
+        "basedOnDataOrInformation": true,
+        "thatInformationReliable": true,
+        "thatInformationRelevantToSpecificRisk": true,
+        "treatmentReasonableInCircumstances": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "differentTreatmentInInsuranceContract": false,
+        "basedOnDataOrInformation": true,
+        "thatInformationReliable": true,
+        "thatInformationRelevantToSpecificRisk": true,
+        "treatmentReasonableInCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "differentTreatmentInInsuranceContract": true,
+        "basedOnDataOrInformation": false,
+        "thatInformationReliable": false,
+        "thatInformationRelevantToSpecificRisk": false,
+        "treatmentReasonableInCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "differentTreatmentInInsuranceContract": true,
+        "basedOnDataOrInformation": false,
+        "thatInformationReliable": true,
+        "thatInformationRelevantToSpecificRisk": true,
+        "treatmentReasonableInCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "differentTreatmentInInsuranceContract": true,
+        "basedOnDataOrInformation": true,
+        "thatInformationReliable": false,
+        "thatInformationRelevantToSpecificRisk": true,
+        "treatmentReasonableInCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "differentTreatmentInInsuranceContract": true,
+        "basedOnDataOrInformation": true,
+        "thatInformationReliable": true,
+        "thatInformationRelevantToSpecificRisk": false,
+        "treatmentReasonableInCircumstances": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "differentTreatmentInInsuranceContract": true,
+        "basedOnDataOrInformation": true,
+        "thatInformationReliable": true,
+        "thatInformationRelevantToSpecificRisk": true,
+        "treatmentReasonableInCircumstances": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "differentTreatmentInInsuranceContract": true,
+        "basedOnDataOrInformation": true,
+        "thatInformationReliable": true,
+        "thatInformationRelevantToSpecificRisk": true,
+        "treatmentReasonableInCircumstances": true
+      },
+      "supports": false
+    }
+  ]
+}
