@@ -1,0 +1,282 @@
+{
+  "source": "R3099001L915:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "הוראות [[+|סעיפים 59כג(ב)]], [[+|59כד]], [[+|59כה]], [[+|59כו(ב) ו-(ג)]], [[+|59כז]], [[+|59כח(א) ו-(ג) עד (ה)]] [[ו-59ל לחוק החברות הממשלתיות]], יחולו, בשינויים המחויבים, על הוועדה לתיאום תשתיות, לגבי הסכסוכים שהיא מוסמכת לפסוק בהם, ועל הצדדים לסכסוך, לפי העניין.",
+  "effect": "Tests whether §99 applies a given provision of the Government Companies Law, with the necessary changes, to the Infrastructure Coordination Committee and the parties, as relevant, for a metro dispute the committee may decide.",
+  "limits": "gclSectionAfter59 is the Hebrew letter number that follows 59 in the Government Companies Law section: 23 is 59כג, 24 is 59כד, 25 is 59כה, 26 is 59כו, 27 is 59כז, 28 is 59כח, 29 is 59כט and 30 is 59ל. gclSubsection is the subsection asked about: 0 for the section as a whole, 1 for (א), 2 for (ב), 3 for (ג), 4 for (ד), 5 for (ה). For 59כד, 59כה, 59כז and 59ל, which §99 lists without subsections, the subsection input does not matter and is not checked against what the section actually contains. The text of the applied provisions is not in the pinned source and is not modelled, nor are the necessary changes. metroBodyCompanyDispute means this dispute concerns the metro project and is between one or more infrastructure bodies and an executing company. matterUnderSection96 means its subject is one listed in §59כב(א) of the Government Companies Law, or a guarantee, insurance or other commercial term needed for infrastructure work. barredBySection98 means §98(ו) or (ח) currently stops the committee from hearing this dispute; applying that to the facts is a supplied judgment. preAmendmentRequest means the dispute reached the committee on an infrastructure body's request made before Amendment No. 4 took effect. §108 keeps the earlier committee composition for those and does not say whether §99 applies, so the rule claims nothing for them. The amendment's commencement date is not in the pinned source. §97 composition is not modelled. A failed test does not show that a provision cannot apply under another law.",
+  "facts": {
+    "metroBodyCompanyDispute": "Bool",
+    "matterUnderSection96": "Bool",
+    "barredBySection98": "Bool",
+    "preAmendmentRequest": "Bool",
+    "gclSectionAfter59": "Nat",
+    "gclSubsection": "Nat"
+  },
+  "when": "metroBodyCompanyDispute and matterUnderSection96 and not barredBySection98 and not preAmendmentRequest and (gclSectionAfter59 == 24 or gclSectionAfter59 == 25 or gclSectionAfter59 == 27 or gclSectionAfter59 == 30 or gclSectionAfter59 == 23 and gclSubsection == 2 or gclSectionAfter59 == 26 and (gclSubsection == 2 or gclSubsection == 3) or gclSectionAfter59 == 28 and (gclSubsection == 1 or gclSubsection >= 3 and gclSubsection <= 5))",
+  "requires": "gclSectionAfter59 >= 23 and gclSectionAfter59 <= 30",
+  "examples": [
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 24,
+        "gclSubsection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 23,
+        "gclSubsection": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 23,
+        "gclSubsection": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 23,
+        "gclSubsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 25,
+        "gclSubsection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 26,
+        "gclSubsection": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 26,
+        "gclSubsection": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 26,
+        "gclSubsection": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 27,
+        "gclSubsection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 28,
+        "gclSubsection": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 28,
+        "gclSubsection": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 28,
+        "gclSubsection": 3
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 28,
+        "gclSubsection": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 28,
+        "gclSubsection": 5
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 28,
+        "gclSubsection": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 29,
+        "gclSubsection": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 30,
+        "gclSubsection": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 22,
+        "gclSubsection": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 31,
+        "gclSubsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": false,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 24,
+        "gclSubsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": false,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 24,
+        "gclSubsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": true,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 24,
+        "gclSubsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": true,
+        "gclSectionAfter59": 24,
+        "gclSubsection": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroBodyCompanyDispute": true,
+        "matterUnderSection96": true,
+        "barredBySection98": false,
+        "preAmendmentRequest": false,
+        "gclSectionAfter59": 26,
+        "gclSubsection": 4
+      },
+      "supports": false
+    }
+  ]
+}
