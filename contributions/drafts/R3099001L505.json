@@ -1,0 +1,87 @@
+{
+  "source": "R3099001L505:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "מנהל רשות המסים ישלח לבעל נכס כאמור בסעיף קטן (א), בתחילת שנת המס שבה חל המועד הקובע, הודעה שנועדה ליידע את בעל הנכס בדבר חובתו לשלם את היטל מימון המטרו.",
+  "effect": "Tests whether the director of the Tax Authority must send a given registered property owner the §42(b) notice about the metro financing levy for a given tax year. That is the tax year of the determining date, the one after the operation-date notice was published, and there must be a basis to assume the levy duty applies to the owner.",
+  "limits": "All facts concern one owner, one property and one tax year. operationNoticePublished: the §40(a) notice of the operation date for the influence zone (§15, as set in TAMA 70) in which this property lies was published in Reshumot; lying only in a temporary influence zone of §106 does not count here. noticeYear is the calendar year number of the tax year of that publication, and is read only when operationNoticePublished is true. taxYear is the calendar year number of the tax year asked about. Under §40(b) the determining date is 1 January after noticeYear, so the rule takes tax years to be calendar years. ownerInRegistryDetails: the details the Registrar delivered under §42(a) show this person as an owner, registered in the land register, of this property. groundToAssumeLiable: there is a basis to assume that the duty to pay the levy applies to this owner for this property, which takes into account the area threshold of §38(a) and the exemptions of §39. The rule claims nothing where the Registrar delivered no such details, or for an owner under §37 who is not in them. It identifies the year, not a day within the beginning of that year, and does not test the wording or service of the notice, or help by a company appointed under §55. Under §42(b)(3) the duty to pay applies whether or not the owner received the notice, so receipt is not an input. A false result does not mean that no levy is owed, and §41 separately requires a yearly notice from the local authority to the property address. The commencement of Amendment No. 4 is not dated in the pinned source.",
+  "facts": {
+    "operationNoticePublished": "Bool",
+    "noticeYear": "Nat",
+    "taxYear": "Nat",
+    "ownerInRegistryDetails": "Bool",
+    "groundToAssumeLiable": "Bool"
+  },
+  "when": "operationNoticePublished and taxYear == noticeYear + 1 and ownerInRegistryDetails and groundToAssumeLiable",
+  "requires": "groundToAssumeLiable and taxYear == noticeYear + 1",
+  "examples": [
+    {
+      "input": {
+        "operationNoticePublished": true,
+        "noticeYear": 2032,
+        "taxYear": 2033,
+        "ownerInRegistryDetails": true,
+        "groundToAssumeLiable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "operationNoticePublished": true,
+        "noticeYear": 2032,
+        "taxYear": 2032,
+        "ownerInRegistryDetails": true,
+        "groundToAssumeLiable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationNoticePublished": true,
+        "noticeYear": 2032,
+        "taxYear": 2034,
+        "ownerInRegistryDetails": true,
+        "groundToAssumeLiable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationNoticePublished": false,
+        "noticeYear": 2032,
+        "taxYear": 2033,
+        "ownerInRegistryDetails": true,
+        "groundToAssumeLiable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationNoticePublished": true,
+        "noticeYear": 2032,
+        "taxYear": 2033,
+        "ownerInRegistryDetails": false,
+        "groundToAssumeLiable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationNoticePublished": true,
+        "noticeYear": 2032,
+        "taxYear": 2033,
+        "ownerInRegistryDetails": true,
+        "groundToAssumeLiable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "operationNoticePublished": true,
+        "noticeYear": 2035,
+        "taxYear": 2036,
+        "ownerInRegistryDetails": true,
+        "groundToAssumeLiable": true
+      },
+      "supports": true
+    }
+  ]
+}
