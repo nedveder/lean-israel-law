@@ -1,0 +1,77 @@
+{
+  "source": "R3082725L999:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "אירע אירוע בטיחותי עם נפגעים, לא יפעיל המנהל את סמכויותיו לפי [[סימן זה]], אלא אם כן קיבל את אישורה של משטרת ישראל לכך ובהתאם לתנאי האישור.",
+  "effect": "After a safety event with casualties on a local railway, the Administrator may not make this exercise of a Sign 9 power, because Israel Police approval for it is missing or the exercise departs from a condition of that approval.",
+  "limits": "Covers section 46לד(a) only. All facts concern one safety event and one exercise of a power about it; onLocalRailway means the event happened on a local railway, and administratorSignNinePower that the act is the Administrator's exercise of a power under Sign 9 of Chapter 4A. Not modelled: (b), under which the police may direct the Administrator not to use these powers after an event without casualties if that may disrupt or harm a criminal investigation, and (c), police guidance. So a false result does not mean the power may be used. casualtySafetyEvent is the whole section 46כט category: an accident in which a person was killed or seriously injured, or an incident or serious incident in which a person was killed or injured. Approval is read as obtained before the exercise. exerciseBreachesApprovalCondition is false when there is no approval and so no condition. Whether an act of an inspector under section 46לא(a) counts as the Administrator's exercise is left to the reviewer. On national railways section 23יג(a)(4) leaves section 46לד out, and 23יג(e) has a separate police direction, not modelled. The access bans of section 46לג are not tested. Dates are not checked: the commencement day of Amendment 6 (2011) is not stated in this text.",
+  "facts": {
+    "onLocalRailway": "Bool",
+    "casualtySafetyEvent": "Bool",
+    "administratorSignNinePower": "Bool",
+    "policeApprovedThisExercise": "Bool",
+    "exerciseBreachesApprovalCondition": "Bool"
+  },
+  "when": "onLocalRailway and casualtySafetyEvent and administratorSignNinePower and (not policeApprovedThisExercise or exerciseBreachesApprovalCondition)",
+  "requires": "not policeApprovedThisExercise or exerciseBreachesApprovalCondition",
+  "examples": [
+    {
+      "input": {
+        "onLocalRailway": true,
+        "casualtySafetyEvent": true,
+        "administratorSignNinePower": true,
+        "policeApprovedThisExercise": false,
+        "exerciseBreachesApprovalCondition": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onLocalRailway": true,
+        "casualtySafetyEvent": true,
+        "administratorSignNinePower": true,
+        "policeApprovedThisExercise": true,
+        "exerciseBreachesApprovalCondition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onLocalRailway": true,
+        "casualtySafetyEvent": true,
+        "administratorSignNinePower": true,
+        "policeApprovedThisExercise": true,
+        "exerciseBreachesApprovalCondition": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "onLocalRailway": true,
+        "casualtySafetyEvent": false,
+        "administratorSignNinePower": true,
+        "policeApprovedThisExercise": false,
+        "exerciseBreachesApprovalCondition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onLocalRailway": false,
+        "casualtySafetyEvent": true,
+        "administratorSignNinePower": true,
+        "policeApprovedThisExercise": false,
+        "exerciseBreachesApprovalCondition": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "onLocalRailway": true,
+        "casualtySafetyEvent": true,
+        "administratorSignNinePower": false,
+        "policeApprovedThisExercise": false,
+        "exerciseBreachesApprovalCondition": false
+      },
+      "supports": false
+    }
+  ]
+}
