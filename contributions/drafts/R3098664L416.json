@@ -1,0 +1,189 @@
+{
+  "source": "R3098664L416:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "פטור או דרישות מופחתות בדבר נטל כבד מדי, שנקבעו לפי סעיפים קטנים (ב)(2) ו-(ד), לא יחולו על -\n:: (1) מקום ציבורי שהאחראי לו על פי [[סימן זה]] הוא רשות ציבורית;\n:: (2) חובה שחלה לפי חוק התכנון והבניה, טרם כניסתן לתוקף של התקנות לפי סעיף קטן (א).",
+  "effect": "Tests whether section 19ט(ה) stops an undue-burden exemption or reduced requirement, set in regulations under section 19ט(ב)(2) or (ד), from applying to a given accessibility duty at a public place. It does so where a public authority is responsible for the place, or where the duty is a Planning and Building Law duty that applied before the section 19ט(א) regulations came into force.",
+  "limits": "All facts concern one duty at one public place and the one exemption or reduced requirement relied on for it. currentWordingInForce: this wording was in force on the day the exemption is relied on; the section carries several amendment labels whose commencement rules are not in the source. reliefIsUndueBurdenFromRegulations: the relief was set in regulations under subsection (ב)(2) or (ד) on the ground of undue burden. Relief on another ground, such as the special character of a place under subsection (ב)(1), and exemptions under sections 19יג to 19יד1, including the Commissioner's budget exemption for a public authority, are not tested. placeUnderSignVavZayinOrTet: Sign ו' (health), ז' (education) or ט' (roads) applies to the place, so subsection (ט) excludes section 19ט. releasedUnderSubsectionYodAlef: subsection (יא)(1) releases the body from the adjustments in this existing building altogether (a body in paragraph (1) or (4) of the definition of public body, building to be vacated by 31 December 2023); the rule then claims nothing. responsibleIsPublicAuthority: the one responsible for the place under Sign ג' is a public authority (רשות ציבורית) as defined in section 19א. dutyUnderPlanningAndBuildingLaw: the duty in question applies under the Planning and Building Law. dutyAppliedSinceYmd is the first day that duty applied, and regulationsInForceYmd the day the subsection (א) regulations covering this place came into force; both are calendar days written YYYYMMDD, 0 if unknown, and a 0 gives no support through the Planning Law branch. A duty that first applied on the day the regulations came into force is not treated as earlier. Which regulations cover the place is an external judgment. A false result does not mean that an exemption exists or applies.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "reliefIsUndueBurdenFromRegulations": "Bool",
+    "placeUnderSignVavZayinOrTet": "Bool",
+    "releasedUnderSubsectionYodAlef": "Bool",
+    "responsibleIsPublicAuthority": "Bool",
+    "dutyUnderPlanningAndBuildingLaw": "Bool",
+    "dutyAppliedSinceYmd": "Nat",
+    "regulationsInForceYmd": "Nat"
+  },
+  "when": "currentWordingInForce and reliefIsUndueBurdenFromRegulations and not placeUnderSignVavZayinOrTet and not releasedUnderSubsectionYodAlef and (responsibleIsPublicAuthority or (dutyUnderPlanningAndBuildingLaw and dutyAppliedSinceYmd > 0 and dutyAppliedSinceYmd < regulationsInForceYmd))",
+  "requires": "reliefIsUndueBurdenFromRegulations and (responsibleIsPublicAuthority or dutyUnderPlanningAndBuildingLaw)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": false,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20100101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": true,
+        "dutyUnderPlanningAndBuildingLaw": false,
+        "dutyAppliedSinceYmd": 0,
+        "regulationsInForceYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": false,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20120531,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": false,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20120601,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": false,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20130101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": false,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 0,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": false,
+        "dutyUnderPlanningAndBuildingLaw": false,
+        "dutyAppliedSinceYmd": 20100101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": false,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": false,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20100101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": false,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": true,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20100101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": true,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": true,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20100101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": true,
+        "responsibleIsPublicAuthority": true,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20100101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": true,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20100101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliefIsUndueBurdenFromRegulations": true,
+        "placeUnderSignVavZayinOrTet": false,
+        "releasedUnderSubsectionYodAlef": false,
+        "responsibleIsPublicAuthority": true,
+        "dutyUnderPlanningAndBuildingLaw": true,
+        "dutyAppliedSinceYmd": 20130101,
+        "regulationsInForceYmd": 20120601
+      },
+      "supports": true
+    }
+  ]
+}
