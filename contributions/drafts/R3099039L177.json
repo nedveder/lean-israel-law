@@ -1,0 +1,115 @@
+{
+  "source": "R3099039L177:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "השר יקבע בתקנות הוראות המסדירות מתן רשיון נהיגה, חידושו, צורתו, תנאיו ותקופת תקפו.",
+  "effect": "Tests whether a provision is one that section 13 calls on the Minister of Transport to make in regulations. It must be made by that Minister, in regulations, and regulate the granting of a driving licence or its renewal, form, conditions or period of validity.",
+  "limits": "All facts concern one provision. The Minister is the Minister of Transport and Road Safety (section 1). A driving licence is a licence under section 11, including the driving permit of a young new driver. The five subject inputs are the text's list: each is true only if the provision regulates that matter for a driving licence. Suspension, cancellation, disqualification, fees and vehicle licences are not on the list; a provision that also regulates a listed matter is counted through that input. The text states a duty. Whether or when it was carried out, the content and validity of any regulation, procedure under other law, and consistency with ages and periods that the Ordinance itself fixes (for example sections 12, 12א and 12א1) are not tested. A false result does not mean that there is no power to regulate the point under another provision. Commencement and transition of the amendment noted on the section are not modelled.",
+  "facts": {
+    "madeByTransportMinister": "Bool",
+    "madeInRegulations": "Bool",
+    "regulatesGrantOfDrivingLicence": "Bool",
+    "regulatesRenewalOfDrivingLicence": "Bool",
+    "regulatesFormOfDrivingLicence": "Bool",
+    "regulatesConditionsOfDrivingLicence": "Bool",
+    "regulatesValidityPeriodOfDrivingLicence": "Bool"
+  },
+  "when": "madeByTransportMinister and madeInRegulations and (regulatesGrantOfDrivingLicence or regulatesRenewalOfDrivingLicence or regulatesFormOfDrivingLicence or regulatesConditionsOfDrivingLicence or regulatesValidityPeriodOfDrivingLicence)",
+  "requires": "madeByTransportMinister and madeInRegulations",
+  "examples": [
+    {
+      "input": {
+        "madeByTransportMinister": true,
+        "madeInRegulations": true,
+        "regulatesGrantOfDrivingLicence": true,
+        "regulatesRenewalOfDrivingLicence": false,
+        "regulatesFormOfDrivingLicence": false,
+        "regulatesConditionsOfDrivingLicence": false,
+        "regulatesValidityPeriodOfDrivingLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByTransportMinister": true,
+        "madeInRegulations": true,
+        "regulatesGrantOfDrivingLicence": false,
+        "regulatesRenewalOfDrivingLicence": true,
+        "regulatesFormOfDrivingLicence": false,
+        "regulatesConditionsOfDrivingLicence": false,
+        "regulatesValidityPeriodOfDrivingLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByTransportMinister": true,
+        "madeInRegulations": true,
+        "regulatesGrantOfDrivingLicence": false,
+        "regulatesRenewalOfDrivingLicence": false,
+        "regulatesFormOfDrivingLicence": true,
+        "regulatesConditionsOfDrivingLicence": false,
+        "regulatesValidityPeriodOfDrivingLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByTransportMinister": true,
+        "madeInRegulations": true,
+        "regulatesGrantOfDrivingLicence": false,
+        "regulatesRenewalOfDrivingLicence": false,
+        "regulatesFormOfDrivingLicence": false,
+        "regulatesConditionsOfDrivingLicence": true,
+        "regulatesValidityPeriodOfDrivingLicence": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByTransportMinister": true,
+        "madeInRegulations": true,
+        "regulatesGrantOfDrivingLicence": false,
+        "regulatesRenewalOfDrivingLicence": false,
+        "regulatesFormOfDrivingLicence": false,
+        "regulatesConditionsOfDrivingLicence": false,
+        "regulatesValidityPeriodOfDrivingLicence": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "madeByTransportMinister": true,
+        "madeInRegulations": true,
+        "regulatesGrantOfDrivingLicence": false,
+        "regulatesRenewalOfDrivingLicence": false,
+        "regulatesFormOfDrivingLicence": false,
+        "regulatesConditionsOfDrivingLicence": false,
+        "regulatesValidityPeriodOfDrivingLicence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByTransportMinister": false,
+        "madeInRegulations": true,
+        "regulatesGrantOfDrivingLicence": true,
+        "regulatesRenewalOfDrivingLicence": false,
+        "regulatesFormOfDrivingLicence": false,
+        "regulatesConditionsOfDrivingLicence": false,
+        "regulatesValidityPeriodOfDrivingLicence": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "madeByTransportMinister": true,
+        "madeInRegulations": false,
+        "regulatesGrantOfDrivingLicence": true,
+        "regulatesRenewalOfDrivingLicence": false,
+        "regulatesFormOfDrivingLicence": false,
+        "regulatesConditionsOfDrivingLicence": false,
+        "regulatesValidityPeriodOfDrivingLicence": false
+      },
+      "supports": false
+    }
+  ]
+}
