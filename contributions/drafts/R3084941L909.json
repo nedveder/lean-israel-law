@@ -1,0 +1,176 @@
+{
+  "source": "R3084941L909:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ": (א) נוסף על ביצוע התאמות נגישות לפי [[תקנות 9 עד 34]] לפי העניין, חייב בביצוע התאמות נגישות לשירותי רווחה יעשה שימוש, לפי הצורך, בערכת תקשורת תומכת וחליפית מסוג לוחות תקשורת מודפסים על גבי נייר או קרטון, הכוללים מילים, מושגים או משפטים המוצגים באותיות, סמלים או איורים, המותאמת למונחים שנעשה בהם שימוש בשירותי הרווחה.\n: (ב) לשכת רווחה תחזיק ערכה אחת לפחות כאמור בתקנת משנה (א).",
+  "effect": "Tests whether, after the last day for compliance, a welfare office is short of reg 74(ב): it keeps no communication kit, or none of the printed paper or cardboard boards, with words, concepts or sentences in letters, symbols or drawings, adapted to the terms of the welfare services.",
+  "limits": "isWelfareOffice: the place is a לשכת רווחה; the file does not define the term, and the rule claims nothing about other welfare providers. kitsKept is the number of communication kits that office keeps on observationDay. The other three kit facts describe one and the same kit there, one meeting all three if any does; when kitsKept is 0 they do not matter. kitIsPrintedBoards: supportive and alternative communication boards printed on paper or cardboard; an electronic aid alone is not counted. boardsShowWordsConceptsOrSentences: they include words, concepts or sentences shown in letters, symbols or drawings. kitFitsWelfareTerms: adapted to the terms used in the welfare services. exemptFromKit: a full or partial exemption from this adjustment (reg 86(ב)); alternative accessibility under reg 86 is not tested. Days are counted from 1 January 2010 (day 0). dueDay is the last day this office had for this duty under chapter ח', at least day 1642 (1 July 2014), later for example for a service opened later. The duty to use the kit as needed (reg 74(א)) and regs 9-34 are not tested. A false result is not a finding of compliance.",
+  "facts": {
+    "isWelfareOffice": "Bool",
+    "exemptFromKit": "Bool",
+    "dueDay": "Nat",
+    "observationDay": "Nat",
+    "kitsKept": "Nat",
+    "kitIsPrintedBoards": "Bool",
+    "boardsShowWordsConceptsOrSentences": "Bool",
+    "kitFitsWelfareTerms": "Bool"
+  },
+  "when": "isWelfareOffice and not exemptFromKit and dueDay >= 1642 and observationDay > dueDay and (kitsKept < 1 or not (kitIsPrintedBoards and boardsShowWordsConceptsOrSentences and kitFitsWelfareTerms))",
+  "requires": "observationDay > 1642",
+  "examples": [
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 1,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 0,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 2,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 1,
+        "kitIsPrintedBoards": false,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 1,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": false,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 1,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWelfareOffice": false,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 0,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": true,
+        "dueDay": 1642,
+        "observationDay": 2000,
+        "kitsKept": 0,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 1642,
+        "kitsKept": 0,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1642,
+        "observationDay": 1643,
+        "kitsKept": 0,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 1641,
+        "observationDay": 2000,
+        "kitsKept": 0,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isWelfareOffice": true,
+        "exemptFromKit": false,
+        "dueDay": 2100,
+        "observationDay": 2000,
+        "kitsKept": 0,
+        "kitIsPrintedBoards": true,
+        "boardsShowWordsConceptsOrSentences": true,
+        "kitFitsWelfareTerms": true
+      },
+      "supports": false
+    }
+  ]
+}
