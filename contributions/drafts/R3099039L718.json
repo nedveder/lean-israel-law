@@ -1,0 +1,187 @@
+{
+  "source": "R3099039L718:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "חייל או שוטר שבידו רשיון נהיגה תקף מטעם צבא-הגנה לישראל או מטעם משטרת ישראל, אינו חייב ברשיון נהיגה לפי פקודה זו, שעה שהוא נוהג רכב של צבא-הגנה לישראל או של משטרת ישראל, הכל לפי הענין",
+  "effect": "Tests whether the first part of section 20(b) removes the need for a driving licence under the Ordinance while a soldier with a valid IDF driving licence drives an IDF vehicle, or a police officer with a valid Israel Police driving licence drives a police vehicle.",
+  "limits": "All facts concern one person, one vehicle and one moment of driving. The words 'as the case may be' are read as matching the person, the issuing service of the licence and the vehicle. The rule claims nothing for crossed combinations, such as a person who is only a soldier driving a police vehicle, or a person who is only a police officer relying on an IDF licence; those are left open. Whether the service licence is valid for this driving is an input. The rule does not say the person may drive: disqualification (including one that reaches a military licence), licence conditions and service orders are not tested. The examiner rule later in subsection (b), subsection (b1) on police officers driving other vehicles, and subsections (a) and (c) are not modelled. Current wording only; the source gives no commencement or transition provision for this subsection.",
+  "facts": {
+    "isSoldier": "Bool",
+    "isPoliceOfficer": "Bool",
+    "holdsValidIdfDrivingLicence": "Bool",
+    "holdsValidPoliceDrivingLicence": "Bool",
+    "vehicleIsIdfVehicle": "Bool",
+    "vehicleIsPoliceVehicle": "Bool",
+    "isDrivingThatVehicleThen": "Bool"
+  },
+  "when": "isDrivingThatVehicleThen and ((isSoldier and holdsValidIdfDrivingLicence and vehicleIsIdfVehicle) or (isPoliceOfficer and holdsValidPoliceDrivingLicence and vehicleIsPoliceVehicle))",
+  "requires": "isDrivingThatVehicleThen and ((holdsValidIdfDrivingLicence and vehicleIsIdfVehicle) or (holdsValidPoliceDrivingLicence and vehicleIsPoliceVehicle))",
+  "examples": [
+    {
+      "input": {
+        "isSoldier": true,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": true,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": true,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": true,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": true,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": true,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSoldier": true,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": true,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": true,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": true,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": true,
+        "vehicleIsIdfVehicle": true,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": true,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": true,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": true,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": true,
+        "holdsValidIdfDrivingLicence": true,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": true,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": true,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": true,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": true,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": true,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": true,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": true,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": true,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": true,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": true,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": true,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": true,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": true,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": true,
+        "isPoliceOfficer": false,
+        "holdsValidIdfDrivingLicence": true,
+        "holdsValidPoliceDrivingLicence": false,
+        "vehicleIsIdfVehicle": true,
+        "vehicleIsPoliceVehicle": false,
+        "isDrivingThatVehicleThen": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSoldier": false,
+        "isPoliceOfficer": true,
+        "holdsValidIdfDrivingLicence": false,
+        "holdsValidPoliceDrivingLicence": true,
+        "vehicleIsIdfVehicle": false,
+        "vehicleIsPoliceVehicle": true,
+        "isDrivingThatVehicleThen": false
+      },
+      "supports": false
+    }
+  ]
+}
