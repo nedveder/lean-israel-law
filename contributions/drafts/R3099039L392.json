@@ -1,0 +1,139 @@
+{
+  "source": "R3099039L392:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "\"אירוע בטיחותי\" - אירוע שהשפיע או שעלול היה להשפיע על בטיחות הפעלתו של רכב עצמאי, לרבות הפרת הוראה מההוראות לפי פקודה זו לעניין התנהגות בדרך;\n:- \"אירוע בטיחותי חמור\" - אירוע בטיחותי שבשלו נפגע אדם או נגרם נזק של ממש לרכוש;",
+  "effect": "Tests whether an event concerning an autonomous vehicle is a serious safety event (אירוע בטיחותי חמור) as section 16D defines it for Sign F: a safety event because of which a person was harmed or real damage was caused to property. It only classifies the event and imposes no duty by itself.",
+  "limits": "All facts concern one event and one vehicle. vehicleIsAutonomousVehicle: whether that vehicle is an autonomous vehicle as section 1 defines it, having an automated driving system and recorded as autonomous in its vehicle licence. eventAffectedOrCouldHaveAffectedOperationSafety: whether the event affected, or could have affected, the safety of operating that vehicle. eventIsRoadConductBreachInItsOperation: whether the event is a breach, in operating that vehicle, of a provision under the Ordinance on conduct on the road. personHarmedBecauseOfEvent and realPropertyDamageBecauseOfEvent: whether a person was harmed, or real damage to property was caused, because of that event. driverWasDrivingVehicle and automatedSystemWasOperatingVehicle: the state of that vehicle at the time of the event. Under section 16LA Sign F does not apply while a driver drives the vehicle and the automated driving system is not operating it, so nothing is claimed then. A road-conduct breach is read, from the word לרבות, as a safety event even without a separate showing of a safety effect; a narrower reading is open. Another road user's breach can count only through the safety-effect fact. Harm, real damage and causation are outside judgments, and the text sets no severity threshold for harm to a person. Reporting, investigation, publication and suspension under sections 16O and 16P are not tested. Commencement of Sign F, added by amendment תשפ\"ב-2, is not modelled.",
+  "facts": {
+    "vehicleIsAutonomousVehicle": "Bool",
+    "eventAffectedOrCouldHaveAffectedOperationSafety": "Bool",
+    "eventIsRoadConductBreachInItsOperation": "Bool",
+    "personHarmedBecauseOfEvent": "Bool",
+    "realPropertyDamageBecauseOfEvent": "Bool",
+    "driverWasDrivingVehicle": "Bool",
+    "automatedSystemWasOperatingVehicle": "Bool"
+  },
+  "when": "vehicleIsAutonomousVehicle and (eventAffectedOrCouldHaveAffectedOperationSafety or eventIsRoadConductBreachInItsOperation) and (personHarmedBecauseOfEvent or realPropertyDamageBecauseOfEvent) and not (driverWasDrivingVehicle and not automatedSystemWasOperatingVehicle)",
+  "requires": "vehicleIsAutonomousVehicle and (personHarmedBecauseOfEvent or realPropertyDamageBecauseOfEvent) and (not driverWasDrivingVehicle or automatedSystemWasOperatingVehicle)",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": true,
+        "eventIsRoadConductBreachInItsOperation": false,
+        "personHarmedBecauseOfEvent": true,
+        "realPropertyDamageBecauseOfEvent": false,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": true,
+        "eventIsRoadConductBreachInItsOperation": false,
+        "personHarmedBecauseOfEvent": false,
+        "realPropertyDamageBecauseOfEvent": true,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": true,
+        "eventIsRoadConductBreachInItsOperation": false,
+        "personHarmedBecauseOfEvent": false,
+        "realPropertyDamageBecauseOfEvent": false,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": false,
+        "eventIsRoadConductBreachInItsOperation": true,
+        "personHarmedBecauseOfEvent": true,
+        "realPropertyDamageBecauseOfEvent": false,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": false,
+        "eventIsRoadConductBreachInItsOperation": false,
+        "personHarmedBecauseOfEvent": true,
+        "realPropertyDamageBecauseOfEvent": true,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": false,
+        "eventIsRoadConductBreachInItsOperation": true,
+        "personHarmedBecauseOfEvent": false,
+        "realPropertyDamageBecauseOfEvent": false,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": false,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": true,
+        "eventIsRoadConductBreachInItsOperation": true,
+        "personHarmedBecauseOfEvent": true,
+        "realPropertyDamageBecauseOfEvent": true,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": true,
+        "eventIsRoadConductBreachInItsOperation": false,
+        "personHarmedBecauseOfEvent": true,
+        "realPropertyDamageBecauseOfEvent": false,
+        "driverWasDrivingVehicle": true,
+        "automatedSystemWasOperatingVehicle": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": true,
+        "eventIsRoadConductBreachInItsOperation": false,
+        "personHarmedBecauseOfEvent": true,
+        "realPropertyDamageBecauseOfEvent": false,
+        "driverWasDrivingVehicle": true,
+        "automatedSystemWasOperatingVehicle": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsAutonomousVehicle": true,
+        "eventAffectedOrCouldHaveAffectedOperationSafety": true,
+        "eventIsRoadConductBreachInItsOperation": false,
+        "personHarmedBecauseOfEvent": false,
+        "realPropertyDamageBecauseOfEvent": true,
+        "driverWasDrivingVehicle": false,
+        "automatedSystemWasOperatingVehicle": false
+      },
+      "supports": true
+    }
+  ]
+}
