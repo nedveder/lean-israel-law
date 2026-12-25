@@ -1,0 +1,247 @@
+{
+  "source": "R3099039L484:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "המפקח הארצי על התעבורה רשאי לבטל היתר הפעלה, להתלותו עד לקיום תנאים שיורה עליהם, להגבילו או לסרב לחדשו, בהתקיים אחד מאלה:\n:: (1) ההיתר ניתן על יסוד מידע כוזב, שגוי, מטעה או חלקי;\n:: (2) חדל להתקיים תנאי מהתנאים לקבלת ההיתר;\n:: (3) בעל ההיתר הפר תנאי מהותי מתנאי ההיתר;\n:: (4) בעל ההיתר הפר חובה או איסור שחלים עליו לפי פקודה זו;\n:: (5) רכב עצמאי שמופעל מכוח ההיתר היה מעורב באירוע בטיחותי חמור;\n:: (6) תלוי ועומד לגבי בעל ההיתר צו לפתיחת הליכים לפי [[חוק חדלות פירעון ושיקום כלכלי, התשע\"ח-2018]], הוא החליט על פירוקו מרצון או שבית המשפט מינה לו כונס נכסים או ציווה על פירוקו.\n: (ב) המפקח הארצי על התעבורה לא יבטל, לא יתלה, לא יגביל ולא יסרב לחדש היתר הפעלה לפי סעיף זה, אלא לאחר שנתן לבעל ההיתר הזדמנות לטעון את טענותיו",
+  "effect": "Tests whether the national traffic supervisor may, after giving the holder a hearing, cancel an operation permit, suspend it until conditions the supervisor sets are met, limit it or refuse to renew it on a ground listed in section 16יא(a).",
+  "limits": "All facts concern one operation permit, its holder and one proposed measure under section 16יא. The hearing fact means the holder was given an opportunity to argue before the measure was taken. Where no prior hearing was given the rule claims nothing: the immediate suspension for urgent protection of public safety under the proviso to subsection (b), with its later hearing no later than 30 days from the suspension, is not modelled, and neither is the urgent suspension under section 16טו(ו). A serious safety event is as defined in section 16ד, one because of which a person was hurt or real damage was caused to property. The safety event is not counted where the vehicle was then driven by a driver with its automated driving system not operating, since section 16לא takes the vehicle out of this sign at such a time. Whether information was false, wrong, misleading or partial, whether a condition ceased, whether a breach occurred and whether a breached condition was material are decided outside the rule. The power is discretionary. Refusal to renew matters only where renewal is sought. Notice to the police under subsection (c) and publication are not tested.",
+  "facts": {
+    "holderHeardBeforeMeasure": "Bool",
+    "permitBasedOnFalseWrongMisleadingOrPartialInfo": "Bool",
+    "grantConditionCeased": "Bool",
+    "materialPermitConditionBreached": "Bool",
+    "ordinanceDutyOrProhibitionBreached": "Bool",
+    "permitVehicleInSeriousSafetyEvent": "Bool",
+    "thenDrivenByDriverWithSystemOff": "Bool",
+    "insolvencyOpeningOrderPending": "Bool",
+    "voluntaryWindUpDecided": "Bool",
+    "courtAppointedReceiver": "Bool",
+    "courtOrderedWindUp": "Bool"
+  },
+  "when": "holderHeardBeforeMeasure and (permitBasedOnFalseWrongMisleadingOrPartialInfo or grantConditionCeased or materialPermitConditionBreached or ordinanceDutyOrProhibitionBreached or (permitVehicleInSeriousSafetyEvent and not thenDrivenByDriverWithSystemOff) or insolvencyOpeningOrderPending or voluntaryWindUpDecided or courtAppointedReceiver or courtOrderedWindUp)",
+  "requires": "holderHeardBeforeMeasure",
+  "examples": [
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": true,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": true,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": true,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": true,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": true,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": true,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": true,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": true,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": true,
+        "thenDrivenByDriverWithSystemOff": true,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": true,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": true,
+        "permitVehicleInSeriousSafetyEvent": true,
+        "thenDrivenByDriverWithSystemOff": true,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": false,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": true,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": false,
+        "courtOrderedWindUp": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderHeardBeforeMeasure": false,
+        "permitBasedOnFalseWrongMisleadingOrPartialInfo": false,
+        "grantConditionCeased": false,
+        "materialPermitConditionBreached": false,
+        "ordinanceDutyOrProhibitionBreached": false,
+        "permitVehicleInSeriousSafetyEvent": false,
+        "thenDrivenByDriverWithSystemOff": false,
+        "insolvencyOpeningOrderPending": false,
+        "voluntaryWindUpDecided": false,
+        "courtAppointedReceiver": true,
+        "courtOrderedWindUp": false
+      },
+      "supports": false
+    }
+  ]
+}
