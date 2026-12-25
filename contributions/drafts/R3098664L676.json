@@ -1,0 +1,279 @@
+{
+  "source": "R3098664L676:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "בעלים של מוסדות חינוך יגישו לשר החינוך תכנית המפרטת את דרכי הנגשתו והתאמתו של מוסד החינוך ושירותי החינוך הניתנים על ידו, עד תום שישה חודשים מיום פרסום התקנות לפי [[סעיף 19לג1]]; התכנית תיערך בהתייעצות עם מורשה לנגישות מבנים, תשתיות וסביבה ומורשה לנגישות השירות, ובאישורם.",
+  "effect": "Tests whether an accessibility plan filed by the owner of an educational institution meets the deadline, content, consultation and approval requirements of section 19לג2.",
+  "limits": "All facts concern one owner, one institution and one plan. ownsInstitution: the filer owns that institution. educationalInstitution: an official, recognized, exempt or special-education institution as defined in section 19לב. kindergarten: kindergartens are not claimed, because the period runs from regulations under section 19לג1, which excludes them. filedWithEducationMinister: the plan was submitted to the Minister of Education. detailsInstitutionAccess and detailsServiceAccess: it sets out how the institution, and the education services it gives, will be made accessible and adapted. consultedBuildingLicensee and approvedByBuildingLicensee are about a licensee for accessibility of buildings, infrastructure and environment; consultedServiceLicensee and approvedByServiceLicensee are about a licensee for service accessibility. Each consultation and approval is for this plan. filingDay: days from publication of the regulations under section 19לג1 to the filing, publication day being 0. lastDay: the effective last day of the six months, counted the same way and supplied by the reader under Interpretation Law section 10(ב) and (ג) (staged in sources/2934042.txt). Six months are never fewer than 181 days, so smaller values are rejected; the calendar and rest days are not checked. The publication date is not in the source, and a plan filed before publication cannot be entered. The commencement rules of the 5765 (תשס\"ה) amendment and any extension by other legislation are not in the source. The plan's adequacy and the consequences of a late or missing plan are not tested. A false result does not by itself establish a sanctionable breach.",
+  "facts": {
+    "ownsInstitution": "Bool",
+    "educationalInstitution": "Bool",
+    "kindergarten": "Bool",
+    "filedWithEducationMinister": "Bool",
+    "detailsInstitutionAccess": "Bool",
+    "detailsServiceAccess": "Bool",
+    "consultedBuildingLicensee": "Bool",
+    "approvedByBuildingLicensee": "Bool",
+    "consultedServiceLicensee": "Bool",
+    "approvedByServiceLicensee": "Bool",
+    "filingDay": "Nat",
+    "lastDay": "Nat"
+  },
+  "when": "ownsInstitution and educationalInstitution and not kindergarten and filedWithEducationMinister and detailsInstitutionAccess and detailsServiceAccess and consultedBuildingLicensee and approvedByBuildingLicensee and consultedServiceLicensee and approvedByServiceLicensee and lastDay >= 181 and filingDay <= lastDay",
+  "requires": "filingDay <= lastDay and approvedByBuildingLicensee and approvedByServiceLicensee",
+  "examples": [
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 184,
+        "lastDay": 184
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 185,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 181,
+        "lastDay": 181
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 100,
+        "lastDay": 180
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": false,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": false,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": true,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": false,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": false,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": false,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": false,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": false,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": false,
+        "approvedByServiceLicensee": true,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "ownsInstitution": true,
+        "educationalInstitution": true,
+        "kindergarten": false,
+        "filedWithEducationMinister": true,
+        "detailsInstitutionAccess": true,
+        "detailsServiceAccess": true,
+        "consultedBuildingLicensee": true,
+        "approvedByBuildingLicensee": true,
+        "consultedServiceLicensee": true,
+        "approvedByServiceLicensee": false,
+        "filingDay": 150,
+        "lastDay": 184
+      },
+      "supports": false
+    }
+  ]
+}
