@@ -1,0 +1,279 @@
+{
+  "source": "R3099001L855:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "פנתה המועצה המאסדרת, בהתאם לסמכותה לפי סעיף קטן (א), או חברה מבצעת לנותן אישור, בעניין עסק כאמור באותו סעיף קטן, ייתן נותן האישור את האישור המבוקש, ואם סירב למתן אישור כאמור - יעביר את תשובתו המנומקת לבקשה בתוך 21 ימים מיום הפנייה אליו; לא השיב נותן האישור לבקשה כאמור, יראו, בתום התקופה האמורה, כאילו נתן את האישור המבוקש בהתאם לפנייה.",
+  "effect": "Tests whether, under section 92(e), a body whose approval was sought for a listed metro business is deemed to have given the requested approval because it did not answer within the reply period.",
+  "limits": "Subsection (e), the deemed approval only. The facts concern one application, one approving body and one business. The business must be a rail maintenance centre, an underground rail station, or a facility that both serves the construction of the metro and lies within the metro construction works area. appliedByCouncilOrCompany: the applicant is the regulatory council acting under this section or an executing company. askedApprovingBodyAboutBusiness: the application went to an approving body and asks for its approval in the matter of licensing that business under the Business Licensing Law. All day inputs are calendar day numbers on one common scale: applicationDay is the day of that application; replyDay is the day of the body's first answer to it (read only when replied is true); lastReplyDay is the effective last day of the 21-day period counted from applicationDay, at least applicationDay + 21 and later if rest days or other law move it (supplied, not computed); observationDay is the day the question is asked and must be after lastReplyDay; sectionEffectiveDay is the day this wording of section 92 took effect (not stated in the staged source). Open reading: whether a refusal without reasons counts as an answer; here any answer within the period blocks the conclusion. The extension and opt-out powers in section 72(e) refer to section 72's own periods and are not applied. Completeness of the application, the council's consultation in (c), and subsections (d), (f) and (g) are not modelled. The deemed approval is not itself the licence. A false result does not mean approval was refused.",
+  "facts": {
+    "isRailMaintenanceCentre": "Bool",
+    "isUndergroundStation": "Bool",
+    "isConstructionFacility": "Bool",
+    "facilityInWorksArea": "Bool",
+    "appliedByCouncilOrCompany": "Bool",
+    "askedApprovingBodyAboutBusiness": "Bool",
+    "replied": "Bool",
+    "applicationDay": "Nat",
+    "replyDay": "Nat",
+    "lastReplyDay": "Nat",
+    "observationDay": "Nat",
+    "sectionEffectiveDay": "Nat"
+  },
+  "when": "(isRailMaintenanceCentre or isUndergroundStation or (isConstructionFacility and facilityInWorksArea)) and appliedByCouncilOrCompany and askedApprovingBodyAboutBusiness and applicationDay >= sectionEffectiveDay and lastReplyDay >= applicationDay + 21 and observationDay > lastReplyDay and (not replied or replyDay > lastReplyDay)",
+  "requires": "observationDay > applicationDay + 21",
+  "examples": [
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 121,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": true,
+        "applicationDay": 100,
+        "replyDay": 121,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": true,
+        "applicationDay": 100,
+        "replyDay": 122,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 123,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 123,
+        "observationDay": 124,
+        "sectionEffectiveDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 120,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": true,
+        "isUndergroundStation": false,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": false,
+        "isConstructionFacility": true,
+        "facilityInWorksArea": true,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": false,
+        "isConstructionFacility": true,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": false,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": true,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": false,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": false,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRailMaintenanceCentre": false,
+        "isUndergroundStation": true,
+        "isConstructionFacility": false,
+        "facilityInWorksArea": false,
+        "appliedByCouncilOrCompany": true,
+        "askedApprovingBodyAboutBusiness": true,
+        "replied": false,
+        "applicationDay": 100,
+        "replyDay": 0,
+        "lastReplyDay": 121,
+        "observationDay": 122,
+        "sectionEffectiveDay": 101
+      },
+      "supports": false
+    }
+  ]
+}
