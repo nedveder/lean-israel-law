@@ -1,0 +1,232 @@
+{
+  "source": "R3082725L95:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "(א) עץ העומד קרוב למסילה ויש סכנה שיפול על המסילה ותופרע הנסיעה, או שהוא מפריע לראיית רכבות במפגש אפקי או בסיבוב או לראיית אות, רשאי המנהל להורות שיכרתוהו או שיטפלו בו בדרך אחרת שתמנע את הסכנה או תסלק את ההפרעה.",
+  "effect": "Tests whether §10(a) lets the Administrator direct that a tree standing near the railway be cut, or treated in another way, because it threatens to fall on the line and disrupt travel or blocks the view of trains at a level crossing or curve or the view of a signal.",
+  "limits": "All facts concern one tree, one direction and the railway the tree stands near. byAdministrator: the direction is given by the Administrator appointed for that railway (§2A). standsNearRailway: the tree stands near the railway; the text gives no distance. Nearness is read as required for every ground. dangerOfFallDisruptingTravel: there is a danger that this tree will fall onto the railway and that travel will be disrupted. obstructsViewOfTrains: the tree hinders seeing trains; atLevelCrossingOrCurve: the hindered view is at a level crossing or a curve. obstructsViewOfSignal: the tree hinders seeing a signal, wherever that is. directsCutting: the direction is to cut the tree down. otherMeasurePreventsDanger and otherMeasureRemovesObstruction: the direction is to treat this tree in another way that will prevent that danger, or remove that obstruction; a measure must answer the ground that exists. preservedLawBarsDirection: an outside finding that another law, preserved by §58, prevents this direction, for example a rule protecting the tree. Assumes the wording as amended in תשמ\"ח is in force on the day of the direction. Not tested: who must carry out or pay for the work, hearing and other administrative-law duties, the franchise terms that §60(1) requires to be considered for an existing local franchisee, changes for local railways under §46B, and compensation under subsection (b). A false result does not rule out a power under other law.",
+  "facts": {
+    "byAdministrator": "Bool",
+    "standsNearRailway": "Bool",
+    "dangerOfFallDisruptingTravel": "Bool",
+    "obstructsViewOfTrains": "Bool",
+    "atLevelCrossingOrCurve": "Bool",
+    "obstructsViewOfSignal": "Bool",
+    "directsCutting": "Bool",
+    "otherMeasurePreventsDanger": "Bool",
+    "otherMeasureRemovesObstruction": "Bool",
+    "preservedLawBarsDirection": "Bool"
+  },
+  "when": "byAdministrator and standsNearRailway and not preservedLawBarsDirection and ((dangerOfFallDisruptingTravel and (directsCutting or otherMeasurePreventsDanger)) or (((obstructsViewOfTrains and atLevelCrossingOrCurve) or obstructsViewOfSignal) and (directsCutting or otherMeasureRemovesObstruction)))",
+  "requires": "byAdministrator and standsNearRailway and (dangerOfFallDisruptingTravel or (obstructsViewOfTrains and atLevelCrossingOrCurve) or obstructsViewOfSignal)",
+  "examples": [
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": true,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": true,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": false,
+        "otherMeasurePreventsDanger": true,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": true,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": false,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": true,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": true,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": false,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": false,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": false,
+        "obstructsViewOfTrains": true,
+        "atLevelCrossingOrCurve": true,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": false,
+        "obstructsViewOfTrains": true,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": false,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": true,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": false,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": true,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": false,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": true,
+        "directsCutting": false,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": true,
+        "preservedLawBarsDirection": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": false,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": true,
+        "directsCutting": false,
+        "otherMeasurePreventsDanger": true,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": false,
+        "dangerOfFallDisruptingTravel": true,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": false,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": true,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byAdministrator": true,
+        "standsNearRailway": true,
+        "dangerOfFallDisruptingTravel": true,
+        "obstructsViewOfTrains": false,
+        "atLevelCrossingOrCurve": false,
+        "obstructsViewOfSignal": false,
+        "directsCutting": true,
+        "otherMeasurePreventsDanger": false,
+        "otherMeasureRemovesObstruction": false,
+        "preservedLawBarsDirection": true
+      },
+      "supports": false
+    }
+  ]
+}
