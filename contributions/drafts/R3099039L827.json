@@ -1,0 +1,127 @@
+{
+  "source": "R3099039L827:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "נעשתה עבירת תעבורה או הפרת תעבורה ברכב, רואים את בעל הרכב כאילו הוא נהג ברכב אותה שעה או כאילו העמידו או החנה אותו במקום שהעמדתו או חנייתו אסורה על פי חיקוק, לפי הענין, זולת אם הוכיח מי נהג ברכב, העמידו או החנהו כאמור או אם הוכיח למי מסר את החזקה ברכב (להלן - המחזיק), או הוכח שהרכב נלקח ממנו בלי ידיעתו ובלי הסכמתו.",
+  "effect": "Tests whether section 27B(a) deems the owner of a vehicle to have been driving it at the time of a traffic offence or traffic violation committed with it, or to have stood or parked it in the prohibited place, as the case may be.",
+  "limits": "All facts concern one person, one vehicle and the one offence or violation. personIsOwnerOfVehicle means the person is an owner of that vehicle at that time under any branch of the section 1 definition; which branch applies, and whether more than one person is an owner, is decided outside the rule. The three ways out are facts already accepted as proved; what evidence suffices is not tested. The text words the first two as the owner's own proof. The facts here are true however the matter was proved, so the rule claims nothing where someone else proved it. provedWhomPossessionWasGivenTo means it was proved to whom the owner handed possession of this vehicle. The third way out is read as written: it needs both lack of knowledge and lack of consent. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle and covers an order exempting it from all or some of the Ordinance. The shift of the presumption to the holder and onward under (b) and (c), the animal rule in section 27B1, higher fines for corporations, notice and objection periods under the Administrative Traffic Offences Law and Penal Law defences are not modelled. The result is a presumption about who drove or parked, not a finding of guilt. Current wording; when the violation regime began to apply to a given violation is not tested.",
+  "facts": {
+    "offenceOrViolationCommittedWithVehicle": "Bool",
+    "vehicleExemptedByMinisterOrder": "Bool",
+    "personIsOwnerOfVehicle": "Bool",
+    "provedWhoDroveStoodOrParked": "Bool",
+    "provedWhomPossessionWasGivenTo": "Bool",
+    "provedTakenWithoutOwnersKnowledge": "Bool",
+    "provedTakenWithoutOwnersConsent": "Bool"
+  },
+  "when": "offenceOrViolationCommittedWithVehicle and not vehicleExemptedByMinisterOrder and personIsOwnerOfVehicle and not provedWhoDroveStoodOrParked and not provedWhomPossessionWasGivenTo and not (provedTakenWithoutOwnersKnowledge and provedTakenWithoutOwnersConsent)",
+  "requires": "personIsOwnerOfVehicle and not provedWhoDroveStoodOrParked and not provedWhomPossessionWasGivenTo",
+  "examples": [
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": false,
+        "provedTakenWithoutOwnersConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": false,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": false,
+        "provedTakenWithoutOwnersConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": true,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": false,
+        "provedTakenWithoutOwnersConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": false,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": false,
+        "provedTakenWithoutOwnersConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": true,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": false,
+        "provedTakenWithoutOwnersConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": true,
+        "provedTakenWithoutOwnersKnowledge": false,
+        "provedTakenWithoutOwnersConsent": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": true,
+        "provedTakenWithoutOwnersConsent": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": true,
+        "provedTakenWithoutOwnersConsent": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceOrViolationCommittedWithVehicle": true,
+        "vehicleExemptedByMinisterOrder": false,
+        "personIsOwnerOfVehicle": true,
+        "provedWhoDroveStoodOrParked": false,
+        "provedWhomPossessionWasGivenTo": false,
+        "provedTakenWithoutOwnersKnowledge": false,
+        "provedTakenWithoutOwnersConsent": true
+      },
+      "supports": true
+    }
+  ]
+}
