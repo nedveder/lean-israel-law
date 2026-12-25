@@ -1,0 +1,217 @@
+{
+ "source": "R3102746L5781:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+ "quote": "הודעה על אמצעי תיקון לפי [[תקנה 549(א) ו-(ב)]] שנשלחה כאמור בתקנת משנה (א), יראו אותה כמסורה לנהג בתום 15 ימים מיום משלוחה, זולת אם הוכיח שלא קיבל את ההודעה מסיבות שאינן תלויות בו ולא עקב הימנעותו מלקבלה.",
+ "effect": "Tests whether a notice about a course measure under regulation 549(a) or (b), sent by registered post, is treated as delivered to the driver by a given day after the 15 days from sending have ended.",
+ "limits": "All facts concern one notice to one driver. noticeIsOnMeasureUnder549aOrB: the licensing authority's notice about a course the driver must take because of the points accumulated; 'and' in the text is read as covering either subsection. includesPerformanceDetails: the details on how to perform it that 550(a) requires. sentToDriversDatabaseAddress: the address registered for this driver in the Transport Ministry drivers database. Days are whole day numbers on one calendar: sentDay is the day of posting, fifteenDayPeriodLastDay the effective last day of the 15 days counted from it (at least sentDay + 15, later if the law extends it), observationDay the day asked about. The three proof facts record what the driver has proved; the exception needs all three. Personal delivery, actual earlier receipt, notices on disqualification or other measures, and suspension notices to which regulation 551(e) applies this presumption are not tested. Amendment commencement and transition are not modelled. A false result does not mean the notice was not delivered.",
+ "facts": {
+  "noticeIsOnMeasureUnder549aOrB": "Bool",
+  "includesPerformanceDetails": "Bool",
+  "sentByRegisteredPost": "Bool",
+  "sentToDriversDatabaseAddress": "Bool",
+  "sentDay": "Nat",
+  "fifteenDayPeriodLastDay": "Nat",
+  "observationDay": "Nat",
+  "driverProvedNonReceipt": "Bool",
+  "driverProvedReasonsNotDependentOnHim": "Bool",
+  "driverProvedNotDueToHisAvoidance": "Bool"
+ },
+ "when": "noticeIsOnMeasureUnder549aOrB and includesPerformanceDetails and sentByRegisteredPost and sentToDriversDatabaseAddress and fifteenDayPeriodLastDay >= sentDay + 15 and observationDay > fifteenDayPeriodLastDay and not (driverProvedNonReceipt and driverProvedReasonsNotDependentOnHim and driverProvedNotDueToHisAvoidance)",
+ "requires": "sentByRegisteredPost and observationDay > sentDay + 15",
+ "examples": [
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1015,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1017,
+    "observationDay": 1017,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1017,
+    "observationDay": 1018,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1014,
+    "observationDay": 1030,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": false,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": false,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": false,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": false,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": true,
+    "driverProvedReasonsNotDependentOnHim": true,
+    "driverProvedNotDueToHisAvoidance": true
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": true,
+    "driverProvedReasonsNotDependentOnHim": true,
+    "driverProvedNotDueToHisAvoidance": false
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": true,
+    "driverProvedReasonsNotDependentOnHim": false,
+    "driverProvedNotDueToHisAvoidance": true
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "noticeIsOnMeasureUnder549aOrB": true,
+    "includesPerformanceDetails": true,
+    "sentByRegisteredPost": true,
+    "sentToDriversDatabaseAddress": true,
+    "sentDay": 1000,
+    "fifteenDayPeriodLastDay": 1015,
+    "observationDay": 1016,
+    "driverProvedNonReceipt": false,
+    "driverProvedReasonsNotDependentOnHim": true,
+    "driverProvedNotDueToHisAvoidance": true
+   },
+   "supports": true
+  }
+ ]
+}
