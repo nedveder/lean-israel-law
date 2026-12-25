@@ -1,0 +1,215 @@
+{
+  "source": "R3099001L290:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "על אף האמור בסעיף קטן (א), הממשלה רשאית, בהמלצת הוועדה המנהלת ובאישור ועדת הכספים של הכנסת, להגדיל את סך מסגרת ההוצאה הנקוב בסעיף הקטן האמור, אם שוכנעה כי הגדלתו תביא לתועלת המרבית למשק",
+  "effect": "Tests whether section 16(d) allows the government to raise the total expenditure framework of the metro project above the 150 billion new shekels stated in section 16(a) to a proposed total.",
+  "limits": "All facts concern one proposed increase and the government decision on it. decisionByGovernment: the government itself decides, not a single minister or another body. committeeRecommended: the steering committee of section 9 recommended this increase. financeCommitteeApproved: the Knesset Finance Committee approved this increase. convincedMostBeneficial: the government was persuaded that this increase will bring the maximum benefit to the economy. withinBudgetLaws: the increase complies with the Foundations of the Budget Law, the Deficit Reduction and Budgetary Expenditure Limitation Law of 1992 and the annual budget law; this is a supplied judgment. totalInForceMillionNis and proposedTotalMillionNis are amounts in millions of new shekels (150000 is 150 billion): the total framework figure as it stands before this decision (150000 where the stated figure was never increased) and the total the decision would set. An amount that is not a whole number of millions is not modelled. The rule claims a proposal only if it exceeds both that figure and 150000, so a cut to an earlier increase is not claimed. decisionDayYmd is the calendar date of the decision written as YYYYMMDD; nothing is claimed before 18.11.2021, when the Law took effect (section 109(a)). The yearly indexation of the remaining balance under section 16(b) is not modelled, and whether it moves the stated ceiling is not decided. The rule does not say that the government must increase the total, how the increase is financed (section 17), or whether spending above the ceiling is otherwise lawful.",
+  "facts": {
+    "decisionByGovernment": "Bool",
+    "committeeRecommended": "Bool",
+    "financeCommitteeApproved": "Bool",
+    "convincedMostBeneficial": "Bool",
+    "withinBudgetLaws": "Bool",
+    "totalInForceMillionNis": "Nat",
+    "proposedTotalMillionNis": "Nat",
+    "decisionDayYmd": "Nat"
+  },
+  "when": "decisionByGovernment and committeeRecommended and financeCommitteeApproved and convincedMostBeneficial and withinBudgetLaws and proposedTotalMillionNis > 150000 and proposedTotalMillionNis > totalInForceMillionNis and decisionDayYmd >= 20211118",
+  "requires": "committeeRecommended and financeCommitteeApproved and proposedTotalMillionNis > 150000",
+  "examples": [
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 150001,
+        "decisionDayYmd": 20250601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 150000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 100000,
+        "proposedTotalMillionNis": 150000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": false,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": false,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": false,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": false,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": false,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 180000,
+        "proposedTotalMillionNis": 160000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 180000,
+        "proposedTotalMillionNis": 180000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 180000,
+        "proposedTotalMillionNis": 180001,
+        "decisionDayYmd": 20250601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 100000,
+        "proposedTotalMillionNis": 140000,
+        "decisionDayYmd": 20250601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20211118
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "decisionByGovernment": true,
+        "committeeRecommended": true,
+        "financeCommitteeApproved": true,
+        "convincedMostBeneficial": true,
+        "withinBudgetLaws": true,
+        "totalInForceMillionNis": 150000,
+        "proposedTotalMillionNis": 170000,
+        "decisionDayYmd": 20211117
+      },
+      "supports": false
+    }
+  ]
+}
