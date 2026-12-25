@@ -1,0 +1,262 @@
+{
+  "source": "R3098664L393:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "\"בניין קיים\" - מקום ציבורי שהוא בניין, לרבות חלק ממנו ושטחי החוץ שלו, שההיתר לבנייתו או לשימוש בו כמקום ציבורי ניתן לפני יום י\"א באב התשס\"ט (1 באוגוסט 2009);",
+  "effect": "Tests whether a particular place counts as an existing building (\"בניין קיים\") under section 19ז: a public place that is a building, part of one or its outdoor area, whose permit for building it or for using it as a public place was given before 1 August 2009.",
+  "limits": "All facts concern one assessed place. wordingInForce: this wording of the definitions applies at the time the question concerns. underSignCOrE: the question arises under Sign ג' or Sign ה' of Chapter E1, where this definition applies. isBuilding, isPartOfBuilding and isBuildingOutdoorArea: it is a building as defined in the Planning and Building Law, part of such a building, or a building's outdoor area. It is a public place if it is listed in the First Schedule (listedInFirstSchedule, applying the exclusions written in its items) and stands for use of the public or an unspecified part of it (openToPublic), or if a public service as defined in section 19י is given there (serviceUnder19Y). buildingPermitYmd is the calendar day, written YYYYMMDD, on which the latest permit for building the assessed place was given; publicUsePermitYmd is the day the latest permit to use it as a public place was given. 0 means no such permit was ever given, not that the day is unknown. Taking the latest permit is a cautious choice where later permits cover additions or changes. 1 August 2009 itself is not before it. Where one permit is earlier than that day and the other is not, the reading of \"or\" is left open and nothing is claimed. This is only a classification: it decides no duty or exemption, and it is not the separate definition of \"מקום ציבורי קיים\", which turns on when regulations took effect. A false result does not say which other category applies. Commencement of this wording is not in the source.",
+  "facts": {
+    "wordingInForce": "Bool",
+    "underSignCOrE": "Bool",
+    "isBuilding": "Bool",
+    "isPartOfBuilding": "Bool",
+    "isBuildingOutdoorArea": "Bool",
+    "listedInFirstSchedule": "Bool",
+    "openToPublic": "Bool",
+    "serviceUnder19Y": "Bool",
+    "buildingPermitYmd": "Nat",
+    "publicUsePermitYmd": "Nat"
+  },
+  "when": "wordingInForce and underSignCOrE and (isBuilding or isPartOfBuilding or isBuildingOutdoorArea) and (listedInFirstSchedule and openToPublic or serviceUnder19Y) and (buildingPermitYmd > 0 or publicUsePermitYmd > 0) and buildingPermitYmd < 20090801 and publicUsePermitYmd < 20090801",
+  "requires": "buildingPermitYmd < 20090801 and publicUsePermitYmd < 20090801",
+  "examples": [
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 20090731,
+        "publicUsePermitYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 20090801,
+        "publicUsePermitYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 0,
+        "publicUsePermitYmd": 20090731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 0,
+        "publicUsePermitYmd": 20090801
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 20150101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 20120101,
+        "publicUsePermitYmd": 20080101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 0,
+        "publicUsePermitYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": false,
+        "isPartOfBuilding": true,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": false,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": true,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": false,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": false,
+        "openToPublic": false,
+        "serviceUnder19Y": true,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": false,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": false,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": false,
+        "underSignCOrE": true,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "wordingInForce": true,
+        "underSignCOrE": false,
+        "isBuilding": true,
+        "isPartOfBuilding": false,
+        "isBuildingOutdoorArea": false,
+        "listedInFirstSchedule": true,
+        "openToPublic": true,
+        "serviceUnder19Y": false,
+        "buildingPermitYmd": 19950310,
+        "publicUsePermitYmd": 0
+      },
+      "supports": false
+    }
+  ]
+}
