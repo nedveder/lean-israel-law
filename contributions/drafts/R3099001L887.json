@@ -1,0 +1,189 @@
+{
+  "source": "R3099001L887:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "תהיה מוסמכת לפסוק בסכסוכים הנוגעים למיזם המטרו בין גוף תשתית אחד או יותר ובין חברה מבצעת",
+  "effect": "Tests whether §96 gives the infrastructure coordination committee competence over a matter in a metro dispute between an executing company and an infrastructure body: a §59כב(א) matter, or a guarantee, insurance or commercial condition required for infrastructure work. The two bars on hearing it in §98(ו) and §98(ח) are applied.",
+  "limits": "metroDispute: this dispute concerns the metro project. companyVsInfra: it is between an executing company (§4(b); until a development agreement, נת\"ע under §110) and at least one infrastructure body (§1) on the other side. listedMatter: the matter is one listed in §59כב(א) of the Government Companies Law, whose text is not in this file. workTerms: the matter is a condition of guarantee, insurance or another commercial condition, and it is required for performing infrastructure work; applying 'required' to guarantees and insurance too is a narrow choice. councilDecided: the executing company asked the regulating council for a §78(ד) permit for the same infrastructure work and the council gave its decision. chairFoundExtra: the committee chair found that the infrastructure body's application raises this matter in addition to those the council decided; it is false for a matter the council did decide. permitPending: the executing company asked for a §78(ד) permit for this work before the committee began discussing it, and the council has not decided yet; the rule applies this bar whoever brought the dispute. applicationDay is the day the written application bringing this dispute to the committee was made, amendmentDay the commencement day of Amendment No. 4; both are calendar day numbers counted from one fixed day. The rule claims nothing for an earlier application, and the file gives no commencement date. The 14-day notice before applying (§98(ב)), appeals, composition and §99 are not tested. A false result does not show that no other body or law gives competence.",
+  "facts": {
+    "metroDispute": "Bool",
+    "companyVsInfra": "Bool",
+    "listedMatter": "Bool",
+    "workTerms": "Bool",
+    "applicationDay": "Nat",
+    "amendmentDay": "Nat",
+    "councilDecided": "Bool",
+    "chairFoundExtra": "Bool",
+    "permitPending": "Bool"
+  },
+  "when": "metroDispute and companyVsInfra and (listedMatter or workTerms) and applicationDay >= amendmentDay and (not councilDecided or chairFoundExtra) and not permitPending",
+  "requires": "metroDispute and companyVsInfra and (listedMatter or workTerms)",
+  "examples": [
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": false,
+        "workTerms": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": false,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": false,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": false,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 299,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 300,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": true,
+        "chairFoundExtra": false,
+        "permitPending": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": true,
+        "chairFoundExtra": true,
+        "permitPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": true,
+        "permitPending": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "metroDispute": true,
+        "companyVsInfra": true,
+        "listedMatter": true,
+        "workTerms": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "councilDecided": false,
+        "chairFoundExtra": false,
+        "permitPending": true
+      },
+      "supports": false
+    }
+  ]
+}
