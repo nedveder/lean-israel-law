@@ -1,0 +1,247 @@
+{
+  "source": "R3098664L1108:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "בוועדה המייעצת יהיו חברים אנשים עם מוגבלויות שונות, או נציגיהם לפי הענין, נציגי ארגונים העוסקים בקידום זכויותיהם של אנשים עם מוגבלות, מומחים בתחומי פעולתה של הנציבות, משפטנים ונציגי ציבור; רוב החברים בוועדה המייעצת יהיו אנשים עם מוגבלות.",
+  "effect": "Tests whether the membership of the advisory committee appointed for the Commission by both ministers meets section 26(b): each listed kind of member is present and more than half of all members are persons with a disability.",
+  "limits": "All inputs concern one advisory committee of the Commission as composed on one day. testedDayYyyymmdd: that day, written as year, month, day; the law commenced on 1 January 1999 (section 29). The two appointedBy facts: the Minister of Labor and Welfare and the Minister of Justice each took part in appointing this committee under section 26(a). totalMembers: the number of people who are members on that day; empty seats are not counted. membersWithDisability: how many of those members are themselves persons with a disability as defined in section 5. A representative who is not one is counted in the total but not toward the majority; a reading that counts representatives toward it is not adopted. hasVariousDisabilities: the members include persons with different disabilities, or their representatives where appropriate. hasOrganisationRepresentatives: representatives of organisations that work to advance the rights of persons with disabilities. hasFieldExperts: experts in the Commission's fields of activity. hasJurists and hasPublicRepresentatives: jurists and public representatives. Whether one member may fill more than one kind, and whether a kind named in the plural needs at least two people, is left to whoever supplies these facts. Not tested: publication of the appointment and composition in Reshumot, the validity of each appointment, and the Commissioner's duty to consult under section 26(c). A false result only means this rule does not establish compliance.",
+  "facts": {
+    "testedDayYyyymmdd": "Nat",
+    "appointedByLabourWelfareMinister": "Bool",
+    "appointedByJusticeMinister": "Bool",
+    "totalMembers": "Nat",
+    "membersWithDisability": "Nat",
+    "hasVariousDisabilities": "Bool",
+    "hasOrganisationRepresentatives": "Bool",
+    "hasFieldExperts": "Bool",
+    "hasJurists": "Bool",
+    "hasPublicRepresentatives": "Bool"
+  },
+  "when": "testedDayYyyymmdd >= 19990101 and appointedByLabourWelfareMinister and appointedByJusticeMinister and hasVariousDisabilities and hasOrganisationRepresentatives and hasFieldExperts and hasJurists and hasPublicRepresentatives and membersWithDisability <= totalMembers and membersWithDisability * 2 > totalMembers",
+  "requires": "membersWithDisability * 2 > totalMembers",
+  "examples": [
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 10,
+        "membersWithDisability": 5,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 10,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 9,
+        "membersWithDisability": 4,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 7,
+        "membersWithDisability": 7,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 7,
+        "membersWithDisability": 8,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 19990101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 19981231,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": false,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": false,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": false,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": false,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": false,
+        "hasJurists": true,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": false,
+        "hasPublicRepresentatives": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "testedDayYyyymmdd": 20240101,
+        "appointedByLabourWelfareMinister": true,
+        "appointedByJusticeMinister": true,
+        "totalMembers": 11,
+        "membersWithDisability": 6,
+        "hasVariousDisabilities": true,
+        "hasOrganisationRepresentatives": true,
+        "hasFieldExperts": true,
+        "hasJurists": true,
+        "hasPublicRepresentatives": false
+      },
+      "supports": false
+    }
+  ]
+}
