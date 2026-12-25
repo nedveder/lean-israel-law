@@ -1,0 +1,187 @@
+{
+  "source": "R3098664L578:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "על אף האמור בסעיף קטן (ה), חובת הנגישות לעניין מקום ציבורי שבו ניתן שירות בריאות כאמור בסעיף קטן (א), תחול במלואה על גוף החייב בביצוע התאמות נגישות לפי [[סימן זה]], שלוש שנים לאחר המועד שקבע שר הבריאות [[בצו המאריך]] לעניין אותו מקום",
+  "effect": "Tests whether, on a given day, section 19כ(ו) makes the full accessibility duty apply to a body for a particular adjustment at a public place with a large provider's health service, because more than three years have passed since the date the extending order set for that place.",
+  "limits": "All facts concern one body, one public place and one accessibility adjustment there. placeWithLargeProviderHealthService: a public place, as defined in section 19ז, where a health service of the kind in subsection (א) is given, that is by a large service provider: a hospital, a health fund, or another large provider the Minister of Health designated (sections 19יט and 19כו). bodyOwesSignVavAdjustmentThere: the body must make this adjustment at this place under Sign ו'. extendingOrderSetDateForPlace: the 5779-2019 extending order set a date for this body and this place; the order is not in the source, and its validity, including approval and timing under subsection (ה), is assumed. orderDateYmd: the calendar day that order set for this place, written YYYYMMDD; subsection (ה) allows an extension up to 1 November 2021. The rule claims nothing where the order date is after that cap, or is not later than 1 May 2018, the default of subsection (ד) that an extension moves. assessmentYmd: the day the duty is asked about, YYYYMMDD. Three years are added to the calendar date; whether the duty already applies on the third anniversary itself is left open, and only later days are claimed. adjustmentExempted: an exemption covers this adjustment, under Sign ה' (sections 19יג to 19יד1, as limited by sections 19יג1 and 19יח) or under regulations made under section 19יז(ב). currentWordingInForce: subsection (ו) was in force in this wording on the assessment day; the commencement of the 5782 (תשפ\"ב) amendment is not in the source. Services as such, interim duties under subsections (ב) and (ב1), extensions under subsection (ג), reporting under the order and places without a date in the order are not tested. A false result does not mean that no duty applies.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "placeWithLargeProviderHealthService": "Bool",
+    "bodyOwesSignVavAdjustmentThere": "Bool",
+    "extendingOrderSetDateForPlace": "Bool",
+    "orderDateYmd": "Nat",
+    "assessmentYmd": "Nat",
+    "adjustmentExempted": "Bool"
+  },
+  "when": "currentWordingInForce and placeWithLargeProviderHealthService and bodyOwesSignVavAdjustmentThere and extendingOrderSetDateForPlace and orderDateYmd > 20180501 and orderDateYmd <= 20211101 and assessmentYmd > orderDateYmd + 30000 and not adjustmentExempted",
+  "requires": "assessmentYmd > orderDateYmd + 30000 and not adjustmentExempted",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20240101,
+        "adjustmentExempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20230602,
+        "adjustmentExempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20230601,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20230531,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20210101,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20180502,
+        "assessmentYmd": 20210503,
+        "adjustmentExempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20180501,
+        "assessmentYmd": 20261225,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20211101,
+        "assessmentYmd": 20241102,
+        "adjustmentExempted": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20211102,
+        "assessmentYmd": 20261225,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20240101,
+        "adjustmentExempted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": false,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20240101,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": false,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20240101,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": false,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20240101,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "placeWithLargeProviderHealthService": true,
+        "bodyOwesSignVavAdjustmentThere": true,
+        "extendingOrderSetDateForPlace": true,
+        "orderDateYmd": 20200601,
+        "assessmentYmd": 20240101,
+        "adjustmentExempted": false
+      },
+      "supports": false
+    }
+  ]
+}
