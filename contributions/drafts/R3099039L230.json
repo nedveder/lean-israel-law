@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L230:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "”קו שירות למוניות” – מסלול הסעה קבוע של מוניות, שבו תחנת מוצא ותחנת יעד קבועות, ושכל נוסע, במונית, באותו מסלול, משלם בנפרד בעבור הנסיעה",
+  "effect": "Tests whether a transport arrangement is a 'taxi service line' as section 14ז defines it: a fixed taxi route with a fixed origin station and a fixed destination station, on which each passenger in a taxi pays separately for the ride.",
+  "limits": "All facts concern one transport arrangement at one time. The definition is stated for sign C1 (sections 14ז to 14יח) and is adopted elsewhere, for example in section 71ב; the scope input records that the question arises under such a provision. A taxi has its section 1 meaning: a public motor vehicle meant to carry up to ten people besides the driver and recorded as a taxi in the vehicle licence. Whether the route and each station count as fixed are inputs. The payment input asks whether every passenger in a taxi on this route pays separately for the ride. Holding a licence is not part of the definition, so a true result says nothing about whether the line is licensed or lawful. The general 'service line' definition in section 1, demand-adapted lines, shared rides under sign C2 and the other terms defined in section 14ז are not tested. The pinned text states no commencement date.",
+  "facts": {
+    "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": "Bool",
+    "isTransportRouteOfTaxis": "Bool",
+    "routeIsFixed": "Bool",
+    "originStationIsFixed": "Bool",
+    "destinationStationIsFixed": "Bool",
+    "everyPassengerInTaxiOnRoutePaysSeparately": "Bool"
+  },
+  "when": "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition and isTransportRouteOfTaxis and routeIsFixed and originStationIsFixed and destinationStationIsFixed and everyPassengerInTaxiOnRoutePaysSeparately",
+  "requires": "routeIsFixed and originStationIsFixed and destinationStationIsFixed and everyPassengerInTaxiOnRoutePaysSeparately",
+  "examples": [
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": true,
+        "isTransportRouteOfTaxis": true,
+        "routeIsFixed": true,
+        "originStationIsFixed": true,
+        "destinationStationIsFixed": true,
+        "everyPassengerInTaxiOnRoutePaysSeparately": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": false,
+        "isTransportRouteOfTaxis": true,
+        "routeIsFixed": true,
+        "originStationIsFixed": true,
+        "destinationStationIsFixed": true,
+        "everyPassengerInTaxiOnRoutePaysSeparately": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": true,
+        "isTransportRouteOfTaxis": false,
+        "routeIsFixed": true,
+        "originStationIsFixed": true,
+        "destinationStationIsFixed": true,
+        "everyPassengerInTaxiOnRoutePaysSeparately": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": true,
+        "isTransportRouteOfTaxis": true,
+        "routeIsFixed": false,
+        "originStationIsFixed": true,
+        "destinationStationIsFixed": true,
+        "everyPassengerInTaxiOnRoutePaysSeparately": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": true,
+        "isTransportRouteOfTaxis": true,
+        "routeIsFixed": true,
+        "originStationIsFixed": false,
+        "destinationStationIsFixed": true,
+        "everyPassengerInTaxiOnRoutePaysSeparately": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": true,
+        "isTransportRouteOfTaxis": true,
+        "routeIsFixed": true,
+        "originStationIsFixed": true,
+        "destinationStationIsFixed": false,
+        "everyPassengerInTaxiOnRoutePaysSeparately": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": true,
+        "isTransportRouteOfTaxis": true,
+        "routeIsFixed": true,
+        "originStationIsFixed": true,
+        "destinationStationIsFixed": true,
+        "everyPassengerInTaxiOnRoutePaysSeparately": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questionArisesUnderSignC1OrProvisionAdoptingThisDefinition": true,
+        "isTransportRouteOfTaxis": true,
+        "routeIsFixed": false,
+        "originStationIsFixed": false,
+        "destinationStationIsFixed": false,
+        "everyPassengerInTaxiOnRoutePaysSeparately": true
+      },
+      "supports": false
+    }
+  ]
+}
