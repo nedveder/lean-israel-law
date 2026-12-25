@@ -1,0 +1,55 @@
+{
+  "source": "R3102746L6745:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "סימן E.E.C.‎ ניתן על ידי מועצת הקהיליות האירופיות (השוק המשותף) ומעיד על התאמה להנחיית E.E.C.‎ כמפורט [---] הסימון: [[תמונה:EEC Mark.png|40px|top]]\n: הערה: שיטות הספרור זהות לאלה [[פרט 5|שבסימן 5]] (E.C.E)",
+  "effect": "Tests whether the E.E.C. sign on a product, given by the Council of the European Communities and carrying the approval number of that product, indicates under item 6 conformity to an E.E.C. directive.",
+  "limits": "All facts are about one product and the sign on it. Item 6 says its numbering follows item 5. Whether item 5’s rule that a marking without the approval number is not valid carries over is left open: the rule claims nothing for a sign without this product’s approval number and does not call it invalid. Which directive is meant by the words “as specified” is found elsewhere and is not identified. The text names the Council of the European Communities; signs under later European Union law are not addressed. The result is only what the sign indicates, not proof of actual conformity or that the product meets any requirement. A false result is not a finding of non-conformity.",
+  "facts": {
+    "eecSignOnProduct": "Bool",
+    "signGivenByCommunitiesCouncil": "Bool",
+    "approvalNumberInSign": "Bool"
+  },
+  "when": "eecSignOnProduct and signGivenByCommunitiesCouncil and approvalNumberInSign",
+  "requires": "signGivenByCommunitiesCouncil and approvalNumberInSign",
+  "examples": [
+    {
+      "input": {
+        "eecSignOnProduct": true,
+        "signGivenByCommunitiesCouncil": true,
+        "approvalNumberInSign": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eecSignOnProduct": true,
+        "signGivenByCommunitiesCouncil": true,
+        "approvalNumberInSign": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eecSignOnProduct": true,
+        "signGivenByCommunitiesCouncil": false,
+        "approvalNumberInSign": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eecSignOnProduct": false,
+        "signGivenByCommunitiesCouncil": true,
+        "approvalNumberInSign": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eecSignOnProduct": false,
+        "signGivenByCommunitiesCouncil": false,
+        "approvalNumberInSign": false
+      },
+      "supports": false
+    }
+  ]
+}
