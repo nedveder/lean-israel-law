@@ -1,0 +1,296 @@
+{
+  "source": "R3099001L728:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "(א) פניית חברה מבצעת לגורם מוסמך בכל עניין הנוגע לתיאום תשתיות ותשובת הגורם המוסמך לפנייה כאמור ייעשו באמצעות מערכת לאומית לתיאום תשתיות.\n: (ב) המועצה המאסדרת רשאית להורות כי פניית חברה מבצעת או תשובת גורם מוסמך כאמור בסעיף קטן (א) ייעשו במתכונת אחרת מהאמור באותו סעיף קטן, כפי שתקבע, אם מצאה כי מתקיימות נסיבות חריגות בעניין מסוים.",
+  "effect": "Tests whether section 75 requires a particular communication, an executing company's inquiry to an authorized body on an infrastructure coordination matter or that body's reply to it, to be made through the national infrastructure coordination system.",
+  "limits": "All facts concern one communication and the one matter it is about. executingCompany: the company that sends the inquiry, or receives the reply, is an executing company (section 4(b), or NTA under section 110). authorizedBody: the body on the other side is a gorem musmakh as section 1 defines it. coordinationMatter: the matter concerns infrastructure coordination as section 74 defines it, that is, coordination between an executing company and an infrastructure body for works to establish the metro project. companyInquiry: the communication is the company's inquiry to that body. bodyReply: it is that body's reply to such an inquiry. systemPublished and publicationDay: the Transport Ministry director general has published on the ministry website the details of the computerized system, which section 74 makes part of the system's definition; the rule claims nothing before that. councilDirected and directionDay: the regulatory council directed, for this matter, that this inquiry or this reply be made in another format. exceptionalFound: the council found that exceptional circumstances exist in this particular matter; whether they really are exceptional is not reviewed. A direction without that finding is not a direction under subsection (b), so it does not lift the requirement here. A direction dated after the communication does not lift it for that communication; one dated the same day is treated as lifting it. communicationDay, publicationDay, directionDay and amendmentDay are calendar dates written as YYYYMMDD. The section is marked as amended in 5784 (Amendment 4), whose commencement date is not in the source; the caller supplies it as amendmentDay and nothing is claimed for earlier communications. Not tested: the channel actually used, the effect of using another channel on the validity of an inquiry or reply or on the reply periods in sections 72 and 77, and the content of the other format. Section 72(f) excludes the Frequency Committee from section 72 only. A false result does not show that the system may not be used.",
+  "facts": {
+    "executingCompany": "Bool",
+    "authorizedBody": "Bool",
+    "coordinationMatter": "Bool",
+    "companyInquiry": "Bool",
+    "bodyReply": "Bool",
+    "systemPublished": "Bool",
+    "publicationDay": "Nat",
+    "councilDirected": "Bool",
+    "exceptionalFound": "Bool",
+    "directionDay": "Nat",
+    "communicationDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "executingCompany and authorizedBody and coordinationMatter and (companyInquiry or bodyReply) and communicationDay >= amendmentDay and systemPublished and publicationDay <= communicationDay and not (councilDirected and exceptionalFound and directionDay <= communicationDay)",
+  "requires": "coordinationMatter and systemPublished and not (councilDirected and exceptionalFound and directionDay <= communicationDay)",
+  "examples": [
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": false,
+        "bodyReply": true,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": false,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": false,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": false,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": false,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": false,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20250311,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20250310,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": true,
+        "exceptionalFound": true,
+        "directionDay": 20250301,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": true,
+        "exceptionalFound": true,
+        "directionDay": 20250310,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": true,
+        "exceptionalFound": true,
+        "directionDay": 20250311,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": true,
+        "exceptionalFound": false,
+        "directionDay": 20250301,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240601,
+        "councilDirected": false,
+        "exceptionalFound": true,
+        "directionDay": 20250301,
+        "communicationDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240101,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20240401,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "authorizedBody": true,
+        "coordinationMatter": true,
+        "companyInquiry": true,
+        "bodyReply": false,
+        "systemPublished": true,
+        "publicationDay": 20240101,
+        "councilDirected": false,
+        "exceptionalFound": false,
+        "directionDay": 0,
+        "communicationDay": 20240331,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
