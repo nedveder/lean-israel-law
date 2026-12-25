@@ -1,0 +1,97 @@
+{
+  "source": "R3099001L998:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "עד להתקשרות עם חברה מבצעת בהסכם פיתוח לפי הוראות [[סעיף 4(ב)]], תהיה חברת נת\"ע - נתיבי תחבורה עירוניים להסעת המונים בע\"מ חברה מבצעת כמשמעותה [[באותו סעיף]].",
+  "effect": "Tests whether, on a given date, §110 itself makes נת\"ע - נתיבי תחבורה עירוניים להסעת המונים בע\"מ an executing company (חברה מבצעת) within the meaning of §4(b).",
+  "limits": "All dates are calendar dates written as YYYYMMDD. 'Until an engagement' is read as ending with the first §4(b) development agreement with any executing company; the day of that agreement is not claimed. Whether an agreement covering only part of the activities ends the interim status is left open, and the rule claims nothing from the first such agreement on. asOfDate is the date asked about; agreementDate is the date of that first agreement and is read only when developmentAgreementExists is true. The wording was amended in 5784 (תשפ\"ד) and the source gives no commencement date for Amendment 4; the caller supplies it, and the rule claims nothing for earlier dates, without deciding what applied then. A false result does not mean the company is not an executing company, for example under an agreement of its own. The company's powers and duties are not modelled.",
+  "facts": {
+    "companyIsNta": "Bool",
+    "developmentAgreementExists": "Bool",
+    "agreementDate": "Nat",
+    "asOfDate": "Nat",
+    "amendment4CommencementDate": "Nat"
+  },
+  "when": "companyIsNta and asOfDate >= amendment4CommencementDate and (not developmentAgreementExists or asOfDate < agreementDate)",
+  "requires": "companyIsNta and asOfDate >= amendment4CommencementDate",
+  "examples": [
+    {
+      "input": {
+        "companyIsNta": true,
+        "developmentAgreementExists": false,
+        "agreementDate": 0,
+        "asOfDate": 20250101,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsNta": true,
+        "developmentAgreementExists": true,
+        "agreementDate": 20260101,
+        "asOfDate": 20250101,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsNta": true,
+        "developmentAgreementExists": true,
+        "agreementDate": 20260101,
+        "asOfDate": 20251231,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsNta": true,
+        "developmentAgreementExists": true,
+        "agreementDate": 20260101,
+        "asOfDate": 20260101,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsNta": true,
+        "developmentAgreementExists": true,
+        "agreementDate": 20260101,
+        "asOfDate": 20260301,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsNta": false,
+        "developmentAgreementExists": false,
+        "agreementDate": 0,
+        "asOfDate": 20250101,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "companyIsNta": true,
+        "developmentAgreementExists": false,
+        "agreementDate": 0,
+        "asOfDate": 20240601,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "companyIsNta": true,
+        "developmentAgreementExists": false,
+        "agreementDate": 0,
+        "asOfDate": 20240531,
+        "amendment4CommencementDate": 20240601
+      },
+      "supports": false
+    }
+  ]
+}
