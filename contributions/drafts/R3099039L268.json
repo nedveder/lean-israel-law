@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L268:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "מחיר הנסיעה בקו השירות למוניות או בקו השירות מותאם הביקוש למוניות שלא יעלה על המחיר שנקבע לפי [[חוק פיקוח על מחירי מצרכים ושירותים, התשנ\"ו–1996]]",
+  "effect": "Tests whether the fare stated in a taxi service line licence, or in a demand-adapted taxi service line licence, is above what section 14י(א)(4) allows: the price set under the Supervision of Prices of Commodities and Services Law.",
+  "limits": "All facts concern one fare stated in one licence for one line. Both amounts are whole agorot for one passenger's ride of the same kind on that line. The maximum is the price set under that Law for that ride and in force when the fare was stated in the licence; whether a licence must be changed when the set price later falls is not decided. Several fare types are checked one at a time. Where no price has been set for the ride, the rule claims nothing. The disapplication input covers a regulation or permit provision under section 16יג or 78א (autonomous or partly automated vehicles) that removes this requirement for the licence holder; whether one exists and is valid is an input. The other required contents under section 14י(א), extra conditions under subsection (ב), the fare actually charged and what follows from an excessive stated fare are not tested. The pinned text states no commencement date for the amendments.",
+  "facts": {
+    "isTaxiServiceLineLicence": "Bool",
+    "isDemandAdaptedTaxiServiceLineLicence": "Bool",
+    "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": "Bool",
+    "priceSetUnderPriceSupervisionLawForThisRide": "Bool",
+    "fareStatedInLicenceAgorot": "Nat",
+    "maximumSetPriceAgorot": "Nat"
+  },
+  "when": "(isTaxiServiceLineLicence or isDemandAdaptedTaxiServiceLineLicence) and not requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph and priceSetUnderPriceSupervisionLawForThisRide and fareStatedInLicenceAgorot > maximumSetPriceAgorot",
+  "requires": "priceSetUnderPriceSupervisionLawForThisRide and fareStatedInLicenceAgorot > maximumSetPriceAgorot",
+  "examples": [
+    {
+      "input": {
+        "isTaxiServiceLineLicence": true,
+        "isDemandAdaptedTaxiServiceLineLicence": false,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": false,
+        "priceSetUnderPriceSupervisionLawForThisRide": true,
+        "fareStatedInLicenceAgorot": 1200,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiServiceLineLicence": true,
+        "isDemandAdaptedTaxiServiceLineLicence": false,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": false,
+        "priceSetUnderPriceSupervisionLawForThisRide": true,
+        "fareStatedInLicenceAgorot": 1201,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiServiceLineLicence": true,
+        "isDemandAdaptedTaxiServiceLineLicence": false,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": false,
+        "priceSetUnderPriceSupervisionLawForThisRide": true,
+        "fareStatedInLicenceAgorot": 900,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiServiceLineLicence": false,
+        "isDemandAdaptedTaxiServiceLineLicence": true,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": false,
+        "priceSetUnderPriceSupervisionLawForThisRide": true,
+        "fareStatedInLicenceAgorot": 1500,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiServiceLineLicence": false,
+        "isDemandAdaptedTaxiServiceLineLicence": true,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": false,
+        "priceSetUnderPriceSupervisionLawForThisRide": true,
+        "fareStatedInLicenceAgorot": 1200,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiServiceLineLicence": false,
+        "isDemandAdaptedTaxiServiceLineLicence": false,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": false,
+        "priceSetUnderPriceSupervisionLawForThisRide": true,
+        "fareStatedInLicenceAgorot": 1500,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiServiceLineLicence": true,
+        "isDemandAdaptedTaxiServiceLineLicence": false,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": false,
+        "priceSetUnderPriceSupervisionLawForThisRide": false,
+        "fareStatedInLicenceAgorot": 5000,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiServiceLineLicence": true,
+        "isDemandAdaptedTaxiServiceLineLicence": false,
+        "requirementDisappliedForHolderUnderSection16YodGimelOr78Aleph": true,
+        "priceSetUnderPriceSupervisionLawForThisRide": true,
+        "fareStatedInLicenceAgorot": 1500,
+        "maximumSetPriceAgorot": 1200
+      },
+      "supports": false
+    }
+  ]
+}
