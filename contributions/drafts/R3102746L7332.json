@@ -1,0 +1,115 @@
+{
+  "source": "R3102746L7332:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (4) גלגל חמישי ופין לנתמך יהיו לפי אחד מתקנים אלה:\n::: אישור ABG או מפמ\"כ 71, או מפמ\"כ 40 או מפמ\"כ 277 ו-309.",
+  "effect": "Tests whether a fifth wheel or a semitrailer's coupling pin follows one of the routes item 27(4) lists: an ABG approval, מפמ\"כ 71, מפמ\"כ 40, or מפמ\"כ 277 together with 309.",
+  "limits": "Every approval and standard fact is about the same part, and each is an external finding. מפמ\"כ 277 and 309 are read as one joint route, so either alone is not enough here; a reading that splits them between the wheel and the pin is left open. No edition of any standard is chosen. The item's list of markings, including the ISO 1726 height of the fifth wheel centre, the fitting and position rules of regulation 377, and items 27(1) to 27(3) are not tested. A positive result is not approval of the vehicle or of the coupling between a particular tractor and semitrailer.",
+  "facts": {
+    "isFifthWheel": "Bool",
+    "isSemitrailerKingpin": "Bool",
+    "hasAbgApproval": "Bool",
+    "meetsMifmak71": "Bool",
+    "meetsMifmak40": "Bool",
+    "meetsMifmak277": "Bool",
+    "meetsMifmak309": "Bool"
+  },
+  "when": "(isFifthWheel or isSemitrailerKingpin) and (hasAbgApproval or meetsMifmak71 or meetsMifmak40 or (meetsMifmak277 and meetsMifmak309))",
+  "requires": "hasAbgApproval or meetsMifmak71 or meetsMifmak40 or (meetsMifmak277 and meetsMifmak309)",
+  "examples": [
+    {
+      "input": {
+        "isFifthWheel": true,
+        "isSemitrailerKingpin": false,
+        "hasAbgApproval": true,
+        "meetsMifmak71": false,
+        "meetsMifmak40": false,
+        "meetsMifmak277": false,
+        "meetsMifmak309": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFifthWheel": false,
+        "isSemitrailerKingpin": true,
+        "hasAbgApproval": false,
+        "meetsMifmak71": true,
+        "meetsMifmak40": false,
+        "meetsMifmak277": false,
+        "meetsMifmak309": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFifthWheel": true,
+        "isSemitrailerKingpin": false,
+        "hasAbgApproval": false,
+        "meetsMifmak71": false,
+        "meetsMifmak40": true,
+        "meetsMifmak277": false,
+        "meetsMifmak309": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFifthWheel": false,
+        "isSemitrailerKingpin": true,
+        "hasAbgApproval": false,
+        "meetsMifmak71": false,
+        "meetsMifmak40": false,
+        "meetsMifmak277": true,
+        "meetsMifmak309": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFifthWheel": true,
+        "isSemitrailerKingpin": false,
+        "hasAbgApproval": false,
+        "meetsMifmak71": false,
+        "meetsMifmak40": false,
+        "meetsMifmak277": true,
+        "meetsMifmak309": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFifthWheel": true,
+        "isSemitrailerKingpin": false,
+        "hasAbgApproval": false,
+        "meetsMifmak71": false,
+        "meetsMifmak40": false,
+        "meetsMifmak277": false,
+        "meetsMifmak309": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFifthWheel": true,
+        "isSemitrailerKingpin": false,
+        "hasAbgApproval": false,
+        "meetsMifmak71": false,
+        "meetsMifmak40": false,
+        "meetsMifmak277": false,
+        "meetsMifmak309": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFifthWheel": false,
+        "isSemitrailerKingpin": false,
+        "hasAbgApproval": true,
+        "meetsMifmak71": false,
+        "meetsMifmak40": false,
+        "meetsMifmak277": false,
+        "meetsMifmak309": false
+      },
+      "supports": false
+    }
+  ]
+}
