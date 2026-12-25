@@ -1,0 +1,150 @@
+{
+  "source": "R3098664L878:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מי שאחראי להספקת שירות ציבורי כהגדרתו [[בסימן ד']], המעסיק 25 עובדים לפחות ימנה מקרב עובדיו אדם הבקיא, ככל הניתן, בתחום הנגישות לאנשים עם מוגבלות וככל האפשר הוא יהיה אדם עם מוגבלות (בסעיף זה - רכז נגישות).",
+  "effect": "Tests whether section 19מב(א) requires the person responsible for supplying a public service to appoint one of that person's employees as accessibility coordinator, which turns on the service being a public service under section 19י and the person employing at least 25 employees.",
+  "limits": "All facts concern one person and one service. responsibleForSupplyingService is about that person. Section 19י counts a service given to the public or an unspecified part of it by a public body (section 5) or in a public place (section 19ז), and a service listed in the Second Schedule that is meant for the public; givenToPublicOrUnspecifiedPart, givenByPublicBody, givenInPublicPlace and listedInSecondSchedule supply these. schoolEducationService means education service under Subchapter ז' part B: item (3) of the Second Schedule leaves it out for accessibility of the service, and whether it still counts when a public body or public place gives it is open, so the rule claims nothing for it. transportServiceOtherThanCarRental means a transport service listed in item (7), other than vehicle rental: the item sends its accessibility to Chapter ה' (section 19), so the rule claims nothing for it. employeesOfResponsiblePerson is the number of employees (persons) that person employs; the text states no counting day or method. Not modeled: who is chosen (knowledge of accessibility as far as possible, a person with a disability as far as possible), the coordinator's tasks, the date by which to appoint, sanctions, and commencement of the amendment labelled תשס\"ה, which is not in the source. A false result does not bar an appointment or show that no other duty applies.",
+  "facts": {
+    "responsibleForSupplyingService": "Bool",
+    "givenToPublicOrUnspecifiedPart": "Bool",
+    "givenByPublicBody": "Bool",
+    "givenInPublicPlace": "Bool",
+    "listedInSecondSchedule": "Bool",
+    "schoolEducationService": "Bool",
+    "transportServiceOtherThanCarRental": "Bool",
+    "employeesOfResponsiblePerson": "Nat"
+  },
+  "when": "responsibleForSupplyingService and givenToPublicOrUnspecifiedPart and (givenByPublicBody or givenInPublicPlace or listedInSecondSchedule) and not schoolEducationService and not transportServiceOtherThanCarRental and employeesOfResponsiblePerson >= 25",
+  "requires": "employeesOfResponsiblePerson >= 25",
+  "examples": [
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 24
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 400
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": true,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": true,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": false,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": false,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": false,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": false,
+        "schoolEducationService": true,
+        "transportServiceOtherThanCarRental": false,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "responsibleForSupplyingService": true,
+        "givenToPublicOrUnspecifiedPart": true,
+        "givenByPublicBody": true,
+        "givenInPublicPlace": false,
+        "listedInSecondSchedule": true,
+        "schoolEducationService": false,
+        "transportServiceOtherThanCarRental": true,
+        "employeesOfResponsiblePerson": 25
+      },
+      "supports": false
+    }
+  ]
+}
