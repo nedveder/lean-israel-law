@@ -1,0 +1,245 @@
+{
+  "source": "R3098664L1248:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "היה לממונה יסוד סביר להניח כי חייב זעיר או חייב קטן הפר לראשונה חובת נגישות מסוימת, כאמור [[בסעיף 26ז]], בתקופת הוראת השעה, ימסור לו הממונה התראה מינהלית לפי הוראות [[סימן זה]], במקום למסור לו הודעה על כוונת חיוב ולהטיל עליו עיצום כספי לפי הוראות [[סימן א']]",
+  "effect": "For a tiny or small obligor's first breach of a particular accessibility duty during the temporary period, the authorised officer must give an administrative warning instead of a notice of intent to charge.",
+  "limits": "All facts concern one obligor and one suspected breach. officerHasReasonableBasis: the officer has a reasonable basis to suppose this obligor committed the breach. obligorUnderThisLaw: one who must make accessibility adjustments under this Law. publicAuthority: as section 26ז(א) defines it (paragraphs (1)-(3) and (5) of the definition in section 19א); such a body is never tiny or small. turnoverNis: the obligor's annual turnover, as section 26ז(א) defines turnover, in new shekels rounded up to a whole shekel, for the year before the day of the breach; up to 2 million is a tiny obligor and above that up to 20 million a small one, both covered. particularAccessibilityDuty: the breach is of a particular accessibility duty under section 26ז(ג), not a representation duty. firstBreachOfThatDuty: this obligor's first breach of that duty. breachDate and warningDate are calendar dates written as YYYYMMDD: the day of the breach and the day the officer is to deliver the warning, which cannot precede the breach. The period is four years from 10.8.2023; the rule claims only 10.8.2023 to 9.8.2027. Whether 10.8.2027 is inside it, and whether a breach within the period that is handled after it still calls for this warning, are left open and not claimed. indictmentForThisBreach reflects section 26כט(ג). Paragraphs (1) and (2), the contents of the warning (subsection (ב)) and its cancellation (section 26יט) are not modelled. A false result does not mean a warning is forbidden.",
+  "facts": {
+    "officerHasReasonableBasis": "Bool",
+    "obligorUnderThisLaw": "Bool",
+    "publicAuthority": "Bool",
+    "turnoverNis": "Nat",
+    "particularAccessibilityDuty": "Bool",
+    "firstBreachOfThatDuty": "Bool",
+    "indictmentForThisBreach": "Bool",
+    "breachDate": "Nat",
+    "warningDate": "Nat"
+  },
+  "when": "officerHasReasonableBasis and obligorUnderThisLaw and not publicAuthority and turnoverNis <= 20000000 and particularAccessibilityDuty and firstBreachOfThatDuty and not indictmentForThisBreach and breachDate >= 20230810 and warningDate >= breachDate and warningDate <= 20270809",
+  "requires": "not publicAuthority and turnoverNis <= 20000000 and breachDate >= 20230810 and breachDate <= 20270809",
+  "examples": [
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 5000000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 20000000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 20000001,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": true,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": false,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": false,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": false,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": false,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": true,
+        "breachDate": 20250301,
+        "warningDate": 20250401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20230810,
+        "warningDate": 20230901
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20230809,
+        "warningDate": 20230901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20270809,
+        "warningDate": 20270809
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20270810,
+        "warningDate": 20270810
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20270701,
+        "warningDate": 20270901
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "officerHasReasonableBasis": true,
+        "obligorUnderThisLaw": true,
+        "publicAuthority": false,
+        "turnoverNis": 1500000,
+        "particularAccessibilityDuty": true,
+        "firstBreachOfThatDuty": true,
+        "indictmentForThisBreach": false,
+        "breachDate": 20250401,
+        "warningDate": 20250301
+      },
+      "supports": false
+    }
+  ]
+}
