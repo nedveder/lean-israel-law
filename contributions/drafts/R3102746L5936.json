@@ -1,0 +1,175 @@
+{
+  "source": "R3102746L5936:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא ינהג תושב אזור רכב שאינו רשום באזור אלא אם כן -\n: (1) אם הוא תושב יהודה והשומרון - יש בידו היתר לכך מאת מפקד כוחות צה\"ל באזור יהודה והשומרון או מי שהוא הסמיך לכך;\n: (2) אם הוא תושב רצועת עזה - יש בידו היתר לכך מאת שר התחבורה והבטיחות בדרכים או מי שהוא הסמיך לכך.",
+  "effect": "Tests whether regulation 578ב forbids this area resident to drive this vehicle, which is not registered in the Area, because he lacks the permit that the regulation names for his part of the Area.",
+  "limits": "All facts concern one person, one vehicle and one act of driving. drivingInIsrael: the drafter claims nothing about driving outside Israel. residentOfJudeaSamaria and residentOfGazaStrip: where the person is a resident; registeredInPopulationRegistry: registered under the Population Registry Law 1965, which takes him out of the defined term area resident (regulation 578). vehicleRegisteredInArea: registered in either part of the Area, since the definition of Area covers both; an Israeli or foreign registration does not count. permitFromIdfCommanderJudeaSamaria: on the day of driving he holds a permit for this driving from the commander of IDF forces in Judea and Samaria or a person the commander authorised. permitFromTransportMinister: the same from the Minister of Transport and Road Safety or a person the Minister authorised. For a person who is a resident of both parts and holds one of the two permits, nothing is claimed. Not tested: the driving licence (regulation 578א), vehicle licence and plates (regulation 578ג), entry permits, penalties and other laws. The file states no commencement date for the 2008 replacement; the pinned wording is read as in force on the day of driving. A false result does not say that the driving is lawful.",
+  "facts": {
+    "drivingInIsrael": "Bool",
+    "residentOfJudeaSamaria": "Bool",
+    "residentOfGazaStrip": "Bool",
+    "registeredInPopulationRegistry": "Bool",
+    "vehicleRegisteredInArea": "Bool",
+    "permitFromIdfCommanderJudeaSamaria": "Bool",
+    "permitFromTransportMinister": "Bool"
+  },
+  "when": "drivingInIsrael and not registeredInPopulationRegistry and not vehicleRegisteredInArea and (residentOfJudeaSamaria or residentOfGazaStrip) and not (residentOfJudeaSamaria and permitFromIdfCommanderJudeaSamaria) and not (residentOfGazaStrip and permitFromTransportMinister)",
+  "requires": "(residentOfJudeaSamaria or residentOfGazaStrip) and not vehicleRegisteredInArea",
+  "examples": [
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": true,
+        "permitFromTransportMinister": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": false,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": false,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": false,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": true,
+        "permitFromTransportMinister": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": true,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": true,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": false,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": false,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": false,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": false,
+        "permitFromTransportMinister": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "drivingInIsrael": true,
+        "residentOfJudeaSamaria": true,
+        "residentOfGazaStrip": true,
+        "registeredInPopulationRegistry": false,
+        "vehicleRegisteredInArea": false,
+        "permitFromIdfCommanderJudeaSamaria": true,
+        "permitFromTransportMinister": false
+      },
+      "supports": false
+    }
+  ]
+}
