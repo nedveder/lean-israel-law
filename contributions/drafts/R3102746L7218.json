@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L7218:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": המיתקן יתאים לאחד מאלה:\n: (1) מפמ\"כ 241;\n: (2) ‎79/490/EEC ועדכונו - ‎81/333/EEC;\n: (3) תקן ישראלי 5841 - התקן הגנה תת-רכבי אחורי, מאוגוסט 2008 כתוקפו מזמן לזמן, שעותק שלו מופקד לעיון הציבור באגף לרכב ושירותי תחזוקה במשרד ובאתר האינטרנט של מכון התקנים;\n: (4) תקנת E.C.E 58 לרבות עדכונים שיתפרסמו לפיה וכתוקפה מזמן לזמן.",
+  "effect": "A rear underrun protection device (rear bumper) conforms to at least one of the four standards listed in item 22.",
+  "limits": "All facts concern the same device; front or side guards are outside the rule. Conformity to each standard is decided outside it. meetsEec79490With81333 means directive 79/490/EEC as updated by 81/333/EEC; meeting only the earlier text is not counted here. meetsTi5841 means Israel Standard 5841 of August 2008, and meetsEce58 means ECE Regulation 58 with its updates, each in the version in force for the case; the item does not say which day fixes that version. The clause on where a copy of TI 5841 is deposited is not tested. The markings listed after the standards (standard mark, E.E.C.) are not tested, so a positive result does not show the device is properly marked. Not tested: which vehicles must carry the device under regulation 363A(a) (including the weight above 3,500 kg), the exclusions in 363A(c), exemptions under 363A(d) or 269(a), and installation or condition. Commencement and transition are not checked. A negative result does not by itself prove a breach.",
+  "facts": {
+    "isRearUnderrunDevice": "Bool",
+    "meetsMifmak241": "Bool",
+    "meetsEec79490With81333": "Bool",
+    "meetsTi5841": "Bool",
+    "meetsEce58": "Bool"
+  },
+  "when": "isRearUnderrunDevice and (meetsMifmak241 or meetsEec79490With81333 or meetsTi5841 or meetsEce58)",
+  "requires": "meetsMifmak241 or meetsEec79490With81333 or meetsTi5841 or meetsEce58",
+  "examples": [
+    {
+      "input": {
+        "isRearUnderrunDevice": true,
+        "meetsMifmak241": true,
+        "meetsEec79490With81333": false,
+        "meetsTi5841": false,
+        "meetsEce58": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRearUnderrunDevice": true,
+        "meetsMifmak241": false,
+        "meetsEec79490With81333": true,
+        "meetsTi5841": false,
+        "meetsEce58": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRearUnderrunDevice": true,
+        "meetsMifmak241": false,
+        "meetsEec79490With81333": false,
+        "meetsTi5841": true,
+        "meetsEce58": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRearUnderrunDevice": true,
+        "meetsMifmak241": false,
+        "meetsEec79490With81333": false,
+        "meetsTi5841": false,
+        "meetsEce58": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRearUnderrunDevice": true,
+        "meetsMifmak241": false,
+        "meetsEec79490With81333": false,
+        "meetsTi5841": true,
+        "meetsEce58": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRearUnderrunDevice": true,
+        "meetsMifmak241": false,
+        "meetsEec79490With81333": false,
+        "meetsTi5841": false,
+        "meetsEce58": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRearUnderrunDevice": false,
+        "meetsMifmak241": false,
+        "meetsEec79490With81333": false,
+        "meetsTi5841": false,
+        "meetsEce58": true
+      },
+      "supports": false
+    }
+  ]
+}
