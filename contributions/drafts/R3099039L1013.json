@@ -1,0 +1,176 @@
+{
+  "source": "R3099039L1013:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) עברו שלושה חדשים מיום שנפסל בעל הרשיון לפי [[הסעיפים 46]] [[או 47]] ולא הוגש לבית המשפט אישום נגד בעל הרשיון על המעשה או על המחדל שבגללם נפסל - תבוטל הפסילה, אלא אם כן הורה בית המשפט, מטעמים מיוחדים ומנימוקים שיירשמו, להאריך את מועד הפסילה לתקופה שיקבע.",
+  "effect": "Tests whether section 50(a) requires a licence holder's disqualification under section 46 or 47 to be cancelled because three months have passed since it without a charge being filed in court over the act or omission behind it. A court order extending the disqualification takes the case outside this rule.",
+  "limits": "All facts concern one licence holder, one disqualification and the act or omission behind it. lastDayOfThreeMonths is the number of days from the day of the disqualification to the effective last day of the three months: at least 89, depending on the months involved and on any lawful move of the last day. The Gregorian calendar is assumed. daysSinceDisqualification counts from the day of the disqualification to the day the question is asked and must be later than that last day. daysFromDisqualificationToChargeFiling is read only when a charge was filed. A charge filed after the last day is read as not undoing the duty to cancel that had already arisen. The count runs from the day of the disqualification; the section 47(h) rule on time before the licence is handed in, which concerns the length of the disqualification, is not applied to it, and a deferral under section 46A is not modelled. Any court order extending this disqualification, including one under section 47(i), makes the rule claim nothing; whether an order without special reasons and recorded grounds blocks cancellation is left open. disqualificationStillStanding means it has not already run out or been cancelled. Whether cancellation needs a further act is not decided. Subsection (b), on six months without a judgment, is a separate route that is not tested, and disqualifications under sections 45 or 46B are not covered. The commencement of the 2003 amendment is not checked. A false result means only that this rule does not require cancellation.",
+  "facts": {
+    "holderDisqualifiedUnderSection46": "Bool",
+    "holderDisqualifiedUnderSection47": "Bool",
+    "disqualificationStillStanding": "Bool",
+    "daysSinceDisqualification": "Nat",
+    "lastDayOfThreeMonths": "Nat",
+    "chargeFiledInCourtForThatActOrOmission": "Bool",
+    "daysFromDisqualificationToChargeFiling": "Nat",
+    "courtOrderedExtensionOfDisqualification": "Bool"
+  },
+  "when": "(holderDisqualifiedUnderSection46 or holderDisqualifiedUnderSection47) and disqualificationStillStanding and lastDayOfThreeMonths >= 89 and daysSinceDisqualification > lastDayOfThreeMonths and not (chargeFiledInCourtForThatActOrOmission and daysFromDisqualificationToChargeFiling <= lastDayOfThreeMonths) and not courtOrderedExtensionOfDisqualification",
+  "requires": "daysSinceDisqualification > lastDayOfThreeMonths and not courtOrderedExtensionOfDisqualification",
+  "examples": [
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": false,
+        "holderDisqualifiedUnderSection47": true,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": false,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 92,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 93,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 90,
+        "lastDayOfThreeMonths": 89,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 90,
+        "lastDayOfThreeMonths": 88,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": true,
+        "daysFromDisqualificationToChargeFiling": 40,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": true,
+        "daysFromDisqualificationToChargeFiling": 92,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": true,
+        "daysFromDisqualificationToChargeFiling": 93,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": true,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "holderDisqualifiedUnderSection46": true,
+        "holderDisqualifiedUnderSection47": false,
+        "disqualificationStillStanding": false,
+        "daysSinceDisqualification": 100,
+        "lastDayOfThreeMonths": 92,
+        "chargeFiledInCourtForThatActOrOmission": false,
+        "daysFromDisqualificationToChargeFiling": 0,
+        "courtOrderedExtensionOfDisqualification": false
+      },
+      "supports": false
+    }
+  ]
+}
