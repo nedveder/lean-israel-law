@@ -1,0 +1,172 @@
+{
+  "source": "R3102746L5659:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "הובא לידיעת ועדת המוניות כי אישרה או דחתה בקשה בהסתמך על נתונים שהוגשו לה בטעות או במרמה, רשאית הועדה לדון מחדש בענין ולאחר שתשמע את טענות המבקש, לשנות את החלטתה.",
+  "effect": "Tests whether regulation 525 lets the Taxi Committee change its decision approving or rejecting this application. It must have learned that the decision relied on data submitted to it by mistake or fraud, discussed the matter again and heard the applicant first.",
+  "limits": "All facts concern one application, its applicant, one committee decision on it and the same data. from1997Quota: the applicant is the מבקש of regulation 519, who asks for a taxi operating licence out of the licences allocated in the 1997 quota. disabledShareApplicant: the applicant is a מבקש נכה, a נכה as regulation 518 defines it who asks for a licence out of the part of the quota that the annual quota notice allocated to disabled persons. Chapter 7 reaches only these two; the chapter 8 route is not covered. committeeApproved and committeeRejected say what the decision was. reliedOnData: the decision relied on particular data submitted to the committee. dataByMistake and dataByFraud: that data was submitted to it in error or fraudulently; the text does not say by whom. committeeInformed: it was brought to the committee's knowledge that the decision relied on such data. reconsidered: the committee discussed the matter again. applicantHeard: it heard the applicant's claims before making the change. This is a power and not a duty: the rule does not say that the decision must change or what the new decision should be, and the text sets no time limit. The effect of a change on a licence already issued, and other powers to cancel or suspend a licence such as those in regulations 15ג and 486, are not tested. A false result does not show that no other power to change the decision exists.",
+  "facts": {
+    "from1997Quota": "Bool",
+    "disabledShareApplicant": "Bool",
+    "committeeApproved": "Bool",
+    "committeeRejected": "Bool",
+    "reliedOnData": "Bool",
+    "dataByMistake": "Bool",
+    "dataByFraud": "Bool",
+    "committeeInformed": "Bool",
+    "reconsidered": "Bool",
+    "applicantHeard": "Bool"
+  },
+  "when": "(from1997Quota or disabledShareApplicant) and (committeeApproved or committeeRejected) and reliedOnData and (dataByMistake or dataByFraud) and committeeInformed and reconsidered and applicantHeard",
+  "requires": "applicantHeard and (dataByMistake or dataByFraud)",
+  "examples": [
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": false,
+        "committeeRejected": true,
+        "reliedOnData": true,
+        "dataByMistake": true,
+        "dataByFraud": false,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": true,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "from1997Quota": false,
+        "disabledShareApplicant": false,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": false,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": false,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": false,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": false,
+        "reconsidered": true,
+        "applicantHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": true,
+        "reconsidered": false,
+        "applicantHeard": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "from1997Quota": true,
+        "disabledShareApplicant": false,
+        "committeeApproved": true,
+        "committeeRejected": false,
+        "reliedOnData": true,
+        "dataByMistake": false,
+        "dataByFraud": true,
+        "committeeInformed": true,
+        "reconsidered": true,
+        "applicantHeard": false
+      },
+      "supports": false
+    }
+  ]
+}
