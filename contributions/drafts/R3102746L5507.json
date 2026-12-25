@@ -1,0 +1,183 @@
+{
+  "source": "R3102746L5507:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "לא יסיע נהג המונית יותר ממספר הנוסעים שנקבע ברשיון הרכב, ואולם רשאי נהג המונית להסיע שני ילדים, שטרם מלאו להם חמש שנים, בנוסף על הנוסעים שמותר להסיע במונית לפי רשיונה, ובלבד שלא יסיע יותר מנוסע אחד במושב שליד הנהג",
+  "effect": "Tests whether, on a service ride, this taxi driver is carrying more passengers than regulation 502 allows, counting its allowance of two extra children under five.",
+  "limits": "All facts concern one taxi, its driver and the people on board at the same moment. rideIsServiceRide: a נסיעת שירות as regulation 485 defines it. The body of regulation 502 does not name the kind of ride but its heading does, so the rule claims nothing for other rides and leaves open whether 502 reaches them. licensedPassengers: the number of passengers set in this taxi's vehicle licence. passengersOnBoard: the passengers the driver is carrying, not counting the driver, with every child under five counted; whether someone who neither pays nor is willing to pay is a נוסע under regulation 384 is judged outside, before the count. childrenUnderFive: how many of those counted had not reached their fifth birthday on the day of the ride. passengersBesideDriver: how many of those counted sit on the seat beside the driver. The words about one passenger beside the driver are read as a condition of the two-child allowance only; a load within the licensed number with two beside the driver is outside this rule. Regulation 84(ב) sets its own limit from the vehicle licence for taxis, without a children allowance; how the two fit together is not decided. Child seats, belts and other carrying rules are not tested. Regulation 589 was last amended in תשכ\"ז, before Part 6 was replaced in תשמ\"ה, so its item (1), which left the start of Part 6 for inter-area travel and service lines to a Licensing Authority notice, is read as speaking of the replaced text; that reading is open to review. The file gives no commencement day for the current wording, which is read as in force on the day of the ride. A false result does not show that the load is lawful.",
+  "facts": {
+    "isDriverOfThatTaxi": "Bool",
+    "rideIsServiceRide": "Bool",
+    "licensedPassengers": "Nat",
+    "passengersOnBoard": "Nat",
+    "childrenUnderFive": "Nat",
+    "passengersBesideDriver": "Nat"
+  },
+  "when": "isDriverOfThatTaxi and rideIsServiceRide and childrenUnderFive <= passengersOnBoard and passengersBesideDriver <= passengersOnBoard and passengersOnBoard > licensedPassengers and (passengersOnBoard > licensedPassengers + 2 or passengersOnBoard > licensedPassengers + childrenUnderFive or passengersBesideDriver > 1)",
+  "requires": "passengersOnBoard > licensedPassengers",
+  "examples": [
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 4,
+        "childrenUnderFive": 0,
+        "passengersBesideDriver": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 5,
+        "childrenUnderFive": 0,
+        "passengersBesideDriver": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 5,
+        "childrenUnderFive": 1,
+        "passengersBesideDriver": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 6,
+        "childrenUnderFive": 2,
+        "passengersBesideDriver": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 7,
+        "childrenUnderFive": 3,
+        "passengersBesideDriver": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 6,
+        "childrenUnderFive": 1,
+        "passengersBesideDriver": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 5,
+        "childrenUnderFive": 1,
+        "passengersBesideDriver": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 4,
+        "childrenUnderFive": 1,
+        "passengersBesideDriver": 2
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": false,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 7,
+        "childrenUnderFive": 0,
+        "passengersBesideDriver": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": false,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 7,
+        "childrenUnderFive": 0,
+        "passengersBesideDriver": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 5,
+        "childrenUnderFive": 6,
+        "passengersBesideDriver": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 5,
+        "childrenUnderFive": 0,
+        "passengersBesideDriver": 6
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 7,
+        "childrenUnderFive": 7,
+        "passengersBesideDriver": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 1,
+        "passengersOnBoard": 2,
+        "childrenUnderFive": 0,
+        "passengersBesideDriver": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isDriverOfThatTaxi": true,
+        "rideIsServiceRide": true,
+        "licensedPassengers": 4,
+        "passengersOnBoard": 5,
+        "childrenUnderFive": 6,
+        "passengersBesideDriver": 2
+      },
+      "supports": false
+    }
+  ]
+}
