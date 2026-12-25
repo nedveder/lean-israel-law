@@ -1,0 +1,87 @@
+{
+  "source": "R3098664L1138:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מפקח לא יעשה שימוש בסמכויות הנתונות לו לפי חוק זה, אלא בעת מילוי תפקידו ובהתקיים שניים אלה:\n: (1) הוא עונד באופן גלוי תג המזהה אותו ואת תפקידו;\n: (2) יש בידו תעודה החתומה בידי הנציב, המעידה על תפקידו ועל סמכויותיו, שאותה יציג על פי דרישה.",
+  "effect": "Tests whether §26ה bars an inspector from using a power given under this Law at a particular moment. The bar applies if the inspector is not then performing their role, is not openly wearing a tag identifying them and their role, or does not hold a certificate signed by the Commissioner attesting to their role and powers.",
+  "limits": "All facts concern the same inspector at the moment of the same use of power. isInspector means a person appointed as מפקח under §26ג. A false result does not make the use lawful: the limits of §26ד (including homes), the security-body limits of §26ו and other law are separate. The text adds that the certificate is to be shown on demand; whether refusing to show it itself bars the use of powers is left open and the rule does not rely on it. Extensions of §26ה with necessary changes to other office holders (such as §15ב(ג1)), the Commissioner's own use of inspector powers under §26ג(ג), and the separate welfare-ministry inspectors of §19ו1 are not modeled. Consequences of a barred use (validity of the act or evidence) are not stated. Assumes this wording of Chapter ח' was in force at the time; its commencement date is not in the source.",
+  "facts": {
+    "isInspector": "Bool",
+    "usesPowerUnderThisLaw": "Bool",
+    "performingRole": "Bool",
+    "openlyWearsTagIdentifyingSelfAndRole": "Bool",
+    "holdsCommissionerSignedCertificateOfRoleAndPowers": "Bool"
+  },
+  "when": "isInspector and usesPowerUnderThisLaw and (not performingRole or not openlyWearsTagIdentifyingSelfAndRole or not holdsCommissionerSignedCertificateOfRoleAndPowers)",
+  "requires": "usesPowerUnderThisLaw and not (performingRole and openlyWearsTagIdentifyingSelfAndRole and holdsCommissionerSignedCertificateOfRoleAndPowers)",
+  "examples": [
+    {
+      "input": {
+        "isInspector": true,
+        "usesPowerUnderThisLaw": true,
+        "performingRole": true,
+        "openlyWearsTagIdentifyingSelfAndRole": true,
+        "holdsCommissionerSignedCertificateOfRoleAndPowers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInspector": true,
+        "usesPowerUnderThisLaw": true,
+        "performingRole": false,
+        "openlyWearsTagIdentifyingSelfAndRole": true,
+        "holdsCommissionerSignedCertificateOfRoleAndPowers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInspector": true,
+        "usesPowerUnderThisLaw": true,
+        "performingRole": true,
+        "openlyWearsTagIdentifyingSelfAndRole": false,
+        "holdsCommissionerSignedCertificateOfRoleAndPowers": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInspector": true,
+        "usesPowerUnderThisLaw": true,
+        "performingRole": true,
+        "openlyWearsTagIdentifyingSelfAndRole": true,
+        "holdsCommissionerSignedCertificateOfRoleAndPowers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInspector": true,
+        "usesPowerUnderThisLaw": true,
+        "performingRole": true,
+        "openlyWearsTagIdentifyingSelfAndRole": false,
+        "holdsCommissionerSignedCertificateOfRoleAndPowers": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isInspector": false,
+        "usesPowerUnderThisLaw": true,
+        "performingRole": true,
+        "openlyWearsTagIdentifyingSelfAndRole": false,
+        "holdsCommissionerSignedCertificateOfRoleAndPowers": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isInspector": true,
+        "usesPowerUnderThisLaw": false,
+        "performingRole": false,
+        "openlyWearsTagIdentifyingSelfAndRole": true,
+        "holdsCommissionerSignedCertificateOfRoleAndPowers": true
+      },
+      "supports": false
+    }
+  ]
+}
