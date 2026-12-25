@@ -1,0 +1,199 @@
+{
+  "source": "R3102746L7228:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (א) חגורות הבטיחות לגבי כל נוסע יהיו אחת מאלה -\n:: חגורת מתניים: חגורה החובקת את חלקו הקדמי של אגן הירכיים של החוגר;\n:: חגורה אלכסונית: חגורה החובקת באלכסון את חזהו של החוגר מן הירך לכתף שמנגד;\n:: חגורת שלוש נקודות: מערכת חגורות המעוגנת בשלוש נקודות עיגון והמהווה שילוב של חגורת מתניים וחגורה אלכסונית;\n:: חגורה נצמדת: חגורת מתניים, או חגורת שלוש נקודות המצויידת בסליל קפיצי לקליטת רצועת החגורה, שאינו מגביל את תנועותיו של החוגר בתנאי נהיגה רגילים.\n: (ב) חגורות הבטיחות תתאמנה, לפי הענין, לאחד מתקנים אלה:\n:: (1) ת\"י 543;\n:: (2) ECE REG. 16;\n:: (3) JIS D 4604((:1995));\n:: (4) BS 3254((:1960));\n:: (5) FMVSS 209 או CMVSS 209.",
+  "effect": "One vehicle passenger's seat belt is of a type named in item 23(a) and conforms, as fits the case, to a standard listed in item 23(b).",
+  "limits": "All facts concern the same belt. isPassengerSeatBelt: it is a vehicle seat belt for a passenger; whether the driver's belt counts is left to the caller. The lap, diagonal and three-point classifications and conformity to each standard are decided outside the rule. A retractable belt (חגורה נצמדת) is defined as a lap or three-point belt with a spring reel, so it needs no input of its own. metStandardSuitsCase: a standard the belt meets is one that applies to this case (לפי הענין); the text gives no test for that. JIS D 4604 and BS 3254 are taken in the editions written (1995, 1960). The markings in item 23(c) are not tested: the item does not say which marking is compulsory or goes with which standard, so a positive result does not show the belt is properly marked. Not tested: which belt type regulation 364A(a) requires for the vehicle, year and seat (a belt may pass here and still be wrong for a seat), anchor points, the belt's condition (364A(c)), wearing duties (39D(c), 39E(d)) and any exemption of a vehicle from the fitting duty (269(a)). Commencement and transition are not checked. A negative result does not by itself prove a breach.",
+  "facts": {
+    "isPassengerSeatBelt": "Bool",
+    "lapBelt": "Bool",
+    "diagonalBelt": "Bool",
+    "threePointBelt": "Bool",
+    "meetsTi543": "Bool",
+    "meetsEce16": "Bool",
+    "meetsJisD4604_1995": "Bool",
+    "meetsBs3254_1960": "Bool",
+    "meetsFmvss209": "Bool",
+    "meetsCmvss209": "Bool",
+    "metStandardSuitsCase": "Bool"
+  },
+  "when": "isPassengerSeatBelt and (lapBelt or diagonalBelt or threePointBelt) and (meetsTi543 or meetsEce16 or meetsJisD4604_1995 or meetsBs3254_1960 or meetsFmvss209 or meetsCmvss209) and metStandardSuitsCase",
+  "requires": "lapBelt or diagonalBelt or threePointBelt",
+  "examples": [
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": false,
+        "diagonalBelt": false,
+        "threePointBelt": true,
+        "meetsTi543": true,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": true,
+        "diagonalBelt": false,
+        "threePointBelt": false,
+        "meetsTi543": false,
+        "meetsEce16": true,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": false,
+        "diagonalBelt": true,
+        "threePointBelt": false,
+        "meetsTi543": false,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": true,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": false,
+        "diagonalBelt": false,
+        "threePointBelt": true,
+        "meetsTi543": false,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": true,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": true,
+        "diagonalBelt": false,
+        "threePointBelt": false,
+        "meetsTi543": false,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": true,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": true,
+        "diagonalBelt": false,
+        "threePointBelt": false,
+        "meetsTi543": false,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": true,
+        "metStandardSuitsCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": false,
+        "diagonalBelt": false,
+        "threePointBelt": true,
+        "meetsTi543": false,
+        "meetsEce16": true,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": true,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": false,
+        "diagonalBelt": false,
+        "threePointBelt": false,
+        "meetsTi543": false,
+        "meetsEce16": true,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": false,
+        "diagonalBelt": false,
+        "threePointBelt": true,
+        "meetsTi543": false,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": true,
+        "lapBelt": false,
+        "diagonalBelt": false,
+        "threePointBelt": true,
+        "meetsTi543": true,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isPassengerSeatBelt": false,
+        "lapBelt": false,
+        "diagonalBelt": false,
+        "threePointBelt": true,
+        "meetsTi543": true,
+        "meetsEce16": false,
+        "meetsJisD4604_1995": false,
+        "meetsBs3254_1960": false,
+        "meetsFmvss209": false,
+        "meetsCmvss209": false,
+        "metStandardSuitsCase": true
+      },
+      "supports": false
+    }
+  ]
+}
