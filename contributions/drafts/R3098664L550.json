@@ -1,0 +1,215 @@
+{
+  "source": "R3098664L550:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הנציב רשאי לקבוע פטור מלא או חלקי מביצוע התאמת נגישות מסוימת בהתאם [[לסעיף 19יג]] וכן לקבוע חובת ביצוע התאמות נגישות חלופיות שהן סבירות בנסיבות הענין, והכל כאמור [[בסימן זה]].",
+  "effect": "Tests whether section 19יד1 supports a Commissioner's determination giving a full or partial exemption from a particular accessibility adjustment on a section 19יג ground. Any alternative adjustments it imposes must be reasonable in the circumstances.",
+  "limits": "All facts concern one determination, one person who owes the adjustment and one particular adjustment. exemptsFully and exemptsPartly: the determination exempts from all of that adjustment or from part of it. otherGimelGroundMet: a ground in section 19יג(א)(1), (3) or (4) is met with everything it requires, including the licensee's approval under (א)(1). burdenGimelGroundMet: section 19יג(א)(2), (ב) or (ג) is met with everything it requires, including the kind of place or service and, for (ב) and (ג), the Commissioner's own finding. Whether a ground is met is an external judgment. burdenGroundDisapplied: that burden or collapse ground is disapplied to this case by section 19יג1(א) (a public authority's place or service, a Planning and Building Law duty that preceded the regulations, or bad faith regarding the adjustment), or by section 19יח (state health service or its place); whether 19יח also reaches subsection (ב), which borrows the (א)(2) test, is open, so enter true there as well. postSecondaryExistingPlace: the adjustment is in an existing public place that is a post-secondary institution; section 19כט1 has its own grounds, so this rule claims nothing. imposesAlternatives: the determination also sets a duty to carry out alternative adjustments; alternativesReasonable: every one of them is reasonable in the circumstances, ignored when none is imposed. A determination that only sets alternatives, without any exemption, is not claimed. The separate budgetary power in section 19יג1(ב) is not tested. currentWordingInForce: this wording applied to the determination; the commencement of the amendments is not in the source. Procedure, hearing, reasons, publication and review of the determination are not modelled. A false result does not mean that no exemption applies, since section 19יג(א) can operate without a determination.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "determinedByCommissioner": "Bool",
+    "forParticularAdjustment": "Bool",
+    "exemptsFully": "Bool",
+    "exemptsPartly": "Bool",
+    "otherGimelGroundMet": "Bool",
+    "burdenGimelGroundMet": "Bool",
+    "burdenGroundDisapplied": "Bool",
+    "postSecondaryExistingPlace": "Bool",
+    "imposesAlternatives": "Bool",
+    "alternativesReasonable": "Bool"
+  },
+  "when": "currentWordingInForce and determinedByCommissioner and forParticularAdjustment and (exemptsFully or exemptsPartly) and (otherGimelGroundMet or burdenGimelGroundMet and not burdenGroundDisapplied) and not postSecondaryExistingPlace and (not imposesAlternatives or alternativesReasonable)",
+  "requires": "determinedByCommissioner and (otherGimelGroundMet or burdenGimelGroundMet)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": false,
+        "exemptsPartly": true,
+        "otherGimelGroundMet": false,
+        "burdenGimelGroundMet": true,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": true,
+        "alternativesReasonable": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": false,
+        "exemptsPartly": true,
+        "otherGimelGroundMet": false,
+        "burdenGimelGroundMet": true,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": true,
+        "alternativesReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": false,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": true,
+        "alternativesReasonable": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": false,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": false,
+        "exemptsPartly": true,
+        "otherGimelGroundMet": false,
+        "burdenGimelGroundMet": true,
+        "burdenGroundDisapplied": true,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": true,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": true,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": false,
+        "forParticularAdjustment": true,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": false,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "determinedByCommissioner": true,
+        "forParticularAdjustment": true,
+        "exemptsFully": true,
+        "exemptsPartly": false,
+        "otherGimelGroundMet": true,
+        "burdenGimelGroundMet": false,
+        "burdenGroundDisapplied": false,
+        "postSecondaryExistingPlace": false,
+        "imposesAlternatives": false,
+        "alternativesReasonable": false
+      },
+      "supports": false
+    }
+  ]
+}
