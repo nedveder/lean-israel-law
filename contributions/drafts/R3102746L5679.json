@@ -1,0 +1,70 @@
+{
+  "source": "R3102746L5679:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בקשה תוגש בתצהיר לפי טופס שהורה עליו המפקח",
+  "effect": "Tests whether this application for a taxi operating licence is in the form regulation 530 requires: made as an affidavit, on the form the Supervisor of Traffic directed.",
+  "limits": "All facts are about one application. applicationUnderPartSixChapterEight means a request to receive a taxi operating licence under chapter 8 of Part ו, not an application for the 1997 quota under chapter 7, a renewal or a request to permit a transfer. madeAsAffidavit means the application is a validly made תצהיר; the rules for making an affidavit are outside this file and are not tested. onFormDirectedBySupervisor means the form the Supervisor directed. The text adds that the form can be obtained at the Supervisor's offices in Jerusalem, Tel Aviv and Haifa; where this applicant got it is not tested. Section 14ח(ה) of the Ordinance gives service-line licence holders taxi operating licences notwithstanding section 14ב, under which the ways of filing are set, so nothing is claimed for that route. Attachments under regulation 531, the fee, timing, and whether the Taxi Committee will hear the application under regulation 532(א) are not tested. A false result under this rule does not decide what follows from a defect or whether it can be cured.",
+  "facts": {
+    "applicationUnderPartSixChapterEight": "Bool",
+    "applicationOnServiceLineRouteOfSection14HetE": "Bool",
+    "madeAsAffidavit": "Bool",
+    "onFormDirectedBySupervisor": "Bool"
+  },
+  "when": "applicationUnderPartSixChapterEight and not applicationOnServiceLineRouteOfSection14HetE and madeAsAffidavit and onFormDirectedBySupervisor",
+  "requires": "madeAsAffidavit and onFormDirectedBySupervisor",
+  "examples": [
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "applicationOnServiceLineRouteOfSection14HetE": false,
+        "madeAsAffidavit": true,
+        "onFormDirectedBySupervisor": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "applicationOnServiceLineRouteOfSection14HetE": false,
+        "madeAsAffidavit": false,
+        "onFormDirectedBySupervisor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "applicationOnServiceLineRouteOfSection14HetE": false,
+        "madeAsAffidavit": true,
+        "onFormDirectedBySupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "applicationOnServiceLineRouteOfSection14HetE": false,
+        "madeAsAffidavit": false,
+        "onFormDirectedBySupervisor": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": false,
+        "applicationOnServiceLineRouteOfSection14HetE": false,
+        "madeAsAffidavit": true,
+        "onFormDirectedBySupervisor": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "applicationOnServiceLineRouteOfSection14HetE": true,
+        "madeAsAffidavit": true,
+        "onFormDirectedBySupervisor": true
+      },
+      "supports": false
+    }
+  ]
+}
