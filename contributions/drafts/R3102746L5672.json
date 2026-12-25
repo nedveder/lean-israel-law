@@ -1,0 +1,163 @@
+{
+  "source": "R3102746L5672:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מי שהוא בעל רשיון נהיגה בר-תוקף למונית ונהג בישראל במונית כעיסוק עיקרי במשך תקופה של 5 שנים לפחות שקדמה למועד הגשת הבקשה, ממנה שנתיים וחצי לפחות בישראל ולא קיבל מעולם רשיון להפעלת מונית מהמפקח, למעט רשיון שהועבר אליו על פי היתר לפי [[סעיף 14ד לפקודה]], רשאי להגיש בקשה אחת בשמו בלבד",
+  "effect": "Tests whether regulation 529 lets this person file this application for a taxi operating licence, as one application in the person's own name, on the basis of taxi driving as a main occupation.",
+  "limits": "All facts are about one person and one application filed under chapter 8 of Part ו, not an application for the 1997 quota under chapter 7. holdsValidTaxiDrivingLicence is judged at filing. Main occupation is read by section 14ה(א)(1) of the Ordinance: actual work driving a taxi registered in Israel, or actual work driving a taxi abroad. unbrokenMonthsOfMainTaxiDriving counts the whole months, back from the filing date, of the unbroken run of such work that reaches that date. israelMonthsWithinLastSixty counts the whole months of that work in Israel within the last 60 months before filing; a value above 60 is an input error and gives no support. Whether separate periods may be added up, or months in Israel older than five years counted, is not decided, and neither is claimed. The text first says the person drove בישראל, which read alone would put the whole period in Israel. This rule follows the later words ממנה שנתיים וחצי לפחות בישראל and the Ordinance definition, so the rest may be abroad; a reviewer should confirm this. everReceivedOperatingLicenceFromSupervisor covers any taxi operating licence at any time; receivedOnlyByPermittedTransfer means every one of them came by a transfer permitted under section 14ד of the Ordinance. earlierApplicationsByThisPerson counts applications this person filed before under regulation 529; whether the limit of one applies per lifetime or per round is not decided, so any earlier one gives no support. Section 14 of the Ordinance states who is entitled to a licence without this experience test; whether regulation 529 still operates in practice is not decided, and it is read as it stands in this revision. Entitlement, the form and documents under regulations 530 and 531, the fee and the grant are not tested. A false result does not show that the person may not apply on another basis, such as regulation 528.",
+  "facts": {
+    "applicationUnderPartSixChapterEight": "Bool",
+    "holdsValidTaxiDrivingLicence": "Bool",
+    "unbrokenMonthsOfMainTaxiDriving": "Nat",
+    "israelMonthsWithinLastSixty": "Nat",
+    "everReceivedOperatingLicenceFromSupervisor": "Bool",
+    "receivedOnlyByPermittedTransfer": "Bool",
+    "earlierApplicationsByThisPerson": "Nat",
+    "applicationInOwnName": "Bool"
+  },
+  "when": "applicationUnderPartSixChapterEight and holdsValidTaxiDrivingLicence and unbrokenMonthsOfMainTaxiDriving >= 60 and israelMonthsWithinLastSixty >= 30 and israelMonthsWithinLastSixty <= 60 and (not everReceivedOperatingLicenceFromSupervisor or receivedOnlyByPermittedTransfer) and earlierApplicationsByThisPerson == 0 and applicationInOwnName",
+  "requires": "holdsValidTaxiDrivingLicence and unbrokenMonthsOfMainTaxiDriving >= 60 and israelMonthsWithinLastSixty >= 30 and applicationInOwnName",
+  "examples": [
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 59,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 29,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 61,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 96,
+        "israelMonthsWithinLastSixty": 60,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": true,
+        "receivedOnlyByPermittedTransfer": true,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": true,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 1,
+        "applicationInOwnName": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": true,
+        "holdsValidTaxiDrivingLicence": false,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "applicationUnderPartSixChapterEight": false,
+        "holdsValidTaxiDrivingLicence": true,
+        "unbrokenMonthsOfMainTaxiDriving": 60,
+        "israelMonthsWithinLastSixty": 30,
+        "everReceivedOperatingLicenceFromSupervisor": false,
+        "receivedOnlyByPermittedTransfer": false,
+        "earlierApplicationsByThisPerson": 0,
+        "applicationInOwnName": true
+      },
+      "supports": false
+    }
+  ]
+}
