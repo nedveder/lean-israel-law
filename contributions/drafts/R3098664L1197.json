@@ -1,0 +1,279 @@
+{
+  "source": "R3098664L1197:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "בהודעה על כוונת חיוב יציין הממונה, בין השאר, את אלה:\n:: (1) המעשה או המחדל ([[בסימן זה]] - המעשה), המהווה את ההפרה ומועד ביצוע ההפרה;\n:: (2) סכום העיצום הכספי והתקופה לתשלומו;\n:: (3) זכותו של המפר לטעון את טענותיו לפני הממונה לפי הוראות [[סעיף 26ט]], ובכלל זה זכותו לטעון לקיומו של פטור מביצוע התאמת נגישות מסוימת שהמפר קיבל או זכאי לו לפי חוק זה או לפי הוראות הנגישות שלפי [[חוק התכנון והבנייה]], וכן כי יראו את ההודעה על כוונת חיוב כדרישת תשלום אם המפר לא יממש את הזכות האמורה כאמור [[בסעיף 26י(ד)]];\n:: (4) הסמכות להוסיף על סכום העיצום הכספי בשל הפרה נמשכת או הפרה חוזרת לפי הוראות [[סעיף 26יא]] ושיעור התוספת.",
+  "effect": "Tests whether a notice of intent to impose a financial sanction leaves out something that §26ח(ב) requires the officer in charge (הממונה) to state in it. A missing listed item means the notice does not contain all that the subsection requires.",
+  "limits": "All facts concern one notice, its recipient and the breach it describes. isSection26HNotice means a notice of intent given to the alleged violator under §26ח(א) for a representation duty or accessibility duty of §26ז; notices under §§26כ and 26כד, which apply §26ח with necessary changes, are excluded, as are administrative warnings. breachIsAccessibilityDuty false means the notice concerns a representation duty. The right to claim an accessibility-adjustment exemption is counted only for an accessibility breach; whether a representation-breach notice must mention it is left open. breachDateYmd is the date the breach was committed, written as YYYYMMDD. Chapter ט' is taken to have commenced on 10.8.2023, per the editorial note in §26יח(א)(3); breaches dated earlier are not claimed, and which date of a continuing breach counts is left open. The list is not exhaustive (בין השאר), so a false result does not mean the notice is complete or valid. The legal effect of an omission, delivery, the grounds for giving the notice and the alternatives in Chapter ט' (warning, undertaking) are not modeled.",
+  "facts": {
+    "isSection26HNotice": "Bool",
+    "breachIsAccessibilityDuty": "Bool",
+    "statesActOrOmission": "Bool",
+    "statesBreachDate": "Bool",
+    "statesSanctionAmount": "Bool",
+    "statesPaymentPeriod": "Bool",
+    "statesRightToArgue": "Bool",
+    "statesNoticeBecomesDemandIfNoArgument": "Bool",
+    "statesContinuingAndRepeatAdditionPower": "Bool",
+    "statesAdditionRate": "Bool",
+    "statesRightToClaimExemption": "Bool",
+    "breachDateYmd": "Nat"
+  },
+  "when": "isSection26HNotice and breachDateYmd >= 20230810 and (not statesActOrOmission or not statesBreachDate or not statesSanctionAmount or not statesPaymentPeriod or not statesRightToArgue or not statesNoticeBecomesDemandIfNoArgument or not statesContinuingAndRepeatAdditionPower or not statesAdditionRate or (breachIsAccessibilityDuty and not statesRightToClaimExemption))",
+  "requires": "isSection26HNotice and not (statesActOrOmission and statesBreachDate and statesSanctionAmount and statesPaymentPeriod and statesRightToArgue and statesNoticeBecomesDemandIfNoArgument and statesContinuingAndRepeatAdditionPower and statesAdditionRate and statesRightToClaimExemption)",
+  "examples": [
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": false,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": false,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": false,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": false,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": false,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": false,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": false,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": false,
+        "breachDateYmd": 20240315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": false,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": false,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": true,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": false,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": false,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": false,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": false,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": false,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20240315
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": false,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20230810
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isSection26HNotice": true,
+        "breachIsAccessibilityDuty": true,
+        "statesActOrOmission": true,
+        "statesBreachDate": true,
+        "statesSanctionAmount": false,
+        "statesPaymentPeriod": true,
+        "statesRightToArgue": true,
+        "statesNoticeBecomesDemandIfNoArgument": true,
+        "statesContinuingAndRepeatAdditionPower": true,
+        "statesAdditionRate": true,
+        "statesRightToClaimExemption": true,
+        "breachDateYmd": 20230809
+      },
+      "supports": false
+    }
+  ]
+}
