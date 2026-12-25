@@ -1,0 +1,117 @@
+{
+  "source": "R3102746L5853:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "האגודה או רשות הרישוי רשאית לתת רישיון נהיגה בין-לאומי, אישור או תעודה.",
+  "effect": "Tests whether regulation 563 gives this body the power to give this kind of document: an international driving licence, a permit (אישור) or a certificate (תעודה). It tests the body's power, not whether a particular applicant must or may receive the document.",
+  "limits": "All facts concern one body and one document on the day it is given. bodyIsLicensingAuthority: the body is the licensing authority (רשות הרישוי). bodyIsAuthorisedAssociation: a corporation that the Minister authorised for Part ט by a notice in Reshumot, with the authorisation in force on that day, as regulation 562 defines אגודה; the companies named in the editor's note and the period of their authorisation are not checked. The three document facts follow the regulation 562 definitions: a driving licence given under annex 7 to the Convention, an אישור on the form set by the licensing authority, and a vehicle registration certificate given under the Convention or a translation of it. The application, the valid licence, registration, plate and vehicle licence conditions of regulation 564 are not tested, nor are any grounds to refuse under other provisions or the fee. The regulation is read as it stands in this revision; the commencement of amendment תשפ\"א-3 is not stated in the source. A false result does not show that no other provision gives a power.",
+  "facts": {
+    "bodyIsLicensingAuthority": "Bool",
+    "bodyIsAuthorisedAssociation": "Bool",
+    "documentIsInternationalLicence": "Bool",
+    "documentIsPermit": "Bool",
+    "documentIsCertificate": "Bool"
+  },
+  "when": "(bodyIsLicensingAuthority or bodyIsAuthorisedAssociation) and (documentIsInternationalLicence or documentIsPermit or documentIsCertificate)",
+  "requires": "bodyIsLicensingAuthority or bodyIsAuthorisedAssociation",
+  "examples": [
+    {
+      "input": {
+        "bodyIsLicensingAuthority": true,
+        "bodyIsAuthorisedAssociation": false,
+        "documentIsInternationalLicence": true,
+        "documentIsPermit": false,
+        "documentIsCertificate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": true,
+        "bodyIsAuthorisedAssociation": false,
+        "documentIsInternationalLicence": false,
+        "documentIsPermit": true,
+        "documentIsCertificate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": true,
+        "bodyIsAuthorisedAssociation": false,
+        "documentIsInternationalLicence": false,
+        "documentIsPermit": false,
+        "documentIsCertificate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": false,
+        "bodyIsAuthorisedAssociation": true,
+        "documentIsInternationalLicence": true,
+        "documentIsPermit": false,
+        "documentIsCertificate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": false,
+        "bodyIsAuthorisedAssociation": true,
+        "documentIsInternationalLicence": false,
+        "documentIsPermit": true,
+        "documentIsCertificate": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": false,
+        "bodyIsAuthorisedAssociation": true,
+        "documentIsInternationalLicence": false,
+        "documentIsPermit": false,
+        "documentIsCertificate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": false,
+        "bodyIsAuthorisedAssociation": false,
+        "documentIsInternationalLicence": true,
+        "documentIsPermit": false,
+        "documentIsCertificate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": false,
+        "bodyIsAuthorisedAssociation": false,
+        "documentIsInternationalLicence": false,
+        "documentIsPermit": false,
+        "documentIsCertificate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": true,
+        "bodyIsAuthorisedAssociation": false,
+        "documentIsInternationalLicence": false,
+        "documentIsPermit": false,
+        "documentIsCertificate": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bodyIsLicensingAuthority": false,
+        "bodyIsAuthorisedAssociation": true,
+        "documentIsInternationalLicence": false,
+        "documentIsPermit": false,
+        "documentIsCertificate": false
+      },
+      "supports": false
+    }
+  ]
+}
