@@ -1,0 +1,217 @@
+{
+  "source": "R3102746L6840:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": קסדות מגן לרוכבי אופנוע ולרוכבי טרקטורון יהיו לפי אחד התקנים המפורטים והמסומנים להלן:\n: (1) (((נמחקה);))\n: (2) תקנת E.C.E REG. 22 - סימון: E.C.E 22;\n: (3) תקן FMVSS 218 - סימון: D.O.T;\n: (4) (((נמחקה);))\n: (5) (((נמחקה);))\n: (6) תקן יפני JIS-T8133, ‏Type C בלבד - סימון JIS.",
+  "effect": "Tests whether a protective helmet for a motorcycle rider or an ATV (טרקטורון) rider is of a standard item 9 allows: it conforms to and is marked under E.C.E Reg. 22, FMVSS 218, or JIS-T8133 Type C only.",
+  "limits": "All facts are about one helmet. Conformity to a standard, the JIS type and the presence of each marking (E.C.E 22, D.O.T, JIS) are external findings, and a marking counts only with the standard it is listed beside. Sub-items (1), (4) and (5) are deleted, so a helmet relying only on them is not supported; no transition for helmets obtained earlier is modelled. Riders of a three-wheeled motorcycle are not named in this item, though reg 119(ג) also refers to it, so they are left open. Ear coverage, the strap, the duty to wear a helmet (regs 39ג(ד), 119(ג), 223(ב)), the exemption from wearing under reg 119(ד) and the helmet's condition are not tested. A false result is not a finding of breach.",
+  "facts": {
+    "protectiveHelmetForMotorcycleRider": "Bool",
+    "protectiveHelmetForAtvRider": "Bool",
+    "meetsEceReg22": "Bool",
+    "markedEce22": "Bool",
+    "meetsFmvss218": "Bool",
+    "markedDot": "Bool",
+    "meetsJisT8133": "Bool",
+    "jisTypeC": "Bool",
+    "markedJis": "Bool"
+  },
+  "when": "(protectiveHelmetForMotorcycleRider or protectiveHelmetForAtvRider) and ((meetsEceReg22 and markedEce22) or (meetsFmvss218 and markedDot) or (meetsJisT8133 and jisTypeC and markedJis))",
+  "requires": "(protectiveHelmetForMotorcycleRider or protectiveHelmetForAtvRider) and (meetsEceReg22 or meetsFmvss218 or (meetsJisT8133 and jisTypeC))",
+  "examples": [
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": true,
+        "markedEce22": true,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": false,
+        "protectiveHelmetForAtvRider": true,
+        "meetsEceReg22": true,
+        "markedEce22": true,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": true,
+        "markedDot": true,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": false,
+        "protectiveHelmetForAtvRider": true,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": true,
+        "jisTypeC": true,
+        "markedJis": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": false,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": true,
+        "markedEce22": true,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": true,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": true,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": true,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": true,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": true,
+        "jisTypeC": false,
+        "markedJis": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": false,
+        "jisTypeC": true,
+        "markedJis": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": false,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": false,
+        "meetsJisT8133": true,
+        "jisTypeC": true,
+        "markedJis": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "protectiveHelmetForMotorcycleRider": true,
+        "protectiveHelmetForAtvRider": false,
+        "meetsEceReg22": true,
+        "markedEce22": false,
+        "meetsFmvss218": false,
+        "markedDot": true,
+        "meetsJisT8133": false,
+        "jisTypeC": false,
+        "markedJis": false
+      },
+      "supports": false
+    }
+  ]
+}
