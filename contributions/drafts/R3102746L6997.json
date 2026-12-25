@@ -1,0 +1,139 @@
+{
+  "source": "R3102746L6997:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": רפידות הבלם והמצמד יעמדו באחד מתקנים אלה:\n: (1) מפרט SAE J866A ומסומנות בהתאם;\n: (2) תעודת ABE ומסומנות בצדן האחורי בסימון K.B.A.‎.",
+  "effect": "Tests whether a brake pad or clutch pad meets one of the two standards that item 11 lists: SAE J866A with the matching marking, or an ABE certificate with the K.B.A. mark on the back of the pad.",
+  "limits": "All facts are about one pad. The marking has to belong to the same alternative as the standard or certificate. markedPerSaeJ866A means marked as SAE J866A calls for; the text does not say on which side. The K.B.A. mark is taken as the mark for that pad's ABE certificate, as part B item 8 describes it. This does not decide whether a vehicle may be registered or have its licence renewed: regulation 282ב(a) and its production year and date conditions are not tested, nor is whether every pad in the brakes and clutch qualifies. A permission under regulation 282ב(b) to fit other pads in a particular vehicle, or an exemption under regulation 269(a), is a separate route and does not make a pad meet item 11. Whether the pad actually conforms or the certificate is genuine is an outside judgment. Earlier versions of the item are not modelled.",
+  "facts": {
+    "isBrakePad": "Bool",
+    "isClutchPad": "Bool",
+    "conformsSaeJ866A": "Bool",
+    "markedPerSaeJ866A": "Bool",
+    "hasAbeCertificate": "Bool",
+    "kbaMarkOnBack": "Bool"
+  },
+  "when": "(isBrakePad or isClutchPad) and ((conformsSaeJ866A and markedPerSaeJ866A) or (hasAbeCertificate and kbaMarkOnBack))",
+  "requires": "(isBrakePad or isClutchPad) and (markedPerSaeJ866A or kbaMarkOnBack)",
+  "examples": [
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": true,
+        "markedPerSaeJ866A": true,
+        "hasAbeCertificate": false,
+        "kbaMarkOnBack": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBrakePad": false,
+        "isClutchPad": true,
+        "conformsSaeJ866A": true,
+        "markedPerSaeJ866A": true,
+        "hasAbeCertificate": false,
+        "kbaMarkOnBack": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": false,
+        "markedPerSaeJ866A": false,
+        "hasAbeCertificate": true,
+        "kbaMarkOnBack": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBrakePad": false,
+        "isClutchPad": true,
+        "conformsSaeJ866A": false,
+        "markedPerSaeJ866A": false,
+        "hasAbeCertificate": true,
+        "kbaMarkOnBack": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBrakePad": false,
+        "isClutchPad": false,
+        "conformsSaeJ866A": true,
+        "markedPerSaeJ866A": true,
+        "hasAbeCertificate": false,
+        "kbaMarkOnBack": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": true,
+        "markedPerSaeJ866A": false,
+        "hasAbeCertificate": false,
+        "kbaMarkOnBack": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": false,
+        "markedPerSaeJ866A": true,
+        "hasAbeCertificate": false,
+        "kbaMarkOnBack": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": false,
+        "markedPerSaeJ866A": false,
+        "hasAbeCertificate": true,
+        "kbaMarkOnBack": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": false,
+        "markedPerSaeJ866A": false,
+        "hasAbeCertificate": false,
+        "kbaMarkOnBack": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": true,
+        "markedPerSaeJ866A": false,
+        "hasAbeCertificate": false,
+        "kbaMarkOnBack": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBrakePad": true,
+        "isClutchPad": false,
+        "conformsSaeJ866A": false,
+        "markedPerSaeJ866A": true,
+        "hasAbeCertificate": true,
+        "kbaMarkOnBack": false
+      },
+      "supports": false
+    }
+  ]
+}
