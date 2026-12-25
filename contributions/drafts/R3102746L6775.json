@@ -1,0 +1,375 @@
+{
+  "source": "R3102746L6775:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (1) הפנס יהיה בצורת כיפה שקופה המאפשרת ראיית האור שבו מכל עבריו.\n: (2) בפנס ייקבע אחד מאלה:\n:: (א) נורית או זוג נוריות שהספקן הכולל לא יפחת מ-40W ולא יעלה על 55W; הנוריות תידלקנה ותכבינה לחלופין בקצב שלא יפחת מ-80 פעימות בדקה ולא יעלה על 100 פעימות בדקה; מקום שהותקנו בפנס זוג נוריות - תידלקנה ותכבינה בעת ובעונה אחת;\n:: (ב) נורית שהספקה לא יפחת מ-40W ולא יעלה על 55W שתדלוק דרך קבע ובו קבועה מראה קעורה מסתובבת המשמשת לשליחת קרן האור המשתקפת מאור הנורית; מהירות הסיבוב של המראה לא תפחת מ-80 סיבובים לדקה ולא תעלה על 100 סיבובים לדקה וקרן האור תהיה מקבילה לקרקע;\n:: (ג) פנס המתאים לתקן ECE Reg. 65.",
+  "effect": "Tests whether a flashing or rotating warning lamp meets the build specification of Part C item 2: a transparent dome whose light is seen from all sides, together with flashing bulbs, a steadily lit bulb with a rotating concave mirror, or conformity to ECE Reg. 65.",
+  "limits": "All facts concern one lamp. isFlashingOrRotatingLamp: it is the flashing or rotating warning lamp that item 2 is about (regulations 62(b) and 101), not another lamp such as a portable breakdown lamp. bulbCount is the number of bulbs fixed in it. totalBulbWatts is the power of that bulb, or of both together, in whole watts. flashesPerMinute is how many times a minute the bulbs go on and off, 0 for a steadily lit bulb. pairFlashesTogether matters only for two bulbs. mirrorRpm is the mirror's turns per minute. All numeric bounds are inclusive; non-whole values are not covered and should not be rounded into a range. The dome condition of (1) is read as applying to the ECE Reg. 65 route too; whether such a lamp can satisfy the item without it is left open. Conformity to ECE Reg. 65 is decided outside the rule. Not tested: the light's colour (62(b)), when it may be lit (62(c)), mounting and any second lamp (101), whether a vehicle must carry the lamp or is excused from that duty, and commencement or transition of the amendment. A false result does not by itself prove a breach.",
+  "facts": {
+    "isFlashingOrRotatingLamp": "Bool",
+    "transparentDome": "Bool",
+    "lightSeenFromAllSides": "Bool",
+    "meetsEceReg65": "Bool",
+    "bulbCount": "Nat",
+    "totalBulbWatts": "Nat",
+    "flashesPerMinute": "Nat",
+    "pairFlashesTogether": "Bool",
+    "concaveMirrorSendsBeam": "Bool",
+    "mirrorRpm": "Nat",
+    "beamParallelToGround": "Bool"
+  },
+  "when": "isFlashingOrRotatingLamp and transparentDome and lightSeenFromAllSides and (meetsEceReg65 or (totalBulbWatts >= 40 and totalBulbWatts <= 55 and (((bulbCount == 1 or (bulbCount == 2 and pairFlashesTogether)) and flashesPerMinute >= 80 and flashesPerMinute <= 100) or (bulbCount == 1 and flashesPerMinute == 0 and concaveMirrorSendsBeam and mirrorRpm >= 80 and mirrorRpm <= 100 and beamParallelToGround))))",
+  "requires": "isFlashingOrRotatingLamp and transparentDome and lightSeenFromAllSides and (meetsEceReg65 or (totalBulbWatts >= 40 and totalBulbWatts <= 55))",
+  "examples": [
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 40,
+        "flashesPerMinute": 80,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 55,
+        "flashesPerMinute": 100,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 2,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": true,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 2,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 3,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": true,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 39,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 56,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 79,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 101,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 40,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 80,
+        "beamParallelToGround": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 55,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 100,
+        "beamParallelToGround": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 79,
+        "beamParallelToGround": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 101,
+        "beamParallelToGround": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 90,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 90,
+        "beamParallelToGround": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 2,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": true,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 90,
+        "beamParallelToGround": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 50,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 90,
+        "beamParallelToGround": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 39,
+        "flashesPerMinute": 0,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": true,
+        "mirrorRpm": 90,
+        "beamParallelToGround": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": true,
+        "bulbCount": 1,
+        "totalBulbWatts": 70,
+        "flashesPerMinute": 120,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": false,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": true,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": true,
+        "transparentDome": true,
+        "lightSeenFromAllSides": false,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isFlashingOrRotatingLamp": false,
+        "transparentDome": true,
+        "lightSeenFromAllSides": true,
+        "meetsEceReg65": false,
+        "bulbCount": 1,
+        "totalBulbWatts": 50,
+        "flashesPerMinute": 90,
+        "pairFlashesTogether": false,
+        "concaveMirrorSendsBeam": false,
+        "mirrorRpm": 0,
+        "beamParallelToGround": false
+      },
+      "supports": false
+    }
+  ]
+}
