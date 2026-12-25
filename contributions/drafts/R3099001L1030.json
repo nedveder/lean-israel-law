@@ -1,0 +1,137 @@
+{
+  "source": "R3099001L1030:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "\"מבנה\" - למעט כל חלק במבנה שנבנה שלא כדין;\n:- \"מיגון אקוסטי\" - כל אמצעי מיגון שמטרתו הפחתת רעש;\n:- \"מיגון אקוסטי במבנה\" - מיגון אקוסטי המותקן על גבי מבנה או משולב ברכיביו ומטרתו להפחית את רמת הרעש הנשמעת בתוך המבנה;",
+  "effect": "Tests whether a means counts as in-structure acoustic protection (מיגון אקוסטי במבנה) as the Third Schedule defines it, on a date when that schedule is in force.",
+  "limits": "All facts concern one means and the one structure it is fitted to. The definition turns on the purpose of the means, not on the noise reduction it actually achieves. The exclusion of unlawfully built parts from 'מבנה' is applied both to the part the means is installed on or integrated into and to the inside it is meant to quiet; whether a part was built unlawfully is decided outside the rule. Under §109(b) the Third Schedule commences when the §101 criteria are published in Reshumot; the source notes that such regulations were published but gives no day, so the caller supplies it. asOfDate, the date asked about, and criteriaPublicationDate are calendar dates written as YYYYMMDD. The efficiency-rate definition, the noise thresholds, and any duty to install or replace protection are not modelled. A false result says nothing about whether the means is acoustic protection of another kind.",
+  "facts": {
+    "meansAimsToReduceNoise": "Bool",
+    "installedOnStructure": "Bool",
+    "integratedInStructureComponents": "Bool",
+    "fittedPartBuiltUnlawfully": "Bool",
+    "aimsToLowerNoiseHeardInside": "Bool",
+    "quietedInteriorBuiltUnlawfully": "Bool",
+    "asOfDate": "Nat",
+    "criteriaPublicationDate": "Nat"
+  },
+  "when": "meansAimsToReduceNoise and (installedOnStructure or integratedInStructureComponents) and not fittedPartBuiltUnlawfully and aimsToLowerNoiseHeardInside and not quietedInteriorBuiltUnlawfully and asOfDate >= criteriaPublicationDate",
+  "requires": "not fittedPartBuiltUnlawfully and asOfDate >= criteriaPublicationDate",
+  "examples": [
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": true,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260701,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": false,
+        "integratedInStructureComponents": true,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260701,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": false,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260701,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": true,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": false,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260701,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": false,
+        "installedOnStructure": true,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260701,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": true,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": true,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260701,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": true,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": true,
+        "asOfDate": 20260701,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": true,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260301,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "meansAimsToReduceNoise": true,
+        "installedOnStructure": true,
+        "integratedInStructureComponents": false,
+        "fittedPartBuiltUnlawfully": false,
+        "aimsToLowerNoiseHeardInside": true,
+        "quietedInteriorBuiltUnlawfully": false,
+        "asOfDate": 20260228,
+        "criteriaPublicationDate": 20260301
+      },
+      "supports": false
+    }
+  ]
+}
