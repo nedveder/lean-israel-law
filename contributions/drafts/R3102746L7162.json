@@ -1,0 +1,161 @@
+{
+  "source": "R3102746L7162:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "כל חומר שממנו בנוי פנים המרכב יתאים לאחד מתקנים אלה",
+  "effect": "Tests whether a material that a motor vehicle's body interior is built from fails item 17א of Part C of the Second Schedule. It fails if it conforms to none of FMVSS 302, CMVSS 302, מפמ\"כ 373 or מפמ\"כ 400, or if an ISO 3795 test shows it burning faster than 250 mm per minute.",
+  "limits": "All facts concern one material in one motor vehicle. burnRateMmPerMinute is the burning rate found in that ISO 3795 test, in millimetres per minute rounded up to a whole number, so exactly 250 is within the ceiling; it is ignored when testedUnderIso3795 is false. The ceiling appears in the item's note on testing and is read as binding on the material. Whether a material with no ISO 3795 test meets the ceiling is not decided: the rule then looks only at the list of standards. A false result does not establish compliance. Which edition of a standard applies and what proves conformity are not decided. Seat upholstery and coverings have their own shorter list and a lower ceiling in item 18(ב), not applied here. An exemption of this vehicle from regulation 352(ב) under regulation 269(א), or the security service and Mossad exclusion of Part D in regulation 32(ד), withholds the conclusion; other exclusions are not modelled. The body's design and freedom from dangerous defects under regulation 352(א) are not tested. Commencement and transition of amendments are not modelled.",
+  "facts": {
+    "materialOfThisMotorVehicleBodyInterior": "Bool",
+    "conformsToFmvss302": "Bool",
+    "conformsToCmvss302": "Bool",
+    "conformsToMapmach373": "Bool",
+    "conformsToMapmach400": "Bool",
+    "testedUnderIso3795": "Bool",
+    "burnRateMmPerMinute": "Nat",
+    "vehicleExemptedUnder269aFrom352b": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "materialOfThisMotorVehicleBodyInterior and (not (conformsToFmvss302 or conformsToCmvss302 or conformsToMapmach373 or conformsToMapmach400) or (testedUnderIso3795 and burnRateMmPerMinute > 250)) and not vehicleExemptedUnder269aFrom352b and not vehicleExcludedFromPartDUnder32d",
+  "requires": "materialOfThisMotorVehicleBodyInterior and not vehicleExemptedUnder269aFrom352b",
+  "examples": [
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": true,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 250,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": true,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 251,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": false,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": false,
+        "burnRateMmPerMinute": 0,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": false,
+        "conformsToCmvss302": true,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": false,
+        "burnRateMmPerMinute": 0,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": false,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": true,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 90,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": false,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": true,
+        "testedUnderIso3795": false,
+        "burnRateMmPerMinute": 0,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": true,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": false,
+        "burnRateMmPerMinute": 300,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": false,
+        "conformsToFmvss302": false,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 400,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": false,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 400,
+        "vehicleExemptedUnder269aFrom352b": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "materialOfThisMotorVehicleBodyInterior": true,
+        "conformsToFmvss302": false,
+        "conformsToCmvss302": false,
+        "conformsToMapmach373": false,
+        "conformsToMapmach400": false,
+        "testedUnderIso3795": true,
+        "burnRateMmPerMinute": 400,
+        "vehicleExemptedUnder269aFrom352b": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    }
+  ]
+}
