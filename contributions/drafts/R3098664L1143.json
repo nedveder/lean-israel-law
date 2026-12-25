@@ -1,0 +1,217 @@
+{
+  "source": "R3098664L1143:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "על אף האמור [[בסעיף 26ד]], לא יפעיל מפקח את סמכויותיו כלפי גוף ביטחוני, אלא אם כן נקבעה לו התאמה ביטחונית מתאימה לכך, ובהתאם לכללי אבטחת המידע של הגוף הביטחוני ולנוהל שיקבע הנציב לפי סעיף קטן (ג)",
+  "effect": "Tests whether §26ו(ב) bars an inspector from using Chapter ח' powers toward a security body. It does so if the inspector lacks a suitable security clearance, departs from the body's information-security rules, or departs from a procedure the Commissioner has set for that body.",
+  "limits": "All facts concern the same inspector (מפקח appointed under §26ג), the same target body and the same use of a power under Chapter ח'. The security bodies are those of §26ו(ד). The single named-body input covers items (1), (2), (5) and (6): the Ministry of Defense and its auxiliary units, the IDF, the Israel Police, the Prison Service and the Witness Protection Authority. Item (3) takes Prime Minister's Office units and auxiliary units mainly active in state security. targetIsDefenseSystemPlant means a plant within §20 of the Public Bodies Security Law; under item (4) it counts only if the Minister of Defense gave the Minister of Justice notice of it, unless it also qualifies under item (3). The clearance has the meaning of §15 of the General Security Service Law; which level is suitable is taken as given. followsCommissionerProcedure refers to the procedure set under §26ו(ג) with the responsible minister's consent. If no procedure has been set for the body, whether powers may be used at all is left open and the rule does not treat the missing procedure as a bar. A false result does not permit the use: §§26ד and 26ה and other law still apply. Whether these limits bind the Commissioner acting under §26ג(ג), or §26ד powers used under other chapters, is not decided. Assumes this wording was in force; the commencement date of Chapter ח' is not in the source.",
+  "facts": {
+    "inspectorUsesChapterEightPower": "Bool",
+    "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": "Bool",
+    "targetIsPrimeMinisterOfficeUnit": "Bool",
+    "targetUnitMainlyActsInStateSecurity": "Bool",
+    "targetIsDefenseSystemPlant": "Bool",
+    "defenseMinisterNotifiedJusticeMinisterOfPlant": "Bool",
+    "inspectorHasSuitableSecurityClearance": "Bool",
+    "followsBodyInformationSecurityRules": "Bool",
+    "commissionerProcedureSetForBody": "Bool",
+    "followsCommissionerProcedure": "Bool"
+  },
+  "when": "inspectorUsesChapterEightPower and (targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority or (targetIsPrimeMinisterOfficeUnit and targetUnitMainlyActsInStateSecurity) or (targetIsDefenseSystemPlant and defenseMinisterNotifiedJusticeMinisterOfPlant)) and (not inspectorHasSuitableSecurityClearance or not followsBodyInformationSecurityRules or (commissionerProcedureSetForBody and not followsCommissionerProcedure))",
+  "requires": "inspectorUsesChapterEightPower and not (inspectorHasSuitableSecurityClearance and followsBodyInformationSecurityRules and followsCommissionerProcedure)",
+  "examples": [
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": true,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": true,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": true,
+        "followsBodyInformationSecurityRules": false,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": true,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": true,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": false,
+        "targetIsPrimeMinisterOfficeUnit": true,
+        "targetUnitMainlyActsInStateSecurity": true,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": false,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": true,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": true,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": true,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": true,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": false,
+        "targetIsPrimeMinisterOfficeUnit": true,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": false,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": true,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": false,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": true,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": false,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": true,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": false,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": true,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": true,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": true,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": false,
+        "followsCommissionerProcedure": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorUsesChapterEightPower": false,
+        "targetIsMinistryOfDefenseIdfPolicePrisonsOrWitnessAuthority": true,
+        "targetIsPrimeMinisterOfficeUnit": false,
+        "targetUnitMainlyActsInStateSecurity": false,
+        "targetIsDefenseSystemPlant": false,
+        "defenseMinisterNotifiedJusticeMinisterOfPlant": false,
+        "inspectorHasSuitableSecurityClearance": false,
+        "followsBodyInformationSecurityRules": true,
+        "commissionerProcedureSetForBody": true,
+        "followsCommissionerProcedure": true
+      },
+      "supports": false
+    }
+  ]
+}
