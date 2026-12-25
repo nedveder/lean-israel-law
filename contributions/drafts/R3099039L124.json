@@ -1,0 +1,231 @@
+{
+  "source": "R3099039L124:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "רשות הרישוי לא תיתן רישיון נהיגה לאדם שהורשע, בפסק דין סופי, בעבירה לפי [[פקודת הסמים]], כל עוד לא חלפה שנה ממועד הרשעתו כאמור; ואולם בית המשפט המוסמך לדון בעבירה כאמור, רשאי, לבקשתו של אותו אדם, להורות אחרת, בנסיבות מיוחדות שיפרט.",
+  "effect": "Tests whether section 11א bars the licensing authority from giving a person a driving licence on a given day because of a final conviction under the Dangerous Drugs Ordinance within the past year. Licence renewal, a disqualification decided under section 37א of that Ordinance and a court direction to the contrary are exceptions.",
+  "limits": "All facts concern one applicant, one conviction and the day the licence would be given. Days are counted from the day of conviction (day 0). The last day of the year from that day is an input of at least 365, computed outside this rule. A final judgment is one that can no longer be appealed (section 11א(c)). Whether the year runs from the conviction or from when the judgment became final is left open: the rule claims the bar only within the year from conviction, once the judgment is final. The renewal input is true when the applicant held a driving licence and asks to renew it; asking for a first licence is not renewal. Any court decision to disqualify this person from receiving a licence under section 37א stops this rule, which does not mean a licence may be given. A court direction counts when the court is competent to try that offence and acted at the person's request; whether it details special circumstances, as the text requires, is not tested. A false result does not show that a licence may be given, since other conditions and disqualifications apply. The source gives no commencement or transition provision for this section, so convictions that predate it are not addressed.",
+  "facts": {
+    "convictedOfDrugsOrdinanceOffence": "Bool",
+    "judgmentFinalOnGrantDay": "Bool",
+    "daysFromConvictionToGrantDay": "Nat",
+    "lastDayOfYearFromConviction": "Nat",
+    "asksToRenewLicenceHeHeld": "Bool",
+    "courtDecidedSection37ADisqualification": "Bool",
+    "courtDirectedOtherwise": "Bool",
+    "directingCourtCompetentForThatOffence": "Bool",
+    "directionWasAtHisRequest": "Bool"
+  },
+  "when": "convictedOfDrugsOrdinanceOffence and judgmentFinalOnGrantDay and lastDayOfYearFromConviction >= 365 and daysFromConvictionToGrantDay <= lastDayOfYearFromConviction and not asksToRenewLicenceHeHeld and not courtDecidedSection37ADisqualification and not (courtDirectedOtherwise and directingCourtCompetentForThatOffence and directionWasAtHisRequest)",
+  "requires": "judgmentFinalOnGrantDay and daysFromConvictionToGrantDay <= lastDayOfYearFromConviction and not asksToRenewLicenceHeHeld",
+  "examples": [
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 0,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 365,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 366,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 366,
+        "lastDayOfYearFromConviction": 366,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 367,
+        "lastDayOfYearFromConviction": 366,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 364,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": false,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": false,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": true,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": true,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": true,
+        "directingCourtCompetentForThatOffence": true,
+        "directionWasAtHisRequest": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": false,
+        "directingCourtCompetentForThatOffence": true,
+        "directionWasAtHisRequest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": true,
+        "directingCourtCompetentForThatOffence": false,
+        "directionWasAtHisRequest": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "convictedOfDrugsOrdinanceOffence": true,
+        "judgmentFinalOnGrantDay": true,
+        "daysFromConvictionToGrantDay": 100,
+        "lastDayOfYearFromConviction": 365,
+        "asksToRenewLicenceHeHeld": false,
+        "courtDecidedSection37ADisqualification": false,
+        "courtDirectedOtherwise": true,
+        "directingCourtCompetentForThatOffence": true,
+        "directionWasAtHisRequest": false
+      },
+      "supports": true
+    }
+  ]
+}
