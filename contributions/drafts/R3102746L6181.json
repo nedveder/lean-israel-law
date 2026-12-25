@@ -1,0 +1,87 @@
+{
+  "source": "R3102746L6181:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) הוראות [[חלק זה]] לא יחולו על רכב של צה\"ל אשר חלות לגביו הוראות הבטיחות שנקבעו בפקודות הצבא כמשמעותן [[בחוק השיפוט הצבאי, התשט\"ו-1955]], בשים לב להוראות לפי [[חלק זה]], ושהובאו לידיעת הרשות עם קביעתן או שינוין או לפי דרישתה.",
+  "effect": "Tests whether regulation 587ד(ב) takes this vehicle out of Part י, on safety arrangements for operating vehicles in enterprises.",
+  "limits": "All facts concern one vehicle and the safety instructions in army orders that now apply to it. vehicleIsIdfVehicle: whether it is an IDF vehicle (רכב של צה\"ל) is judged outside. armyOrderSafetyInstructionsApplyToIt: safety instructions set in army orders, within the meaning of the Military Justice Law 1955, apply to this vehicle; other internal guidance does not count. instructionsSetWithRegardToPartTen: they were set with regard to the provisions under Part י; whether that was enough is a legal judgment. The two facts on the Authority concern the version now applying, including its latest change: broughtToAuthorityWhenSetOrChanged means it was brought to the Authority's knowledge upon being set or changed, and broughtToAuthorityOnItsDemand that it was brought as the Authority demanded. The two are read as alternative routes, so either is enough. The text gives no day count for upon setting or change, so timeliness is judged outside. The Authority is the licensing authority (regulation 579). Not tested: an exemption by the Authority under regulation 587ד(א), so a false result does not mean that Part י applies; whether Part י would otherwise reach this vehicle; and other parts of the regulations. The file states no commencement date for the latest amendment; the pinned wording is read as in force.",
+  "facts": {
+    "vehicleIsIdfVehicle": "Bool",
+    "armyOrderSafetyInstructionsApplyToIt": "Bool",
+    "instructionsSetWithRegardToPartTen": "Bool",
+    "broughtToAuthorityWhenSetOrChanged": "Bool",
+    "broughtToAuthorityOnItsDemand": "Bool"
+  },
+  "when": "vehicleIsIdfVehicle and armyOrderSafetyInstructionsApplyToIt and instructionsSetWithRegardToPartTen and (broughtToAuthorityWhenSetOrChanged or broughtToAuthorityOnItsDemand)",
+  "requires": "vehicleIsIdfVehicle and armyOrderSafetyInstructionsApplyToIt and (broughtToAuthorityWhenSetOrChanged or broughtToAuthorityOnItsDemand)",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsIdfVehicle": true,
+        "armyOrderSafetyInstructionsApplyToIt": true,
+        "instructionsSetWithRegardToPartTen": true,
+        "broughtToAuthorityWhenSetOrChanged": true,
+        "broughtToAuthorityOnItsDemand": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsIdfVehicle": true,
+        "armyOrderSafetyInstructionsApplyToIt": true,
+        "instructionsSetWithRegardToPartTen": true,
+        "broughtToAuthorityWhenSetOrChanged": false,
+        "broughtToAuthorityOnItsDemand": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsIdfVehicle": true,
+        "armyOrderSafetyInstructionsApplyToIt": true,
+        "instructionsSetWithRegardToPartTen": true,
+        "broughtToAuthorityWhenSetOrChanged": true,
+        "broughtToAuthorityOnItsDemand": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsIdfVehicle": true,
+        "armyOrderSafetyInstructionsApplyToIt": true,
+        "instructionsSetWithRegardToPartTen": true,
+        "broughtToAuthorityWhenSetOrChanged": false,
+        "broughtToAuthorityOnItsDemand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsIdfVehicle": false,
+        "armyOrderSafetyInstructionsApplyToIt": true,
+        "instructionsSetWithRegardToPartTen": true,
+        "broughtToAuthorityWhenSetOrChanged": true,
+        "broughtToAuthorityOnItsDemand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsIdfVehicle": true,
+        "armyOrderSafetyInstructionsApplyToIt": false,
+        "instructionsSetWithRegardToPartTen": true,
+        "broughtToAuthorityWhenSetOrChanged": true,
+        "broughtToAuthorityOnItsDemand": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsIdfVehicle": true,
+        "armyOrderSafetyInstructionsApplyToIt": true,
+        "instructionsSetWithRegardToPartTen": false,
+        "broughtToAuthorityWhenSetOrChanged": true,
+        "broughtToAuthorityOnItsDemand": false
+      },
+      "supports": false
+    }
+  ]
+}
