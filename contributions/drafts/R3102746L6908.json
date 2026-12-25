@@ -1,0 +1,343 @@
+{
+  "source": "R3102746L6908:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (4) '''רעש מכלי רכב'''\n:: {| style=\"table-layout: fixed; width: 100%;\"\n! שנת הייצור !! רכב בעל 4 גלגלים או יותר !! רכב בעל 2 או 3 גלגלים עם מנוע מעל 50 סמ\"ק !! רכב בעל 2 או 3 גלגלים עם מנוע עד 50 סמ\"ק\n|-\n| 1977–1986 || ECE 9 או ‎70/157/EEC || ||",
+  "effect": "Tests whether a motor vehicle with four or more wheels, whose year under the rules is 1977 to 1986, meets a noise standard listed for it in table (4) of item 10א, as regulation 282א(a) requires for registration on the noise point.",
+  "limits": "All facts are about one vehicle. designSpeedKmh is the manufacturer's planned top speed in whole km/h and must exceed 50 with a petrol engine or 25 with a diesel engine. Regulation 282א(a) excludes tractors and mobile machines; this is applied to both engine types, although the wording could be read to attach only to diesel. Years are calendar years: the road entry year is used when the licence shows that date (regulation 270א), otherwise the production year; roadEntryYear is ignored when no date is shown. Only the 1977 to 1986 row is modelled; later years and vehicles with two or three wheels are not tested. Whether a later revision such as ECE 9.01 also counts as ECE 9 for these years is left open and is not supported here. A positive result does not show that the vehicle may be registered: air pollution and fuel conditions and all other registration requirements are not tested. The director's route in regulation 282א(b) starts at production year 1995 and so does not reach these years; an exemption under regulation 269(a) and which version of the table applied at an earlier registration are not modelled.",
+  "facts": {
+    "licenceShowsRoadEntryDate": "Bool",
+    "roadEntryYear": "Nat",
+    "productionYear": "Nat",
+    "wheelCount": "Nat",
+    "hasPetrolEngine": "Bool",
+    "hasDieselEngine": "Bool",
+    "designSpeedKmh": "Nat",
+    "isTractor": "Bool",
+    "isMobileMachine": "Bool",
+    "meetsEce9": "Bool",
+    "meets70157Eec": "Bool"
+  },
+  "when": "wheelCount >= 4 and ((hasPetrolEngine and designSpeedKmh > 50) or (hasDieselEngine and designSpeedKmh > 25)) and not isTractor and not isMobileMachine and ((licenceShowsRoadEntryDate and roadEntryYear >= 1977 and roadEntryYear <= 1986) or (not licenceShowsRoadEntryDate and productionYear >= 1977 and productionYear <= 1986)) and (meetsEce9 or meets70157Eec)",
+  "requires": "wheelCount >= 4 and (hasPetrolEngine or hasDieselEngine) and not isTractor and not isMobileMachine and (meetsEce9 or meets70157Eec)",
+  "examples": [
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1977,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1986,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1976,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1987,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": false,
+        "meets70157Eec": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": false,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 3,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 6,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 50,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 51,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": false,
+        "hasDieselEngine": true,
+        "designSpeedKmh": 26,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": false,
+        "hasDieselEngine": true,
+        "designSpeedKmh": 25,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": false,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": true,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": false,
+        "roadEntryYear": 0,
+        "productionYear": 1980,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": true,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": true,
+        "roadEntryYear": 1977,
+        "productionYear": 1976,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": true,
+        "roadEntryYear": 1986,
+        "productionYear": 1985,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": true,
+        "roadEntryYear": 1987,
+        "productionYear": 1986,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceShowsRoadEntryDate": true,
+        "roadEntryYear": 1976,
+        "productionYear": 1976,
+        "wheelCount": 4,
+        "hasPetrolEngine": true,
+        "hasDieselEngine": false,
+        "designSpeedKmh": 120,
+        "isTractor": false,
+        "isMobileMachine": false,
+        "meetsEce9": true,
+        "meets70157Eec": false
+      },
+      "supports": false
+    }
+  ]
+}
