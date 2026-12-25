@@ -1,0 +1,189 @@
+{
+  "source": "R3099039L1115:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא ניתנה החלטת שופט התעבורה תוך 60 יום מיום החלטת רשות הרישוי על הפסילה ולא הורה השופט הוראה אחרת תופסק הפסילה עד שתינתן החלטת השופט.",
+  "effect": "Tests whether section 59 suspends, on the observation day, a disqualification that the licensing authority decided under section 56, because the traffic judge's time to decide has run out with no decision and no other order. The suspension lasts until the judge decides.",
+  "limits": "Day numbers are days counted from the day of the licensing authority's disqualification decision, which is day 0. lastDayForJudgeDecision is the effective last day of the 60-day period and lastDayToApplyForApproval that of the 30-day period in section 57(b), each moved later where the calendar rules require. A disqualification with no approval application by that day expires under section 57(b), so there is nothing to suspend; the application day is ignored when no application was filed. All facts concern one licence holder and one disqualification. Section 59 does not name section 56; it is read with sections 56-58 as covering only the disqualifications a traffic judge decides under section 57, and the rule claims nothing for section 51, 52 or 52א. Any other order from the judge, whenever given up to the observation day, stops the rule from claiming a suspension. It assumes the authority has not itself withdrawn the disqualification. A suspension does not cancel the disqualification, and other grounds that bar driving are not tested.",
+  "facts": {
+    "disqualifiedByLicensingAuthorityUnderSection56": "Bool",
+    "approvalApplicationFiledWithTrafficJudge": "Bool",
+    "approvalApplicationDay": "Nat",
+    "lastDayToApplyForApproval": "Nat",
+    "lastDayForJudgeDecision": "Nat",
+    "observationDay": "Nat",
+    "judgeDecisionGivenByObservationDay": "Bool",
+    "judgeOrderedOtherwise": "Bool"
+  },
+  "when": "disqualifiedByLicensingAuthorityUnderSection56 and approvalApplicationFiledWithTrafficJudge and lastDayToApplyForApproval >= 30 and approvalApplicationDay <= lastDayToApplyForApproval and lastDayForJudgeDecision >= 60 and observationDay > lastDayForJudgeDecision and not judgeDecisionGivenByObservationDay and not judgeOrderedOtherwise",
+  "requires": "observationDay > 60 and not judgeDecisionGivenByObservationDay and not judgeOrderedOtherwise",
+  "examples": [
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 60,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": true,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": false,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 30,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 31,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 31,
+        "lastDayToApplyForApproval": 31,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 29,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 62,
+        "observationDay": 62,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 62,
+        "observationDay": 63,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": true,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 59,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "disqualifiedByLicensingAuthorityUnderSection56": false,
+        "approvalApplicationFiledWithTrafficJudge": true,
+        "approvalApplicationDay": 20,
+        "lastDayToApplyForApproval": 30,
+        "lastDayForJudgeDecision": 60,
+        "observationDay": 61,
+        "judgeDecisionGivenByObservationDay": false,
+        "judgeOrderedOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}
