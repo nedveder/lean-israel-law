@@ -1,0 +1,232 @@
+{
+  "source": "R3099001L654:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "הופקדה במוסד תכנון תוכנית לשטח המיועד לפיתוח, או הועברה תוכנית כאמור להערות הוועדות המחוזיות, לפי העניין, יודיע שר האוצר לבעל הקרקע על הפקדת התוכנית בתוך שלושים ימים.",
+  "effect": "Tests whether the Finance Minister missed the section 64 duty to notify the landowner of a plan for the development area: the 30-day period ended without that notice having been given.",
+  "limits": "All facts concern one plan, one development area (section 58) and one person, who is a landowner (section 58) of that land. triggerDay is the day the plan was deposited in a planning institution or, as the case may be, sent to the district committees for comments; if both happened to the same plan, the source does not settle which starts the period, so supply the later day. The source does not name the day the 30 days run from; it is read as that step. All days are day numbers on one calendar count. lastNoticeDay is the effective last day, at least triggerDay + 30 and later if rest days move it; only that floor is checked. noticeGiven says whether the Finance Minister has notified this landowner of this plan's deposit (where the plan went to the district committees, a notice of that step also counts), and noticeDay is the day of the first such notice (read only when noticeGiven is true). observationDay is the day the position is assessed. No form of notice is tested. sectionEffectiveDay is the day the current wording of this section took effect (not stated in the source); earlier steps are not decided. The consequences of a missed or late notice are not modelled. A false result does not show compliance.",
+  "facts": {
+    "planIsForDevelopmentArea": "Bool",
+    "planDepositedInPlanningInstitution": "Bool",
+    "planSentToDistrictCommitteesForComments": "Bool",
+    "personIsLandowner": "Bool",
+    "triggerDay": "Nat",
+    "sectionEffectiveDay": "Nat",
+    "noticeGiven": "Bool",
+    "noticeDay": "Nat",
+    "lastNoticeDay": "Nat",
+    "observationDay": "Nat"
+  },
+  "when": "planIsForDevelopmentArea and (planDepositedInPlanningInstitution or planSentToDistrictCommitteesForComments) and personIsLandowner and triggerDay >= sectionEffectiveDay and lastNoticeDay >= triggerDay + 30 and observationDay > lastNoticeDay and (not noticeGiven or noticeDay > lastNoticeDay)",
+  "requires": "observationDay > triggerDay + 30",
+  "examples": [
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": false,
+        "planSentToDistrictCommitteesForComments": true,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": false,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": true,
+        "noticeDay": 230,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": true,
+        "noticeDay": 231,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": true,
+        "noticeDay": 200,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 230
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": true,
+        "noticeDay": 232,
+        "lastNoticeDay": 232,
+        "observationDay": 240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 232,
+        "observationDay": 232
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 229,
+        "observationDay": 240
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": false,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": false,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 100,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 201,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "planIsForDevelopmentArea": true,
+        "planDepositedInPlanningInstitution": true,
+        "planSentToDistrictCommitteesForComments": false,
+        "personIsLandowner": true,
+        "triggerDay": 200,
+        "sectionEffectiveDay": 200,
+        "noticeGiven": false,
+        "noticeDay": 0,
+        "lastNoticeDay": 230,
+        "observationDay": 231
+      },
+      "supports": true
+    }
+  ]
+}
