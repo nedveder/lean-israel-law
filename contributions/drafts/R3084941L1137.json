@@ -1,0 +1,163 @@
+{
+  "source": "R3084941L1137:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "בעל ניסיון מעשי של שנה לפחות בתחום הנגישות לאנשים עם מוגבלות או שעבר הדרכה והכשרה על סמך הנחיות הנציבות לעניין הכשרת רכזי נגישות, בדרכים המנויות [[בתקנה 89(א)]], הכוללת הכרת [[החוק]], תקנות הנגישות הנוגעות לחייב ויישומן בפועל, הכרת גורמים בתחום הנגישות לרבות גופים ציבוריים וארגונים המייצגים אנשים עם מוגבלות, והכרת פרסומי הנציבות הנוגעים לחובות הנגישות החלות על החייב; ואולם אם מעסיק החייב פחות מ-100 עובדים, יכול שרכז נגישות יהיה בעל ניסיון מעשי של פחות משנה בתחום הנגישות לאנשים עם מוגבלות;",
+  "effect": "Tests whether a liable party with 100 or more employees fails reg. 91(b)(2) because its appointed accessibility coordinator has neither a year of practical accessibility experience nor the coordinator training that the paragraph describes.",
+  "limits": "All facts concern one liable party and one person, on one day. appointedAsCoordinator means this person is the accessibility coordinator that a party liable for service accessibility appointed from among its employees (reg. 91(a)). liablePartyEmployees is the number of persons that party employs on that day. Whether contractor workers count is open; counting only its own employees claims less. coordinatorExperienceMonths is the number of completed months of practical experience in accessibility for people with disabilities that this person has on that day; 12 is read as one year. hadDescribedCoordinatorTraining means this person completed instruction and training based on the Commission's guidelines for training coordinators, in the ways listed in reg. 89(a), covering the Law, the accessibility regulations relevant to the party and their application, the bodies active in accessibility including public bodies and organisations representing people with disabilities, and the relevant Commission publications. Partial training is false. With fewer than 100 employees the proviso allows less than a year of experience. Whether it also allows none at all is unclear, so the rule claims nothing below 100 employees. observedYmd is that day as YYYYMMDD. Only days after 1 November 2018, the latest completion date printed in chapter ח', are tested. This is a cautious floor, not the date the duty started: reg. 108 sets commencement six months after publication and the pinned text does not print that calendar date. Reg. 91(b)(3) excuses missing training or experience until three years from commencement; counting from the 2013 publication date printed in the source, that period ended before the floor. serviceUnderHealthEducationOrEmergencySiman means that the service is one that siman ו' (health), ז' (education) or י' (emergency) of chapter ה'1 of the Law applies to. Section 19יב(י) of the Law keeps those services out of regulations made under section 19יב, so the rule claims nothing for them. exemptUnderLawFromCoordinatorDuty means an exemption under the Law or regulations made under it releases the party from this duty; whether one exists is decided outside the rule. Not tested: the duty to appoint at 25 employees or more (reg. 91(a)), the 'as far as possible' preferences in reg. 91(b)(1) and (4), the yearly update, the coordinator's role and publication of details. A false result does not establish compliance.",
+  "facts": {
+    "serviceUnderHealthEducationOrEmergencySiman": "Bool",
+    "exemptUnderLawFromCoordinatorDuty": "Bool",
+    "observedYmd": "Nat",
+    "appointedAsCoordinator": "Bool",
+    "liablePartyEmployees": "Nat",
+    "coordinatorExperienceMonths": "Nat",
+    "hadDescribedCoordinatorTraining": "Bool"
+  },
+  "when": "not serviceUnderHealthEducationOrEmergencySiman and not exemptUnderLawFromCoordinatorDuty and observedYmd > 20181101 and appointedAsCoordinator and liablePartyEmployees >= 100 and coordinatorExperienceMonths < 12 and not hadDescribedCoordinatorTraining",
+  "requires": "liablePartyEmployees >= 100 and coordinatorExperienceMonths < 12 and not hadDescribedCoordinatorTraining",
+  "examples": [
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 6,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 100,
+        "coordinatorExperienceMonths": 0,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 99,
+        "coordinatorExperienceMonths": 6,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 99,
+        "coordinatorExperienceMonths": 0,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 11,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 12,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 0,
+        "hadDescribedCoordinatorTraining": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": false,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 6,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": true,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 6,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": true,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20260301,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 6,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20181101,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 6,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "exemptUnderLawFromCoordinatorDuty": false,
+        "observedYmd": 20181102,
+        "appointedAsCoordinator": true,
+        "liablePartyEmployees": 150,
+        "coordinatorExperienceMonths": 6,
+        "hadDescribedCoordinatorTraining": false
+      },
+      "supports": true
+    }
+  ]
+}
