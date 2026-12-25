@@ -1,0 +1,263 @@
+{
+  "source": "R3082725L893:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "המנהל ייתן למבקש רישיון לנהיגת רכבת מקומית או יחדשו, אם שוכנע שמתקיימים בו התנאים שקבע השר לפי סעיף קטן (ב) ולפי [[סעיף 57(א)(10) ו־(15)]].",
+  "effect": "Tests whether section 46יט(א) requires the Administrator to grant or renew this applicant's local-train driving licence. The Administrator must be satisfied that the set conditions are met, or the applicant be exempt from each unmet one, with no disqualification or suspension in force, no one-year bar on a new licence and, for a renewal, no ground to refuse it.",
+  "limits": "All facts concern one person and that person's one application. satisfiedMinisterConditionsMet: the Administrator is satisfied the applicant meets every condition the Minister set under section 46יט(ב) for the type of licence sought. satisfiedSection57ConditionsMet: the same for conditions set under section 57(א)(10) and (15). exemptFromEveryUnmetCondition: each condition not so satisfied is one the applicant is validly exempt from under section 46כ. disqualificationOrSuspensionInForce: on the decision day the person is disqualified from holding a local-train licence (sections 46כב or 46כה) or that licence is suspended. administratorDisqualifiedApplicant: the Administrator has disqualified this person under section 46כב; if more than once, use the latest. Both day inputs count days from the date of that disqualification (day 0; section 46כד(א) starts it on service of the decision). filingDayAfterDisqualification is the day the application was filed. lastDayOfOneYearBar is the effective last day of the one year, at least 365; whether rest days or late surrender of the licence (section 46כד(ב)) move it is decided outside. The bar in section 46כב(ב) is applied only to an application for a new licence; whether an application is new or a renewal is decided outside. groundToRefuseRenewal: a ground in section 46כב(א)(1)-(6) exists, so refusal is discretionary and the rule claims nothing for the renewal. The day inputs matter only for a new application after such a disqualification. sectionInForceAtDecision: the section had taken effect; commencement of Amendment 6 (2011) was postponed by order. Not tested: procedure, licence conditions under section 46כא and other laws. A false result does not mean the licence must be refused.",
+  "facts": {
+    "sectionInForceAtDecision": "Bool",
+    "appliedForLocalTrainLicence": "Bool",
+    "applicationIsRenewal": "Bool",
+    "satisfiedMinisterConditionsMet": "Bool",
+    "satisfiedSection57ConditionsMet": "Bool",
+    "exemptFromEveryUnmetCondition": "Bool",
+    "disqualificationOrSuspensionInForce": "Bool",
+    "administratorDisqualifiedApplicant": "Bool",
+    "filingDayAfterDisqualification": "Nat",
+    "lastDayOfOneYearBar": "Nat",
+    "groundToRefuseRenewal": "Bool"
+  },
+  "when": "sectionInForceAtDecision and appliedForLocalTrainLicence and ((satisfiedMinisterConditionsMet and satisfiedSection57ConditionsMet) or exemptFromEveryUnmetCondition) and not disqualificationOrSuspensionInForce and ((applicationIsRenewal and not groundToRefuseRenewal) or (not applicationIsRenewal and (not administratorDisqualifiedApplicant or (lastDayOfOneYearBar >= 365 and filingDayAfterDisqualification > lastDayOfOneYearBar))))",
+  "requires": "appliedForLocalTrainLicence and not disqualificationOrSuspensionInForce and ((satisfiedMinisterConditionsMet and satisfiedSection57ConditionsMet) or exemptFromEveryUnmetCondition)",
+  "examples": [
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": true,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": false,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": false,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": false,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": true,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": true,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": true,
+        "filingDayAfterDisqualification": 365,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": true,
+        "filingDayAfterDisqualification": 366,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": true,
+        "filingDayAfterDisqualification": 366,
+        "lastDayOfOneYearBar": 366,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": true,
+        "filingDayAfterDisqualification": 400,
+        "lastDayOfOneYearBar": 364,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": true,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": true,
+        "filingDayAfterDisqualification": 200,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": true,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": true,
+        "appliedForLocalTrainLicence": false,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceAtDecision": false,
+        "appliedForLocalTrainLicence": true,
+        "applicationIsRenewal": false,
+        "satisfiedMinisterConditionsMet": true,
+        "satisfiedSection57ConditionsMet": true,
+        "exemptFromEveryUnmetCondition": false,
+        "disqualificationOrSuspensionInForce": false,
+        "administratorDisqualifiedApplicant": false,
+        "filingDayAfterDisqualification": 0,
+        "lastDayOfOneYearBar": 365,
+        "groundToRefuseRenewal": false
+      },
+      "supports": false
+    }
+  ]
+}
