@@ -1,0 +1,161 @@
+{
+  "source": "R3102746L7148:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "מחזיר אור יהיה מתאים לאחר מתקנים אלה",
+  "effect": "Tests whether a reflector governed by regulation 345, on a vehicle of year 1973 or later, fails item 17 of Part C of the Second Schedule because it conforms to none of the listed standards: 757/76/EEC, ECE Reg. 3, FMVSS 108, CMVSS 108 or SAE J1594.",
+  "limits": "All facts concern one reflector and the motor vehicle, trailer or semi-trailer carrying it. Reflectors that other provisions require, such as on bicycles, are not addressed. vehicleReferenceYear is a calendar year: that of the on-road date recorded in the licence under regulation 282(א)(4) if there is one (regulation 270א), otherwise the recorded year of manufacture. The item's closing note applies its standards only from 1973. The opening word לאחר is read as לאחד (one of). The item also lists markings (EEC, DOT, מ.ת., ECE, SAE) without saying whether one must appear; they are not tested, so a false result does not establish that the reflector satisfies item 17. An exemption of this vehicle from regulation 345(ט) under regulation 269(א), or the security service and Mossad exclusion of Part D in regulation 32(ד), withholds the conclusion; other exclusions are not modelled. Which edition of a standard applies and what proves conformity are not decided. Number, colour, position and size under regulation 345 are not tested. Commencement and transition of amendments are not modelled.",
+  "facts": {
+    "reflectorGovernedByRegulation345": "Bool",
+    "vehicleReferenceYear": "Nat",
+    "conformsTo75776Eec": "Bool",
+    "conformsToEceReg3": "Bool",
+    "conformsToFmvss108": "Bool",
+    "conformsToCmvss108": "Bool",
+    "conformsToSaeJ1594": "Bool",
+    "vehicleExemptedUnder269aFrom345i": "Bool",
+    "vehicleExcludedFromPartDUnder32d": "Bool"
+  },
+  "when": "reflectorGovernedByRegulation345 and vehicleReferenceYear >= 1973 and not (conformsTo75776Eec or conformsToEceReg3 or conformsToFmvss108 or conformsToCmvss108 or conformsToSaeJ1594) and not vehicleExemptedUnder269aFrom345i and not vehicleExcludedFromPartDUnder32d",
+  "requires": "vehicleReferenceYear >= 1973",
+  "examples": [
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 1973,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 1972,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": true,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": true,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": true,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": true,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": true,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": true,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": true,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reflectorGovernedByRegulation345": false,
+        "vehicleReferenceYear": 2020,
+        "conformsTo75776Eec": false,
+        "conformsToEceReg3": false,
+        "conformsToFmvss108": false,
+        "conformsToCmvss108": false,
+        "conformsToSaeJ1594": false,
+        "vehicleExemptedUnder269aFrom345i": false,
+        "vehicleExcludedFromPartDUnder32d": false
+      },
+      "supports": false
+    }
+  ]
+}
