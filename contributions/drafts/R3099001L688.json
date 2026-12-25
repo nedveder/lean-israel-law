@@ -1,0 +1,127 @@
+{
+  "source": "R3099001L688:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "על החלטה סופית של הוועדה לפיצויים למיזם המטרו ניתן לערער לבית משפט לעניינים מינהליים.",
+  "effect": "Tests whether §69(c) allows an appeal to a Court for Administrative Matters against a final decision of the Metro Compensation Claims Committee.",
+  "limits": "All facts concern one decision and the one proceeding brought against it. byMetroCommittee: the Metro Compensation Claims Committee gave the decision, not a local committee or another body. claimOnListedInfraPlan: it was given on a compensation claim about a national infrastructure plan listed in the first schedule (§69(a)). finalDecision: it is a final decision; which decisions are final is supplied, and the rule claims nothing about interim decisions. isAppeal: the proceeding is an appeal against that decision, not a petition or another proceeding. adminAffairsCourt: it is addressed to a Court for Administrative Matters. decisionDayYmd: the day the decision was given; wordingDayYmd: the day the current wording of §69 took effect (the section was amended in תשפ\"ד and תשפ\"ו; the file gives no commencement date), and the rule claims nothing for earlier decisions. Both are YYYYMMDD calendar dates assumed valid. The time limit and procedure for appealing, who may appeal, which district's court, further appeals and the effect of §12ב(ד)(1) of the Planning and Building Law (§69(b)), whose text is not in this file, are not tested. A supported result says nothing about the merits; a false result does not show that no other remedy exists.",
+  "facts": {
+    "byMetroCommittee": "Bool",
+    "claimOnListedInfraPlan": "Bool",
+    "finalDecision": "Bool",
+    "isAppeal": "Bool",
+    "adminAffairsCourt": "Bool",
+    "decisionDayYmd": "Nat",
+    "wordingDayYmd": "Nat"
+  },
+  "when": "byMetroCommittee and claimOnListedInfraPlan and finalDecision and isAppeal and adminAffairsCourt and wordingDayYmd > 0 and decisionDayYmd >= wordingDayYmd",
+  "requires": "byMetroCommittee and finalDecision and adminAffairsCourt",
+  "examples": [
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": true,
+        "isAppeal": true,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20260510,
+        "wordingDayYmd": 20260101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byMetroCommittee": false,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": true,
+        "isAppeal": true,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20260510,
+        "wordingDayYmd": 20260101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": false,
+        "finalDecision": true,
+        "isAppeal": true,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20260510,
+        "wordingDayYmd": 20260101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": false,
+        "isAppeal": true,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20260510,
+        "wordingDayYmd": 20260101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": true,
+        "isAppeal": false,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20260510,
+        "wordingDayYmd": 20260101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": true,
+        "isAppeal": true,
+        "adminAffairsCourt": false,
+        "decisionDayYmd": 20260510,
+        "wordingDayYmd": 20260101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": true,
+        "isAppeal": true,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20251231,
+        "wordingDayYmd": 20260101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": true,
+        "isAppeal": true,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20260101,
+        "wordingDayYmd": 20260101
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "byMetroCommittee": true,
+        "claimOnListedInfraPlan": true,
+        "finalDecision": true,
+        "isAppeal": true,
+        "adminAffairsCourt": true,
+        "decisionDayYmd": 20260510,
+        "wordingDayYmd": 0
+      },
+      "supports": false
+    }
+  ]
+}
