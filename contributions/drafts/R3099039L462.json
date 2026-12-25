@@ -1,0 +1,127 @@
+{
+  "source": "R3099039L462:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לאחר התייעצות עם ראש אגף התנועה במשטרת ישראל - אזור, אחד או יותר, שבו תבוצע ההפעלה הניסיונית; לא נמסרה עמדת ראש אגף התנועה כאמור בתוך 21 ימים מיום שהמפקח הארצי על התעבורה פנה אליו בעניין, יראו, בתום אותה תקופה, כאילו קוימה חובת ההתייעצות עימו לפי פסקת משנה זו;",
+  "effect": "Tests whether the duty to consult the head of the Israel Police Traffic Division about the area of a trial operation, under section 16H(a)(1)(b), is deemed fulfilled because that head delivered no position within the period of 21 days from being approached. It does not test whether the duty was fulfilled by actual consultation.",
+  "limits": "All facts concern one operating permit and one approach. supervisorApproachedPoliceTrafficHeadAboutArea: whether the National Supervisor of Traffic approached the head of the Israel Police Traffic Division about the area or areas of the trial operation under that permit. trafficHeadDeliveredPosition: whether that head delivered a position on that approach, at any time. positionDeliveryDayFromApproach: the day the position was delivered, in calendar days counted from the day of the approach (day 0); read only when a position was delivered. lastDayOfPeriodFromApproach: the effective last day of the period, counted the same way; at least 21, and later if a rule outside this section moves it. observationDayFromApproach: the day on which the question is asked, counted the same way. Finding the effective last day is external. Nothing is deemed on that day itself, only after it. False does not mean that the consultation duty is unmet, since actual consultation may fulfil it. Whether a partial answer, a request for more time or an answer from a representative counts as a delivered position is not decided. The deeming does not set the area, satisfies no other permit condition, and does not cover the separate consultations in sections 16I(b) and 16M(c). Whether a later change of the area under subsection (c) needs a new consultation is not decided. Commencement of Sign F, added by amendment תשפ\"ב-2, is not modelled.",
+  "facts": {
+    "supervisorApproachedPoliceTrafficHeadAboutArea": "Bool",
+    "trafficHeadDeliveredPosition": "Bool",
+    "positionDeliveryDayFromApproach": "Nat",
+    "lastDayOfPeriodFromApproach": "Nat",
+    "observationDayFromApproach": "Nat"
+  },
+  "when": "supervisorApproachedPoliceTrafficHeadAboutArea and lastDayOfPeriodFromApproach >= 21 and observationDayFromApproach > lastDayOfPeriodFromApproach and (not trafficHeadDeliveredPosition or positionDeliveryDayFromApproach > lastDayOfPeriodFromApproach)",
+  "requires": "supervisorApproachedPoliceTrafficHeadAboutArea and observationDayFromApproach > 21 and (not trafficHeadDeliveredPosition or positionDeliveryDayFromApproach > 21)",
+  "examples": [
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": false,
+        "positionDeliveryDayFromApproach": 0,
+        "lastDayOfPeriodFromApproach": 21,
+        "observationDayFromApproach": 22
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": false,
+        "positionDeliveryDayFromApproach": 0,
+        "lastDayOfPeriodFromApproach": 21,
+        "observationDayFromApproach": 21
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": true,
+        "positionDeliveryDayFromApproach": 21,
+        "lastDayOfPeriodFromApproach": 21,
+        "observationDayFromApproach": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": true,
+        "positionDeliveryDayFromApproach": 22,
+        "lastDayOfPeriodFromApproach": 21,
+        "observationDayFromApproach": 25
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": true,
+        "positionDeliveryDayFromApproach": 5,
+        "lastDayOfPeriodFromApproach": 21,
+        "observationDayFromApproach": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": false,
+        "trafficHeadDeliveredPosition": false,
+        "positionDeliveryDayFromApproach": 0,
+        "lastDayOfPeriodFromApproach": 21,
+        "observationDayFromApproach": 40
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": false,
+        "positionDeliveryDayFromApproach": 0,
+        "lastDayOfPeriodFromApproach": 23,
+        "observationDayFromApproach": 23
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": false,
+        "positionDeliveryDayFromApproach": 0,
+        "lastDayOfPeriodFromApproach": 23,
+        "observationDayFromApproach": 24
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": false,
+        "positionDeliveryDayFromApproach": 0,
+        "lastDayOfPeriodFromApproach": 20,
+        "observationDayFromApproach": 25
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": true,
+        "positionDeliveryDayFromApproach": 23,
+        "lastDayOfPeriodFromApproach": 23,
+        "observationDayFromApproach": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "supervisorApproachedPoliceTrafficHeadAboutArea": true,
+        "trafficHeadDeliveredPosition": true,
+        "positionDeliveryDayFromApproach": 22,
+        "lastDayOfPeriodFromApproach": 23,
+        "observationDayFromApproach": 30
+      },
+      "supports": false
+    }
+  ]
+}
