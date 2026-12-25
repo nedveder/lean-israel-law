@@ -1,0 +1,313 @@
+{
+  "source": "R3102746L7183:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": (א) השמשות לרכב יתאימו לאחד מתקנים אלה:\n:: (1) ת\"י 546;\n:: (2) ECE Reg. 43;\n:: (3) ‎92/22/EEC;\n:: (4) FMVSS 205 או CMVSS 205.\n: (ב) שמשות לרכב שיובאו או יוצרו בישראל עד יום 1 ביולי 1992 יכול שיתאימו גם לאחד מתקנים אלה:\n:: (1) BS AU 178((:1980))\n:: (2) DGM\n:: (3) DIN\n:: (4) JIS R 3211((:1998))\n: (ג) שמשות העשויות חומר שאינו זכוכית יהיו מן הסוג המיוצר על פי רשיון ייצור או שאושרו ליבוא בידי מנהל אגף הרכב.",
+  "effect": "A vehicle window meets item 19: a standard in (a), or one in (b) if imported or made in Israel by 1 July 1992, and, if not glass, the further type condition in (c).",
+  "limits": "All facts concern the same window. Conformity to each standard is decided outside the rule; DGM and DIN are named without a standard number. meetsFmvssOrCmvss205 covers the single entry FMVSS 205 or CMVSS 205. importOrIsraelMadeYmd is the day this window was imported into Israel or made there, a valid date as YYYYMMDD. The date in (b) is read as the window's, not the vehicle's, and as including 1 July 1992. licensedMakeOrApprovedImportType: the window is of a type made under a manufacturing licence, or approved for import by the head of the Vehicle Division. (c) is read as adding to (a)-(b) for non-glass windows; if it instead replaces them, a non-glass window with no listed standard is left open by this rule. Not tested: regulation 356 on condition and clear view, safety glass or approved material (356(b)), laminated front windscreens by vehicle year (356(c)), coatings (356(d)-(e)), and any exemption of a vehicle from the fitting duty (269(a)). Commencement and transition beyond the date in (b) are not checked. A negative result does not by itself prove a breach.",
+  "facts": {
+    "isVehicleWindow": "Bool",
+    "meetsTi546": "Bool",
+    "meetsEce43": "Bool",
+    "meetsEec9222": "Bool",
+    "meetsFmvssOrCmvss205": "Bool",
+    "meetsBsAu178_1980": "Bool",
+    "meetsDgm": "Bool",
+    "meetsDin": "Bool",
+    "meetsJisR3211_1998": "Bool",
+    "importOrIsraelMadeYmd": "Nat",
+    "madeOfGlass": "Bool",
+    "licensedMakeOrApprovedImportType": "Bool"
+  },
+  "when": "isVehicleWindow and (meetsTi546 or meetsEce43 or meetsEec9222 or meetsFmvssOrCmvss205 or (importOrIsraelMadeYmd <= 19920701 and (meetsBsAu178_1980 or meetsDgm or meetsDin or meetsJisR3211_1998))) and (madeOfGlass or licensedMakeOrApprovedImportType)",
+  "requires": "meetsTi546 or meetsEce43 or meetsEec9222 or meetsFmvssOrCmvss205 or importOrIsraelMadeYmd <= 19920701",
+  "examples": [
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": true,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": true,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": true,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": true,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": true,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 19920701,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": true,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 19920630,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": true,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 19850310,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": true,
+        "importOrIsraelMadeYmd": 19920701,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": true,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 19920702,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": true,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": true,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 19850310,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 19850310,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": true,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": false,
+        "licensedMakeOrApprovedImportType": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": true,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": false,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": false,
+        "licensedMakeOrApprovedImportType": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleWindow": true,
+        "meetsTi546": false,
+        "meetsEce43": false,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": true,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 19900101,
+        "madeOfGlass": false,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isVehicleWindow": false,
+        "meetsTi546": false,
+        "meetsEce43": true,
+        "meetsEec9222": false,
+        "meetsFmvssOrCmvss205": false,
+        "meetsBsAu178_1980": false,
+        "meetsDgm": false,
+        "meetsDin": false,
+        "meetsJisR3211_1998": false,
+        "importOrIsraelMadeYmd": 20200115,
+        "madeOfGlass": true,
+        "licensedMakeOrApprovedImportType": false
+      },
+      "supports": false
+    }
+  ]
+}
