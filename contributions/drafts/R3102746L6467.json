@@ -1,0 +1,407 @@
+{
+  "source": "R3102746L6467:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "על אף האמור [[בפרטים 2]], [[פרט 5|5]] [[פרט 11|ו-11]] האגרה בעד רישיון של רכב מזכה, הרשום על שם אדם כמפורט בטור א' בטבלה שלהלן, תופחת בסכום בשקלים חדשים כמפורט בטור ב' לצדו:",
+  "effect": "Tests whether this vehicle of an active reservist gets the full licence-fee reduction of the stated amount under item 11א of Part C of the First Schedule: 70, 141 or 211 shekels according to the reservist's additional reward.",
+  "limits": "All facts concern one reservist and this vehicle. activeReservist is the item's defined term: a reserve soldier under the Reserve Service Law 2008 who holds a valid active-reservist card from the IDF and whose details the Defence Ministry sent electronically to the Transport Ministry. qualifyingVehicle is its term רכב מזכה: a type L vehicle, or a type M1 vehicle of private subclass or licensed as a unified body, not registered to a corporation alone. selectedOneVehicle means paragraphs (ב) and (ג) point to this vehicle: no other vehicle already took that year's reduction, and among several qualifying ones it falls due first, or on equal days carries the higher fee; equal days with equal fees are left open and entered false. rewardRow is the table row: 1 for no additional reward or one credit point, 2 for one and a half points, 3 for two points. serviceYear is the calendar year of the qualifying service period. feeDueYmd is the day, as YYYYMMDD, this vehicle's fee falls due, from May after that year to the next April. The amounts are those the staged text marks as updated to 1.4.2026, so only fees due 1.4.2026 to 31.3.2027 are claimed. fullFeeShekels is this vehicle's fee after other reductions and before this one and the item 15א clerk addition. exemptFromFee means exempt from the vehicle licence or its fee. The item does not say how it applies to a licence under a year, so none is claimed. Where the full reduction would leave less than 13 shekels, paragraph (ה) holds the fee at 13; that partial reduction and the refunds in (ג) and (ד) are not tested. A false result does not say what fee is due.",
+  "facts": {
+    "activeReservist": "Bool",
+    "registeredInReservistsName": "Bool",
+    "qualifyingVehicle": "Bool",
+    "selectedOneVehicle": "Bool",
+    "licenceForOneYear": "Bool",
+    "exemptFromFee": "Bool",
+    "serviceYear": "Nat",
+    "feeDueYmd": "Nat",
+    "rewardRow": "Nat",
+    "reductionShekels": "Nat",
+    "fullFeeShekels": "Nat"
+  },
+  "when": "activeReservist and registeredInReservistsName and qualifyingVehicle and selectedOneVehicle and licenceForOneYear and not exemptFromFee and feeDueYmd >= 20260401 and feeDueYmd <= 20270331 and feeDueYmd >= serviceYear * 10000 + 10501 and feeDueYmd <= serviceYear * 10000 + 20430 and (reductionShekels == 70 and rewardRow == 1 or reductionShekels == 141 and rewardRow == 2 or reductionShekels == 211 and rewardRow == 3) and fullFeeShekels >= reductionShekels + 13",
+  "requires": "registeredInReservistsName and reductionShekels >= 70 and fullFeeShekels >= reductionShekels + 13",
+  "examples": [
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 141,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 2,
+        "reductionShekels": 141,
+        "fullFeeShekels": 1266
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 2,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 3,
+        "reductionShekels": 211,
+        "fullFeeShekels": 1266
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 3,
+        "reductionShekels": 141,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 4,
+        "reductionShekels": 211,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 83
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 82
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 3,
+        "reductionShekels": 211,
+        "fullFeeShekels": 223
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": false,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": false,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": false,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": false,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": false,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": true,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260615,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260430,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20260501,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2024,
+        "feeDueYmd": 20260430,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2024,
+        "feeDueYmd": 20260501,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20270331,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2025,
+        "feeDueYmd": 20270401,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2024,
+        "feeDueYmd": 20260331,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "activeReservist": true,
+        "registeredInReservistsName": true,
+        "qualifyingVehicle": true,
+        "selectedOneVehicle": true,
+        "licenceForOneYear": true,
+        "exemptFromFee": false,
+        "serviceYear": 2024,
+        "feeDueYmd": 20260401,
+        "rewardRow": 1,
+        "reductionShekels": 70,
+        "fullFeeShekels": 1266
+      },
+      "supports": true
+    }
+  ]
+}
