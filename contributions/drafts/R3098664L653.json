@@ -1,0 +1,117 @@
+{
+  "source": "R3098664L653:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "שר החינוך ושר התעשיה המסחר והתעסוקה, לפי הענין, יגישו מדי שנה לוועדה דיווח בדבר התקדמות ההנגשה לפי [[סימן משנה זה|חלק זה]], שבוצעה במהלך השנה החולפת.",
+  "effect": "Tests whether one report counts as the annual report under section 19לא3: the responsible minister submits it to the Knesset committee, and it reports the accessibility progress under part A (post-secondary institutions) made in the year before the year of submission.",
+  "limits": "All inputs concern one report. submittedByResponsibleMinister: the Minister of Education or the Minister of Industry, Trade and Employment submits it, whichever of them the reported matter belongs to (לפי הענין); which minister that is, including any later transfer of powers, is an external judgment. submittedToLabourWelfareHealthCommittee: it is submitted to the Knesset's Labour, Welfare and Health Committee, which is the committee as defined for Chapter E1. reportsAccessibilityProgressUnderPartA: it is about progress under part A, meaning post-secondary institutions and the higher-education services they give; the report on schools under section 19לג6 and the owners' reports to the ministers under section 19לא2 are different reports. coveredYear and submissionYear are year numbers in one and the same yearly count: the year in which the reported progress was made and the year in which the report reaches the committee. This draft reads the past year (השנה החולפת) as the whole year, in that count, just before the year of submission; a reading as the twelve months before submission is not modelled. Which yearly count is meant (calendar, school or budget year) is left open. The section names no day within the year and does not limit the report to the interim period. sectionInForceForCoveredYear: this section was in force throughout the covered year; the commencement of the 5765 (תשס\"ה) amendment is not in the source. A true result does not check that the report is accurate or complete, or that it covers every institution. A false result does not show a breach; for example, a late report about an earlier year is not decided.",
+  "facts": {
+    "sectionInForceForCoveredYear": "Bool",
+    "submittedByResponsibleMinister": "Bool",
+    "submittedToLabourWelfareHealthCommittee": "Bool",
+    "reportsAccessibilityProgressUnderPartA": "Bool",
+    "coveredYear": "Nat",
+    "submissionYear": "Nat"
+  },
+  "when": "sectionInForceForCoveredYear and submittedByResponsibleMinister and submittedToLabourWelfareHealthCommittee and reportsAccessibilityProgressUnderPartA and submissionYear == coveredYear + 1",
+  "requires": "submissionYear > coveredYear",
+  "examples": [
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2023,
+        "submissionYear": 2024
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2015,
+        "submissionYear": 2016
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2023,
+        "submissionYear": 2023
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2023,
+        "submissionYear": 2025
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2024,
+        "submissionYear": 2023
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": false,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2023,
+        "submissionYear": 2024
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": false,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2023,
+        "submissionYear": 2024
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": false,
+        "reportsAccessibilityProgressUnderPartA": true,
+        "coveredYear": 2023,
+        "submissionYear": 2024
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "sectionInForceForCoveredYear": true,
+        "submittedByResponsibleMinister": true,
+        "submittedToLabourWelfareHealthCommittee": true,
+        "reportsAccessibilityProgressUnderPartA": false,
+        "coveredYear": 2023,
+        "submissionYear": 2024
+      },
+      "supports": false
+    }
+  ]
+}
