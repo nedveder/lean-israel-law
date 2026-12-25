@@ -1,0 +1,313 @@
+{
+  "source": "R3102746L7252:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "טכוגרף המותקן ברכב, מאחד מאלה:\n: (1) טכוגרף בעל דיסקות - טכוגרף המתאים לנדרש בפרקים 1 עד 4 של ANNEX להנחיה ‎3821/85((/))EEC המסומן בסימון EEC או שניתנה לגביו תעודה מאת מעבדה מוסמכת כי הוא תואם את הנדרש כאמור;\n: (2) טכוגרף דיגיטלי - מערכת טכוגרף המתאימה להגדרות בנספח 1 לאמנה כהגדרתה [[בתקנה 168א(א)]], הכוללת מכשיר טכוגרף דיגיטלי שהותקן ברכב לפי [[חוק רישוי שירותים]], ומסומן בסימון כמפורט באמנה.",
+  "effect": "The tachograph installed in a listed vehicle is one of the two kinds in item 24א, a disc tachograph or a digital tachograph system meeting that paragraph. A disc tachograph does not count where reg 364ד(א1) or reg 168א(יב) calls for a digital one.",
+  "limits": "installedInListedVehicle: installed in a vehicle of a kind listed in reg 364ד(א), not a work vehicle exempted in writing there; a vehicle under reg 364ד only through reg 168א(יב) is not covered. firstRegistrationDay is that vehicle’s first registration day and commencementDay the day amendment no. 7 of 5781-2021 took effect, both days counted from 1 January 1900; the text gives no date, and registration on that day is not after it. internationalDriving: this vehicle is driven internationally so that reg 168א(יב) applies, its exceptions judged outside the rule. A disc unit in a vehicle first registered after commencement is left open at later renewals too. Exemptions under regs 364ד(ד) or 269(א) are not modelled. Conformity, marks, certificates and lawful installation are external findings. Working order, calibration and lawful driving are not decided.",
+  "facts": {
+    "installedInListedVehicle": "Bool",
+    "discTachograph": "Bool",
+    "annexChaptersMet": "Bool",
+    "eecMark": "Bool",
+    "labCertificate": "Bool",
+    "digitalSystem": "Bool",
+    "appendixDefinitionsMet": "Bool",
+    "includesLawfulDevice": "Bool",
+    "conventionMark": "Bool",
+    "firstRegistrationDay": "Nat",
+    "commencementDay": "Nat",
+    "internationalDriving": "Bool"
+  },
+  "when": "installedInListedVehicle and ((discTachograph and annexChaptersMet and (eecMark or labCertificate) and firstRegistrationDay <= commencementDay and not internationalDriving) or (digitalSystem and appendixDefinitionsMet and includesLawfulDevice and conventionMark))",
+  "requires": "installedInListedVehicle and (firstRegistrationDay <= commencementDay or digitalSystem)",
+  "examples": [
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": true,
+        "annexChaptersMet": true,
+        "eecMark": true,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": true,
+        "annexChaptersMet": true,
+        "eecMark": false,
+        "labCertificate": true,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": true,
+        "annexChaptersMet": true,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": true,
+        "annexChaptersMet": false,
+        "eecMark": true,
+        "labCertificate": true,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": true,
+        "eecMark": true,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": true,
+        "annexChaptersMet": true,
+        "eecMark": true,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 44300,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": true,
+        "annexChaptersMet": true,
+        "eecMark": true,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 44301,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": true,
+        "annexChaptersMet": true,
+        "eecMark": true,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": false,
+        "discTachograph": true,
+        "annexChaptersMet": true,
+        "eecMark": true,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": false,
+        "conventionMark": false,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": true,
+        "appendixDefinitionsMet": true,
+        "includesLawfulDevice": true,
+        "conventionMark": true,
+        "firstRegistrationDay": 45000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": true,
+        "appendixDefinitionsMet": true,
+        "includesLawfulDevice": true,
+        "conventionMark": true,
+        "firstRegistrationDay": 40000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": true,
+        "appendixDefinitionsMet": true,
+        "includesLawfulDevice": true,
+        "conventionMark": true,
+        "firstRegistrationDay": 45000,
+        "commencementDay": 44300,
+        "internationalDriving": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": false,
+        "appendixDefinitionsMet": true,
+        "includesLawfulDevice": true,
+        "conventionMark": true,
+        "firstRegistrationDay": 45000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": true,
+        "appendixDefinitionsMet": false,
+        "includesLawfulDevice": true,
+        "conventionMark": true,
+        "firstRegistrationDay": 45000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": true,
+        "appendixDefinitionsMet": true,
+        "includesLawfulDevice": false,
+        "conventionMark": true,
+        "firstRegistrationDay": 45000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": true,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": true,
+        "appendixDefinitionsMet": true,
+        "includesLawfulDevice": true,
+        "conventionMark": false,
+        "firstRegistrationDay": 45000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "installedInListedVehicle": false,
+        "discTachograph": false,
+        "annexChaptersMet": false,
+        "eecMark": false,
+        "labCertificate": false,
+        "digitalSystem": true,
+        "appendixDefinitionsMet": true,
+        "includesLawfulDevice": true,
+        "conventionMark": true,
+        "firstRegistrationDay": 45000,
+        "commencementDay": 44300,
+        "internationalDriving": false
+      },
+      "supports": false
+    }
+  ]
+}
