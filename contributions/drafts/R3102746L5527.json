@@ -1,0 +1,137 @@
+{
+  "source": "R3102746L5527:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "(ב) לא התייצב בעל רשיון או מי שהמונית בשליטתו שהוזמן כאמור בתקנת משנה (א) ולא נתן לרשות סיבה לאי יכולתו להתייצב, רשאית הרשות להתלות את תוקף הרשיון עד שיתייצב במקום ובמועד שקבעה.",
+  "effect": "Tests whether, on the day asked about, regulation 505ב(ב) lets the Authority suspend the licence's validity until attendance, after a summoned licence holder or person in control of the taxi failed to appear and gave it no reason for being unable to.",
+  "limits": "All facts concern one person, one summons and one taxi. summonedUnder505A: the Authority summoned this person under regulation 505א to appear before it at a stated place and time about this taxi. Days are calendar dates written YYYYMMDD and assumed real: appointedDay is the day named in the summons, askedDay the day on which suspension is considered. Only days after appointedDay are covered; the appointed day itself is left open. gaveAuthorityAnyReasonForInability: any reason for being unable to appear has reached the Authority by askedDay. Subsection (א) speaks of a reasonable reason given before the appointed time, while (ב) says only a reason; whether a late or unreasonable reason still allows suspension is left open and the rule claims nothing then. hasSinceAppearedAsAuthoritySet: after missing the summons the person appeared at a place and time the Authority set, which ends the period the text allows. The text says 'the licence' without saying which, and this is not decided for a person in control who holds none. The power is discretionary; hearing, notice and proportionality requirements of general law are not tested. Commencement and transition were not checked, including regulation 589(1), which names regulations 504 to 514 among provisions starting on a day set by notice in Reshumot. A false result does not exclude suspension under another provision, such as regulation 486.",
+  "facts": {
+    "inviteeHoldsLicenceForThisTaxi": "Bool",
+    "inviteeHasThisTaxiUnderControl": "Bool",
+    "summonedUnder505A": "Bool",
+    "appointedDay": "Nat",
+    "askedDay": "Nat",
+    "appearedAtSummonedPlaceAndTime": "Bool",
+    "gaveAuthorityAnyReasonForInability": "Bool",
+    "hasSinceAppearedAsAuthoritySet": "Bool"
+  },
+  "when": "(inviteeHoldsLicenceForThisTaxi or inviteeHasThisTaxiUnderControl) and summonedUnder505A and askedDay > appointedDay and not appearedAtSummonedPlaceAndTime and not gaveAuthorityAnyReasonForInability and not hasSinceAppearedAsAuthoritySet",
+  "requires": "askedDay > appointedDay and not appearedAtSummonedPlaceAndTime and not gaveAuthorityAnyReasonForInability",
+  "examples": [
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260311,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": false,
+        "inviteeHasThisTaxiUnderControl": true,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260901,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260310,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260301,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260311,
+        "appearedAtSummonedPlaceAndTime": true,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260311,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": true,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260311,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": true,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": false,
+        "appointedDay": 20260310,
+        "askedDay": 20260311,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inviteeHoldsLicenceForThisTaxi": false,
+        "inviteeHasThisTaxiUnderControl": false,
+        "summonedUnder505A": true,
+        "appointedDay": 20260310,
+        "askedDay": 20260311,
+        "appearedAtSummonedPlaceAndTime": false,
+        "gaveAuthorityAnyReasonForInability": false,
+        "hasSinceAppearedAsAuthoritySet": false
+      },
+      "supports": false
+    }
+  ]
+}
