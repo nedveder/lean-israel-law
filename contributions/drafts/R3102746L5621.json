@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L5621:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "\"נכה\" - נכה כמשמעותו [[בחוק הנכים (תגמולים ושיקום), התשי\"ט-1959 [נוסח משולב]]], או בן משפחה של חייל שנספה במערכה כמשמעותו [[בחוק משפחות חיילים שנספו במערכה (תגמולים ושיקום), התש\"י-1950]];",
+  "effect": "Tests whether this person counts as נכה, as regulation 518 defines the word for Part ו chapter 7 on taxi operating licences.",
+  "limits": "All facts concern one person and one use of the word. The two statuses are outside determinations under the named laws of 1959 and 1950, including each law's own tests of who is a נכה and who is a family member of a soldier who perished. termReadInPart6Chapter7: the word is being applied for a provision of that chapter. Elsewhere this rule claims nothing; regulation 1 defines נכה differently for the regulations generally. Being נכה under this definition gives no right to a licence: the filing window, the age condition and the committee's decision are not tested. The chapter concerns the 1997 licence quota, whose filing window closed on 8 October 1997. The other two terms this regulation defines, המועד הקובע and ועדת המוניות, are not tested.",
+  "facts": {
+    "termReadInPart6Chapter7": "Bool",
+    "personIsNakheUnderInvalidsLaw1959": "Bool",
+    "personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950": "Bool"
+  },
+  "when": "termReadInPart6Chapter7 and (personIsNakheUnderInvalidsLaw1959 or personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950)",
+  "requires": "termReadInPart6Chapter7",
+  "examples": [
+    {
+      "input": {
+        "termReadInPart6Chapter7": true,
+        "personIsNakheUnderInvalidsLaw1959": true,
+        "personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInPart6Chapter7": true,
+        "personIsNakheUnderInvalidsLaw1959": false,
+        "personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInPart6Chapter7": true,
+        "personIsNakheUnderInvalidsLaw1959": true,
+        "personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadInPart6Chapter7": true,
+        "personIsNakheUnderInvalidsLaw1959": false,
+        "personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInPart6Chapter7": false,
+        "personIsNakheUnderInvalidsLaw1959": true,
+        "personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadInPart6Chapter7": false,
+        "personIsNakheUnderInvalidsLaw1959": false,
+        "personIsFamilyMemberOfPerishedSoldierUnderFamiliesLaw1950": true
+      },
+      "supports": false
+    }
+  ]
+}
