@@ -1,0 +1,47 @@
+{
+  "source": "R3102746L6751:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "סימן S.A.E.‎ - מעיד על התאמת המוצר למפרט S.A.E.‎ – [---] הסימון: '''S.A.E. J1234'''",
+  "effect": "Tests whether, under Part B item 10, an S.A.E. mark on a product indicates that the product conforms to a particular specification. It tests what the mark signifies, not whether the product does conform.",
+  "limits": "All facts concern one marked product and one specification asked about. productMarkedSae: the product carries a mark reading S.A.E. specificationPublishedBySae: that specification is an S.A.E. specification as Part A defines it, one published by the US Society of Automotive Engineers. markNumberIsThatSpecification: the designation written after S.A.E. in the mark, shown in the item as J1234, is the designation of that specification. The item does not say what the number stands for; reading it as the specification's designation is a narrow choice, and a mark with no number or another number is left open. J1234 is only an illustration. Not tested: whether the mark is genuine, whether it meets a marking or standard requirement elsewhere in Part C or in a regulation, or whether the product may be sold or fitted. A false result establishes nothing, including that the product fails the specification.",
+  "facts": {
+    "productMarkedSae": "Bool",
+    "specificationPublishedBySae": "Bool",
+    "markNumberIsThatSpecification": "Bool"
+  },
+  "when": "productMarkedSae and specificationPublishedBySae and markNumberIsThatSpecification",
+  "requires": "productMarkedSae and specificationPublishedBySae",
+  "examples": [
+    {
+      "input": {
+        "productMarkedSae": true,
+        "specificationPublishedBySae": true,
+        "markNumberIsThatSpecification": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "productMarkedSae": false,
+        "specificationPublishedBySae": true,
+        "markNumberIsThatSpecification": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productMarkedSae": true,
+        "specificationPublishedBySae": false,
+        "markNumberIsThatSpecification": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "productMarkedSae": true,
+        "specificationPublishedBySae": true,
+        "markNumberIsThatSpecification": false
+      },
+      "supports": false
+    }
+  ]
+}
