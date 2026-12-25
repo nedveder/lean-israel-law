@@ -1,0 +1,137 @@
+{
+  "source": "R3084941L1051:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "סיפק החייב מושבים לסועדים, יהיו 10 אחוזים מהם ולא פחות משניים מושבים מותאמים; ואולם היה שטח האזור שניתן בו שירות ההסעדה, לרבות שטחי חוץ כגון מרפסת או מדרכה, פחות מ-50 מטרים רבועים, יהיה פטור מביצוע התאמות כאמור;",
+  "effect": "Tests whether regulation 84(a)(1) asks for no more adapted diner seats at a food service that provides seats: at least two and at least 10 percent are adapted, or its service area is under 50 square metres and it is not a non-self-service counter place.",
+  "limits": "All inputs concern one food service. foodService: a restaurant, café, bar or other place serving food and drink to the public, or a catering service (84(f)). counterNotSelfService: it has a service counter and is not self-service, such as a pub (84(b)(2)). dinerSeats and adaptedSeats: seats the liable party provides to diners, and those among them that are adapted seats as defined in reg 1. areaSqm: area where the food service is given, including outdoor areas such as a porch or pavement, in whole square metres rounded down. For a non-self-service counter place the small-area exemption is not applied, because 84(b)(2), which prevails over (a), may still require an adapted seat on request; the count route is applied there too and says nothing about that on-request table and seat. Not tested: tables (a)(2), menu (a)(3), chain photos (a)(4), regs 9-34 and 52, reg 18 (including 84(b)(1) and cinema kiosks under 84(e)), where the seats are placed, and the chapter ח' timetable. A false result does not by itself establish a breach.",
+  "facts": {
+    "foodService": "Bool",
+    "counterNotSelfService": "Bool",
+    "dinerSeats": "Nat",
+    "adaptedSeats": "Nat",
+    "areaSqm": "Nat"
+  },
+  "when": "foodService and dinerSeats > 0 and ((areaSqm < 50 and not counterNotSelfService) or (adaptedSeats >= 2 and adaptedSeats * 10 >= dinerSeats and adaptedSeats <= dinerSeats))",
+  "requires": "foodService and dinerSeats > 0",
+  "examples": [
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 20,
+        "adaptedSeats": 2,
+        "areaSqm": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 21,
+        "adaptedSeats": 2,
+        "areaSqm": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 21,
+        "adaptedSeats": 3,
+        "areaSqm": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 10,
+        "adaptedSeats": 1,
+        "areaSqm": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 2,
+        "adaptedSeats": 2,
+        "areaSqm": 80
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 30,
+        "adaptedSeats": 0,
+        "areaSqm": 49
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 30,
+        "adaptedSeats": 0,
+        "areaSqm": 50
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 0,
+        "adaptedSeats": 0,
+        "areaSqm": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": false,
+        "dinerSeats": 4,
+        "adaptedSeats": 5,
+        "areaSqm": 80
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": true,
+        "dinerSeats": 30,
+        "adaptedSeats": 0,
+        "areaSqm": 30
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "foodService": true,
+        "counterNotSelfService": true,
+        "dinerSeats": 20,
+        "adaptedSeats": 2,
+        "areaSqm": 30
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "foodService": false,
+        "counterNotSelfService": false,
+        "dinerSeats": 20,
+        "adaptedSeats": 2,
+        "areaSqm": 80
+      },
+      "supports": false
+    }
+  ]
+}
