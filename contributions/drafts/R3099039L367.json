@@ -1,0 +1,106 @@
+{
+  "source": "R3099039L367:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "לא יחזיק אדם ולא ינהל בית ספר לנהיגת רכב מנועי, אלא ברשיון מאת רשות הרישוי ובהתאם לתנאים שנקבעו.",
+  "effect": "Tests whether section 15 forbids a person's holding or managing a school for driving motor vehicles, because it is not done under a licence from the Licensing Authority and according to the set conditions. Army and police driving schools are excluded under section 20(ג).",
+  "limits": "All facts concern one person and one school at one time. Motor vehicle has its section 1 meaning. The licence input asks whether this person's holding or managing of this school is done under a licence from the Licensing Authority, which includes its delegates; whether each holder and manager needs a personal licence or one licence for the school suffices is not decided. Which conditions were set, and whether they were kept, are inputs. What amounts to holding or managing is left to the inputs; teaching at the school is not by itself claimed. Section 16, which deals with driving instructors, is separate. Offences, penalties and the regulations on school licences are not modelled. The pinned text states no commencement or transition rule for this section. A false result does not show that the activity is lawful.",
+  "facts": {
+    "schoolIsForDrivingMotorVehicles": "Bool",
+    "schoolIsIdfOrIsraelPoliceDrivingSchool": "Bool",
+    "personHoldsTheSchool": "Bool",
+    "personManagesTheSchool": "Bool",
+    "doneUnderLicenceFromLicensingAuthority": "Bool",
+    "doneInAccordanceWithSetConditions": "Bool"
+  },
+  "when": "schoolIsForDrivingMotorVehicles and not schoolIsIdfOrIsraelPoliceDrivingSchool and (personHoldsTheSchool or personManagesTheSchool) and not (doneUnderLicenceFromLicensingAuthority and doneInAccordanceWithSetConditions)",
+  "requires": "(personHoldsTheSchool or personManagesTheSchool) and not (doneUnderLicenceFromLicensingAuthority and doneInAccordanceWithSetConditions)",
+  "examples": [
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": true,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": false,
+        "personHoldsTheSchool": true,
+        "personManagesTheSchool": false,
+        "doneUnderLicenceFromLicensingAuthority": false,
+        "doneInAccordanceWithSetConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": true,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": false,
+        "personHoldsTheSchool": false,
+        "personManagesTheSchool": true,
+        "doneUnderLicenceFromLicensingAuthority": false,
+        "doneInAccordanceWithSetConditions": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": true,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": false,
+        "personHoldsTheSchool": true,
+        "personManagesTheSchool": false,
+        "doneUnderLicenceFromLicensingAuthority": true,
+        "doneInAccordanceWithSetConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": true,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": false,
+        "personHoldsTheSchool": true,
+        "personManagesTheSchool": false,
+        "doneUnderLicenceFromLicensingAuthority": true,
+        "doneInAccordanceWithSetConditions": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": true,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": true,
+        "personHoldsTheSchool": true,
+        "personManagesTheSchool": false,
+        "doneUnderLicenceFromLicensingAuthority": false,
+        "doneInAccordanceWithSetConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": false,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": false,
+        "personHoldsTheSchool": true,
+        "personManagesTheSchool": false,
+        "doneUnderLicenceFromLicensingAuthority": false,
+        "doneInAccordanceWithSetConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": true,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": false,
+        "personHoldsTheSchool": false,
+        "personManagesTheSchool": false,
+        "doneUnderLicenceFromLicensingAuthority": false,
+        "doneInAccordanceWithSetConditions": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "schoolIsForDrivingMotorVehicles": true,
+        "schoolIsIdfOrIsraelPoliceDrivingSchool": false,
+        "personHoldsTheSchool": true,
+        "personManagesTheSchool": true,
+        "doneUnderLicenceFromLicensingAuthority": true,
+        "doneInAccordanceWithSetConditions": true
+      },
+      "supports": false
+    }
+  ]
+}
