@@ -1,0 +1,259 @@
+{
+  "source": "R3098664L1014:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "שר המשפטים ממונה על ביצוע [[פרק זה]], ואולם -\n: (1) שר התקשורת ממונה על ביצוע [[סימן ד']], ככל שהוא נוגע לשירותי בזק ומיתקני בזק;\n: (2) שר התחבורה ממונה על ביצוע [[סימן ד']], ככל שהוא נוגע לשירותי השכרת כלי רכב;\n: (2א) שר הרווחה והביטחון החברתי ממונה על ביצוע [[סעיף 19ו1]];\n: (3) שר הבריאות ממונה על ביצוע [[סימן ו']];\n: (4) שר החינוך ושר התעשיה המסחר והתעסוקה ממונים על ביצוע [[סימן ז']], לפי הענין;\n: (5) שר הפנים, שר התחבורה והשר האחראי כמשמעותו [[בסימן ט']], ממונים על ביצוע [[סימן ט']], לפי הענין;\n: (6) שר הביטחון ממונה על ביצוע [[סימן י']];\n: (7) שר התעשיה המסחר והתעסוקה ממונה על ביצוע [[סימן י\"א]], למעט [[סעיף 19מב]].",
+  "effect": "Tests whether section 19סח leaves the Minister of Justice in charge of implementing a given provision of Chapter E1 (פרק ה'1) for a given aspect, because none of the carve-outs for other ministers applies.",
+  "limits": "All facts concern one provision and one aspect of its implementation. signNumber is the number of the sign (סימן) of Chapter E1 that holds the provision, from 1 for א' to 15 for ט\"ו (4 is ד', 6 is ו', 7 is ז', 9 is ט', 10 is י', 11 is י\"א). The two section flags must agree with signNumber: section 19ו1 is in sign 2 and section 19מב is in sign 11. The telecom and vehicle-rental facts matter only for sign 4, and describe the aspect in question, so a matter that mixes aspects must be split first. Section 19מב is excepted from item (7) and no other item names it, so it is read as staying with the Minister of Justice. The rule does not say which minister holds a carved-out provision, or how items (4) and (5) divide it among the ministers they name. Being in charge of implementation is separate from particular powers to make regulations, consent requirements such as section 19סז, and duties of other bodies. Ministry names are those in the text; any later transfer of ministerial powers under other law is not modelled. Commencement of the amendments to this section is not in the source, so quotedWordingInForce is supplied. A false result does not show which minister is responsible.",
+  "facts": {
+    "quotedWordingInForce": "Bool",
+    "provisionInChapterE1": "Bool",
+    "signNumber": "Nat",
+    "provisionIsSection19Vav1": "Bool",
+    "provisionIsSection19MemBet": "Bool",
+    "aspectIsTelecomServicesOrFacilities": "Bool",
+    "aspectIsVehicleRentalServices": "Bool"
+  },
+  "when": "quotedWordingInForce and provisionInChapterE1 and signNumber >= 1 and signNumber <= 15 and not provisionIsSection19Vav1 and not (signNumber == 4 and (aspectIsTelecomServicesOrFacilities or aspectIsVehicleRentalServices)) and signNumber != 6 and signNumber != 7 and signNumber != 9 and signNumber != 10 and not (signNumber == 11 and not provisionIsSection19MemBet)",
+  "requires": "not provisionIsSection19Vav1 and signNumber != 6 and signNumber != 7 and signNumber != 9 and signNumber != 10",
+  "examples": [
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 3,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 1,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 15,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 0,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 16,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 4,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 4,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": true,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 4,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 3,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": true,
+        "aspectIsVehicleRentalServices": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 2,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 2,
+        "provisionIsSection19Vav1": true,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 6,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 7,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 9,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 10,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 11,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 11,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": true,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": true,
+        "signNumber": 8,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "quotedWordingInForce": true,
+        "provisionInChapterE1": false,
+        "signNumber": 3,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "quotedWordingInForce": false,
+        "provisionInChapterE1": true,
+        "signNumber": 3,
+        "provisionIsSection19Vav1": false,
+        "provisionIsSection19MemBet": false,
+        "aspectIsTelecomServicesOrFacilities": false,
+        "aspectIsVehicleRentalServices": false
+      },
+      "supports": false
+    }
+  ]
+}
