@@ -1,0 +1,313 @@
+{
+  "source": "R3102746L6849:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": ": מחזיר אור לאופניים יהיה אחד מאלה -\n: (1) מחזיר אור קשיח שצבעו אדום ולפי תקן מן המפורטים להלן:\n:: (א) תקנת ECE REG No. 3 - סימון: ECE;\n:: (ב) הנחיית ‎757/76((/))EEC - סימון: EEC;\n:: (ג) הנחיות SAE ((J))1594 - סימון: SAE;\n:: (ד) תקן FMVSS 218 <!-- (([במקור: FMVSS 218 FMVSS])) --> - סימון: D.O.T;\n:: (ה) תקן B.S 5361((:1976)) - סימון: סימן העפיפון;\n:: (ו) תקן DIN 4848 - סימון: DIN.\n: (2) מחזיר אור גמיש להדבקה על הכנף האחורית שצבעו אדום ומידותיו 2.5×15 ס\"מ, לפי תקן ישראלי ת\"י 341 מיון 103.1 ובעל כושר החזרת אור 103.3 או 103.4.",
+  "effect": "Tests whether a bicycle's rear reflector is one of the two kinds item 9א allows: a rigid red one meeting one of the six listed standards with its marking, or a flexible red stick-on one for the rear mudguard, 2.5 by 15 cm, meeting the listed Israeli Standard 341 classes.",
+  "limits": "All facts are about one reflector meant as the rear reflector of a bicycle (reg 130(3)). The heading and reg 136(ב) also mention a tricycle, but the opening words name only a bicycle, so tricycle reflectors are left open. Each '…AndMark' fact is an external finding that the reflector meets that standard and carries the marking listed beside it. FMVSS 218 is read as written, although item 9 names the same number for helmets. meetsTi341Classes is an external finding of Israeli Standard 341 sorting 103.1 with reflective capacity 103.3 or 103.4. shortSideMm and longSideMm are the flexible reflector's two sides in millimetres (25 and 150), read as exact since no tolerance is stated; they do not matter for a rigid one. Paragraph (2) names no marking, so none is asked. Mounting, working order (reg 131), pedal reflectors and commencement of amendments are not tested. A false result is not a finding of breach.",
+  "facts": {
+    "bicycleRearReflector": "Bool",
+    "rigidRed": "Bool",
+    "eceReg3AndMark": "Bool",
+    "eec75776AndMark": "Bool",
+    "saeJ1594AndMark": "Bool",
+    "fmvss218AndMark": "Bool",
+    "bs5361AndMark": "Bool",
+    "din4848AndMark": "Bool",
+    "flexibleRedForRearMudguard": "Bool",
+    "shortSideMm": "Nat",
+    "longSideMm": "Nat",
+    "meetsTi341Classes": "Bool"
+  },
+  "when": "bicycleRearReflector and ((rigidRed and (eceReg3AndMark or eec75776AndMark or saeJ1594AndMark or fmvss218AndMark or bs5361AndMark or din4848AndMark)) or (flexibleRedForRearMudguard and shortSideMm == 25 and longSideMm == 150 and meetsTi341Classes))",
+  "requires": "bicycleRearReflector and (rigidRed or flexibleRedForRearMudguard)",
+  "examples": [
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": true,
+        "eceReg3AndMark": true,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": true,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": true,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": true,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": true,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": true,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": true,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": true,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": true,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": true,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": true,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": true,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": true,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": false,
+        "rigidRed": true,
+        "eceReg3AndMark": true,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 40,
+        "longSideMm": 90,
+        "meetsTi341Classes": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": true,
+        "shortSideMm": 25,
+        "longSideMm": 150,
+        "meetsTi341Classes": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": true,
+        "shortSideMm": 24,
+        "longSideMm": 150,
+        "meetsTi341Classes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": true,
+        "shortSideMm": 26,
+        "longSideMm": 150,
+        "meetsTi341Classes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": true,
+        "shortSideMm": 25,
+        "longSideMm": 149,
+        "meetsTi341Classes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": true,
+        "shortSideMm": 25,
+        "longSideMm": 151,
+        "meetsTi341Classes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": true,
+        "shortSideMm": 25,
+        "longSideMm": 150,
+        "meetsTi341Classes": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": true,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": false,
+        "shortSideMm": 25,
+        "longSideMm": 150,
+        "meetsTi341Classes": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "bicycleRearReflector": false,
+        "rigidRed": false,
+        "eceReg3AndMark": false,
+        "eec75776AndMark": false,
+        "saeJ1594AndMark": false,
+        "fmvss218AndMark": false,
+        "bs5361AndMark": false,
+        "din4848AndMark": false,
+        "flexibleRedForRearMudguard": true,
+        "shortSideMm": 25,
+        "longSideMm": 150,
+        "meetsTi341Classes": true
+      },
+      "supports": false
+    }
+  ]
+}
