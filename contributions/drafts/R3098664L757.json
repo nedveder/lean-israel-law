@@ -1,0 +1,262 @@
+{
+  "source": "R3098664L757:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הוכיח תובע או מתלונן לפי [[סימן זה]], אחד מאלה, חזקה שהנתבע או הנילון הפלה אותו מחמת מוגבלותו כל עוד לא הוכיח הנתבע או הנילון אחרת -",
+  "effect": "Tests whether, under section 19לו (insurance contract), the presumption that the defendant or respondent discriminated against the claimant or complainant because of disability arises and has not been rebutted.",
+  "limits": "All facts concern one proceeding under Sign H, one claimant or complainant, and one insurer as defendant or respondent. Each fact beginning with 'proved' is something the claimant or complainant has proved. currentWordingInForce: this wording of section 19לו was in force for the proceeding and applies to the insurer's act; the section is tagged as amended in 5765 (תשס\"ה), and the amendment's commencement and transition rules are not in the source, so this is supplied. claimantIsPersonWithDisability: the claimant or complainant is a person with a disability as defined in section 5. claimantCoveredBySection19So: the claimant or complainant formerly was, or is considered, a person with a disability, or accompanies one, or is a family member of one (spouse; parent, child or sibling and the spouse of any of them; grandparent or grandchild), and the claim or complaint is about discrimination on that ground; section 19סו applies Sign H to such discrimination, the presumption is then about that ground, and the claimant need not first prove that it was the insurer's reason. The comparator is a person who is not a person with a disability and, in a section 19סו case, also lacks the claimant's attribute; how the comparator should otherwise be adapted to those cases is not decided. Paragraph (1): provedRefusedOrTreatedClaimantDifferently (the insurer refused to insure the claimant or gave the claimant different treatment), provedComparatorCircumstancesSame, and provedComparatorNotSoTreated (the comparator was not refused, or no such different treatment was set for the comparator). Sign H also reaches a refusal to extend an existing contract and different treatment of such a request (section 19לח). Paragraph (2): provedInsuranceConditionedForClaimant (the defendant made the claimant's insurance depend on a condition) and provedConditionNotRequiredOfComparator. Paragraph (2) names only the defendant, so this rule applies it only to a civil claim; whether it also serves a complaint is an open reading. defendantProvedSubsectionAJustification: the insurer proved that the refusal or treatment meets section 19לה(א) (based on reliable and relevant data or information for the specific insurance risk, and reasonable in the circumstances); applying this to a refusal relies on section 19לז. defendantProvedOtherwise: the presumption was rebutted in any other way. The general presumptions of section 19סה do not apply to Sign H. A false result does not mean that there was no discrimination.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "civilClaimUnderSignH": "Bool",
+    "complaintUnderSignH": "Bool",
+    "claimantIsPersonWithDisability": "Bool",
+    "claimantCoveredBySection19So": "Bool",
+    "provedRefusedOrTreatedClaimantDifferently": "Bool",
+    "provedComparatorCircumstancesSame": "Bool",
+    "provedComparatorNotSoTreated": "Bool",
+    "provedInsuranceConditionedForClaimant": "Bool",
+    "provedConditionNotRequiredOfComparator": "Bool",
+    "defendantProvedSubsectionAJustification": "Bool",
+    "defendantProvedOtherwise": "Bool"
+  },
+  "when": "currentWordingInForce and (claimantIsPersonWithDisability or claimantCoveredBySection19So) and (((civilClaimUnderSignH or complaintUnderSignH) and provedRefusedOrTreatedClaimantDifferently and provedComparatorCircumstancesSame and provedComparatorNotSoTreated) or (civilClaimUnderSignH and provedInsuranceConditionedForClaimant and provedConditionNotRequiredOfComparator)) and not defendantProvedSubsectionAJustification and not defendantProvedOtherwise",
+  "requires": "not defendantProvedSubsectionAJustification and not defendantProvedOtherwise",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": false,
+        "complaintUnderSignH": true,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": false,
+        "provedComparatorCircumstancesSame": false,
+        "provedComparatorNotSoTreated": false,
+        "provedInsuranceConditionedForClaimant": true,
+        "provedConditionNotRequiredOfComparator": true,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": false,
+        "complaintUnderSignH": true,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": false,
+        "provedComparatorCircumstancesSame": false,
+        "provedComparatorNotSoTreated": false,
+        "provedInsuranceConditionedForClaimant": true,
+        "provedConditionNotRequiredOfComparator": true,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": false,
+        "claimantCoveredBySection19So": true,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": false,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": false,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": false,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": false,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": true,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": false,
+        "provedComparatorCircumstancesSame": false,
+        "provedComparatorNotSoTreated": false,
+        "provedInsuranceConditionedForClaimant": true,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": false,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": true,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": false,
+        "provedComparatorCircumstancesSame": false,
+        "provedComparatorNotSoTreated": false,
+        "provedInsuranceConditionedForClaimant": true,
+        "provedConditionNotRequiredOfComparator": true,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "civilClaimUnderSignH": true,
+        "complaintUnderSignH": false,
+        "claimantIsPersonWithDisability": true,
+        "claimantCoveredBySection19So": false,
+        "provedRefusedOrTreatedClaimantDifferently": true,
+        "provedComparatorCircumstancesSame": true,
+        "provedComparatorNotSoTreated": true,
+        "provedInsuranceConditionedForClaimant": false,
+        "provedConditionNotRequiredOfComparator": false,
+        "defendantProvedSubsectionAJustification": false,
+        "defendantProvedOtherwise": false
+      },
+      "supports": false
+    }
+  ]
+}
