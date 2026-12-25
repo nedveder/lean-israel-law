@@ -1,0 +1,97 @@
+{
+  "source": "R3082725L914:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+  "quote": "אדם שהמנהל פסל את רישיונו לפי סעיף זה לא יגיש בקשה לקבלת רישיון חדש, אלא לאחר שחלפה שנה ממועד הפסילה",
+  "effect": "Tests whether §46כב(b) bars a person whose local-train driving licence the Administrator disqualified under §46כב from filing an application for a new such licence on a proposed day, because a year from the disqualification has not yet passed.",
+  "limits": "All inputs concern one person and one disqualification by the Administrator that still stands. proposedFilingDay and lastDayOfTheYear count calendar days after the day the disqualification decision was served on the person (that day is 0). Reading the date of disqualification as the service day relies on §46כד(a), under which the disqualification begins on service. lastDayOfTheYear is the effective last day of the one year, at least 365, worked out outside this rule; an input below 365 is treated as invalid and supports nothing. A suspension, restriction or refusal to renew, a police or Licensing Authority disqualification under the Traffic Ordinance by itself, and a court disqualification under §46כה are not disqualifications by the Administrator. A false result does not say that the person may file or must be given a licence: other conditions, including §46יט, still apply. The other subsections of §46כב, including the grounds and hearing for the disqualification, are not tested. Chapter 3A separately applies §46כב(b) to national-train licences; that is not covered. The commencement of Amendment 6 (2011), which the section heading cites, was postponed by order, and the effective date is not determined here.",
+  "facts": {
+    "administratorDisqualifiedPersonUnderSection46kb": "Bool",
+    "applicationIsByThatPersonForANewLocalTrainLicence": "Bool",
+    "proposedFilingDay": "Nat",
+    "lastDayOfTheYear": "Nat"
+  },
+  "when": "administratorDisqualifiedPersonUnderSection46kb and applicationIsByThatPersonForANewLocalTrainLicence and lastDayOfTheYear >= 365 and proposedFilingDay <= lastDayOfTheYear",
+  "requires": "proposedFilingDay <= lastDayOfTheYear",
+  "examples": [
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 100,
+        "lastDayOfTheYear": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 0,
+        "lastDayOfTheYear": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 365,
+        "lastDayOfTheYear": 365
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 366,
+        "lastDayOfTheYear": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 366,
+        "lastDayOfTheYear": 366
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 367,
+        "lastDayOfTheYear": 366
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": false,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 100,
+        "lastDayOfTheYear": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": false,
+        "proposedFilingDay": 100,
+        "lastDayOfTheYear": 365
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "administratorDisqualifiedPersonUnderSection46kb": true,
+        "applicationIsByThatPersonForANewLocalTrainLicence": true,
+        "proposedFilingDay": 100,
+        "lastDayOfTheYear": 364
+      },
+      "supports": false
+    }
+  ]
+}
