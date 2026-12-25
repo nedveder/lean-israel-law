@@ -1,0 +1,107 @@
+{
+  "source": "R3099039L1027:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "היה לרשות הרישוי יסוד סביר להניח, כי יש ראיות לכאורה, שקיבל אדם רשיון נהיגה שלא כדין, רשאית הרשות, בנסיבות מיוחדות ומטעמים שיירשמו, להזמינו למבחן נהיגה חוזר, ובלבד שטרם חלפו 18 חודשים מיום שקיבל רשיון נהיגה.",
+  "effect": "Tests whether the licensing authority may invite a person to a repeat driving test under section 52א(a) because there is reasonable ground to suppose there is prima facie evidence that the person received a driving licence unlawfully.",
+  "limits": "All facts concern one person and the driving licence suspected to have been received unlawfully. Day numbers are days counted from the day the person received that licence (day 0). lastDayOfEighteenMonths is the effective last day of the 18-month period, computed by calendar months and moved later where the calendar rules require; no 18-month period ends before day 545, so a lower figure is rejected. The time limit is read as applying to the day of the invitation; the date of the test itself is not tested. Whether the ground and the special circumstances exist is decided outside this rule. The power is discretionary and the rule says nothing about whether it should be used, or about hearing or notice duties under other law. Revoking the licence after a failed or missed test under subsection (b) is not modelled. Current wording only; the source gives no commencement or transition provision for the amendment that added the section.",
+  "facts": {
+    "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": "Bool",
+    "specialCircumstances": "Bool",
+    "reasonsRecorded": "Bool",
+    "invitationDay": "Nat",
+    "lastDayOfEighteenMonths": "Nat"
+  },
+  "when": "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence and specialCircumstances and reasonsRecorded and lastDayOfEighteenMonths >= 545 and invitationDay <= lastDayOfEighteenMonths",
+  "requires": "specialCircumstances and reasonsRecorded and invitationDay <= lastDayOfEighteenMonths",
+  "examples": [
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": true,
+        "reasonsRecorded": true,
+        "invitationDay": 100,
+        "lastDayOfEighteenMonths": 547
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": true,
+        "reasonsRecorded": true,
+        "invitationDay": 547,
+        "lastDayOfEighteenMonths": 547
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": true,
+        "reasonsRecorded": true,
+        "invitationDay": 548,
+        "lastDayOfEighteenMonths": 547
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": true,
+        "reasonsRecorded": true,
+        "invitationDay": 550,
+        "lastDayOfEighteenMonths": 550
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": true,
+        "reasonsRecorded": true,
+        "invitationDay": 545,
+        "lastDayOfEighteenMonths": 545
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": true,
+        "reasonsRecorded": true,
+        "invitationDay": 100,
+        "lastDayOfEighteenMonths": 544
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": false,
+        "specialCircumstances": true,
+        "reasonsRecorded": true,
+        "invitationDay": 100,
+        "lastDayOfEighteenMonths": 547
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": false,
+        "reasonsRecorded": true,
+        "invitationDay": 100,
+        "lastDayOfEighteenMonths": 547
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reasonableGroundOfPrimaFacieEvidenceOfUnlawfulLicence": true,
+        "specialCircumstances": true,
+        "reasonsRecorded": false,
+        "invitationDay": 100,
+        "lastDayOfEighteenMonths": 547
+      },
+      "supports": false
+    }
+  ]
+}
