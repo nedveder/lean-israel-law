@@ -1,0 +1,63 @@
+{
+  "source": "R3102746L5521:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "השתמש אדם במונית שלא בהתאם להוראות [[חלק זה]], יראו את בעל המונית כאילו הרשה את השימוש בה כאמור, זולת אם הוכיח היפוכו של דבר",
+  "effect": "Tests whether regulation 505 deems this taxi owner to have permitted a use of the taxi that did not comply with Part 6, the taxi part of the regulations.",
+  "limits": "All facts concern one use of one taxi. isTaxiOwnerOfThatTaxi: at the time of that use, the person was the בעל מונית of this taxi as regulation 485 defines it, the one in whose name the licence to operate the taxi was registered; a driver or a registered owner of the vehicle does not count unless that licence was in his or her name. useContraryToPartSix: a person used this taxi and that use did not comply with a provision of Part 6; a breach of a rule in another part alone does not count. Whether a provision was breached is judged outside. ownerProvedContrary: the owner has proved the opposite, read here as proof that he or she did not permit that use; a bare denial is not proof, and the standard and means of proof are judged outside. Only the deemed permission is tested, not liability, an offence, a penalty or action against a licence that may follow from it. Regulation 589 was last amended in תשכ\"ז, before Part 6 was replaced in תשמ\"ה, so its item (1), which left the start of regulations 504 to 514 to a Licensing Authority notice, is read as speaking of the replaced text; that reading is open to review. The file gives no commencement day for the current wording, which is read as in force on the day of the use. A false result does not show that the owner did not in fact permit the use.",
+  "facts": {
+    "isTaxiOwnerOfThatTaxi": "Bool",
+    "useContraryToPartSix": "Bool",
+    "ownerProvedContrary": "Bool"
+  },
+  "when": "isTaxiOwnerOfThatTaxi and useContraryToPartSix and not ownerProvedContrary",
+  "requires": "isTaxiOwnerOfThatTaxi and useContraryToPartSix",
+  "examples": [
+    {
+      "input": {
+        "isTaxiOwnerOfThatTaxi": true,
+        "useContraryToPartSix": true,
+        "ownerProvedContrary": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isTaxiOwnerOfThatTaxi": true,
+        "useContraryToPartSix": true,
+        "ownerProvedContrary": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwnerOfThatTaxi": true,
+        "useContraryToPartSix": false,
+        "ownerProvedContrary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwnerOfThatTaxi": false,
+        "useContraryToPartSix": true,
+        "ownerProvedContrary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwnerOfThatTaxi": false,
+        "useContraryToPartSix": false,
+        "ownerProvedContrary": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isTaxiOwnerOfThatTaxi": true,
+        "useContraryToPartSix": false,
+        "ownerProvedContrary": true
+      },
+      "supports": false
+    }
+  ]
+}
