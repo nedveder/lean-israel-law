@@ -1,0 +1,203 @@
+{
+  "source": "R3099001L241:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא הורו השרים כאמור בסעיף קטן (ג)(1), בטרם יבחר הדירקטוריון באחד מחבריו ליושב ראש הדירקטוריון לפי [[סעיף 24 לחוק החברות הממשלתיות]], יפנה הדירקטוריון לשרים לשם בחינת כוונתם להפעיל את סמכותם כאמור; לא השיבו השרים לפנייה כאמור בתוך 30 ימים, יחולו הוראות סעיף קטן (ג)(2).",
+  "effect": "Tests whether, after the ministers left the board's application unanswered for the period of section 13(d), the chair of an executing company's board is to be one elected under section 24 of the Government Companies Law (section 13(c)(2)).",
+  "limits": "All facts concern one board and one application, asked about on one day. executingCompanyBoard: the board is that of an executing company (sections 4(b) and 110). ministersDirected: by checkDay the Minister of Transportation and the Minister of Finance have both directed that the Metro Authority director serving on this board be its chair (section 13(c)(1)); whether an unnotified or a late direction displaces the election is not decided, so any such direction is not claimed. boardApplied: the board applied to both ministers to examine whether they intend to use that power. ministersReplied: either minister has sent any answer to that application, whatever it says; replyDay is the day of the first answer and is read only when ministersReplied is true. An answer within the period, including one from a single minister or one saying the power will not be used, is not claimed. Days are whole day numbers on one common calendar scale. applicationDay is the day of the application and the 30 days are counted from it, so the thirtieth day is applicationDay + 30. replyLastDay is the effective last day for an answer, at least applicationDay + 30 and later if rules such as those on rest days move it; it is supplied, not computed. checkDay must be after replyLastDay. sectionEffectiveDay is the day this wording of section 13 took effect (added or changed by the 5784 amendment, whose date is not in the source); nothing is claimed for an application made before it. The rule does not test how the board votes, who is elected, whether an election held before the application or before the period ended is valid, or the appointment of directors under section 13(a) and (b). A false result does not mean the board may not elect a chair.",
+  "facts": {
+    "executingCompanyBoard": "Bool",
+    "ministersDirected": "Bool",
+    "boardApplied": "Bool",
+    "ministersReplied": "Bool",
+    "applicationDay": "Nat",
+    "replyDay": "Nat",
+    "replyLastDay": "Nat",
+    "checkDay": "Nat",
+    "sectionEffectiveDay": "Nat"
+  },
+  "when": "executingCompanyBoard and not ministersDirected and boardApplied and applicationDay >= sectionEffectiveDay and replyLastDay >= applicationDay + 30 and checkDay > replyLastDay and (not ministersReplied or replyDay > replyLastDay)",
+  "requires": "boardApplied and not ministersDirected and checkDay > applicationDay + 30",
+  "examples": [
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 900
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1030,
+        "checkDay": 1030,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": true,
+        "applicationDay": 1000,
+        "replyDay": 1010,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": true,
+        "applicationDay": 1000,
+        "replyDay": 1030,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": true,
+        "applicationDay": 1000,
+        "replyDay": 1031,
+        "replyLastDay": 1030,
+        "checkDay": 1040,
+        "sectionEffectiveDay": 900
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1029,
+        "checkDay": 1040,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1032,
+        "checkDay": 1032,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1032,
+        "checkDay": 1033,
+        "sectionEffectiveDay": 900
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": true,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": false,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": false,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 900
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 1000
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompanyBoard": true,
+        "ministersDirected": false,
+        "boardApplied": true,
+        "ministersReplied": false,
+        "applicationDay": 1000,
+        "replyDay": 0,
+        "replyLastDay": 1030,
+        "checkDay": 1031,
+        "sectionEffectiveDay": 1001
+      },
+      "supports": false
+    }
+  ]
+}
