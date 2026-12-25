@@ -1,0 +1,127 @@
+{
+  "source": "R3102746L6496:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "על אף האמור [[בפרטים 2 עד 11ד]], סכום האגרה בעד רישיון רכב או חידושו, לאחר ביצוע כל ההפחתות הנקובות [[פרט 2|בפרטים האמורים]], החלות בנסיבות העניין, לא יפחת מ-11 שקלים חדשים לשנה.",
+  "effect": "Tests whether item 12א(א)'s floor bites on a yearly vehicle licence or renewal fee: after the reductions of items 2 to 11ד the sum would be under NIS 11, so the yearly fee may not be set below NIS 11.",
+  "limits": "All facts describe one vehicle and one yearly fee calculation. The first fact is true when this is a licence or renewal fee whose sum comes from items 2 to 11ד; ownership transfers, trade licences and the items after 12א are outside. Both numbers are yearly sums in whole new shekels for this vehicle. Reductions are only those of items 2 to 11ד that apply at the time of this calculation; under sub-item (ב) nothing is added up or carried from another year. rateDateYmd is the date (yyyymmdd) of the licence or renewal whose rate is charged. The NIS 11 figure is the schedule as updated on 1 April 2026 and regulation 15א updates it each 1 April, so only 20260401 to 20270331 is claimed. The exemption fact covers any exemption from the licence fee. A false result does not approve any sum; in particular, item 11א(ה) keeps its own higher floor of NIS 13 for its reserve-soldier reduction, which this rule does not test. Part-year sums, late payment and the added sum under section 84 of the Traffic Ordinance are not modelled.",
+  "facts": {
+    "licenceFeeUnderItems2To11d": "Bool",
+    "exemptFromLicenceFee": "Bool",
+    "rateDateYmd": "Nat",
+    "annualAmountBeforeReductionsShekels": "Nat",
+    "annualReductionsShekels": "Nat"
+  },
+  "when": "licenceFeeUnderItems2To11d and not exemptFromLicenceFee and rateDateYmd >= 20260401 and rateDateYmd <= 20270331 and annualAmountBeforeReductionsShekels < annualReductionsShekels + 11",
+  "requires": "annualAmountBeforeReductionsShekels < annualReductionsShekels + 11",
+  "examples": [
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20261001,
+        "annualAmountBeforeReductionsShekels": 80,
+        "annualReductionsShekels": 70
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20261001,
+        "annualAmountBeforeReductionsShekels": 81,
+        "annualReductionsShekels": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20261001,
+        "annualAmountBeforeReductionsShekels": 82,
+        "annualReductionsShekels": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20261001,
+        "annualAmountBeforeReductionsShekels": 52,
+        "annualReductionsShekels": 892
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20261001,
+        "annualAmountBeforeReductionsShekels": 1266,
+        "annualReductionsShekels": 285
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": false,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20261001,
+        "annualAmountBeforeReductionsShekels": 80,
+        "annualReductionsShekels": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": true,
+        "rateDateYmd": 20261001,
+        "annualAmountBeforeReductionsShekels": 80,
+        "annualReductionsShekels": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20260401,
+        "annualAmountBeforeReductionsShekels": 80,
+        "annualReductionsShekels": 70
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20260331,
+        "annualAmountBeforeReductionsShekels": 80,
+        "annualReductionsShekels": 70
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20270331,
+        "annualAmountBeforeReductionsShekels": 80,
+        "annualReductionsShekels": 70
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceFeeUnderItems2To11d": true,
+        "exemptFromLicenceFee": false,
+        "rateDateYmd": 20270401,
+        "annualAmountBeforeReductionsShekels": 80,
+        "annualReductionsShekels": 70
+      },
+      "supports": false
+    }
+  ]
+}
