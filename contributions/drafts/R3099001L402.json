@@ -1,0 +1,84 @@
+{
+  "source": "R3099001L402:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "המניין החוקי בישיבות ועדת הפיתוח הוא שלושה מחבריה, ובלבד שאחד מהם הוא נציג שר האוצר",
+  "effect": "Tests whether a meeting of the development committee for the metro surroundings has a quorum under §29(c): at least three of its members are present and at least one of them represents the Minister of Finance.",
+  "limits": "Both numbers count persons present at the same meeting. financeMembersPresent is the number of the two senior Finance Ministry employees appointed under §29(b)(1); reading \"representative of the Minister of Finance\" as one of those two is an interpretation. otherMembersPresent is the number of the four members under §29(b)(2) to (5): the Prime Minister's Office, the Planning Administration, the Israel Land Authority, and the seat of the chief government appraiser, filled by the appraiser or a representative. Substitutes for other members are not counted. Numbers above the number of seats are outside the rule. Validity of appointments and of the convening notice, the chair's casting vote, the vesting rate decided and the commencement of the current wording are not tested. §104(a) and (c) keep these provisions off certain plans; that concerns a plan and not the committee's quorum, and is not tested. A false result means this rule does not establish a quorum.",
+  "facts": {
+    "financeMembersPresent": "Nat",
+    "otherMembersPresent": "Nat"
+  },
+  "when": "financeMembersPresent >= 1 and financeMembersPresent <= 2 and otherMembersPresent <= 4 and financeMembersPresent + otherMembersPresent >= 3",
+  "requires": "financeMembersPresent >= 1",
+  "examples": [
+    {
+      "input": {
+        "financeMembersPresent": 1,
+        "otherMembersPresent": 2
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeMembersPresent": 2,
+        "otherMembersPresent": 1
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeMembersPresent": 1,
+        "otherMembersPresent": 1
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMembersPresent": 2,
+        "otherMembersPresent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMembersPresent": 0,
+        "otherMembersPresent": 3
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMembersPresent": 0,
+        "otherMembersPresent": 4
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMembersPresent": 1,
+        "otherMembersPresent": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeMembersPresent": 2,
+        "otherMembersPresent": 4
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "financeMembersPresent": 3,
+        "otherMembersPresent": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "financeMembersPresent": 1,
+        "otherMembersPresent": 5
+      },
+      "supports": false
+    }
+  ]
+}
