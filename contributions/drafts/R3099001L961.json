@@ -1,0 +1,187 @@
+{
+  "source": "R3099001L961:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "החל מיום א' באדר התשפ\"ה (1 במרץ 2025) לא תאושר תכנית משביחה במתחמי ההשפעה הזמניים, אשר לא הופקדה עד יום ח' בטבת התשפ\"ג (1 בינואר 2023), אלא בהתאם לכללים שקבעו שר האוצר ושר הפנים, באישור ועדה של הכנסת, לעניין תשלומי מס השבחת המטרו או הבטחתם",
+  "effect": "Tests the bar in §106(b): from 1 March 2025 a betterment plan in the temporary influence zones that was not deposited by 1 January 2023 may not be approved, unless the approval follows the ministers' rules on payment or securing of the metro betterment tax.",
+  "limits": "All inputs concern one plan and one approval of it. Dates are YYYYMMDD calendar dates assumed valid. isBettermentPlan means a תכנית משביחה as §15 defines it for פרק ג', which leaves out evacuation-reconstruction plans; using that meaning in §106 is an inference. planInTemporaryZones means the plan's land is within the temporary influence zones of §106(a); a plan only partly inside them is not decided. §104(b) applies §106 to betterment plans deposited within 23 years from 1.1.2023, a period the Minister of Finance may extend twice by six years: depositPeriodLastDayYmd is its effective last day, at least 31.12.2045, including any extension or move of the last day. depositDayYmd is the day the plan was deposited (\"הפקדה\" under the Planning and Building Law), 0 if it was not; a plan deposited on 1.1.2023 counts as deposited by that day, and an undeposited plan gets no support. approvalDayYmd is the day on which approving the plan is in question. The text of §106(b) states no end date, but whether the bar continues once TAMA 70 is approved is not decided here, so tama70ApprovalPublished (notice of its approval appeared in Reshumot by approvalDayYmd) withholds support. approvalFollowsMinistersRules means the approval complies with rules that the Ministers of Finance and Interior set, with the required Knesset committee approval, on paying or securing the tax; enter false if no such rules apply; the source does not say whether rules were made. The temporary provision for the 25th Knesset names the Interior and Environmental Protection Committee for that approval. Not tested: §106(c) to (g), other conditions for approving a plan, and the effect of an approval given despite the bar. A false result does not mean that the plan may be approved.",
+  "facts": {
+    "isBettermentPlan": "Bool",
+    "planInTemporaryZones": "Bool",
+    "depositDayYmd": "Nat",
+    "depositPeriodLastDayYmd": "Nat",
+    "approvalDayYmd": "Nat",
+    "tama70ApprovalPublished": "Bool",
+    "approvalFollowsMinistersRules": "Bool"
+  },
+  "when": "isBettermentPlan and planInTemporaryZones and depositDayYmd > 20230101 and depositPeriodLastDayYmd >= 20451231 and depositDayYmd <= depositPeriodLastDayYmd and approvalDayYmd >= 20250301 and not tama70ApprovalPublished and not approvalFollowsMinistersRules",
+  "requires": "approvalDayYmd >= 20250301 and not approvalFollowsMinistersRules",
+  "examples": [
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250301,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250228,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20230102,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20230101,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 0,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20451231,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20460301,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20460101,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20460301,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20480101,
+        "depositPeriodLastDayYmd": 20511231,
+        "approvalDayYmd": 20480601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451230,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": true,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": false,
+        "planInTemporaryZones": true,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isBettermentPlan": true,
+        "planInTemporaryZones": false,
+        "depositDayYmd": 20240110,
+        "depositPeriodLastDayYmd": 20451231,
+        "approvalDayYmd": 20250601,
+        "tama70ApprovalPublished": false,
+        "approvalFollowsMinistersRules": false
+      },
+      "supports": false
+    }
+  ]
+}
