@@ -1,0 +1,150 @@
+{
+  "source": "R3084941L368:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "\"שירות אינטרנט\" - תכנים בכל תצורה (פורמט) ובכלל זה כתב (טקסט), מסמכים, תמונות או וידאו, המועברים על תשתית רשת האינטרנט והמוצגים למשתמש באמצעות אתרי אינטרנט, מסמכים או יישומים (אפליקציות), שנועדו לספק למשתמש שירות ציבורי או מידע על שירות כאמור;",
+  "effect": "Tests whether an item of online content falls within the definition of an internet service that reg. 35 sets for siman ג'.",
+  "limits": "All facts concern one item of content and one user of it. The content may be in any format, such as text, documents, images or video, so format is not an input. transmittedOverInternet: it is carried over the internet network infrastructure. presentedByWebsite, presentedByDocument, presentedByApplication: the way it is presented to the user; any one is enough. meantForPublicService: it is meant to give the user a public service, as reg. 1 and s.19י of the Law define one, which is an outside judgment. meantForInfoOnPublicService: it is meant to give the user information about such a service. serviceUnderHealthEducationOrEmergencySiman: siman ו', ז' or י' of chapter ה'1 of the Law applies to the service, which s.19יב(י) keeps out of regulations made under s.19יב, so the rule claims nothing. dayYmd is the day asked about, as YYYYMMDD. Only days after 1 November 2018 are tested: the pinned text does not state when the amended definition took effect, so this is a cautious floor. A true result classifies the content only; it does not say that any adjustment is owed, due under chapter 8 or free of an exemption such as those in reg. 35ו. A false result is not a finding that no accessibility duty applies.",
+  "facts": {
+    "transmittedOverInternet": "Bool",
+    "presentedByWebsite": "Bool",
+    "presentedByDocument": "Bool",
+    "presentedByApplication": "Bool",
+    "meantForPublicService": "Bool",
+    "meantForInfoOnPublicService": "Bool",
+    "serviceUnderHealthEducationOrEmergencySiman": "Bool",
+    "dayYmd": "Nat"
+  },
+  "when": "not serviceUnderHealthEducationOrEmergencySiman and dayYmd > 20181101 and transmittedOverInternet and (presentedByWebsite or presentedByDocument or presentedByApplication) and (meantForPublicService or meantForInfoOnPublicService)",
+  "requires": "transmittedOverInternet and (meantForPublicService or meantForInfoOnPublicService)",
+  "examples": [
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": true,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": false,
+        "presentedByDocument": true,
+        "presentedByApplication": false,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": false,
+        "presentedByDocument": false,
+        "presentedByApplication": true,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": true,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": false,
+        "meantForInfoOnPublicService": true,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": false,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transmittedOverInternet": false,
+        "presentedByWebsite": true,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": true,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": false,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": true,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": true,
+        "dayYmd": 20250301
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": true,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20181101
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "transmittedOverInternet": true,
+        "presentedByWebsite": true,
+        "presentedByDocument": false,
+        "presentedByApplication": false,
+        "meantForPublicService": true,
+        "meantForInfoOnPublicService": false,
+        "serviceUnderHealthEducationOrEmergencySiman": false,
+        "dayYmd": 20181102
+      },
+      "supports": true
+    }
+  ]
+}
