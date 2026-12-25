@@ -1,0 +1,176 @@
+{
+  "source": "R3099039L1023:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) היתה רשות הרישוי סבורה כי בדרך נהיגתו של אדם יש משום סכנה לבטיחות התנועה רשאית היא לצוות על התליית רשיון הנהיגה שלו עד שיעבור בחינות ובדיקות רפואיות שתקבע ויימצא מתאים לנהוג רכב, ובלבד שהרשות תזמינו לבחינות ולבדיקות רפואיות ששה שבועות מיום שהחליטה על התליית רשיונו.",
+  "effect": "Tests whether section 52(a) supports keeping a person's civil driving licence suspended on the licensing authority's order over a danger in their manner of driving. The order must run until the person passes the set tests and medical examinations and is found fit, and the authority must have summoned the person to them for a date no later than six weeks after deciding on the suspension.",
+  "limits": "All facts concern one person, one driving licence and one suspension decision. The authority's opinion about the danger and the finding of fitness are inputs; their grounds, any hearing and general administrative-law duties are not tested. The text says the authority summons the person 'six weeks from the day' it decided, without the word 'within'. This rule reads that as the latest date the summons may set for the tests and examinations, so an earlier date passes; a reading that requires the date to fall exactly at six weeks would not accept that, and a reading that only requires the summons to be sent by then would accept later dates than this rule does. daysFromSuspensionDecisionToSummonedDate counts days from the day of the decision to the date set for the tests and examinations (the later date if they differ) and is read only when the person was summoned. lastDayOfSixWeeksAfterDecision is the number of days from the day of the decision to the effective last day of the six weeks: at least 42, and more if that last day moves (rest day or lawful extension). Passing the tests without being found fit does not end the suspension. The rule is false while no summons has been issued, even if six weeks are still running; the status of the suspension then, and the effect of a missed summons, are not decided. Military driving licences, other suspension or disqualification powers (sections 51, 52A and 56) and remedies against the decision are outside this rule. Subsection (b) is repealed. The commencement of past amendments is not in the pinned text and is not checked. A false result means only that this rule does not establish the suspension.",
+  "facts": {
+    "authorityOrderedSuspensionOfPersonsCivilLicence": "Bool",
+    "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": "Bool",
+    "orderRunsUntilTestsPassedAndFoundFit": "Bool",
+    "authoritySummonedPersonToTestsAndMedicalExams": "Bool",
+    "daysFromSuspensionDecisionToSummonedDate": "Nat",
+    "lastDayOfSixWeeksAfterDecision": "Nat",
+    "personPassedTestsAndMedicalExams": "Bool",
+    "personFoundFitToDrive": "Bool"
+  },
+  "when": "authorityOrderedSuspensionOfPersonsCivilLicence and authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety and orderRunsUntilTestsPassedAndFoundFit and authoritySummonedPersonToTestsAndMedicalExams and lastDayOfSixWeeksAfterDecision >= 42 and daysFromSuspensionDecisionToSummonedDate <= lastDayOfSixWeeksAfterDecision and not (personPassedTestsAndMedicalExams and personFoundFitToDrive)",
+  "requires": "authoritySummonedPersonToTestsAndMedicalExams and daysFromSuspensionDecisionToSummonedDate <= lastDayOfSixWeeksAfterDecision",
+  "examples": [
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 42,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 43,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 43,
+        "lastDayOfSixWeeksAfterDecision": 43,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 41,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": false,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": false,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": false,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": false,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": true,
+        "personFoundFitToDrive": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": false,
+        "personFoundFitToDrive": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorityOrderedSuspensionOfPersonsCivilLicence": true,
+        "authorityHoldsPersonsMannerOfDrivingEndangersTrafficSafety": true,
+        "orderRunsUntilTestsPassedAndFoundFit": true,
+        "authoritySummonedPersonToTestsAndMedicalExams": true,
+        "daysFromSuspensionDecisionToSummonedDate": 30,
+        "lastDayOfSixWeeksAfterDecision": 42,
+        "personPassedTestsAndMedicalExams": true,
+        "personFoundFitToDrive": true
+      },
+      "supports": false
+    }
+  ]
+}
