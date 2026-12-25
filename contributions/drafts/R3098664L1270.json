@@ -1,0 +1,279 @@
+{
+  "source": "R3098664L1270:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "נוסף על כתב ההתחייבות יפקיד המפר בידי הממונה עירבון בסכום העיצום הכספי שהממונה היה רשאי להטיל על המפר בשל אותה הפרה",
+  "effect": "The violator's deposit meets the guarantee requirement of section 26כב(ג)-(ד) that accompanies the undertaking: the full sanction amount, or less under an exemption or reduction given at the violator's request for recorded reasons.",
+  "limits": "All facts concern the same violator, violation and undertaking. Only §26כב(ג)-(ד) is tested; the content and period of the undertaking under (א)-(ב) and the 30-day filing period of §26כג are not. optionNoticeDelivered means the Appointee gave this violator the §26כא notice. undertakingFiled means the violator filed with the Appointee an undertaking under this subchapter. sanctionShekels is the sanction, in new shekels, that the Appointee could have imposed on this violator for this violation, considering the circumstances set under §26יב(ב); the caller determines it, including any yearly update or addition. depositedShekels is what the violator deposited with the Appointee, in new shekels. A deposit above the required amount is counted as meeting it. reducedDepositShekels matters only when a reduction was granted and is the reduced amount in new shekels. violatorRequestedRelief means the violator asked for the exemption or reduction, reliefReasonsRecorded means the reasons for granting it were recorded, and exemptionGranted and reductionGranted mean the Appointee decided on it under (ד). Both are discretionary. indictmentFiledForViolation is the §26כט(ג) bar on chapter 9 proceedings. repeatAfterBrokenUndertaking is the §26כד(ג) bar on a further undertaking: a condition of an earlier one was broken and the same duty was breached again. A false result does not decide what happens to money already deposited.",
+  "facts": {
+    "optionNoticeDelivered": "Bool",
+    "undertakingFiled": "Bool",
+    "sanctionShekels": "Nat",
+    "depositedShekels": "Nat",
+    "violatorRequestedRelief": "Bool",
+    "reliefReasonsRecorded": "Bool",
+    "exemptionGranted": "Bool",
+    "reductionGranted": "Bool",
+    "reducedDepositShekels": "Nat",
+    "indictmentFiledForViolation": "Bool",
+    "repeatAfterBrokenUndertaking": "Bool"
+  },
+  "when": "optionNoticeDelivered and undertakingFiled and not indictmentFiledForViolation and not repeatAfterBrokenUndertaking and (depositedShekels >= sanctionShekels or (violatorRequestedRelief and reliefReasonsRecorded and (exemptionGranted or (reductionGranted and depositedShekels >= reducedDepositShekels))))",
+  "requires": "depositedShekels >= sanctionShekels or (violatorRequestedRelief and reliefReasonsRecorded)",
+  "examples": [
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 27360,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 27359,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 30000,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 0,
+        "violatorRequestedRelief": true,
+        "reliefReasonsRecorded": true,
+        "exemptionGranted": true,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 0,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": true,
+        "exemptionGranted": true,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 0,
+        "violatorRequestedRelief": true,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": true,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 0,
+        "violatorRequestedRelief": true,
+        "reliefReasonsRecorded": true,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 10000,
+        "violatorRequestedRelief": true,
+        "reliefReasonsRecorded": true,
+        "exemptionGranted": false,
+        "reductionGranted": true,
+        "reducedDepositShekels": 10000,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 9999,
+        "violatorRequestedRelief": true,
+        "reliefReasonsRecorded": true,
+        "exemptionGranted": false,
+        "reductionGranted": true,
+        "reducedDepositShekels": 10000,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 10000,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": true,
+        "exemptionGranted": false,
+        "reductionGranted": true,
+        "reducedDepositShekels": 10000,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 10000,
+        "violatorRequestedRelief": true,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": true,
+        "reducedDepositShekels": 10000,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 10000,
+        "violatorRequestedRelief": true,
+        "reliefReasonsRecorded": true,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 10000,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": false,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 27360,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": false,
+        "sanctionShekels": 27360,
+        "depositedShekels": 27360,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 27360,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": true,
+        "repeatAfterBrokenUndertaking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "optionNoticeDelivered": true,
+        "undertakingFiled": true,
+        "sanctionShekels": 27360,
+        "depositedShekels": 27360,
+        "violatorRequestedRelief": false,
+        "reliefReasonsRecorded": false,
+        "exemptionGranted": false,
+        "reductionGranted": false,
+        "reducedDepositShekels": 0,
+        "indictmentFiledForViolation": false,
+        "repeatAfterBrokenUndertaking": true
+      },
+      "supports": false
+    }
+  ]
+}
