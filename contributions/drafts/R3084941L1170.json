@@ -1,0 +1,245 @@
+{
+  "source": "R3084941L1170:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": "(ד) אחראי למתן שירות שאינו רשות ציבורית, המספק שירות בחמישה מקומות ציבוריים או יותר, ישלים את ביצוע התאמות הנגישות במועד כאמור בתקנת משנה (א), ואולם את התאמות הנגישות המפורטות בתקנות משנה (ב) ו-(ג), לפי העניין, יבצע לא יאוחר מיום י\"ב בחשוון התשע\"ח (1 בנובמבר 2017), בהתאם לשיעור המקומות הציבוריים שמסופק בהם השירות ולפי פרקי הזמן כמפורט להלן:\n:: (1) ב-15 אחוזים לפחות מן המקומות – לא יאוחר מיום כ\"ד בסיוון התשע\"ד (22 ביוני 2014);\n:: (2) ב-40 אחוזים לפחות מן המקומות – לא יאוחר מיום ה' בתמוז התשע\"ה (22 ביוני 2015);",
+  "effect": "Tests whether a provider that is not a public authority and serves in 5 or more public places missed the reg 95(ד)(2) stage: after its last day, a required adjustment listed in reg 95(ב) or (ג) had been completed in fewer than 40 percent of those places.",
+  "limits": "Covers only the second stage of reg 95(ד), not stages (1), (3) and (4), not 95(א)-(ג) and not the other adjustments of 95(ד). One adjustment is tested at a time: itemRequiredAtEveryPlace means the person is responsible for providing the service and one particular adjustment listed in reg 95(ב) or (ג) is required of that person at every counted place (false if exempt or irrelevant at some place, as the share is then unclear). Missing the share for one listed adjustment misses the stage both if the share is counted per adjustment and if a place counts only when all are done; a false result for one adjustment says nothing about the others. places is the number of public places where the person provides the service on the last day; placesDone is the number of those where the tested adjustment had been completed by the end of that day. specialTimetable is true for hosting services (reg 96), courts (reg 98), detention and prison (reg 99), libraries (reg 100) and museums or galleries (reg 102). newSinceCommencement is true if the service, or any counted place's service, is new within reg 105(א); how such places count is left open, so the rule claims nothing. publicAuthority follows the Law §19א definition; reg 97 governs those. outsideTheseRegs is true when the service is one to which chapter ה'1 sign ו' (health), ז' (education) or י' (emergency services) of the Equal Rights Law applies: §19יב(י) of the Law (staged revision 3098664) keeps regulations under §19יב, these ones, off such services. That provision's history was not checked. Dates are yyyymmdd: dayYmd is the day asked about and lastDayYmd is the effective last day of the stage, at least 20150622 (the text's 22 June 2015); it may be later if a rest day or lawful extension moves it, and the calendar is not checked. The reg 93 survey is not tested. A true result concerns that stage only and says nothing about later completion, penalties or exemptions. A false result does not mean the provider complied. Fictional examples.",
+  "facts": {
+    "itemRequiredAtEveryPlace": "Bool",
+    "publicAuthority": "Bool",
+    "specialTimetable": "Bool",
+    "newSinceCommencement": "Bool",
+    "outsideTheseRegs": "Bool",
+    "places": "Nat",
+    "placesDone": "Nat",
+    "dayYmd": "Nat",
+    "lastDayYmd": "Nat"
+  },
+  "when": "itemRequiredAtEveryPlace and not publicAuthority and not specialTimetable and not newSinceCommencement and not outsideTheseRegs and places >= 5 and lastDayYmd >= 20150622 and dayYmd > lastDayYmd and placesDone * 100 < places * 40",
+  "requires": "places >= 5 and placesDone < places and dayYmd > 20150622",
+  "examples": [
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 4,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 5,
+        "placesDone": 1,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 5,
+        "placesDone": 2,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 4,
+        "placesDone": 0,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 7,
+        "placesDone": 2,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 7,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150622,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150624,
+        "lastDayYmd": 20150624
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150625,
+        "lastDayYmd": 20150624
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150621
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": false,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": true,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": true,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": true,
+        "outsideTheseRegs": false,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "itemRequiredAtEveryPlace": true,
+        "publicAuthority": false,
+        "specialTimetable": false,
+        "newSinceCommencement": false,
+        "outsideTheseRegs": true,
+        "places": 10,
+        "placesDone": 3,
+        "dayYmd": 20150623,
+        "lastDayYmd": 20150622
+      },
+      "supports": false
+    }
+  ]
+}
