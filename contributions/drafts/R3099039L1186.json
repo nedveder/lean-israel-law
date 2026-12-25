@@ -1,0 +1,202 @@
+{
+  "source": "R3099039L1186:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "מפקח רשאי למסור הודעת תשלום קנס כאמור [[בסעיף 228 לחוק סדר הדין הפלילי [נוסח משולב], התשמ\"ב-1982]], אם נוכח על סמך צילום כאמור בסעיף קטן (א)(2), כי אדם עבר עבירה המנויה [[בתוספת האחת עשרה]].",
+  "effect": "Tests whether a transport ministry inspector may deliver a fine payment notice based on a camera photo, under section 27A1(b) as section 61H rewrites it. The bar in section 27A1(c) on notices to people entitled to drive in the public transport lane is applied as a condition.",
+  "limits": "All facts concern one inspector, photo, recipient, vehicle, lane and event; the recipient is the person the inspector is satisfied committed the offence. Authorization means authorization under section 61G with this power. The photo must come from a camera the Ministry of Transport and Road Safety placed or operates on a road to document Eleventh Schedule offences (section 27A1(a) as rewritten) and show the relevant traffic sign and the data needed to prove the offence (section 27A1(d)). offenceDeclaredFineOffence means declared under section 30(a), read from the reference to a notice under section 228 of the Criminal Procedure Law. Section 27A1(c) speaks of a local authority employee; applying it to inspectors with the necessary changes is an interpretation that narrows the result. A vehicle with a Ninth Schedule disabled tag is excluded for every such lane, following the words of (c), although section 71A1(a) does not open non-bus mass transit lanes to tag holders. vehicleExemptedByMinisterOrder follows the section 1 definition of vehicle and covers any exemption order, even a partial one. An administrative traffic violation goes to the separate notice under (b1), with its reasonable grounds test, which is not tested. Other requirements of section 228, time limits, proof that the photo is a faithful copy, privacy duties, whether enforcement within a local authority first needs a transfer under section 27A1(יג4), and commencement dates are not modelled.",
+  "facts": {
+    "inspectorValidlyAuthorizedForCameraPower": "Bool",
+    "photoFromMinistryDocumentationCamera": "Bool",
+    "photoShowsRelevantSignAndProofData": "Bool",
+    "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": "Bool",
+    "offenceListedInEleventhSchedule": "Bool",
+    "offenceDeclaredFineOffence": "Bool",
+    "conductIsAdministrativeTrafficViolation": "Bool",
+    "recipientMayLawfullyDriveInThatLane": "Bool",
+    "disabledTagIssuedForRecipientVehicle": "Bool",
+    "vehicleExemptedByMinisterOrder": "Bool"
+  },
+  "when": "inspectorValidlyAuthorizedForCameraPower and photoFromMinistryDocumentationCamera and photoShowsRelevantSignAndProofData and inspectorSatisfiedFromPhotoThatRecipientCommittedOffence and offenceListedInEleventhSchedule and offenceDeclaredFineOffence and not conductIsAdministrativeTrafficViolation and not recipientMayLawfullyDriveInThatLane and not disabledTagIssuedForRecipientVehicle and not vehicleExemptedByMinisterOrder",
+  "requires": "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence and not recipientMayLawfullyDriveInThatLane and not disabledTagIssuedForRecipientVehicle",
+  "examples": [
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": false,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": false,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": false,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": false,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": false,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": false,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": true,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": true,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": true,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": false,
+        "disabledTagIssuedForRecipientVehicle": false,
+        "vehicleExemptedByMinisterOrder": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "inspectorValidlyAuthorizedForCameraPower": true,
+        "photoFromMinistryDocumentationCamera": true,
+        "photoShowsRelevantSignAndProofData": true,
+        "inspectorSatisfiedFromPhotoThatRecipientCommittedOffence": true,
+        "offenceListedInEleventhSchedule": true,
+        "offenceDeclaredFineOffence": true,
+        "conductIsAdministrativeTrafficViolation": false,
+        "recipientMayLawfullyDriveInThatLane": true,
+        "disabledTagIssuedForRecipientVehicle": true,
+        "vehicleExemptedByMinisterOrder": false
+      },
+      "supports": false
+    }
+  ]
+}
