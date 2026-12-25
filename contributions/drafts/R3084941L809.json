@@ -1,0 +1,117 @@
+{
+  "source": "R3084941L809:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ": על אף האמור [[בתקנה 66]], יהיה נותן שירות פטור מביצוע התאמות כאמור במקרים אלה:\n: (1) בסיורים מודרכים שבהם השטח הכולל שנערך בו הסיור אינו עולה על 200 מ\"ר;\n: (2) החייב מספק פחות מ-30 סיורים מודרכים בשנה.",
+  "effect": "Tests whether reg 67 excuses a guided-tour provider from the reg 66 tour adjustments for a tour, because the tour's total area is at most 200 square metres or the provider gives fewer than 30 guided tours a year.",
+  "limits": "Covers only the tour adjustments listed in reg 66(1) to (3). Whether the exemption also lifts regs 9, 10(a)-(b), 11, 29 and 31-34, which reg 66 brings in, is left open. Either ground alone is enough. providesPublicGuidedTours: this service giver is liable for the accessibility of a public service and provides guided tours to the public (reg 66). tourAreaSqm: total area in which this tour is held, in square metres rounded up. toursPerYear: number of guided tours this same party provides a year; the text does not say which year or how a part year counts. Dates are YYYYMMDD numbers, assumed valid. commencementDay is the day the regulations took effect under reg 108, six months after publication on 18 February 2013; the text states no date, so 18 August 2013 is computed and used only as a floor. Publishing the exemption and alternatives (reg 34(e)) and alternative accessibility (reg 86) are not tested. A false result does not mean that an adjustment is due: other exemptions and the timetable may apply.",
+  "facts": {
+    "providesPublicGuidedTours": "Bool",
+    "tourAreaSqm": "Nat",
+    "toursPerYear": "Nat",
+    "commencementDay": "Nat",
+    "tourDay": "Nat"
+  },
+  "when": "providesPublicGuidedTours and commencementDay >= 20130818 and tourDay >= commencementDay and (tourAreaSqm <= 200 or toursPerYear < 30)",
+  "requires": "tourAreaSqm <= 200 or toursPerYear < 30",
+  "examples": [
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 200,
+        "toursPerYear": 100,
+        "commencementDay": 20130818,
+        "tourDay": 20150601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 201,
+        "toursPerYear": 100,
+        "commencementDay": 20130818,
+        "tourDay": 20150601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 500,
+        "toursPerYear": 29,
+        "commencementDay": 20130818,
+        "tourDay": 20150601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 500,
+        "toursPerYear": 30,
+        "commencementDay": 20130818,
+        "tourDay": 20150601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 100,
+        "toursPerYear": 10,
+        "commencementDay": 20130818,
+        "tourDay": 20150601
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": false,
+        "tourAreaSqm": 200,
+        "toursPerYear": 100,
+        "commencementDay": 20130818,
+        "tourDay": 20150601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 200,
+        "toursPerYear": 100,
+        "commencementDay": 20130818,
+        "tourDay": 20130818
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 200,
+        "toursPerYear": 100,
+        "commencementDay": 20130818,
+        "tourDay": 20130817
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 200,
+        "toursPerYear": 100,
+        "commencementDay": 20130817,
+        "tourDay": 20150601
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "providesPublicGuidedTours": true,
+        "tourAreaSqm": 200,
+        "toursPerYear": 100,
+        "commencementDay": 20130901,
+        "tourDay": 20130831
+      },
+      "supports": false
+    }
+  ]
+}
