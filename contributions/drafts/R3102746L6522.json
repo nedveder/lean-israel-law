@@ -1,0 +1,187 @@
+{
+  "source": "R3102746L6522:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד היתר לשינוי מבנה רכב הניתן לפי בקשת בעל הרישיון לפי [[תקנה 380]], למעט בקשה לאישור התקנת ערכת הסבה המאפשרת הנעת הרכב בגז פחמימני מעובה, היא 274 שקלים חדשים.",
+  "effect": "Tests whether 274 shekels is the item 18 fee for a permit, given under regulation 380 at the vehicle licence holder's request, to change one vehicle's structure. A request to approve installing a kit that lets the vehicle run on liquefied petroleum gas is excluded.",
+  "limits": "All facts concern one permit request for one vehicle. 'בעל הרישיון' is read as the holder of that vehicle's licence. permitDayYmd is the day the permit is given (0 if none) and paymentDayYmd the day the fee is paid, both real calendar dates as YYYYMMDD; feeShekels is whole new shekels. 274 is the figure in the pinned text, updated to 1.4.2026, and regulation 15א(א) changes the fees every 1 April. The text does not say which day fixes the rate, so both days must fall from 1.4.2026 to 31.3.2027 and nothing is claimed otherwise. Only a permit actually given is tested; whether a fee is due for a pending or refused request is left open. changeBarredByReg380c means the change turns an outdated goods vehicle registered as a regular commercial vehicle into a tipping commercial vehicle, for which regulation 380(ג) allows no permit. Whether the work is a structure change (regulation 380(ד)), whether the vehicle is exempt from needing a permit at all (for example regulations 32(ד) or 269(א)), what is charged for the gas kit approval, and other sums such as the licence fee of the changed vehicle are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "isStructureChangePermitUnderReg380": "Bool",
+    "requestedByThatVehiclesLicenceHolder": "Bool",
+    "requestIsForLpgConversionKitApproval": "Bool",
+    "changeBarredByReg380c": "Bool",
+    "permitDayYmd": "Nat",
+    "paymentDayYmd": "Nat",
+    "feeShekels": "Nat"
+  },
+  "when": "isStructureChangePermitUnderReg380 and requestedByThatVehiclesLicenceHolder and not requestIsForLpgConversionKitApproval and not changeBarredByReg380c and permitDayYmd >= 20260401 and permitDayYmd <= 20270331 and paymentDayYmd >= 20260401 and paymentDayYmd <= 20270331 and feeShekels == 274",
+  "requires": "not requestIsForLpgConversionKitApproval and permitDayYmd >= 20260401 and permitDayYmd <= 20270331 and paymentDayYmd >= 20260401 and paymentDayYmd <= 20270331",
+  "examples": [
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260610,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 274
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260401,
+        "paymentDayYmd": 20260401,
+        "feeShekels": 274
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20270331,
+        "paymentDayYmd": 20270331,
+        "feeShekels": 274
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": true,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260610,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": false,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260610,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": false,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260610,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": true,
+        "permitDayYmd": 20260610,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 0,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260331,
+        "paymentDayYmd": 20260401,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260401,
+        "paymentDayYmd": 20260331,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20270401,
+        "paymentDayYmd": 20270331,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20270331,
+        "paymentDayYmd": 20270401,
+        "feeShekels": 274
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260610,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 273
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isStructureChangePermitUnderReg380": true,
+        "requestedByThatVehiclesLicenceHolder": true,
+        "requestIsForLpgConversionKitApproval": false,
+        "changeBarredByReg380c": false,
+        "permitDayYmd": 20260610,
+        "paymentDayYmd": 20260520,
+        "feeShekels": 275
+      },
+      "supports": false
+    }
+  ]
+}
