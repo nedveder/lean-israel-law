@@ -1,0 +1,128 @@
+{
+  "source": "R3099039L1122:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "(א) הורשע בעל רשיון נהיגה על עבירת תעבורה או על עבירה לפי דין אחר הנובעת מנהיגת רכב, או שהוא נפסל מהחזיק רשיון או שהותנו בו תנאים לפי פקודה זו, חייב הוא להמציא את הרשיון לרשות הנקובה בתקנות תוך התקופה שנקבעה בה.\n: (ב) הנוהל בדבר רישום וטיפול ברשיון כאמור בסעיף קטן (א) ייקבע בתקנות.\n: (ג) האמור בסעיף זה יחול גם על בעל רשיון רכב שנפסל מהחזיק בו ועל רשיון כזה.",
+  "effect": "Tests whether section 61 obliges a person to deliver a licence to the authority named in the regulations within the period set there. For a civil driving licence a conviction of a traffic offence or a driving-related offence, a disqualification, or conditions imposed on it suffice; for a vehicle licence only a disqualification from holding it does.",
+  "limits": "All facts concern the same person and the same licence. The authority and the period are set by regulations that are not in this text, so delivery and lateness are not tested. As written, a conviction alone is enough for a driving licence, even with no disqualification; whether a paid fine notice counts as a conviction is not decided here. The words under this Ordinance are read to cover both the disqualification and the conditions. A disqualification that is only on condition under section 36 and not activated is not counted as a disqualification; the conviction route may still apply. A ban on using a vehicle under sections 57A to 57C is not a disqualification from holding its licence. A licence already taken or delivered, a deferred or ended disqualification, and regulations on the procedure are not modelled. Military and police service licences are outside this rule. A false result means only that this rule does not establish the duty.",
+  "facts": {
+    "licenceIsCivilDrivingLicenceHeldByPerson": "Bool",
+    "licenceIsVehicleLicenceHeldByPerson": "Bool",
+    "convictedOfTrafficOffence": "Bool",
+    "convictedOfOtherLawOffenceFromDrivingVehicle": "Bool",
+    "disqualifiedFromHoldingLicenceUnderOrdinance": "Bool",
+    "conditionsImposedOnLicenceUnderOrdinance": "Bool"
+  },
+  "when": "(licenceIsCivilDrivingLicenceHeldByPerson and (convictedOfTrafficOffence or convictedOfOtherLawOffenceFromDrivingVehicle or disqualifiedFromHoldingLicenceUnderOrdinance or conditionsImposedOnLicenceUnderOrdinance)) or (licenceIsVehicleLicenceHeldByPerson and disqualifiedFromHoldingLicenceUnderOrdinance)",
+  "requires": "licenceIsCivilDrivingLicenceHeldByPerson or (licenceIsVehicleLicenceHeldByPerson and disqualifiedFromHoldingLicenceUnderOrdinance)",
+  "examples": [
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": true,
+        "licenceIsVehicleLicenceHeldByPerson": false,
+        "convictedOfTrafficOffence": true,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": false,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": true,
+        "licenceIsVehicleLicenceHeldByPerson": false,
+        "convictedOfTrafficOffence": false,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": true,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": false,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": true,
+        "licenceIsVehicleLicenceHeldByPerson": false,
+        "convictedOfTrafficOffence": false,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": true,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": true,
+        "licenceIsVehicleLicenceHeldByPerson": false,
+        "convictedOfTrafficOffence": false,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": false,
+        "conditionsImposedOnLicenceUnderOrdinance": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": true,
+        "licenceIsVehicleLicenceHeldByPerson": false,
+        "convictedOfTrafficOffence": false,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": false,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": false,
+        "licenceIsVehicleLicenceHeldByPerson": true,
+        "convictedOfTrafficOffence": false,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": true,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": false,
+        "licenceIsVehicleLicenceHeldByPerson": true,
+        "convictedOfTrafficOffence": true,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": false,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": false,
+        "licenceIsVehicleLicenceHeldByPerson": true,
+        "convictedOfTrafficOffence": false,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": true,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": false,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": false,
+        "licenceIsVehicleLicenceHeldByPerson": true,
+        "convictedOfTrafficOffence": false,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": false,
+        "conditionsImposedOnLicenceUnderOrdinance": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "licenceIsCivilDrivingLicenceHeldByPerson": false,
+        "licenceIsVehicleLicenceHeldByPerson": false,
+        "convictedOfTrafficOffence": true,
+        "convictedOfOtherLawOffenceFromDrivingVehicle": false,
+        "disqualifiedFromHoldingLicenceUnderOrdinance": true,
+        "conditionsImposedOnLicenceUnderOrdinance": false
+      },
+      "supports": false
+    }
+  ]
+}
