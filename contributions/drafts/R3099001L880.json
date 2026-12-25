@@ -1,0 +1,247 @@
+{
+  "source": "R3099001L880:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "והעבודות יבוצעו לאחר שהתקבלה חוות דעת הנדסית של מהנדס רשוי מטעם החברה המבצעת ובהתאם לחוות הדעת האמורה",
+  "effect": "Tests whether an executing company's metro construction or complex strengthening work meets the conditions §95 attaches to applying §261(d) of the Planning and Building Law: documents filed with both the local and the infrastructure committee, and works done after, and according to, an opinion of a licensed engineer on the company's behalf.",
+  "limits": "All facts are about one work. coveredWork: it is 'עבודות בנייה' or 'פעולת חיזוק מורכבת' as defined in §14א of the Railways Ordinance, whose text is not in this file. byCompany: an executing company performs it. forMetro: it does so to establish or operate the metro project. opinionReceived: an engineering opinion on this work was received. engineerForCompany: its author is a licensed engineer under the Engineers and Architects Law acting on behalf of the executing company. followed: the work was done according to that opinion. filedLocal and filedInfra: the documents attesting that the works were actually carried out (הקמת העבודות בפועל) were filed with the local committee and with the infrastructure committee. opinionDay (the opinion was received), workStartDay (the work began) and amendmentDay (commencement of Amendment No. 4) are calendar day numbers counted from one fixed day. The opinion must come on an earlier day than the start, because day numbers cannot show the order within one day. The rule claims nothing for work begun before the amendment; the file gives no commencement date or transition rule. §95 words the conditions 'for the purpose of §261(d)(4)'; the rule asks for both in every case, although they may bind only there. The content and other conditions of §261(d), and the changes needed to apply it, are not tested. A false result does not show that the work is unlawful.",
+  "facts": {
+    "coveredWork": "Bool",
+    "byCompany": "Bool",
+    "forMetro": "Bool",
+    "workStartDay": "Nat",
+    "amendmentDay": "Nat",
+    "opinionReceived": "Bool",
+    "engineerForCompany": "Bool",
+    "opinionDay": "Nat",
+    "followed": "Bool",
+    "filedLocal": "Bool",
+    "filedInfra": "Bool"
+  },
+  "when": "coveredWork and byCompany and forMetro and workStartDay >= amendmentDay and opinionReceived and engineerForCompany and opinionDay < workStartDay and followed and filedLocal and filedInfra",
+  "requires": "filedLocal and filedInfra and opinionDay < workStartDay",
+  "examples": [
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 499,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 500,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 501,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": false,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": false,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": false,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": false,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": false,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": false,
+        "forMetro": true,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": false,
+        "workStartDay": 500,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 490,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 300,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 290,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "coveredWork": true,
+        "byCompany": true,
+        "forMetro": true,
+        "workStartDay": 299,
+        "amendmentDay": 300,
+        "opinionReceived": true,
+        "engineerForCompany": true,
+        "opinionDay": 290,
+        "followed": true,
+        "filedLocal": true,
+        "filedInfra": true
+      },
+      "supports": false
+    }
+  ]
+}
