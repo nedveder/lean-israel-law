@@ -1,0 +1,95 @@
+{
+  "source": "R3099039L1754:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "רשות הרישוי רשאית למסור לגופים המנויים [[בתוספת החמישית]], פרטי מידע ממאגר מידע כהגדרתו [[בחוק הגנת הפרטיות, התשמ\"א-1981]], המנוהל על ידה, כמפורט [[בתוספת החמישית]].",
+  "effect": "Tests whether section 82 permits the licensing authority to give a body listed in the Fifth Schedule details from a database it manages. The details and the delivery must be as the Fifth Schedule specifies for that body.",
+  "limits": "A permission, not a duty, and not an obligation on the recipient. False means only that section 82 does not establish it; other law may apply. All facts concern one delivery, to one recipient, from one database. The recipient input means a body named or described in an item of the Fifth Schedule that is still in force; deleted items 1 and 6 name no body. The details input means every detail delivered is among those that the same item lists for that recipient. The conditions input means every condition that item attaches is met (for example the lawyer's stated need for a legal proceeding, the need for operating a toll road or fast lane, the permitted use of the information, or the conditions in the Traffic Regulations for a safety officer); it is true where the item attaches none. These are supplied, not derived from the schedule. 'Licensing authority' carries its section 1 meaning, including delegation, and 'database' the meaning in the Protection of Privacy Law 5741-1981, whose text is not in this source. Privacy and data-security duties, other restrictions on disclosure and the recipient's later use are not modelled. Commencement and transition of amendments to section 82 and to the schedule, including the 2024 amendment noted on the section, are not stated in this text; only the current wording is tested.",
+  "facts": {
+    "giverIsLicensingAuthority": "Bool",
+    "recipientIsBodyListedInFifthSchedule": "Bool",
+    "sourceIsDatabaseUnderPrivacyLaw": "Bool",
+    "databaseManagedByLicensingAuthority": "Bool",
+    "everyDetailIsListedForThatRecipient": "Bool",
+    "conditionsOfThatScheduleItemAreMet": "Bool"
+  },
+  "when": "giverIsLicensingAuthority and recipientIsBodyListedInFifthSchedule and sourceIsDatabaseUnderPrivacyLaw and databaseManagedByLicensingAuthority and everyDetailIsListedForThatRecipient and conditionsOfThatScheduleItemAreMet",
+  "requires": "recipientIsBodyListedInFifthSchedule and databaseManagedByLicensingAuthority and everyDetailIsListedForThatRecipient",
+  "examples": [
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsBodyListedInFifthSchedule": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "everyDetailIsListedForThatRecipient": true,
+        "conditionsOfThatScheduleItemAreMet": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": false,
+        "recipientIsBodyListedInFifthSchedule": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "everyDetailIsListedForThatRecipient": true,
+        "conditionsOfThatScheduleItemAreMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsBodyListedInFifthSchedule": false,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "everyDetailIsListedForThatRecipient": true,
+        "conditionsOfThatScheduleItemAreMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsBodyListedInFifthSchedule": true,
+        "sourceIsDatabaseUnderPrivacyLaw": false,
+        "databaseManagedByLicensingAuthority": true,
+        "everyDetailIsListedForThatRecipient": true,
+        "conditionsOfThatScheduleItemAreMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsBodyListedInFifthSchedule": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": false,
+        "everyDetailIsListedForThatRecipient": true,
+        "conditionsOfThatScheduleItemAreMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsBodyListedInFifthSchedule": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "everyDetailIsListedForThatRecipient": false,
+        "conditionsOfThatScheduleItemAreMet": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "giverIsLicensingAuthority": true,
+        "recipientIsBodyListedInFifthSchedule": true,
+        "sourceIsDatabaseUnderPrivacyLaw": true,
+        "databaseManagedByLicensingAuthority": true,
+        "everyDetailIsListedForThatRecipient": true,
+        "conditionsOfThatScheduleItemAreMet": false
+      },
+      "supports": false
+    }
+  ]
+}
