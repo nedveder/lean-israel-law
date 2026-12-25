@@ -1,0 +1,87 @@
+{
+  "source": "R3099039L196:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "נבצר מאחד מחברי מותב של ועדת מוניות להשתתף בהמשך הדיון במועד שנקבע, ימנה יושב ראש ועדת המוניות חבר אחר מתוך רשימת החברים, והדיון יימשך במותב החדש מאותו שלב שאליו הגיע הדיון בפני המותב הראשון של הועדה.",
+  "effect": "Tests whether section 14A(c) has a Taxi Committee hearing continue before a new panel from the stage it had reached, after one member of the first panel cannot take part in its continuation and the committee chair appoints another member from the members list.",
+  "limits": "All facts concern one hearing of one matter and the panel first hearing it. That panel is taken to be three persons composed as subsection (b) requires, from the list the Minister published under subsection (a). membersOfThatPanelUnableToContinue counts, in persons, the members of that panel who cannot take part in the continuation at the time that was set. The committee chair is the judge the Minister appointed to chair the Taxi Committee. The text speaks of one member: the rule claims nothing when two or more cannot continue. It also claims nothing where the chair appoints a person who is not on the members list, including where the chair joins the panel without being on that list. Who presides over the new panel, the reason for the inability, whether earlier evidence may be heard again and other procedure are not modelled. A false result does not say that the hearing must start over. Commencement and transition of the amendments are not modelled.",
+  "facts": {
+    "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": "Bool",
+    "membersOfThatPanelUnableToContinue": "Nat",
+    "replacementIsOnPublishedMembersList": "Bool",
+    "replacementAppointedByCommitteeChair": "Bool",
+    "replacementIsAnotherThanThoseOnThatPanel": "Bool"
+  },
+  "when": "hearingBeganBeforeThreeMemberPanelUnderSubsectionB and membersOfThatPanelUnableToContinue == 1 and replacementIsOnPublishedMembersList and replacementAppointedByCommitteeChair and replacementIsAnotherThanThoseOnThatPanel",
+  "requires": "replacementAppointedByCommitteeChair and replacementIsOnPublishedMembersList",
+  "examples": [
+    {
+      "input": {
+        "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": true,
+        "membersOfThatPanelUnableToContinue": 1,
+        "replacementIsOnPublishedMembersList": true,
+        "replacementAppointedByCommitteeChair": true,
+        "replacementIsAnotherThanThoseOnThatPanel": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": true,
+        "membersOfThatPanelUnableToContinue": 0,
+        "replacementIsOnPublishedMembersList": true,
+        "replacementAppointedByCommitteeChair": true,
+        "replacementIsAnotherThanThoseOnThatPanel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": true,
+        "membersOfThatPanelUnableToContinue": 2,
+        "replacementIsOnPublishedMembersList": true,
+        "replacementAppointedByCommitteeChair": true,
+        "replacementIsAnotherThanThoseOnThatPanel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": false,
+        "membersOfThatPanelUnableToContinue": 1,
+        "replacementIsOnPublishedMembersList": true,
+        "replacementAppointedByCommitteeChair": true,
+        "replacementIsAnotherThanThoseOnThatPanel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": true,
+        "membersOfThatPanelUnableToContinue": 1,
+        "replacementIsOnPublishedMembersList": false,
+        "replacementAppointedByCommitteeChair": true,
+        "replacementIsAnotherThanThoseOnThatPanel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": true,
+        "membersOfThatPanelUnableToContinue": 1,
+        "replacementIsOnPublishedMembersList": true,
+        "replacementAppointedByCommitteeChair": false,
+        "replacementIsAnotherThanThoseOnThatPanel": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "hearingBeganBeforeThreeMemberPanelUnderSubsectionB": true,
+        "membersOfThatPanelUnableToContinue": 1,
+        "replacementIsOnPublishedMembersList": true,
+        "replacementAppointedByCommitteeChair": true,
+        "replacementIsAnotherThanThoseOnThatPanel": false
+      },
+      "supports": false
+    }
+  ]
+}
