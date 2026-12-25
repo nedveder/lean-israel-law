@@ -1,0 +1,63 @@
+{
+  "source": "R3099039L1944:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "עבירה לפי [[תקנה 54 לתקנות התעבורה]], למעט עבירת קנס.",
+  "effect": "The offence is on the Tenth Schedule list through item 5: an offence under Traffic Regulation 54 that is not a fine offence. The Tenth Schedule is the list that §40א(ב) uses for repeat-offence disqualification.",
+  "limits": "Classification of one offence only; it imposes no disqualification by itself. §40א(ב)(1) also needs a conviction and at least two earlier convictions for listed offences in the five years before the day this offence was committed; §40א(ג) lets the court set a shorter period and §40א(ד) counts several offences in one event as one. A fine offence is one declared under §30(א) (§1); this draft reads that as unchanged when the person is indicted instead under §29, an open reading. Item 5 carries the תשפ\"ב-2 amendment mark but the source gives no commencement date, so whether it was in force when the offence was committed is an input. Whether an earlier offence committed before then counts as a prior conviction is not decided. Changes to the schedule under §41(א) after the pinned text are not covered. Breach of regulation 54 (headed maximum permitted speed in the Traffic Regulations) is a given finding.",
+  "facts": {
+    "offenceUnderRegulation54": "Bool",
+    "declaredFineOffence": "Bool",
+    "committedWhileItemInForce": "Bool"
+  },
+  "when": "offenceUnderRegulation54 and not declaredFineOffence and committedWhileItemInForce",
+  "requires": "not declaredFineOffence",
+  "examples": [
+    {
+      "input": {
+        "offenceUnderRegulation54": true,
+        "declaredFineOffence": false,
+        "committedWhileItemInForce": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "offenceUnderRegulation54": true,
+        "declaredFineOffence": true,
+        "committedWhileItemInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceUnderRegulation54": false,
+        "declaredFineOffence": false,
+        "committedWhileItemInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceUnderRegulation54": true,
+        "declaredFineOffence": false,
+        "committedWhileItemInForce": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceUnderRegulation54": false,
+        "declaredFineOffence": true,
+        "committedWhileItemInForce": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "offenceUnderRegulation54": true,
+        "declaredFineOffence": true,
+        "committedWhileItemInForce": false
+      },
+      "supports": false
+    }
+  ]
+}
