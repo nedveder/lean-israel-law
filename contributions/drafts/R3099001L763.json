@@ -1,0 +1,127 @@
+{
+  "source": "R3099001L763:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "ההוראות לפי [[פרק זה]] יחולו על אף האמור בכל דין.",
+  "effect": "Tests whether a provision under chapter 5 of the Metro Law prevails over a conflicting provision of an earlier enactment outside this law.",
+  "limits": "Inputs. chapterFiveProvision: the provision relied on is in chapter 5 (sections 83 to 95) or made under that chapter. provisionApplies: that provision's own conditions, internal exceptions and commencement are met for the matter; for example, the third schedule that section 85 applies starts only under section 109(b). conflictsWithOtherEnactment: a provision of an enactment other than this law says otherwise on the same matter; whether there is a real conflict is a legal judgment given as input. otherIsBasicLaw: that other provision is in a Basic Law. savedDrillingPower: the chapter provision is section 84 and the other one gives the Health Ministry power to cancel a drilling's approval for drinking water, which section 84(g) preserves. otherEnactedDay and chapterEnactedDay: day numbers on one calendar count for enactment of the other provision and of the chapter provision in the form relied on; the source does not give the date of the 5784 amendment. Cautious scope. The rule claims nothing for a Basic Law, for a provision enacted the same day or later, or for a conflict with another provision of this law. The words notwithstanding any law do not settle these, and a chapter provision may still prevail in some of them. A false result does not say the other provision prevails; it means only that this rule does not decide the priority.",
+  "facts": {
+    "chapterFiveProvision": "Bool",
+    "provisionApplies": "Bool",
+    "conflictsWithOtherEnactment": "Bool",
+    "otherIsBasicLaw": "Bool",
+    "savedDrillingPower": "Bool",
+    "otherEnactedDay": "Nat",
+    "chapterEnactedDay": "Nat"
+  },
+  "when": "chapterFiveProvision and provisionApplies and conflictsWithOtherEnactment and not otherIsBasicLaw and not savedDrillingPower and otherEnactedDay < chapterEnactedDay",
+  "requires": "chapterFiveProvision and conflictsWithOtherEnactment",
+  "examples": [
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 50,
+        "chapterEnactedDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 99,
+        "chapterEnactedDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 100,
+        "chapterEnactedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 101,
+        "chapterEnactedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterFiveProvision": false,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 50,
+        "chapterEnactedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": false,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 50,
+        "chapterEnactedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": false,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 50,
+        "chapterEnactedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": true,
+        "savedDrillingPower": false,
+        "otherEnactedDay": 50,
+        "chapterEnactedDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterFiveProvision": true,
+        "provisionApplies": true,
+        "conflictsWithOtherEnactment": true,
+        "otherIsBasicLaw": false,
+        "savedDrillingPower": true,
+        "otherEnactedDay": 50,
+        "chapterEnactedDay": 100
+      },
+      "supports": false
+    }
+  ]
+}
