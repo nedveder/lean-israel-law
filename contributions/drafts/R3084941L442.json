@@ -1,0 +1,175 @@
+{
+  "source": "R3084941L442:6896536ba833e0346f42a31732caef6b52e8aca20d954b0777fd834da5328890",
+  "quote": ":- \"חוקר\" – שוטר או עובד הציבור שהוסמך לחקור עבירה לפי כל דין;\n:- \"חקירה\" – תשאול או גביית הודעה בקשר לעבירה בידי חוקר;\n:- \"חשוד\" – מי שיש לגביו חשד סביר שעבר עבירה;\n:- \"מכשיר עזר אישי\" – מכשיר המותאם לאדם עם מוגבלות באופן אישי, ואשר הוא נעזר בו באופן קבוע;\n:- \"נחקר\" – חשוד או עד המצוי בחקירה;\n:- \"עד\" – אדם הקשור לעבירה או שעשויים להיות לו מידע, מסמכים או חפצים הנוגעים לעבירה, והוא אינו חשוד בביצועה;",
+  "effect": "Tests whether someone is a נחקר (person under interrogation) as reg 38 defines it for siman 4 of chapter 5: a suspect or witness being questioned, or giving a statement, about an offence to an investigator.",
+  "limits": "All facts concern one person and one questioning. questioningOrStatement: the act is questioning or the taking of a statement. aboutOffence: it is in connection with an offence. byPoliceOfficer and byPublicEmployee say who does it; a public employee is as defined in s.39(c) of the Arrests Law, which is not in this source. authorisedToInvestigate: that person is authorised to investigate an offence under some law; this is read as applying to police officers and public employees alike, so nothing is claimed without it. reasonableSuspicion: there is reasonable suspicion that the person committed the offence the questioning is about; suspicion of an unrelated offence alone is not counted. linkedToOffence: the person is connected to that offence. mayHaveMaterial: the person may have information, documents or objects concerning it. The definition of witness also requires that the person is not a suspect; no separate input is needed for that because a suspect is covered anyway. A person under a suspicion short of reasonable is not a suspect and is covered only if linked to the offence or possibly holding material. Whether the person has a disability and what reg 39 then requires are not tested. The regulation is marked as amended in 5773, with no commencement date for the amendment in this source. interrogationDay is written YYYYMMDD. The commencement date of the regulations is not stated; it is computed from publication on 18 February 2013 as about 18 August 2013, so nothing is claimed up to 19 August 2013.",
+  "facts": {
+    "questioningOrStatement": "Bool",
+    "aboutOffence": "Bool",
+    "byPoliceOfficer": "Bool",
+    "byPublicEmployee": "Bool",
+    "authorisedToInvestigate": "Bool",
+    "reasonableSuspicion": "Bool",
+    "linkedToOffence": "Bool",
+    "mayHaveMaterial": "Bool",
+    "interrogationDay": "Nat"
+  },
+  "when": "questioningOrStatement and aboutOffence and (byPoliceOfficer or byPublicEmployee) and authorisedToInvestigate and (reasonableSuspicion or linkedToOffence or mayHaveMaterial) and interrogationDay > 20130819",
+  "requires": "authorisedToInvestigate and (reasonableSuspicion or linkedToOffence or mayHaveMaterial)",
+  "examples": [
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": false,
+        "linkedToOffence": true,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": false,
+        "linkedToOffence": false,
+        "mayHaveMaterial": true,
+        "interrogationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": false,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": false,
+        "byPublicEmployee": true,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": false,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": false,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questioningOrStatement": false,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": false,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20200105
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20130819
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "questioningOrStatement": true,
+        "aboutOffence": true,
+        "byPoliceOfficer": true,
+        "byPublicEmployee": false,
+        "authorisedToInvestigate": true,
+        "reasonableSuspicion": true,
+        "linkedToOffence": false,
+        "mayHaveMaterial": false,
+        "interrogationDay": 20130820
+      },
+      "supports": true
+    }
+  ]
+}
