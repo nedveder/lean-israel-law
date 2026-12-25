@@ -1,0 +1,106 @@
+{
+  "source": "R3099001L435:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "תקבולים משיווק של מקרקעין מוקנים, בניכוי הוצאות או התחייבויות כדין המוטלות על המדינה לשם מימושם, יוחזקו וינוהלו על ידי המדינה בחשבון נפרד וישמשו למימון ופיתוח מיזם המטרו בלבד.",
+  "effect": "Tests whether §33 bars using a sum received from marketing vested land for a purpose other than financing and developing the metro project.",
+  "limits": "A true result means the use is barred. All facts concern one sum held by the State and one proposed use of it. sumIsReceiptFromMarketingVestedLand: the sum is a receipt from marketing vested land (מקרקעין מוקנים), meaning land vested in the State under §29. vestingPlanExcludedBySection104: §104(a) takes the plan under which that land was vested out of Siman C, or §104(c) takes it out of §29; the rule then claims nothing. sumPaysRealisationExpenseOrObligation: this sum pays an expense or obligation lawfully placed on the State in order to realise that land, which §33 deducts before the net receipts; a sum only partly of that kind must be split and each part asked about separately. useIsForMetroFinancingAndDevelopment: the use is financing and development of the metro project (מיזם המטרו, §1). amendmentDayYmd: commencement day of Amendment No. 4 (תשפ\"ד), taken as the start of §33; the file gives no date, so it is supplied, 0 if unknown. useDayYmd: the day of the proposed use. Dates are YYYYMMDD calendar dates assumed valid. The separate duty to hold and manage the net receipts in a separate State account is not tested, nor is how §33 fits with §67 or with the Knesset committee approval in §17(ד). A false result does not show that the use is lawful.",
+  "facts": {
+    "amendmentDayYmd": "Nat",
+    "useDayYmd": "Nat",
+    "sumIsReceiptFromMarketingVestedLand": "Bool",
+    "vestingPlanExcludedBySection104": "Bool",
+    "sumPaysRealisationExpenseOrObligation": "Bool",
+    "useIsForMetroFinancingAndDevelopment": "Bool"
+  },
+  "when": "amendmentDayYmd > 0 and useDayYmd >= amendmentDayYmd and sumIsReceiptFromMarketingVestedLand and not vestingPlanExcludedBySection104 and not sumPaysRealisationExpenseOrObligation and not useIsForMetroFinancingAndDevelopment",
+  "requires": "sumIsReceiptFromMarketingVestedLand and not sumPaysRealisationExpenseOrObligation and not useIsForMetroFinancingAndDevelopment",
+  "examples": [
+    {
+      "input": {
+        "amendmentDayYmd": 20240901,
+        "useDayYmd": 20260301,
+        "sumIsReceiptFromMarketingVestedLand": true,
+        "vestingPlanExcludedBySection104": false,
+        "sumPaysRealisationExpenseOrObligation": false,
+        "useIsForMetroFinancingAndDevelopment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendmentDayYmd": 20240901,
+        "useDayYmd": 20260301,
+        "sumIsReceiptFromMarketingVestedLand": true,
+        "vestingPlanExcludedBySection104": false,
+        "sumPaysRealisationExpenseOrObligation": false,
+        "useIsForMetroFinancingAndDevelopment": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendmentDayYmd": 20240901,
+        "useDayYmd": 20260301,
+        "sumIsReceiptFromMarketingVestedLand": true,
+        "vestingPlanExcludedBySection104": false,
+        "sumPaysRealisationExpenseOrObligation": true,
+        "useIsForMetroFinancingAndDevelopment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendmentDayYmd": 20240901,
+        "useDayYmd": 20260301,
+        "sumIsReceiptFromMarketingVestedLand": false,
+        "vestingPlanExcludedBySection104": false,
+        "sumPaysRealisationExpenseOrObligation": false,
+        "useIsForMetroFinancingAndDevelopment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendmentDayYmd": 20240901,
+        "useDayYmd": 20260301,
+        "sumIsReceiptFromMarketingVestedLand": true,
+        "vestingPlanExcludedBySection104": true,
+        "sumPaysRealisationExpenseOrObligation": false,
+        "useIsForMetroFinancingAndDevelopment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendmentDayYmd": 20240901,
+        "useDayYmd": 20240901,
+        "sumIsReceiptFromMarketingVestedLand": true,
+        "vestingPlanExcludedBySection104": false,
+        "sumPaysRealisationExpenseOrObligation": false,
+        "useIsForMetroFinancingAndDevelopment": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "amendmentDayYmd": 20240901,
+        "useDayYmd": 20240831,
+        "sumIsReceiptFromMarketingVestedLand": true,
+        "vestingPlanExcludedBySection104": false,
+        "sumPaysRealisationExpenseOrObligation": false,
+        "useIsForMetroFinancingAndDevelopment": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "amendmentDayYmd": 0,
+        "useDayYmd": 20260301,
+        "sumIsReceiptFromMarketingVestedLand": true,
+        "vestingPlanExcludedBySection104": false,
+        "sumPaysRealisationExpenseOrObligation": false,
+        "useIsForMetroFinancingAndDevelopment": false
+      },
+      "supports": false
+    }
+  ]
+}
