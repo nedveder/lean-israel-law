@@ -1,0 +1,296 @@
+{
+  "source": "R3098664L1027:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "לא יסרב גוף פיננסי שנותן הלוואות לדיור לתת הלוואה לדיור לאדם עם מוגבלות מקצרת חיים, אם מתקיימים כל אלה:\n:: (1) הבקשה להלוואה לדיור היא לאחת ממטרות אלה:\n::: (א) רכישת דירה יחידה כהגדרתה [[בסעיף 9(ג1ג)(4) לחוק מיסוי מקרקעין (שבח ורכישה), התשכ\"ג-1963]], והוראות [[סעיף 9(ג1ג)(2) לחוק האמור]] חלות על אותו אדם;\n::: (ב) רכישת קרקע לבנייה עצמית או בנייה עצמית, ואין לאותו אדם נכס אחר נוסף על הקרקע לבנייה העצמית או על המבנה שייבנה בבנייה העצמית;\n:: (2) האדם עם מוגבלות מקצרת חיים עומד באותם תנאים להלוואה שהגוף הפיננסי מציע לאדם בלא מוגבלות, והוא הציג לגוף הפיננסי אישור על כך שרכש פוליסת ביטוח חיים לאדם עם מוגבלות מקצרת חיים כאמור [[בסעיף 19ע]].",
+  "effect": "Tests whether section 19סט(ב) forbids a financial body that gives housing loans to refuse one to an applicant who has a life-shortening disability as defined, asks for one of the two listed purposes, meets the loan conditions offered to people without a disability and has shown the body confirmation of the special life insurance.",
+  "limits": "All facts concern one applicant, one financial body and one loan application. actuaryRecognisedShorteningMonths is the number of months by which the appointed actuary recognised that the applicant's disability may shorten life expectancy compared with average life expectancy, and actuaryDeterminedLifeExpectancyMonths is the applicant's life expectancy in months, counted from the actuary's determination; enter 0 where there is none. The text requires more than three years and more than five years; whole completed months are entered, so an excess of less than a month is not captured. bodyIsFinancialBodyGivingHousingLoans requires both that the body gives housing loans and that it is a financial body, meaning one listed in paragraphs (1) to (3) of the definition in the Bank of Israel Law or one the Minister of Finance designated by order. meetsAddedDefinitionConditions covers further conditions that an order under section 19עג(ב)(2) may set; no such order is in the source, and true is entered if there is none. The single-dwelling definition and section 9(ג1ג)(2) of the Land Taxation Law are external judgments. Which assets count as another asset on the self-build route is left to the reader; that test is not applied to the purchase route. The required confirmation is of a policy for a person with a life-shortening disability; the rule claims nothing for an applicant holding only an ordinary policy, including one obtained under section 19ע(ב)(2). The rule covers only the bar on refusal: the loan amount and its cap (subsection (ג)), term, repayment, extension of an offer and remedies are not modelled, so it does not say that any particular sum must be lent. Commencement and transition provisions of the amendment that added this chapter are not in the source, so chapterE2InForceForApplication is supplied. A false result does not mean that the body may refuse.",
+  "facts": {
+    "chapterE2InForceForApplication": "Bool",
+    "bodyIsFinancialBodyGivingHousingLoans": "Bool",
+    "applicantIsPersonWithDisability": "Bool",
+    "actuaryRecognisedShorteningMonths": "Nat",
+    "actuaryDeterminedLifeExpectancyMonths": "Nat",
+    "meetsAddedDefinitionConditions": "Bool",
+    "requestIsSingleDwellingPurchase": "Bool",
+    "section9C1C2AppliesToApplicant": "Bool",
+    "requestIsSelfBuildLandOrConstruction": "Bool",
+    "applicantHasOtherAssetBesidesSelfBuild": "Bool",
+    "meetsLoanConditionsForNondisabled": "Bool",
+    "presentedSpecialPolicyConfirmation": "Bool"
+  },
+  "when": "chapterE2InForceForApplication and bodyIsFinancialBodyGivingHousingLoans and applicantIsPersonWithDisability and actuaryRecognisedShorteningMonths > 36 and actuaryDeterminedLifeExpectancyMonths > 60 and meetsAddedDefinitionConditions and ((requestIsSingleDwellingPurchase and section9C1C2AppliesToApplicant) or (requestIsSelfBuildLandOrConstruction and not applicantHasOtherAssetBesidesSelfBuild)) and meetsLoanConditionsForNondisabled and presentedSpecialPolicyConfirmation",
+  "requires": "meetsLoanConditionsForNondisabled and presentedSpecialPolicyConfirmation",
+  "examples": [
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": false,
+        "section9C1C2AppliesToApplicant": false,
+        "requestIsSelfBuildLandOrConstruction": true,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": false,
+        "section9C1C2AppliesToApplicant": false,
+        "requestIsSelfBuildLandOrConstruction": true,
+        "applicantHasOtherAssetBesidesSelfBuild": true,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": false,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": false,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": true,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 36,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 37,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 60,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 61,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": false,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": false,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": false,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": true,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": false,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chapterE2InForceForApplication": false,
+        "bodyIsFinancialBodyGivingHousingLoans": true,
+        "applicantIsPersonWithDisability": true,
+        "actuaryRecognisedShorteningMonths": 120,
+        "actuaryDeterminedLifeExpectancyMonths": 240,
+        "meetsAddedDefinitionConditions": true,
+        "requestIsSingleDwellingPurchase": true,
+        "section9C1C2AppliesToApplicant": true,
+        "requestIsSelfBuildLandOrConstruction": false,
+        "applicantHasOtherAssetBesidesSelfBuild": false,
+        "meetsLoanConditionsForNondisabled": true,
+        "presentedSpecialPolicyConfirmation": true
+      },
+      "supports": false
+    }
+  ]
+}
