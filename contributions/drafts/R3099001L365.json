@@ -1,0 +1,117 @@
+{
+  "source": "R3099001L365:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "על גביית מס השבחת המטרו וכן על גביית הפרשי הצמדה וריבית לפי [[פרק זה]], תחול [[פקודת המסים (גבייה)]].",
+  "effect": "Tests whether section 25 applies the Taxes (Collection) Ordinance to collecting a given sum: metro betterment tax, or linkage differentials and interest under Chapter C.",
+  "limits": "All facts concern one sum and one question about it. concernsCollection: the question is about collecting the sum, not about assessing, disputing or refunding it. sumIsMetroBettermentTax: the sum is metro betterment tax, including a share that section 19(d)(3)(b) or section 26 treats as that tax; the share paid to the local committee as betterment levy is not. sumIsLinkageOrInterest: the sum is linkage differentials or interest. sumArisesUnderChapterThree: that linkage or interest is owed under Chapter C of this Law. sumRelatesToFinancingLevy: it is owed on the metro financing levy, which section 48 collects under the Income Tax Ordinance; whether section 25 also reaches such amounts is not decided, so the rule claims nothing for them. excludedBySection104: section 104 keeps Siman C of Chapter C, which includes section 25, from applying to the plan the sum arises from; enter true where this is not settled, and false for a sum that arises from no plan. Not tested: which powers under the Ordinance are available, their conditions, the amount of the sum, whether it is already due, and commencement. A false result does not mean the sum cannot be collected or that the Ordinance cannot apply to it under another provision.",
+  "facts": {
+    "concernsCollection": "Bool",
+    "sumIsMetroBettermentTax": "Bool",
+    "sumIsLinkageOrInterest": "Bool",
+    "sumArisesUnderChapterThree": "Bool",
+    "sumRelatesToFinancingLevy": "Bool",
+    "excludedBySection104": "Bool"
+  },
+  "when": "concernsCollection and not excludedBySection104 and (sumIsMetroBettermentTax or sumIsLinkageOrInterest and sumArisesUnderChapterThree and not sumRelatesToFinancingLevy)",
+  "requires": "concernsCollection and (sumIsMetroBettermentTax or sumIsLinkageOrInterest)",
+  "examples": [
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": true,
+        "sumIsLinkageOrInterest": false,
+        "sumArisesUnderChapterThree": false,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": false,
+        "sumIsLinkageOrInterest": true,
+        "sumArisesUnderChapterThree": true,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "concernsCollection": false,
+        "sumIsMetroBettermentTax": true,
+        "sumIsLinkageOrInterest": false,
+        "sumArisesUnderChapterThree": false,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": false,
+        "sumIsLinkageOrInterest": false,
+        "sumArisesUnderChapterThree": false,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": false,
+        "sumIsLinkageOrInterest": true,
+        "sumArisesUnderChapterThree": false,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": false,
+        "sumIsLinkageOrInterest": false,
+        "sumArisesUnderChapterThree": true,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": false,
+        "sumIsLinkageOrInterest": true,
+        "sumArisesUnderChapterThree": true,
+        "sumRelatesToFinancingLevy": true,
+        "excludedBySection104": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": true,
+        "sumIsLinkageOrInterest": false,
+        "sumArisesUnderChapterThree": false,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "concernsCollection": true,
+        "sumIsMetroBettermentTax": false,
+        "sumIsLinkageOrInterest": true,
+        "sumArisesUnderChapterThree": true,
+        "sumRelatesToFinancingLevy": false,
+        "excludedBySection104": true
+      },
+      "supports": false
+    }
+  ]
+}
