@@ -1,0 +1,311 @@
+{
+  "source": "R3099039L1691:5e2008f307f85d65f0d24a080979acc46517847b7a2d36fd6d7f77e638f325bc",
+  "quote": "חוקי עזר או הסדרי תנועה שנקבעו לפי סעיף קטן (א) או (ג) לא יחולו על רכב ביטחון, כהגדרתו לפי פקודה זו, בעת מילוי תפקידו, על רכב של צבא הגנה לישראל במסגרת פעילות מבצעית וכן על רכב הנושא תג נכה",
+  "effect": "Tests whether a bylaw or traffic arrangement made under section 77B(a) or (c) does not apply to a vehicle on a given occasion, because of the vehicle exclusions in subsection (g) or because the place is on a road declared essential under subsection (f).",
+  "limits": "All facts concern one vehicle, one place, one measure and one occasion. measureMadeUnderSubsectionAOrC means the bylaw or arrangement in question was made under (a) or (c); whether it was validly made (consultations, the conditions of subsection (d), publication, the period of the approved plan) is not tested. Security vehicle has the meaning given under the Ordinance, which this section does not define. The disabled tag is as defined in the Disabled Parking Law, 1993; the text asks only that the vehicle bears it, not who is in it. placeIsOnDeclaredEssentialRoad means the place is in an area, road or lane that the national traffic superintendent declared essential by an order meeting (f)(1): published in Reshumot, after the superintendent set traffic arrangements there against air pollution following the required consultation, and in force that day; whether it lapses with the approved plan is not decided. disapplicationLimitedToPublicTransport means the superintendent used the power in (f)(2) to disapply such measures there only for public transport services, which section 77A(a) defines as a public vehicle on a service line or a train as defined in the Railways Ordinance. A false result leaves other reasons open, such as an exemption for public vehicles written into the bylaw under (a)(4). Commencement and amendment dates are not modelled.",
+  "facts": {
+    "measureMadeUnderSubsectionAOrC": "Bool",
+    "vehicleIsSecurityVehicle": "Bool",
+    "securityVehiclePerformingItsDuty": "Bool",
+    "vehicleIsIdfVehicle": "Bool",
+    "idfVehicleInOperationalActivity": "Bool",
+    "vehicleBearsDisabledTag": "Bool",
+    "placeIsOnDeclaredEssentialRoad": "Bool",
+    "disapplicationLimitedToPublicTransport": "Bool",
+    "vehicleIsPublicVehicle": "Bool",
+    "vehicleOperatingOnServiceLine": "Bool",
+    "vehicleIsRailwayTrain": "Bool"
+  },
+  "when": "measureMadeUnderSubsectionAOrC and ((vehicleIsSecurityVehicle and securityVehiclePerformingItsDuty) or (vehicleIsIdfVehicle and idfVehicleInOperationalActivity) or vehicleBearsDisabledTag or (placeIsOnDeclaredEssentialRoad and (not disapplicationLimitedToPublicTransport or (vehicleIsPublicVehicle and vehicleOperatingOnServiceLine) or vehicleIsRailwayTrain)))",
+  "requires": "measureMadeUnderSubsectionAOrC and ((vehicleIsSecurityVehicle and securityVehiclePerformingItsDuty) or (vehicleIsIdfVehicle and idfVehicleInOperationalActivity) or vehicleBearsDisabledTag or placeIsOnDeclaredEssentialRoad)",
+  "examples": [
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": true,
+        "securityVehiclePerformingItsDuty": true,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": true,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": true,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": true,
+        "idfVehicleInOperationalActivity": true,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": true,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": true,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": true,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": false,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": true,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": true,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": true,
+        "disapplicationLimitedToPublicTransport": true,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": true,
+        "disapplicationLimitedToPublicTransport": true,
+        "vehicleIsPublicVehicle": true,
+        "vehicleOperatingOnServiceLine": true,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": true,
+        "disapplicationLimitedToPublicTransport": true,
+        "vehicleIsPublicVehicle": true,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": true,
+        "disapplicationLimitedToPublicTransport": true,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": true,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": true,
+        "disapplicationLimitedToPublicTransport": true,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": true,
+        "vehicleOperatingOnServiceLine": true,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": false,
+        "vehicleIsPublicVehicle": false,
+        "vehicleOperatingOnServiceLine": false,
+        "vehicleIsRailwayTrain": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "measureMadeUnderSubsectionAOrC": true,
+        "vehicleIsSecurityVehicle": false,
+        "securityVehiclePerformingItsDuty": false,
+        "vehicleIsIdfVehicle": false,
+        "idfVehicleInOperationalActivity": false,
+        "vehicleBearsDisabledTag": false,
+        "placeIsOnDeclaredEssentialRoad": false,
+        "disapplicationLimitedToPublicTransport": true,
+        "vehicleIsPublicVehicle": true,
+        "vehicleOperatingOnServiceLine": true,
+        "vehicleIsRailwayTrain": false
+      },
+      "supports": false
+    }
+  ]
+}
