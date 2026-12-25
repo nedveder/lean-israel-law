@@ -1,0 +1,203 @@
+{
+  "source": "R3098664L160:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "(א) לא יפגע מעסיק בעובד בענינים המנויים [[בסעיף 8]] מחמת תלונה או תביעה של העובד לענין הוראות [[פרק זה]], או מחמת שסייע לעובד אחר בקשר לתלונה או לתביעה לפי [[פרק זה]].\n: (ב) במשפט פלילי או אזרחי בשל הפרת סעיף קטן (א), תהא זו הגנה אם פעולת המעסיק ננקטה בשל תלונת שווא או סיוע לגבי תלונת שווא שנעשו בזדון ובידיעה שהתלונה היא תלונת שווא.",
+  "effect": "Tests whether an employer's harm to an employee breaches section 10(א) because it was done over the employee's chapter D complaint or claim, or over the employee's help to another employee with one. The breach is not supported where the malicious and knowingly false trigger of section 10(ב) is present.",
+  "limits": "All facts concern one act of one employer against one employee and the one complaint, claim or assistance that caused it; mixed motives are not tested. harmInSection8aMatter: the act harms the employee in a matter listed in section 8(א): hiring including admission tests, work conditions, promotion, training, dismissal or severance pay, or retirement-linked benefits and payments. The two because facts state the cause of the act: this employee's own complaint or claim about chapter D, or this employee's help to another employee with a complaint or claim under chapter D. triggerMadeInMalice and triggerMakerKnewComplaintWasFalse concern the person who made what the employer reacted to: the complaint or claim, or this employee's assistance. Knowing it was false means the complaint or claim was false. Section 10(ב) names only a false complaint; whether it reaches a false claim is open, so the rule claims nothing for a malicious, knowingly false claim either. Section 13(א) applies sections 21(א) to (ג) of the Equal Employment Opportunity Law to chapter D with necessary changes; their text was read in revision 3023928 of that law. So chapter D is treated as not reaching an employee employed outside the employer's business or occupation, or an employer of fewer than six. employeeCount is the number of persons this employer employs on the day of the act, including manpower contractor workers placed with it; the text names no counting day. Section 21(א), on preferring a relative, concerns discrimination and is not an input. A job applicant who is not the employer's employee is not tested. currentWordingInForceOnActDay: this wording was in force on the day of the act; the law commenced on 1 January 1999 and amendment commencement rules are not in the source. Not tested: proof, limitation, remedies and criminal liability. A false result only means this rule does not establish a breach.",
+  "facts": {
+    "currentWordingInForceOnActDay": "Bool",
+    "actorIsThisEmployeesEmployer": "Bool",
+    "employeeCount": "Nat",
+    "employedForEmployersBusiness": "Bool",
+    "harmInSection8aMatter": "Bool",
+    "becauseOfOwnChapterDComplaintOrClaim": "Bool",
+    "becauseEmployeeHelpedAnotherUnderChapterD": "Bool",
+    "triggerMadeInMalice": "Bool",
+    "triggerMakerKnewComplaintWasFalse": "Bool"
+  },
+  "when": "currentWordingInForceOnActDay and actorIsThisEmployeesEmployer and employeeCount >= 6 and employedForEmployersBusiness and harmInSection8aMatter and (becauseOfOwnChapterDComplaintOrClaim or becauseEmployeeHelpedAnotherUnderChapterD) and not (triggerMadeInMalice and triggerMakerKnewComplaintWasFalse)",
+  "requires": "employeeCount >= 6 and harmInSection8aMatter and (becauseOfOwnChapterDComplaintOrClaim or becauseEmployeeHelpedAnotherUnderChapterD)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": false,
+        "becauseEmployeeHelpedAnotherUnderChapterD": true,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": false,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": false,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 5,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 40,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": false,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": false,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": true,
+        "triggerMakerKnewComplaintWasFalse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": true,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": true,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": false,
+        "becauseEmployeeHelpedAnotherUnderChapterD": true,
+        "triggerMadeInMalice": true,
+        "triggerMakerKnewComplaintWasFalse": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForceOnActDay": false,
+        "actorIsThisEmployeesEmployer": true,
+        "employeeCount": 6,
+        "employedForEmployersBusiness": true,
+        "harmInSection8aMatter": true,
+        "becauseOfOwnChapterDComplaintOrClaim": true,
+        "becauseEmployeeHelpedAnotherUnderChapterD": false,
+        "triggerMadeInMalice": false,
+        "triggerMakerKnewComplaintWasFalse": false
+      },
+      "supports": false
+    }
+  ]
+}
