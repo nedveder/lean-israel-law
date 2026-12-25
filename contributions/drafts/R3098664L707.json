@@ -1,0 +1,127 @@
+{
+  "source": "R3098664L707:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "חלה על רשות מקומית או על כל גורם אחר, החייב על פי דין בחובת מכרז, חובה לבצע התאמות במוסד חינוך או בגן ילדים על פי [[סימן משנה זה|חלק זה]], רשאית הרשות, או אותו גורם אחר, להתקשר עם מי שנבחר במכרז על פי סעיף קטן (א); התקשר גוף לפי סעיף זה, יצא ידי חובתו לפי כל דין המחייב התקשרות במכרז.",
+  "effect": "Tests whether a local authority, or another body legally bound to tender, has met its legal tender duty for an accessibility contract at a school or kindergarten. It has if it had a Part B duty to do the adjustments and contracted for them with a contractor selected in the §19לד1(א) framework tender.",
+  "limits": "All facts concern one body, one contract and one contractor. The framework tender is one that local authorities published, themselves or through a public institution or national body connected to them, to choose contractors for adjustments in schools or kindergartens under §19לד. workWithinTender means the contract is for work for which that contractor was selected there; whether §19לד1(ב) also covers other Part B work, such as work only under §19לג1 that the tender did not include, is left open and not claimed. partBDuty means this body has a duty under Part B (schools and education services) to do these adjustments at this institution; that duty is taken as given, including which institutions it reaches and whether an exemption removes it. The result concerns only laws that require contracting by tender. It does not decide budget, approval, planning or other contracting requirements, the validity or duration of the framework tender, or whether local authorities met their own duty to publish it. Using the framework contractor is optional, and a false result does not mean a contract is unlawful: another tender or a tender exemption may apply. Assumes this wording was in force.",
+  "facts": {
+    "localAuthority": "Bool",
+    "otherTenderBoundBody": "Bool",
+    "partBDuty": "Bool",
+    "frameworkTenderUnderA": "Bool",
+    "contractorSelected": "Bool",
+    "workWithinTender": "Bool",
+    "contracted": "Bool"
+  },
+  "when": "(localAuthority or otherTenderBoundBody) and partBDuty and frameworkTenderUnderA and contractorSelected and workWithinTender and contracted",
+  "requires": "contractorSelected and contracted",
+  "examples": [
+    {
+      "input": {
+        "localAuthority": true,
+        "otherTenderBoundBody": false,
+        "partBDuty": true,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": true,
+        "workWithinTender": true,
+        "contracted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthority": false,
+        "otherTenderBoundBody": true,
+        "partBDuty": true,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": true,
+        "workWithinTender": true,
+        "contracted": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "localAuthority": false,
+        "otherTenderBoundBody": false,
+        "partBDuty": true,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": true,
+        "workWithinTender": true,
+        "contracted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "otherTenderBoundBody": false,
+        "partBDuty": false,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": true,
+        "workWithinTender": true,
+        "contracted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "otherTenderBoundBody": false,
+        "partBDuty": true,
+        "frameworkTenderUnderA": false,
+        "contractorSelected": true,
+        "workWithinTender": true,
+        "contracted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "otherTenderBoundBody": false,
+        "partBDuty": true,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": false,
+        "workWithinTender": true,
+        "contracted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "otherTenderBoundBody": false,
+        "partBDuty": true,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": true,
+        "workWithinTender": false,
+        "contracted": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "otherTenderBoundBody": false,
+        "partBDuty": true,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": true,
+        "workWithinTender": true,
+        "contracted": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "localAuthority": true,
+        "otherTenderBoundBody": true,
+        "partBDuty": true,
+        "frameworkTenderUnderA": true,
+        "contractorSelected": true,
+        "workWithinTender": true,
+        "contracted": true
+      },
+      "supports": true
+    }
+  ]
+}
