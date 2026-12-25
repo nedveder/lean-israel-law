@@ -1,0 +1,245 @@
+{
+  "source": "R3102746L6248:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "בעד רישיון נהיגה או בעד חידושו לתקופה של עשר שנים - 517 שקלים חדשים",
+  "effect": "Tests whether 517 new shekels is the fee that item 2ב of Part A of the First Schedule sets for granting or renewing this person's driving licence for a period of ten years.",
+  "limits": "All facts concern one person and one grant or renewal of a driving licence. chargeIsForDrivingLicenceOrRenewal: the sum examined is the licence fee itself, not the fee for a duplicate, an exam or a medical check, and not a clerk surcharge. licenceWholeYears is the number of complete years the licence is granted or renewed for, counted from the first day of its validity under this grant or renewal, and licenceDaysBeyondWholeYears the days of validity left over after those years; only 10 and 0 are claimed, and an eleventh year or any day over ten years falls outside this item (see items 2ז and 8). How the first and last day are counted is not decided. holdsDrivingInstructionLicence: the person holds, or is being granted or is renewing, a driving instruction licence (רישיון להוראת נהיגה). Part B item 2(a)(11) says its fees replace items 2ב to 9ג; how far that reaches a separate driving licence charge is left open, so nothing is claimed. activeReservistConfirmedByIdf: the IDF confirmed that this person is an active reservist, for whom item 9ג sets another sum notwithstanding this item. exemptFromDrivingLicenceFee: this person is exempt from the fee, for example under regulation 220 (certain foreign diplomatic and UN staff) or a written permit under regulation 218; the conditions of an exemption are not tested, and the item 9ד handling fee is a different charge. item8aDeductionApplies: item 8א applies to this charge, because a holder who paid the item 2ז fee is adding a higher category, permit or instructor status and the unused part is deducted. chargeDayYmd is the calendar day the fee is charged, as YYYYMMDD, assumed to be a real date. 517 is read under the editor's note that Part A is updated to 1.4.2026, not checked against an official notice; regulation 15א changes schedule sums every 1 April, so only 20260401 to 20270331 is covered. feeShekels is in whole new shekels. Whether a licence may be issued for this period (regulation 173), the rule in regulations 174(b) and 219(c) on when an applicant may not pay without the authority's approval, and the item 9ב addition for a repeat issue through a branch clerk are not tested. A false result does not say what fee is due.",
+  "facts": {
+    "chargeIsForDrivingLicenceOrRenewal": "Bool",
+    "licenceWholeYears": "Nat",
+    "licenceDaysBeyondWholeYears": "Nat",
+    "holdsDrivingInstructionLicence": "Bool",
+    "activeReservistConfirmedByIdf": "Bool",
+    "exemptFromDrivingLicenceFee": "Bool",
+    "item8aDeductionApplies": "Bool",
+    "chargeDayYmd": "Nat",
+    "feeShekels": "Nat"
+  },
+  "when": "chargeIsForDrivingLicenceOrRenewal and licenceWholeYears == 10 and licenceDaysBeyondWholeYears == 0 and not holdsDrivingInstructionLicence and not activeReservistConfirmedByIdf and not exemptFromDrivingLicenceFee and not item8aDeductionApplies and chargeDayYmd >= 20260401 and chargeDayYmd <= 20270331 and feeShekels == 517",
+  "requires": "chargeIsForDrivingLicenceOrRenewal and licenceWholeYears == 10 and licenceDaysBeyondWholeYears == 0 and not activeReservistConfirmedByIdf and feeShekels == 517",
+  "examples": [
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260401,
+        "feeShekels": 517
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20270331,
+        "feeShekels": 517
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260331,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20270401,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 9,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 11,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 1,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 516
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 518
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": false,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": true,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": true,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": true,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 14
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": true,
+        "item8aDeductionApplies": false,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "chargeIsForDrivingLicenceOrRenewal": true,
+        "licenceWholeYears": 10,
+        "licenceDaysBeyondWholeYears": 0,
+        "holdsDrivingInstructionLicence": false,
+        "activeReservistConfirmedByIdf": false,
+        "exemptFromDrivingLicenceFee": false,
+        "item8aDeductionApplies": true,
+        "chargeDayYmd": 20260915,
+        "feeShekels": 517
+      },
+      "supports": false
+    }
+  ]
+}
