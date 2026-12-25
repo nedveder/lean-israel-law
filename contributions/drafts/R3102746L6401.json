@@ -1,0 +1,327 @@
+{
+  "source": "R3102746L6401:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד רישיון לרכב אספנות או אגרה בעד חידוש הרישיון, לתקופה של שנה אחת, תהיה בשיעור של 265 שקלים חדשים.",
+  "effect": "Tests whether 265 new shekels is the fee stated for a one-year renewal of the licence of a collector vehicle (רכב אספנות). The renewal date stated in the licence must fall from 1 April 2026 through 31 March 2027, and the fee must be paid by the last valid day of the old licence.",
+  "limits": "All facts are about one vehicle, the renewal of its licence and the fee for it. listedKind means a motorcycle, three-wheeled motorcycle, private passenger vehicle, bus, work vehicle, rescue vehicle, ATV (טרקטורון) or commercial vehicle. permittedTotalWeightKg is in kilograms; the 12,000 kg ceiling in the regulation 1 definition may attach to commercial vehicles only, and nothing is claimed for a heavier vehicle of any kind. yearsSinceProductionYear is the number of years completed, counted from the production year to the renewal date; how to count from a year is not decided and the caller supplies the number. licenceMarkedCollector means the vehicle licence shows it as a collector vehicle. licenceMonths is the period of the renewed licence in months. exemptOrOtherFeeRule means that one of these applies to this renewal: any exemption from the licence fee (including section 17 of the Ordinance and regulations 272ב, 276ב and 290א), regulation 281א(ה), or items 11, 11ב or 15. It also covers a reservist reduction under item 11א: that item names items 2, 5 and 11 only, so whether it reaches a collector fee is left open. renewalDate is the renewal date stated in the vehicle licence, which regulation 272(א) uses to fix the rate; lastValidDay is the last day on which the licence being renewed is valid; paymentDate is the day the fee is paid. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. A fee paid after expiry is left to regulation 272(ב). A first licence is not covered, because the text does not clearly say which day fixes its rate. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only renewal dates from 1 April 2026 through 31 March 2027 are covered. feeNis is the licence fee in whole new shekels put forward for the renewal, without the 32 shekel branch-clerk addition of item 15א or any other added charge. Eligibility for renewal and whether payment was received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "isRenewal": "Bool",
+    "listedKind": "Bool",
+    "permittedTotalWeightKg": "Nat",
+    "yearsSinceProductionYear": "Nat",
+    "licenceMarkedCollector": "Bool",
+    "exemptOrOtherFeeRule": "Bool",
+    "licenceMonths": "Nat",
+    "renewalDate": "Nat",
+    "lastValidDay": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "isRenewal and listedKind and permittedTotalWeightKg <= 12000 and yearsSinceProductionYear >= 30 and licenceMarkedCollector and not exemptOrOtherFeeRule and licenceMonths == 12 and feeNis == 265 and renewalDate >= 20260401 and renewalDate <= 20270331 and paymentDate <= lastValidDay",
+  "requires": "licenceMarkedCollector and yearsSinceProductionYear >= 30 and feeNis == 265",
+  "examples": [
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 30,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 29,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": false,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": false,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 12000,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 12001,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": true,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 11,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 13,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": false,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 264
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 266
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20260401,
+        "lastValidDay": 20260331,
+        "paymentDate": 20260320,
+        "feeNis": 265
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20260331,
+        "lastValidDay": 20260330,
+        "paymentDate": 20260320,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20270331,
+        "lastValidDay": 20270330,
+        "paymentDate": 20270301,
+        "feeNis": 265
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20270401,
+        "lastValidDay": 20270331,
+        "paymentDate": 20270301,
+        "feeNis": 265
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261031,
+        "feeNis": 265
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "listedKind": true,
+        "permittedTotalWeightKg": 1500,
+        "yearsSinceProductionYear": 35,
+        "licenceMarkedCollector": true,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261101,
+        "feeNis": 265
+      },
+      "supports": false
+    }
+  ]
+}
