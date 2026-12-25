@@ -1,0 +1,313 @@
+{
+  "source": "R3099001L873:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "לא חתמה רשות מקרקעי ישראל על הסכם עם החברה המבצעת כאמור בפסקה (2) מסיבות שאינן תלויות בחברה המבצעת, תוקצה הקרקע לחברה המבצעת",
+  "effect": "Tests §94(b)(3): vacant Israel land with an approved metro plan, requested for project infrastructure, is to be allocated to the executing company when the Israel Land Authority did not sign the agreement within the 90-day period for reasons not dependent on the company. The company must still pay for the land (§94(b)(4)).",
+  "limits": "executingCompany: the company that applied is an executing company (§4(b); until a development agreement, נת\"ע under §110). vacant and israelLand: the requested land is vacant and is Israel land. planApproved: a metro plan was approved for it. forInfrastructure: it is requested for building infrastructure included in the metro project; stations and depots, which §94(a) lists separately, count only if they are such infrastructure. All days are calendar day numbers counted from one fixed day. applicationDay: the company asked the Authority to allocate this land. lastSigningDay: the effective last day of the 90-day signing period, at least applicationDay plus 90; any later date from rest days or the like is supplied by the user. observationDay: the day the position is examined, after that period. signed: the Authority signed an agreement with the company for this land; signingDay: the day it did, ignored when signed is false. A later signature is treated as not signing as paragraph (2) requires. companyCaused: the failure to sign in time was due to reasons dependent on the company. amendmentDay: commencement of Amendment No. 4; the rule claims nothing for an earlier application, and the file gives no commencement date or transition rule. The price set by the Israel Land Council, §94(a), lease terms, registration and remedies are not tested.",
+  "facts": {
+    "executingCompany": "Bool",
+    "vacant": "Bool",
+    "israelLand": "Bool",
+    "planApproved": "Bool",
+    "forInfrastructure": "Bool",
+    "applicationDay": "Nat",
+    "amendmentDay": "Nat",
+    "lastSigningDay": "Nat",
+    "observationDay": "Nat",
+    "signed": "Bool",
+    "signingDay": "Nat",
+    "companyCaused": "Bool"
+  },
+  "when": "executingCompany and vacant and israelLand and planApproved and forInfrastructure and applicationDay >= amendmentDay and lastSigningDay >= applicationDay + 90 and observationDay > lastSigningDay and (not signed or signingDay > lastSigningDay) and not companyCaused",
+  "requires": "observationDay > applicationDay + 90",
+  "examples": [
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 490,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 489,
+        "observationDay": 600,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 495,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 495,
+        "observationDay": 496,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 600,
+        "signed": true,
+        "signingDay": 420,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 600,
+        "signed": true,
+        "signingDay": 490,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 600,
+        "signed": true,
+        "signingDay": 491,
+        "companyCaused": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 420,
+        "companyCaused": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": false,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": false,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": false,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": false,
+        "forInfrastructure": true,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": false,
+        "applicationDay": 400,
+        "amendmentDay": 300,
+        "lastSigningDay": 490,
+        "observationDay": 491,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 299,
+        "amendmentDay": 300,
+        "lastSigningDay": 389,
+        "observationDay": 390,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "executingCompany": true,
+        "vacant": true,
+        "israelLand": true,
+        "planApproved": true,
+        "forInfrastructure": true,
+        "applicationDay": 300,
+        "amendmentDay": 300,
+        "lastSigningDay": 390,
+        "observationDay": 391,
+        "signed": false,
+        "signingDay": 0,
+        "companyCaused": false
+      },
+      "supports": true
+    }
+  ]
+}
