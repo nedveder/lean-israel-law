@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L6740:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "ב. המספר שמתחת לעיגול מזהה את מספר האישור שניתן למוצר, ובלעדיו אין הסימון תקף.",
+  "effect": "Tests whether an E.C.E. marking on a product is not valid under item 5 because it lacks the approval number given to that product.",
+  "limits": "Both facts are about one product and the E.C.E. marking on it. approvalNumberInMarking is true when the marking carries, anywhere in it, the approval number given to this product; a number belonging to another product does not count. The item places the number below the circle, and whether a number placed elsewhere is enough is left open, so the rule claims nothing then. A false result is not a finding that the marking is valid or that the product conforms. The country number in the circle and the product requirements found elsewhere are not tested. The item was amended in 5758, and the text read here states no commencement or transition for that amendment.",
+  "facts": {
+    "eceMarkingOnProduct": "Bool",
+    "approvalNumberInMarking": "Bool"
+  },
+  "when": "eceMarkingOnProduct and not approvalNumberInMarking",
+  "requires": "not approvalNumberInMarking",
+  "examples": [
+    {
+      "input": {
+        "eceMarkingOnProduct": true,
+        "approvalNumberInMarking": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "eceMarkingOnProduct": true,
+        "approvalNumberInMarking": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eceMarkingOnProduct": false,
+        "approvalNumberInMarking": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "eceMarkingOnProduct": false,
+        "approvalNumberInMarking": true
+      },
+      "supports": false
+    }
+  ]
+}
