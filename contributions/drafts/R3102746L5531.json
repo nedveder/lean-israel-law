@@ -1,0 +1,95 @@
+{
+  "source": "R3102746L5531:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "במונית יימצאו בכל עת סלי אשפה מסוג שאישרה רשות הרישוי, האחד ליד מושב הנהג והשני ליד המושב האחורי.",
+  "effect": "Tests whether, at the moment checked, this taxi has the waste bins regulation 506 requires: one of an approved type beside the driver's seat and another of an approved type beside the rear seat.",
+  "limits": "All facts concern one taxi at one moment. The text applies at all times, so whether passengers are aboard or the taxi is working is not an input. Whether the vehicle is a taxi and whether each bin is of a type the licensing authority (רשות הרישוי) approved are outside findings; how approval is given is not stated here. Two bins are read from the words האחד and השני, so a single bin reachable from both seats is not enough. What counts as beside a seat, which rear seat is meant where there are several rows, and the condition of the bins are not decided. The text does not name who must see to the bins; no liability or penalty is determined. Commencement and transition were not checked, including regulation 589(1), which names regulations 504 to 514 among provisions starting on a day set by notice in Reshumot. A positive result concerns regulation 506 only.",
+  "facts": {
+    "vehicleIsTaxi": "Bool",
+    "binBesideDriverSeat": "Bool",
+    "driverSideBinTypeApproved": "Bool",
+    "binBesideRearSeat": "Bool",
+    "rearSideBinTypeApproved": "Bool",
+    "driverAndRearBinsAreSeparate": "Bool"
+  },
+  "when": "vehicleIsTaxi and binBesideDriverSeat and driverSideBinTypeApproved and binBesideRearSeat and rearSideBinTypeApproved and driverAndRearBinsAreSeparate",
+  "requires": "binBesideDriverSeat and binBesideRearSeat and driverAndRearBinsAreSeparate",
+  "examples": [
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "binBesideDriverSeat": true,
+        "driverSideBinTypeApproved": true,
+        "binBesideRearSeat": true,
+        "rearSideBinTypeApproved": true,
+        "driverAndRearBinsAreSeparate": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": false,
+        "binBesideDriverSeat": true,
+        "driverSideBinTypeApproved": true,
+        "binBesideRearSeat": true,
+        "rearSideBinTypeApproved": true,
+        "driverAndRearBinsAreSeparate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "binBesideDriverSeat": false,
+        "driverSideBinTypeApproved": true,
+        "binBesideRearSeat": true,
+        "rearSideBinTypeApproved": true,
+        "driverAndRearBinsAreSeparate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "binBesideDriverSeat": true,
+        "driverSideBinTypeApproved": false,
+        "binBesideRearSeat": true,
+        "rearSideBinTypeApproved": true,
+        "driverAndRearBinsAreSeparate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "binBesideDriverSeat": true,
+        "driverSideBinTypeApproved": true,
+        "binBesideRearSeat": false,
+        "rearSideBinTypeApproved": true,
+        "driverAndRearBinsAreSeparate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "binBesideDriverSeat": true,
+        "driverSideBinTypeApproved": true,
+        "binBesideRearSeat": true,
+        "rearSideBinTypeApproved": false,
+        "driverAndRearBinsAreSeparate": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "vehicleIsTaxi": true,
+        "binBesideDriverSeat": true,
+        "driverSideBinTypeApproved": true,
+        "binBesideRearSeat": true,
+        "rearSideBinTypeApproved": true,
+        "driverAndRearBinsAreSeparate": false
+      },
+      "supports": false
+    }
+  ]
+}
