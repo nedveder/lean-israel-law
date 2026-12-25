@@ -1,0 +1,150 @@
+{
+  "source": "R3098664L814:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "מי שמתקיימות בו פסקאות (1) ו-(2) כשיר להיות מורשה לנגישות מבנים, תשתיות וסביבה:",
+  "effect": "Tests whether a person is eligible under section 19מא(ב) to be a licensee for accessibility of buildings, infrastructure and environment.",
+  "limits": "All facts concern one person. currentWordingInForce: this wording was in force on the day eligibility is assessed; the section is tagged 5765 and 5767 (תשס\"ה, תשס\"ז), and the commencement rules of those amendments are not in the source. registeredArchitectOrEngineer: an architect or engineer registered in the Engineers and Architects Register. inRelevantRegisterSection: that registration is in a section related to buildings, infrastructure and environment that the Registrar set in consultation with the Commissioner. registeredPracticalEngineer: a practical engineer (הנדסאי), not a technician (טכנאי), registered in the Register of Practical Engineers and Technicians. practicalEngineerInRelevantField: the person is registered there in a field related to buildings and infrastructure that the Registrar set in consultation with the Commissioner. meetsMinisterTrainingRequirements: the person meets the requirements on training, practical training, further study and certification exams that the Minister of Industry, Trade and Employment set under paragraph (ב)(2), as they apply to this person's profession; their content is not in the source. Eligibility does not make a person a licensee: subsection (א) also requires registration in the licensees section of the relevant register, which is not tested. Not modelled: the limit in subsection (ג) on which structure types an opinion is valid for, certificates, ethics measures and removal from the register under sections 19מא2 and 19מא3. A false result does not decide that a person already registered has lost that registration.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "registeredArchitectOrEngineer": "Bool",
+    "inRelevantRegisterSection": "Bool",
+    "registeredPracticalEngineer": "Bool",
+    "practicalEngineerInRelevantField": "Bool",
+    "meetsMinisterTrainingRequirements": "Bool"
+  },
+  "when": "currentWordingInForce and ((registeredArchitectOrEngineer and inRelevantRegisterSection) or (registeredPracticalEngineer and practicalEngineerInRelevantField)) and meetsMinisterTrainingRequirements",
+  "requires": "meetsMinisterTrainingRequirements",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": true,
+        "inRelevantRegisterSection": true,
+        "registeredPracticalEngineer": false,
+        "practicalEngineerInRelevantField": false,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": false,
+        "inRelevantRegisterSection": false,
+        "registeredPracticalEngineer": true,
+        "practicalEngineerInRelevantField": true,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": true,
+        "inRelevantRegisterSection": true,
+        "registeredPracticalEngineer": true,
+        "practicalEngineerInRelevantField": true,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": true,
+        "inRelevantRegisterSection": false,
+        "registeredPracticalEngineer": false,
+        "practicalEngineerInRelevantField": false,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": false,
+        "inRelevantRegisterSection": true,
+        "registeredPracticalEngineer": false,
+        "practicalEngineerInRelevantField": false,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": false,
+        "inRelevantRegisterSection": false,
+        "registeredPracticalEngineer": true,
+        "practicalEngineerInRelevantField": false,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": false,
+        "inRelevantRegisterSection": false,
+        "registeredPracticalEngineer": false,
+        "practicalEngineerInRelevantField": true,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": true,
+        "inRelevantRegisterSection": false,
+        "registeredPracticalEngineer": false,
+        "practicalEngineerInRelevantField": true,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": false,
+        "inRelevantRegisterSection": true,
+        "registeredPracticalEngineer": true,
+        "practicalEngineerInRelevantField": false,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": true,
+        "inRelevantRegisterSection": true,
+        "registeredPracticalEngineer": false,
+        "practicalEngineerInRelevantField": false,
+        "meetsMinisterTrainingRequirements": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "registeredArchitectOrEngineer": false,
+        "inRelevantRegisterSection": false,
+        "registeredPracticalEngineer": true,
+        "practicalEngineerInRelevantField": true,
+        "meetsMinisterTrainingRequirements": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "registeredArchitectOrEngineer": true,
+        "inRelevantRegisterSection": true,
+        "registeredPracticalEngineer": false,
+        "practicalEngineerInRelevantField": false,
+        "meetsMinisterTrainingRequirements": true
+      },
+      "supports": false
+    }
+  ]
+}
