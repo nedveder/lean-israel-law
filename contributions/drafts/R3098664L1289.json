@@ -1,0 +1,139 @@
+{
+  "source": "R3098664L1289:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "עמד המפר בתנאי כתב ההתחייבות שהגיש לפי [[סימן זה]], יוחזר לו, בתום תקופת ההתחייבות, העירבון שהפקיד בתוספת ריבית שקלית",
+  "effect": "Under section 26כה, a violator who kept the conditions of the undertaking is to get the deposited guarantee back, with shekel interest, once the undertaking period has ended.",
+  "limits": "All facts concern the same violator, undertaking and deposit. undertakingFiled means the violator filed an undertaking under this subchapter; its validity, including the two-year cap of §26כב(א), is assumed. depositedShekels is the guarantee the violator actually deposited under it, in new shekels; a violator fully exempted from depositing has nothing to be returned. The two breach facts concern the duty for whose breach the undertaking was filed, within the undertaking period (§26כד(א)(1)). additionalConditionBroken concerns a condition set under §26כב(ב). periodLastDay and checkDay are day numbers counted from the day the undertaking was filed, which is day 1; periodLastDay is the last day of the undertaking period and checkDay is the day on which return is asked about. The interest runs from the deposit day to the return day under the Adjudication of Interest and Linkage Law with the needed changes; neither its amount nor the time taken to pay is computed. Return after an appeal (§26כז(ג)) or after an indictment based on new facts (§26כט(ב)) are separate grounds that are not tested, so a false result does not show that the money may be kept or forfeited. The §26כט(ג) bar on proceedings against an indicted person is not read as preventing the return of a deposit.",
+  "facts": {
+    "undertakingFiled": "Bool",
+    "depositedShekels": "Nat",
+    "continuedBreachDuringPeriod": "Bool",
+    "repeatedBreachDuringPeriod": "Bool",
+    "additionalConditionBroken": "Bool",
+    "periodLastDay": "Nat",
+    "checkDay": "Nat"
+  },
+  "when": "undertakingFiled and depositedShekels > 0 and not continuedBreachDuringPeriod and not repeatedBreachDuringPeriod and not additionalConditionBroken and checkDay > periodLastDay",
+  "requires": "checkDay > periodLastDay and not additionalConditionBroken",
+  "examples": [
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 730
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 900
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 365,
+        "checkDay": 366
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 1,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 731
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 0,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": false,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": true,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": true,
+        "additionalConditionBroken": false,
+        "periodLastDay": 730,
+        "checkDay": 731
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "undertakingFiled": true,
+        "depositedShekels": 27360,
+        "continuedBreachDuringPeriod": false,
+        "repeatedBreachDuringPeriod": false,
+        "additionalConditionBroken": true,
+        "periodLastDay": 730,
+        "checkDay": 731
+      },
+      "supports": false
+    }
+  ]
+}
