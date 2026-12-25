@@ -1,0 +1,415 @@
+{
+  "source": "R3102746L6421:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "אגרה בעד רישיון למונית ולרכב פרטי להסעת סיור, שניתן לגביו רישיון לפי [[צו הפיקוח על מצרכים ושירותים (הסעת סיור, הסעה מיוחדת והשכרת רכב), התשמ\"ה-1985]], או בעד חידושם היא:\n: (א) כשאינם מופעלים על ידי מנוע דיזל:\n:: {|\n! width=\"200px\" | כשמספר מקומות הישיבה {{ש}} לנוסעים מלבד הנהג !! width=\"200px\" | בשקלים חדשים {{ש}} כאשר הרישיון ניתן לתקופה של שנה\n|-\n| עד 4 || 164\n|-\n| 5 ומעלה || 223\n|}\n: (ב) כשהם מופעלים על ידי מנוע דיזל:\n:: {|\n! width=\"200px\" | כשמספר מקומות הישיבה {{ש}} לנוסעים מלבד הנהג !! width=\"200px\" | בשקלים חדשים {{ש}} כאשר הרישיון ניתן לתקופה של שנה\n|-\n| עד 4 || 770\n|-\n| 5 ומעלה || 1,256\n|}",
+  "effect": "Tests whether the stated amount is the item 7 fee for a one-year licence renewal of a taxi, or of a private tour-transport vehicle licensed under the 1985 tour-transport order: 164 or 223 new shekels without diesel and 770 or 1,256 with diesel, for up to 4 or for 5 or more passenger seats. The renewal date must fall from 1 April 2026 through 31 March 2027, with payment by the old licence's last valid day.",
+  "limits": "All facts are about one vehicle, the renewal of its licence and the fee for it. The words 'a licence was given for it' under the order are read, from their masculine singular form, to attach to the private tour vehicle and not to the taxi; tourOrderLicence is that licence. A public tour vehicle (רכב סיור) that is neither a taxi nor a private vehicle is not covered. dieselEngine means the vehicle is driven by a diesel engine; whether a diesel hybrid is so driven is for the caller. passengerSeats counts seats for passengers, not the driver's. exemptOrOtherFeeRule means that one of these applies to this renewal: any exemption from the licence fee (including section 17 of the Ordinance and regulations 272ב, 276ב and 290א), items 11 or 15, the collector vehicle fee of item 4, or a reservist reduction under item 11א; item 11א names items 2, 5 and 11 only, so whether it reaches this fee is left open. It is assumed that item 7, being specific, applies instead of the item 2 price-group fee for a private passenger vehicle. licenceMonths is the period of the renewed licence in months; a six-month taxi licence falls under item 10א. renewalDate is the renewal date stated in the vehicle licence, which regulation 272(א) uses to fix the rate; lastValidDay is the last day on which the licence being renewed is valid; paymentDate is the day the fee is paid. Dates are Gregorian, written YYYYMMDD, and must be real dates supplied by the caller. A fee paid after expiry is left to regulation 272(ב). A first licence is not covered, because the text does not clearly say which day fixes its rate. The amount is the figure printed in the pinned source, which an editor note marks as updated to 1 April 2026; it was not checked against the notice published under regulation 15א(ב). Regulation 15א(א) changes the amounts every 1 April, so only renewal dates from 1 April 2026 through 31 March 2027 are covered. feeNis is the licence fee in whole new shekels put forward for the renewal, without the 32 shekel branch-clerk addition of item 15א or any other added charge. Eligibility for renewal and whether payment was received are not tested. A false result does not mean that no fee is due.",
+  "facts": {
+    "isRenewal": "Bool",
+    "isTaxi": "Bool",
+    "isPrivateTourVehicle": "Bool",
+    "tourOrderLicence": "Bool",
+    "dieselEngine": "Bool",
+    "passengerSeats": "Nat",
+    "exemptOrOtherFeeRule": "Bool",
+    "licenceMonths": "Nat",
+    "renewalDate": "Nat",
+    "lastValidDay": "Nat",
+    "paymentDate": "Nat",
+    "feeNis": "Nat"
+  },
+  "when": "isRenewal and (isTaxi or isPrivateTourVehicle and tourOrderLicence) and (passengerSeats <= 4 and (not dieselEngine and feeNis == 164 or dieselEngine and feeNis == 770) or passengerSeats >= 5 and (not dieselEngine and feeNis == 223 or dieselEngine and feeNis == 1256)) and not exemptOrOtherFeeRule and licenceMonths == 12 and renewalDate >= 20260401 and renewalDate <= 20270331 and paymentDate <= lastValidDay",
+  "requires": "(isTaxi or tourOrderLicence) and (feeNis == 164 or feeNis == 223 or feeNis == 770 or feeNis == 1256)",
+  "examples": [
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 5,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 223
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 5,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 223
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": true,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 770
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": true,
+        "passengerSeats": 5,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 1256
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": true,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": true,
+        "passengerSeats": 5,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 770
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": true,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 1256
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 770
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": false,
+        "isPrivateTourVehicle": true,
+        "tourOrderLicence": true,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": false,
+        "isPrivateTourVehicle": true,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": false,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": true,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": true,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 6,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 13,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": false,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261015,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20260401,
+        "lastValidDay": 20260331,
+        "paymentDate": 20260320,
+        "feeNis": 164
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20260331,
+        "lastValidDay": 20260330,
+        "paymentDate": 20260320,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20270331,
+        "lastValidDay": 20270330,
+        "paymentDate": 20270301,
+        "feeNis": 164
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20270401,
+        "lastValidDay": 20270331,
+        "paymentDate": 20270301,
+        "feeNis": 164
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261031,
+        "feeNis": 164
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isRenewal": true,
+        "isTaxi": true,
+        "isPrivateTourVehicle": false,
+        "tourOrderLicence": false,
+        "dieselEngine": false,
+        "passengerSeats": 4,
+        "exemptOrOtherFeeRule": false,
+        "licenceMonths": 12,
+        "renewalDate": 20261101,
+        "lastValidDay": 20261031,
+        "paymentDate": 20261101,
+        "feeNis": 164
+      },
+      "supports": false
+    }
+  ]
+}
