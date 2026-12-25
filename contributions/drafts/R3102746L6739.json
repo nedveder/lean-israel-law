@@ -1,0 +1,42 @@
+{
+  "source": "R3102746L6739:4807841a9530d360e585a43cd60ae7bde113a7bebc14f61074e449bb6c60ff76",
+  "quote": "סימן J.I.S.‎ - ניתן על ידי מכון התקנים היפני ומעיד על התאמת המוצר לתקן J.I.S.‎",
+  "effect": "Tests whether the J.I.S. sign on a product, given by the Japanese standards institute, indicates under item 4 that the product conforms to a J.I.S. standard.",
+  "limits": "Both facts are about one product and the sign on it. jisSignOnProduct means the product bears the sign shown in item 4. Whether the Japanese standards institute gave that sign for this product is an external finding, and the rule claims nothing for a sign given by any other certification body. Which J.I.S. standard is meant is not identified. The result is only what the sign indicates. It is not proof of actual conformity, that permission to use the sign is still in force, or that the product meets any requirement elsewhere in this schedule, such as the particular standard an item of Part C names. A false result is not a finding of non-conformity.",
+  "facts": {
+    "jisSignOnProduct": "Bool",
+    "signGivenByJapaneseStandardsInstitute": "Bool"
+  },
+  "when": "jisSignOnProduct and signGivenByJapaneseStandardsInstitute",
+  "requires": "signGivenByJapaneseStandardsInstitute",
+  "examples": [
+    {
+      "input": {
+        "jisSignOnProduct": true,
+        "signGivenByJapaneseStandardsInstitute": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "jisSignOnProduct": true,
+        "signGivenByJapaneseStandardsInstitute": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jisSignOnProduct": false,
+        "signGivenByJapaneseStandardsInstitute": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "jisSignOnProduct": false,
+        "signGivenByJapaneseStandardsInstitute": false
+      },
+      "supports": false
+    }
+  ]
+}
