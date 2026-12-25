@@ -1,0 +1,247 @@
+{
+  "source": "R3098664L613:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "[[סימן משנה זה|בחלק זה]] -\n:- \"מוסד על-תיכוני\" -\n:: (1) מוסד שהוכר על ידי המועצה להשכלה גבוהה לפי [[סעיף 9 לחוק המועצה להשכלה גבוהה, התשי\"ח-1958]] (בחוק זה - חוק המועצה להשכלה גבוהה);\n:: (2) מוסד שניתן לו היתר או אישור לפי [[סעיף 21א לחוק המועצה להשכלה גבוהה]];\n:: (3) שלוחה או סניף של מוסד להשכלה גבוהה מחוץ לישראל הפועלים ברישיון המועצה להשכלה גבוהה לפי [[סעיף 25ג לחוק המועצה להשכלה גבוהה]];\n:: (4) מוסד שהתואר שהוא מעניק הוכר לפי [[סעיף 28א לחוק המועצה להשכלה גבוהה]];\n:: (5) מוסד על-תיכוני להשכלה מקצועית, טכנית, תורנית או דתית.",
+  "effect": "Tests whether an institution is a post-secondary institution (מוסד על-תיכוני) in the sense of section 19כז for Part א' of the education sign, by falling within at least one of the five listed categories.",
+  "limits": "All facts concern one institution. termReadForSubchapterA: the term is being read in Part א' (sections 19כז to 19לא3); the definition is stated for that part only. recognisedByCouncilUnderSection9, hasPermitOrApprovalUnderSection21a and awardedDegreeRecognisedUnderSection28a are recognition, permit or approval under the Council for Higher Education Law, items (1), (2) and (4); the last is about a degree this institution awards. Item (3) needs both that the institution is an extension or branch of a higher education institution outside Israel and that it operates under a Council licence under section 25ג. Item (5) needs both that the institution is post-secondary and that its education is vocational, technical, Torah or religious. Whether each status or classification holds, including its current validity, and the content of the Council for Higher Education Law are external judgments. The definition is read as a closed list because it names what the term is and uses no word such as including. No date is an input: commencement of the amendment labelled תשס\"ה is not in the source. The result says nothing about which accessibility duties, dates or exemptions apply. A false result does not show that the institution is outside other parts of the Law, such as the public place or public service duties.",
+  "facts": {
+    "termReadForSubchapterA": "Bool",
+    "recognisedByCouncilUnderSection9": "Bool",
+    "hasPermitOrApprovalUnderSection21a": "Bool",
+    "isBranchOfHigherEducationInstitutionAbroad": "Bool",
+    "operatesUnderCouncilLicenceUnderSection25c": "Bool",
+    "awardedDegreeRecognisedUnderSection28a": "Bool",
+    "isPostSecondaryLevel": "Bool",
+    "givesVocationalEducation": "Bool",
+    "givesTechnicalEducation": "Bool",
+    "givesTorahEducation": "Bool",
+    "givesReligiousEducation": "Bool"
+  },
+  "when": "termReadForSubchapterA and (recognisedByCouncilUnderSection9 or hasPermitOrApprovalUnderSection21a or (isBranchOfHigherEducationInstitutionAbroad and operatesUnderCouncilLicenceUnderSection25c) or awardedDegreeRecognisedUnderSection28a or (isPostSecondaryLevel and (givesVocationalEducation or givesTechnicalEducation or givesTorahEducation or givesReligiousEducation)))",
+  "requires": "recognisedByCouncilUnderSection9 or hasPermitOrApprovalUnderSection21a or operatesUnderCouncilLicenceUnderSection25c or awardedDegreeRecognisedUnderSection28a or isPostSecondaryLevel",
+  "examples": [
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": true,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": true,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": true,
+        "operatesUnderCouncilLicenceUnderSection25c": true,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": true,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": true,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": true,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": true,
+        "givesVocationalEducation": true,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": true,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": true,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": true,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": true,
+        "givesReligiousEducation": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": true,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": true,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": true,
+        "givesTechnicalEducation": true,
+        "givesTorahEducation": true,
+        "givesReligiousEducation": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": true,
+        "recognisedByCouncilUnderSection9": false,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "termReadForSubchapterA": false,
+        "recognisedByCouncilUnderSection9": true,
+        "hasPermitOrApprovalUnderSection21a": false,
+        "isBranchOfHigherEducationInstitutionAbroad": false,
+        "operatesUnderCouncilLicenceUnderSection25c": false,
+        "awardedDegreeRecognisedUnderSection28a": false,
+        "isPostSecondaryLevel": false,
+        "givesVocationalEducation": false,
+        "givesTechnicalEducation": false,
+        "givesTorahEducation": false,
+        "givesReligiousEducation": false
+      },
+      "supports": false
+    }
+  ]
+}
