@@ -1,0 +1,150 @@
+{
+  "source": "R3099001L829:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "צו הפסקה מינהלי טעון הסכמה מראש של המועצה המאסדרת;",
+  "effect": "Tests whether an administrative stop order under section 20 of the Business Licensing Law that may affect a metro-promotion action was issued without the regulatory council's prior consent that section 90(a)(1) requires.",
+  "limits": "Subsection (a)(1) with the danger exception in (a)(3), for section 20 Business Licensing orders only. The facts concern one order. mayAffectMetroAction: the order can affect performing an action needed to promote the metro. affectsOnlyExcludedAction: every such action it can affect is within the section 1 carve-out (building non-transport structures above a metro station, integrated transport hub or depot from five years after its construction ended, or operating or maintaining such structures). requiredForPersonDanger: the order is required because of a danger to a person's welfare or safety; who decides this is not tested. Such an order needs no prior consent, but the notice, the 72-hour review and the voidness on refusal in (a)(3) are not modelled. consentDay is the day the council consented to this order (read only when councilConsented is true), issueDay the day the order was issued and sectionEffectiveDay the day this wording of section 90 took effect (not stated in the staged source); all are calendar day numbers on one common scale. Consent on the issue day leaves the result unsupported because order within a day is not modelled. The text attaches no deemed consent to the seven days in (a)(2), and none is read in. Fire, planning, nuisance and cleanliness orders under (b) to (e) are not modelled. The result says only that the required prior consent is missing, not what remedy or invalidity follows. A false result does not mean the order is lawful.",
+  "facts": {
+    "isLicensingSection20Order": "Bool",
+    "mayAffectMetroAction": "Bool",
+    "affectsOnlyExcludedAction": "Bool",
+    "requiredForPersonDanger": "Bool",
+    "councilConsented": "Bool",
+    "consentDay": "Nat",
+    "issueDay": "Nat",
+    "sectionEffectiveDay": "Nat"
+  },
+  "when": "isLicensingSection20Order and mayAffectMetroAction and not affectsOnlyExcludedAction and not requiredForPersonDanger and issueDay >= sectionEffectiveDay and (not councilConsented or consentDay > issueDay)",
+  "requires": "not requiredForPersonDanger",
+  "examples": [
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": false,
+        "consentDay": 0,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": true,
+        "consentDay": 199,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": true,
+        "consentDay": 200,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": true,
+        "consentDay": 201,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": true,
+        "councilConsented": false,
+        "consentDay": 0,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": false,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": false,
+        "consentDay": 0,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": false,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": false,
+        "consentDay": 0,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": true,
+        "requiredForPersonDanger": false,
+        "councilConsented": false,
+        "consentDay": 0,
+        "issueDay": 200,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": false,
+        "consentDay": 0,
+        "issueDay": 100,
+        "sectionEffectiveDay": 100
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "isLicensingSection20Order": true,
+        "mayAffectMetroAction": true,
+        "affectsOnlyExcludedAction": false,
+        "requiredForPersonDanger": false,
+        "councilConsented": false,
+        "consentDay": 0,
+        "issueDay": 99,
+        "sectionEffectiveDay": 100
+      },
+      "supports": false
+    }
+  ]
+}
