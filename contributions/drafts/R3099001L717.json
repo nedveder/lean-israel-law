@@ -1,0 +1,231 @@
+{
+  "source": "R3099001L717:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "גורם מוסמך לא יתנה, במישרין או בעקיפין, מתן אישור לביצוע פעולה, לרבות ביצוע פעולה נלווית הנדרשת מהגורם המוסמך בשל הבקשה, בביצוע פעולה על ידי החברה המבצעת שאינה נוגעת באופן ישיר לאישור המבוקש.",
+  "effect": "Tests whether section 73 forbids an authorized body to make its approval, or an ancillary act it must do because of the request, conditional on the executing company doing something that does not relate directly to the requested approval.",
+  "limits": "All facts concern one request, one condition and the act that condition demands. authorizedBody: the body is a gorem musmakh as section 1 defines it. companyRequest: the approval was requested by an executing company (section 4(b), or NTA under section 110); a request by anyone else is not claimed. metroApproval: the approval is needed for an action to advance the metro project (section 1). conditionsApproval: the body makes granting the approval conditional, directly or indirectly, on the act. conditionsAncillary: it makes an ancillary act conditional on it, directly or indirectly. ancillaryDueToRequest: that ancillary act is one required of the body because of the request. actByThatCompany: the act demanded is to be done by that executing company. directlyRelated: the act relates directly to the requested approval; this is an evaluation made outside the rule, as is whether a payment or undertaking counts as an act. otherLawImposes: another law itself makes the approval depend on that act; the rule then claims nothing, without deciding which provision prevails. conditionDay and amendmentDay are calendar dates written as YYYYMMDD: the day the body set the condition and the commencement day of the 5784 amendment (Amendment 4), which marks this section and whose date is not in the source. Not tested: the validity of an approval given subject to a forbidden condition, any remedy, and the reply periods and deemed approval in section 72. Section 72(f) excludes the Frequency Committee from section 72 only. A false result does not show that the condition is lawful.",
+  "facts": {
+    "authorizedBody": "Bool",
+    "companyRequest": "Bool",
+    "metroApproval": "Bool",
+    "conditionsApproval": "Bool",
+    "conditionsAncillary": "Bool",
+    "ancillaryDueToRequest": "Bool",
+    "actByThatCompany": "Bool",
+    "directlyRelated": "Bool",
+    "otherLawImposes": "Bool",
+    "conditionDay": "Nat",
+    "amendmentDay": "Nat"
+  },
+  "when": "authorizedBody and companyRequest and metroApproval and (conditionsApproval or conditionsAncillary and ancillaryDueToRequest) and actByThatCompany and not directlyRelated and not otherLawImposes and conditionDay >= amendmentDay",
+  "requires": "authorizedBody and actByThatCompany and not directlyRelated",
+  "examples": [
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": false,
+        "conditionsAncillary": true,
+        "ancillaryDueToRequest": true,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": false,
+        "conditionsAncillary": true,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": false,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": true,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": true,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": true,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": false,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": false,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": false,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": false,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": true,
+        "conditionDay": 20250310,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20240401,
+        "amendmentDay": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "authorizedBody": true,
+        "companyRequest": true,
+        "metroApproval": true,
+        "conditionsApproval": true,
+        "conditionsAncillary": false,
+        "ancillaryDueToRequest": false,
+        "actByThatCompany": true,
+        "directlyRelated": false,
+        "otherLawImposes": false,
+        "conditionDay": 20240331,
+        "amendmentDay": 20240401
+      },
+      "supports": false
+    }
+  ]
+}
