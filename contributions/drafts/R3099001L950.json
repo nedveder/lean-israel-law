@@ -1,0 +1,106 @@
+{
+  "source": "R3099001L950:9b57c22252fce0eca2d76b8548ee76749f2c26241693b7ecd351ea012992af60",
+  "quote": "שר האוצר ושר התחבורה ידווחו לוועדה של הכנסת מדי שנה, החל מיום תחילתו של חוק זה ועד יום 31 במרס, ולעניין פסקה (4) - מדי חודשיים, על היערכות ויישום הוראות חוק זה ובכלל זה -",
+  "effect": "Tests whether the annual report under §105 is overdue for a given year: the effective last day (31 March or a later day) has passed, and the report of both the Minister of Finance and the Minister of Transport had not reached the Knesset committee by that day.",
+  "limits": "The wording \"מדי שנה ... ועד יום 31 במרס\" is read as a report due every year by 31 March, starting after the law commenced on 18.11.2021 (§109(a)), so the first year tested is 2022; this reading of the sentence should be reviewed. Only the annual timing is tested. The two-monthly report on paragraph (4) (the planning status of TAMA 70), and whether a report covers preparations, implementation and paragraphs (1) to (7), are not tested: a timely report may still fall short. All inputs concern the same year's annual report. reportYear is the calendar year in which it is due. Dates are YYYYMMDD calendar dates assumed valid. effectiveLastDayYmd is the last day actually open for that year's report, 31 March of reportYear or later where rest days or another law move it; the value is an input. checkDayYmd is the day on which the question is asked. reportDayYmd is the day by which that year's report of both ministers, joint or one from each, had reached the competent committee, and 0 if it has not; treating a report by only one minister as not enough is a reading of the joint wording. Identifying the competent committee is an input: §1 defines it, a temporary provision names the Interior and Environmental Protection Committee during the 25th Knesset, and the source gives no end date for that provision. Earlier wording of the section is not in the source. A false result does not establish that the duty was met.",
+  "facts": {
+    "reportYear": "Nat",
+    "effectiveLastDayYmd": "Nat",
+    "checkDayYmd": "Nat",
+    "reportDayYmd": "Nat"
+  },
+  "when": "reportYear >= 2022 and effectiveLastDayYmd >= reportYear * 10000 + 331 and checkDayYmd > effectiveLastDayYmd and (reportDayYmd == 0 or reportDayYmd > effectiveLastDayYmd)",
+  "requires": "checkDayYmd > effectiveLastDayYmd",
+  "examples": [
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240331,
+        "checkDayYmd": 20240501,
+        "reportDayYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240331,
+        "checkDayYmd": 20240401,
+        "reportDayYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240331,
+        "checkDayYmd": 20240331,
+        "reportDayYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240331,
+        "checkDayYmd": 20240501,
+        "reportDayYmd": 20240115
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240331,
+        "checkDayYmd": 20240501,
+        "reportDayYmd": 20240331
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240331,
+        "checkDayYmd": 20240501,
+        "reportDayYmd": 20240401
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240402,
+        "checkDayYmd": 20240501,
+        "reportDayYmd": 20240402
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportYear": 2024,
+        "effectiveLastDayYmd": 20240330,
+        "checkDayYmd": 20240501,
+        "reportDayYmd": 0
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "reportYear": 2022,
+        "effectiveLastDayYmd": 20220331,
+        "checkDayYmd": 20220401,
+        "reportDayYmd": 0
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "reportYear": 2021,
+        "effectiveLastDayYmd": 20210331,
+        "checkDayYmd": 20210501,
+        "reportDayYmd": 0
+      },
+      "supports": false
+    }
+  ]
+}
