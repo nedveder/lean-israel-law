@@ -1,0 +1,47 @@
+{
+  "source": "R3098664L1322:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "שר המשפטים רשאי לשנות, בצו, את [[התוספת השמינית]].",
+  "effect": "Tests whether section 26ל authorizes a change: the Minister of Justice may change the Eighth Schedule of this law by order.",
+  "limits": "Permission only: it does not say that an order was made, is valid, or what it contains. actorIsJusticeMinister is about the person making the change; instrumentIsOrder means that change is made by order (צו) and not by another instrument; amendsEighthSchedule means the text changed is the Eighth Schedule of this law. The sanction amounts by part and obligor size are set in section 26ז(ג), not in that schedule. Section 26ל names no consent or committee approval. Whether another law requires one, publication, commencement of an order and any transfer of the Minister's powers are not modeled. The date of the change is not an input: the rule describes the power as it stands in this pinned text, with Chapter ט' in force. A false result leaves other powers open, such as amendment by the Knesset.",
+  "facts": {
+    "actorIsJusticeMinister": "Bool",
+    "instrumentIsOrder": "Bool",
+    "amendsEighthSchedule": "Bool"
+  },
+  "when": "actorIsJusticeMinister and instrumentIsOrder and amendsEighthSchedule",
+  "requires": "instrumentIsOrder",
+  "examples": [
+    {
+      "input": {
+        "actorIsJusticeMinister": true,
+        "instrumentIsOrder": true,
+        "amendsEighthSchedule": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "actorIsJusticeMinister": false,
+        "instrumentIsOrder": true,
+        "amendsEighthSchedule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsJusticeMinister": true,
+        "instrumentIsOrder": false,
+        "amendsEighthSchedule": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "actorIsJusticeMinister": true,
+        "instrumentIsOrder": true,
+        "amendsEighthSchedule": false
+      },
+      "supports": false
+    }
+  ]
+}
