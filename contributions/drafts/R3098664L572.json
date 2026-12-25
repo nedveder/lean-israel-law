@@ -1,0 +1,79 @@
+{
+  "source": "R3098664L572:e42ce2c989b375a964fdeffda3619187c9af890b73b317afbd7a2f4b22849365",
+  "quote": "הוראות [[סעיף 19יג(א)(2)]] לא יחולו לגבי מקום ציבורי שבו ניתן שירות בריאות ממלכתי או לגבי שירות בריאות ממלכתי.",
+  "effect": "Tests whether section 19יח bars relying on the undue-burden ground of section 19יג(א)(2) for an accessibility adjustment, because the adjustment is for a state health service or for a public place where a state health service is given.",
+  "limits": "All facts concern one accessibility adjustment and the exemption claimed from it. reliesOnUndueBurdenGround: the exemption relied on is the undue-burden ground of section 19יג(א)(2). adjustmentForPlaceWithStateHealthService: the adjustment is to a public place where a state health service is given; a place that also gives other services still counts. adjustmentForStateHealthService: the adjustment is to a service that is itself a state health service. A state health service is a health service given under the National Health Insurance Law (section 19טו); that classification is supplied. currentWordingInForce: this wording was in force at the relevant time; the section is tagged 5765 (תשס\"ה), and that amendment's commencement is not in the source. Only paragraph (א)(2) is tested. The grounds in (א)(1), (3) and (4) and in other provisions are not decided. Section 19יג(ב) applies the test of (א)(2), and section 19יג(ג) is a separate collapse ground; section 19יח names neither, and whether it reaches them here is left open. Section 19יג1 may bar these grounds independently, for example for a public authority. A false result does not mean that any exemption is available.",
+  "facts": {
+    "currentWordingInForce": "Bool",
+    "reliesOnUndueBurdenGround": "Bool",
+    "adjustmentForPlaceWithStateHealthService": "Bool",
+    "adjustmentForStateHealthService": "Bool"
+  },
+  "when": "currentWordingInForce and reliesOnUndueBurdenGround and (adjustmentForPlaceWithStateHealthService or adjustmentForStateHealthService)",
+  "requires": "reliesOnUndueBurdenGround and (adjustmentForPlaceWithStateHealthService or adjustmentForStateHealthService)",
+  "examples": [
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliesOnUndueBurdenGround": true,
+        "adjustmentForPlaceWithStateHealthService": false,
+        "adjustmentForStateHealthService": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliesOnUndueBurdenGround": true,
+        "adjustmentForPlaceWithStateHealthService": true,
+        "adjustmentForStateHealthService": false
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliesOnUndueBurdenGround": true,
+        "adjustmentForPlaceWithStateHealthService": true,
+        "adjustmentForStateHealthService": true
+      },
+      "supports": true
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliesOnUndueBurdenGround": true,
+        "adjustmentForPlaceWithStateHealthService": false,
+        "adjustmentForStateHealthService": false
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliesOnUndueBurdenGround": false,
+        "adjustmentForPlaceWithStateHealthService": false,
+        "adjustmentForStateHealthService": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": true,
+        "reliesOnUndueBurdenGround": false,
+        "adjustmentForPlaceWithStateHealthService": true,
+        "adjustmentForStateHealthService": true
+      },
+      "supports": false
+    },
+    {
+      "input": {
+        "currentWordingInForce": false,
+        "reliesOnUndueBurdenGround": true,
+        "adjustmentForPlaceWithStateHealthService": false,
+        "adjustmentForStateHealthService": true
+      },
+      "supports": false
+    }
+  ]
+}
