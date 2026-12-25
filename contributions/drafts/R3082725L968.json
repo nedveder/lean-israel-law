@@ -1,0 +1,163 @@
+{
+ "source": "R3082725L968:b53cee5fd4e450c93b27e1d5c1aed55978da9c2590729862e6a0404569aa296e",
+ "quote": ": (א) אירע אירוע בטיחותי חמור, ימסור בעל היתר ההפעלה למנהל, לגבי מסילת הברזל המקומית שבה אירע האירוע, הודעות ודיווחים כמפורט להלן:\n:: (1) הודעה בעל־פה על האירוע הבטיחותי החמור - בהקדם האפשרי לאחר שאירע;\n:: (2) דיווח על האירוע הבטיחותי החמור, בכתב או בדרך אחרת שקבע השר, שבו יציין את מקום האירוע, זמן האירוע ופרטיו - בתוך 48 שעות ממועד האירוע;\n:: (3) דיווח מפורט בכתב בעקבות בדיקת האירוע הבטיחותי החמור, שבו יציין, נוסף על הפרטים כאמור בפסקה (2), גם את תוצאות האירוע, הסיבות המשוערות להתרחשותו ולתוצאותיו והפעולות שנקט למניעת הישנותו של אותו אירוע - בתוך 30 ימים ממועד האירוע.",
+ "effect": "The holder of the operating permit for the local railway where a serious safety event occurred has missed the time limit for the detailed written report to the Administrator (§46ל(א)(3)).",
+ "limits": "Local rail only. §23יג applies this siman to national rail with changes, which are not tested. The oral notice, the 48-hour report, the monthly incident report and the annual report are not tested. All days are calendar days counted after the day of the event, which is day 0. The statutory period is 30 days; the effective last day is supplied and includes any later last day under general time-computation law and any extension the Administrator granted at the holder's request under §46ל(ד). A supplied day below 30 is outside this rule. fullReportDelivered and fullReportDay concern a written report on that same event, received by the Administrator, that contains every item required by §46ל(א)(3); whether it does is a supplied finding. The text gives no commencement date for Amendment 6, so being in force is supplied. No penalty or other consequence is claimed. A false result does not establish compliance with any other duty.",
+ "facts": {
+  "inForceOnEventDay": "Bool",
+  "seriousSafetyEvent": "Bool",
+  "holdsPermitForThatRailway": "Bool",
+  "effectiveLastDay": "Nat",
+  "observedDay": "Nat",
+  "fullReportDelivered": "Bool",
+  "fullReportDay": "Nat"
+ },
+ "when": "inForceOnEventDay and seriousSafetyEvent and holdsPermitForThatRailway and effectiveLastDay >= 30 and observedDay > effectiveLastDay and (not fullReportDelivered or fullReportDay > effectiveLastDay)",
+ "requires": "observedDay > 30 and (not fullReportDelivered or fullReportDay > 30)",
+ "examples": [
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 30,
+    "observedDay": 31,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 30,
+    "observedDay": 30,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 30,
+    "observedDay": 40,
+    "fullReportDelivered": true,
+    "fullReportDay": 31
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 30,
+    "observedDay": 31,
+    "fullReportDelivered": true,
+    "fullReportDay": 30
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 45,
+    "observedDay": 40,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 45,
+    "observedDay": 46,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 45,
+    "observedDay": 50,
+    "fullReportDelivered": true,
+    "fullReportDay": 45
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 45,
+    "observedDay": 50,
+    "fullReportDelivered": true,
+    "fullReportDay": 46
+   },
+   "supports": true
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 29,
+    "observedDay": 31,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": false,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 30,
+    "observedDay": 31,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceOnEventDay": true,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": false,
+    "effectiveLastDay": 30,
+    "observedDay": 31,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": false
+  },
+  {
+   "input": {
+    "inForceOnEventDay": false,
+    "seriousSafetyEvent": true,
+    "holdsPermitForThatRailway": true,
+    "effectiveLastDay": 30,
+    "observedDay": 31,
+    "fullReportDelivered": false,
+    "fullReportDay": 0
+   },
+   "supports": false
+  }
+ ]
+}
